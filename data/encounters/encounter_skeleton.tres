@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/EncounterData.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/combatants/skeleton.tres" id="2_skel"]
+[ext_resource type="Resource" path="res://data/combatants/slime.tres" id="3_slime"]
+[ext_resource type="Resource" path="res://data/items/azure_dew.tres" id="4_drop"]
+
+[resource]
+script = ExtResource("1_enc")
+encounter_id = "enemy_skeleton_01"
+title = "遗迹守卫者"
+enemy_units = Array[Resource]([ExtResource("2_skel"), ExtResource("3_slime")])
+exp_bonus = 10
+drop_item = ExtResource("4_drop")
+drop_count = 1

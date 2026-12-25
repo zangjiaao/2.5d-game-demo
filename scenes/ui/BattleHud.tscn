@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/BattleHud.gd" id="1_83ppo"]
+
+[node name="BattleHud" type="Control" unique_id=999444859]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_83ppo")
+
+[node name="TurnOrderPanel" type="PanelContainer" parent="." unique_id=1030244152]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 56.0
+
+[node name="TurnOrderLabel" type="Label" parent="TurnOrderPanel" unique_id=1786832756]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.95, 0.88, 0.65, 1)
+text = "回合 1  行动顺位"
+
+[node name="BannerPanel" type="PanelContainer" parent="." unique_id=334203534]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 180.0
+offset_top = 64.0
+offset_right = -180.0
+offset_bottom = 110.0
+
+[node name="BannerLabel" type="Label" parent="BannerPanel" unique_id=911658376]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.98, 0.97, 0.94, 1)
+horizontal_alignment = 1
+
+[node name="BottomRow" type="HBoxContainer" parent="." unique_id=611918242]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -152.0
+offset_right = -24.0
+offset_bottom = -18.0
+theme_override_constants/separation = 18
+
+[node name="HeroStatusPanel" type="PanelContainer" parent="BottomRow" unique_id=1973822985]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="BottomRow/HeroStatusPanel" unique_id=770902667]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeroName" type="Label" parent="BottomRow/HeroStatusPanel/VBox" unique_id=232258957]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.98, 0.88, 0.56, 1)
+text = "流浪剑士  Lv.1"
+
+[node name="HpRow" type="HBoxContainer" parent="BottomRow/HeroStatusPanel/VBox" unique_id=1506381233]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="@Label@9" type="Label" parent="BottomRow/HeroStatusPanel/VBox/HpRow" unique_id=51118643]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "HP"
+
+[node name="HpBar" type="ProgressBar" parent="BottomRow/HeroStatusPanel/VBox/HpRow" unique_id=1692801251]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HpVal" type="Label" parent="BottomRow/HeroStatusPanel/VBox/HpRow" unique_id=484326102]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="MpRow" type="HBoxContainer" parent="BottomRow/HeroStatusPanel/VBox" unique_id=1763953993]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="@Label@10" type="Label" parent="BottomRow/HeroStatusPanel/VBox/MpRow" unique_id=2099458280]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "MP"
+
+[node name="MpBar" type="ProgressBar" parent="BottomRow/HeroStatusPanel/VBox/MpRow" unique_id=300501453]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MpVal" type="Label" parent="BottomRow/HeroStatusPanel/VBox/MpRow" unique_id=97697438]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="CommandPanel" type="PanelContainer" parent="BottomRow" unique_id=1474804045]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Grid" type="GridContainer" parent="BottomRow/CommandPanel" unique_id=1939027108]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="AttackBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=1142326594]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "⚔  攻击"
+
+[node name="SkillBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=1370759334]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "✦  技能"
+
+[node name="DefendBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=216130022]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "⛨  防御 (+3 MP)"
+
+[node name="ItemBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=2136738627]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "✚  道具"
+
+[node name="SubMenuPanel" type="PanelContainer" parent="." unique_id=249507894]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -395.0
+offset_right = -24.0
+offset_bottom = -164.0
+
+[node name="VBox" type="VBoxContainer" parent="SubMenuPanel" unique_id=1874093796]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SubTitle" type="Label" parent="SubMenuPanel/VBox" unique_id=98047627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.98, 0.86, 0.5, 1)
+text = "◆ 选择"
+
+[node name="SubList" type="VBoxContainer" parent="SubMenuPanel/VBox" unique_id=2032353845]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="BackBtn" type="Button" parent="SubMenuPanel/VBox" unique_id=466550181]
+layout_mode = 2
+text = "← 返回 [Esc]"
+
+[node name="VictoryPanel" type="PanelContainer" parent="." unique_id=1320363487]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -130.0
+offset_right = 260.0
+offset_bottom = 130.0
+
+[node name="VBox" type="VBoxContainer" parent="VictoryPanel" unique_id=186832612]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="@Label@11" type="Label" parent="VictoryPanel/VBox" unique_id=1951868801]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+text = "★  战斗胜利  ★"
+horizontal_alignment = 1
+
+[node name="RewardText" type="Label" parent="VictoryPanel/VBox" unique_id=1043737486]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="VictoryPanel/VBox" unique_id=1298150685]
+layout_mode = 2
+text = "返回遗迹探索 [Enter]"

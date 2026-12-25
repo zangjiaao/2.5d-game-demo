@@ -1,0 +1,206 @@
+{
+  "output": "assets/sprites/characters/hero_walk.png",
+  "perspective": "topdown4",
+  "archetype": "studio_64",
+  "cellSize": [
+    64,
+    64
+  ],
+  "sheetSize": [
+    512,
+    256
+  ],
+  "cols": 8,
+  "rows": [
+    "S",
+    "E",
+    "N",
+    "W"
+  ],
+  "recommendedFps": 10.0,
+  "frameDurationMs": 100,
+  "canonicalDirsUsed": [
+    "S",
+    "E",
+    "N"
+  ],
+  "autoMirroredDirs": [
+    "W"
+  ],
+  "stabilized": false,
+  "lockHead": false,
+  "qc": {
+    "pass": false,
+    "totalClipFrames": 0,
+    "totalEmptyFrames": 0,
+    "floatingFootRows": [],
+    "maxBobSpanPx": 3,
+    "maxNeckShearPx": 4.0,
+    "maxHeadCxWobblePx": 4.0,
+    "maxHatTipWobblePx": 7.0,
+    "maxHeadPixelBoilPct": 31.71,
+    "hint": null,
+    "perRow": [
+      {
+        "frames": 8,
+        "emptyFrames": 0,
+        "clipFrames": 0,
+        "minH": 55,
+        "maxH": 58,
+        "bobSpanPx": 3,
+        "y0PerFrame": [
+          5,
+          6,
+          5,
+          3,
+          5,
+          5,
+          4,
+          3
+        ],
+        "y1PerFrame": [
+          62,
+          61,
+          59,
+          59,
+          62,
+          60,
+          59,
+          59
+        ],
+        "footPlantF4toF5Px": 3,
+        "footPlantF8toF1Px": 3,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 2.0,
+        "minFootSpanPx": 7,
+        "maxFootSpanPx": 12,
+        "hatTipWobblePx": 4.0,
+        "headWidthJitterPx": 1,
+        "torsoCxWobblePx": 2.0,
+        "headPixelBoilPct": 31.71,
+        "dir": "S",
+        "headCxWobblePx": 2.0
+      },
+      {
+        "frames": 8,
+        "emptyFrames": 0,
+        "clipFrames": 0,
+        "minH": 53,
+        "maxH": 56,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          5,
+          5,
+          5,
+          4,
+          5,
+          6,
+          5,
+          4
+        ],
+        "y1PerFrame": [
+          59,
+          60,
+          60,
+          59,
+          59,
+          58,
+          57,
+          58
+        ],
+        "footPlantF4toF5Px": 0,
+        "footPlantF8toF1Px": 1,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 4.0,
+        "minFootSpanPx": 10,
+        "maxFootSpanPx": 22,
+        "hatTipWobblePx": 5.0,
+        "headWidthJitterPx": 1,
+        "torsoCxWobblePx": 4.0,
+        "headPixelBoilPct": 29.53,
+        "dir": "E",
+        "headCxWobblePx": 4.0
+      },
+      {
+        "frames": 8,
+        "emptyFrames": 0,
+        "clipFrames": 0,
+        "minH": 55,
+        "maxH": 57,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          4,
+          4,
+          4,
+          3,
+          4,
+          4,
+          3,
+          2
+        ],
+        "y1PerFrame": [
+          59,
+          58,
+          58,
+          59,
+          59,
+          58,
+          58,
+          58
+        ],
+        "footPlantF4toF5Px": 0,
+        "footPlantF8toF1Px": 1,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 2.0,
+        "minFootSpanPx": 10,
+        "maxFootSpanPx": 13,
+        "hatTipWobblePx": 7.0,
+        "headWidthJitterPx": 0,
+        "torsoCxWobblePx": 1.0,
+        "headPixelBoilPct": 23.84,
+        "dir": "N",
+        "headCxWobblePx": 1.0
+      },
+      {
+        "frames": 8,
+        "emptyFrames": 0,
+        "clipFrames": 0,
+        "minH": 53,
+        "maxH": 56,
+        "bobSpanPx": 2,
+        "y0PerFrame": [
+          5,
+          5,
+          5,
+          4,
+          5,
+          6,
+          5,
+          4
+        ],
+        "y1PerFrame": [
+          59,
+          60,
+          60,
+          59,
+          59,
+          58,
+          57,
+          58
+        ],
+        "footPlantF4toF5Px": 0,
+        "footPlantF8toF1Px": 1,
+        "floatingFootAlert": false,
+        "neckShearSpanPx": 4.0,
+        "minFootSpanPx": 10,
+        "maxFootSpanPx": 22,
+        "hatTipWobblePx": 5.0,
+        "headWidthJitterPx": 1,
+        "torsoCxWobblePx": 4.0,
+        "headPixelBoilPct": 29.53,
+        "dir": "W",
+        "headCxWobblePx": 4.0
+      }
+    ]
+  }
+}

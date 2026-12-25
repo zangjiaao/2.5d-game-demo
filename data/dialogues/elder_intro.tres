@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/DialogueData.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+speaker_name = "守火老学者"
+lines = PackedStringArray("夜风渐冷了，旅人。快到这堆篝火旁暖暖身子吧。", "沿石板路往北走，就是昔日星辉神殿的残垣。近来夜光史莱姆与游荡的遗迹骷髅兵在石阶上徘徊……", "若是不慎负伤，随时可以回到篝火旁歇息片刻，余烬会为你抚平伤痛与疲惫。", "对了，遗迹高台深处似乎还留着一只旧时代的补给宝箱，务必小心行事。")

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/DialogueData.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+speaker_name = "陈旧路牌"
+lines = PackedStringArray("↑ 北行：星辉古遗迹高台（魔物出没，注意警戒）", "↓ 南返：旅人篝火营地")

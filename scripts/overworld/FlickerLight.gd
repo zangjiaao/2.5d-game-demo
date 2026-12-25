@@ -1,0 +1,19 @@
+class_name FlickerLight
+extends OmniLight3D
+
+@export var base_energy: float = 3.2
+@export var flicker_amplitude: float = 0.55
+@export var flicker_speed: float = 7.5
+
+var _t: float = 0.0
+var _phase: float = 0.0
+
+
+func _ready() -> void:
+	_phase = randf() * TAU
+
+
+func _process(delta: float) -> void:
+	_t += delta * flicker_speed
+	var wave := sin(_t + _phase) * 0.6 + sin(_t * 2.3 + _phase * 1.7) * 0.4
+	light_energy = base_energy + wave * flicker_amplitude

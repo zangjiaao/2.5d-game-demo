@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/DamagePopup.gd" id="1_76vfp"]
+
+[node name="DamagePopup" type="Label3D" unique_id=804131738]
+script = ExtResource("1_76vfp")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "ember_mend"
+display_name = "篝火祈愿"
+description = "借余烬暖意治愈自身约45%最大生命值"
+mp_cost = 5
+power_multiplier = 0.0
+heal_ratio = 0.45
+target_type = 1
+vfx_type = 2

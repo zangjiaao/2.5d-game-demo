@@ -132,8 +132,8 @@ res://
 - **Player Commands:**
   - **攻击 (Attack):** `0 MP`. Damage = `max(1, round((atk * 1.0 - def * 0.5) * randf_range(0.9, 1.1)))`. `15%` crit chance (`×1.5`). Halved if target `is_defending`.
   - **技能 (Skill):**
-    - `裂空斩` (`6 MP`, `ENEMY_SINGLE`, `1.65×` physical multiplier, `15%` crit).
-    - `篝火祈愿` (`5 MP`, `SELF`, heals `round(max_hp * 0.45)` HP).
+	- `裂空斩` (`6 MP`, `ENEMY_SINGLE`, `1.65×` physical multiplier, `15%` crit).
+	- `篝火祈愿` (`5 MP`, `SELF`, heals `round(max_hp * 0.45)` HP).
   - **防御 (Defend):** Sets `is_defending = true` until this actor's next turn and restores `+3 MP` (clamped to `max_mp`).
   - **道具 (Item):** Consumes 1 item from `PartyState.inventory` (`草药药水`: `+40 HP`; `蓝晶露`: `+15 MP`). Disabled when quantity is `0`.
 - **Enemy AI:**

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "bone_cleave"
+display_name = "骨刃强袭"
+description = "挥舞古旧长剑发出凌厉重斩"
+mp_cost = 0
+power_multiplier = 1.45
+heal_ratio = 0.0
+target_type = 0
+vfx_type = 0

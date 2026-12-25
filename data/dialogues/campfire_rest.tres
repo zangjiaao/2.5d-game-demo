@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/DialogueData.gd" id="1_dlg"]
+
+[resource]
+script = ExtResource("1_dlg")
+speaker_name = "篝火"
+lines = PackedStringArray("你在温暖跃动的篝火旁歇息片刻，生命值与魔力值已完全恢复！")

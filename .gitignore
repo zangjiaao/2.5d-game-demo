@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# External character-craft tooling & raw intermediate work files
+tools/nb3-pixel-character-craft/
+tools/nb3_work/

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/EncounterData.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/combatants/slime.tres" id="2_slime"]
+[ext_resource type="Resource" path="res://data/items/herb_potion.tres" id="3_drop"]
+
+[resource]
+script = ExtResource("1_enc")
+encounter_id = "enemy_slime_01"
+title = "林间幽光"
+enemy_units = Array[Resource]([ExtResource("2_slime")])
+exp_bonus = 5
+drop_item = ExtResource("3_drop")
+drop_count = 1

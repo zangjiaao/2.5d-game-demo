@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "herb_potion"
+display_name = "草药药水"
+description = "散发林间草香的药剂，恢复 40 点生命值"
+hp_restore = 40
+mp_restore = 0

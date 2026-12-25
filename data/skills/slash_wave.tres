@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "slash_wave"
+display_name = "裂空斩"
+description = "凝聚剑气强力斩击单体敌人（1.65倍伤害）"
+mp_cost = 6
+power_multiplier = 1.65
+heal_ratio = 0.0
+target_type = 0
+vfx_type = 0
