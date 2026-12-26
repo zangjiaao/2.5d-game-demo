@@ -156,18 +156,18 @@ def build_all_town_npcs() -> None:
 
 def build_all_monsters() -> None:
     mon_jobs = [
-        ("mon_slime_1x4.png", MON_DIR / "slime_sheet.png", 64, 64, False),
-        ("mon_abyss_beast_1x4.png", MON_DIR / "abyss_beast_sheet.png", 96, 96, False),
-        ("mon_silkfang_1x4.png", MON_DIR / "silkfang_sheet.png", 64, 64, False),
-        ("mon_hammerbeak_1x4.png", MON_DIR / "hammerbeak_sheet.png", 64, 64, False),
-        ("mon_corpse_weeper_1x4.png", MON_DIR / "corpse_weeper_sheet.png", 64, 64, True),
-        ("mon_inbyo_1x4.png", MON_DIR / "inbyo_sheet.png", 64, 64, False),
+        ("mon_slime_1x4.png", MON_DIR / "slime_sheet.png", 4, 1, 64, 64, False),
+        ("mon_abyss_beast_1x4.png", MON_DIR / "abyss_beast_sheet.png", 4, 2, 96, 96, False),
+        ("mon_silkfang_1x4.png", MON_DIR / "silkfang_sheet.png", 4, 1, 64, 64, False),
+        ("mon_hammerbeak_1x4.png", MON_DIR / "hammerbeak_sheet.png", 4, 1, 64, 64, False),
+        ("mon_corpse_weeper_1x4.png", MON_DIR / "corpse_weeper_sheet.png", 4, 1, 64, 64, True),
+        ("mon_inbyo_1x4.png", MON_DIR / "inbyo_sheet.png", 4, 1, 64, 64, False),
     ]
-    for raw_name, out_path, cw, ch, cvert in mon_jobs:
+    for raw_name, out_path, cols, rows, cw, ch, cvert in mon_jobs:
         raw_p = RAW / raw_name
         if raw_p.exists():
-            frames = extract_grid_cells(raw_p, 4, 1, cw, ch, foot_margin=4, strip_border_px=4, center_vertical=cvert)
-            save_strip(frames, out_path)
+            frames = extract_grid_cells(raw_p, cols, rows, cw, ch, foot_margin=4, strip_border_px=4, center_vertical=cvert)
+            save_strip(frames[:4], out_path)
 
 
 def main() -> None:
