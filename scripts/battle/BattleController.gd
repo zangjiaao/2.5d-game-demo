@@ -51,28 +51,62 @@ func _process(delta: float) -> void:
 
 
 func apply_battle_theme(theme: String) -> void:
-	if theme != "abyss":
-		return
-	if world_env != null and world_env.environment != null:
-		var env := world_env.environment.duplicate() as Environment
-		env.ambient_light_color = Color(0.14, 0.44, 0.42)
-		env.ambient_light_energy = 0.72
-		env.fog_light_color = Color(0.07, 0.24, 0.24)
-		env.fog_density = 0.018
-		world_env.environment = env
-	if moon_light != null:
-		moon_light.light_color = Color(0.42, 0.92, 0.82)
-		moon_light.light_energy = 0.65
-	var stage_node := get_node_or_null("Environment/StoneStage/Mesh") as MeshInstance3D
-	if stage_node != null and stage_node.mesh is BoxMesh and ResourceLoader.exists("res://assets/textures/abyss_floor.png"):
-		var mat := StandardMaterial3D.new()
-		mat.albedo_texture = load("res://assets/textures/abyss_floor.png")
-		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		mat.uv1_triplanar = true
-		mat.uv1_scale = Vector3(0.5, 0.5, 0.5)
-		var bm := stage_node.mesh.duplicate() as BoxMesh
-		bm.material = mat
-		stage_node.mesh = bm
+	if theme == "abyss_sunlit" or theme == "abyss":
+		# Layer 1: Sunlit open-air highland canyon (Edge of the Abyss)
+		if world_env != null and world_env.environment != null:
+			var env := world_env.environment.duplicate() as Environment
+			if env.sky != null and env.sky.sky_material is ProceduralSkyMaterial:
+				var sky_mat := (env.sky.sky_material as ProceduralSkyMaterial).duplicate() as ProceduralSkyMaterial
+				sky_mat.sky_top_color = Color(0.24, 0.56, 0.88)
+				sky_mat.sky_horizon_color = Color(0.72, 0.90, 0.96)
+				sky_mat.ground_horizon_color = Color(0.55, 0.74, 0.62)
+				var sky := Sky.new()
+				sky.sky_material = sky_mat
+				env.sky = sky
+			env.ambient_light_color = Color(0.76, 0.88, 0.82)
+			env.ambient_light_energy = 0.95
+			env.fog_light_color = Color(0.72, 0.88, 0.94)
+			env.fog_density = 0.0055
+			world_env.environment = env
+		if moon_light != null:
+			moon_light.light_color = Color(1.0, 0.95, 0.82)
+			moon_light.light_energy = 1.05
+		_swap_battle_ground_textures("res://assets/textures/sunlit_grass.png", "res://assets/textures/stone_floor.png")
+	elif theme == "abyss_inverted":
+		# Layer 2: Surreal twilight violet-emerald Inverted Forest (Forest of Temptation)
+		if world_env != null and world_env.environment != null:
+			var env := world_env.environment.duplicate() as Environment
+			if env.sky != null and env.sky.sky_material is ProceduralSkyMaterial:
+				var sky_mat := (env.sky.sky_material as ProceduralSkyMaterial).duplicate() as ProceduralSkyMaterial
+				sky_mat.sky_top_color = Color(0.08, 0.05, 0.16)
+				sky_mat.sky_horizon_color = Color(0.24, 0.14, 0.38)
+				sky_mat.ground_horizon_color = Color(0.14, 0.12, 0.24)
+				var sky := Sky.new()
+				sky.sky_material = sky_mat
+				env.sky = sky
+			env.ambient_light_color = Color(0.36, 0.26, 0.58)
+			env.ambient_light_energy = 0.78
+			env.fog_light_color = Color(0.20, 0.14, 0.34)
+			env.fog_density = 0.015
+			world_env.environment = env
+		if moon_light != null:
+			moon_light.light_color = Color(0.76, 0.56, 1.0)
+			moon_light.light_energy = 0.78
+		_swap_battle_ground_textures("res://assets/textures/inverted_moss.png", "res://assets/textures/inverted_moss.png")
+
+
+func _swap_battle_ground_textures(backdrop_tex: String, stage_tex: String) -> void:
+	for pair in [["Environment/MeadowBackdrop/Mesh", backdrop_tex], ["Environment/StoneStage/Mesh", stage_tex]]:
+		var mnode := get_node_or_null(pair[0]) as MeshInstance3D
+		if mnode != null and mnode.mesh is BoxMesh and ResourceLoader.exists(pair[1]):
+			var mat := StandardMaterial3D.new()
+			mat.albedo_texture = load(pair[1])
+			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			mat.uv1_triplanar = true
+			mat.uv1_scale = Vector3(0.5, 0.5, 0.5)
+			var bm := mnode.mesh.duplicate() as BoxMesh
+			bm.material = mat
+			mnode.mesh = bm
 
 
 func start_battle(party: PartyState, encounter: EncounterData, guest_ally: CombatantData = null) -> void:

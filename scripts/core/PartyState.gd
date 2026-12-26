@@ -15,7 +15,8 @@ const EQUIPMENT_CATALOG := [
 const BOUNTY_CATALOG := [
 	{"id": "bounty_slime", "title": "微光古林清剿", "desc": "在镇外森林击败 2 只夜光史莱姆", "monster_id": "slime", "goal": 2, "gold": 60, "item_id": "herb_potion", "item_count": 2},
 	{"id": "bounty_skeleton", "title": "神庙骷髅讨伐", "desc": "击败森林神庙的遗迹骷髅兵", "monster_id": "skeleton", "goal": 1, "gold": 80, "item_id": "azure_dew", "item_count": 2},
-	{"id": "bounty_crystal", "title": "浅渊晶化危机", "desc": "在深渊第一层击败 2 只晶化史莱姆", "monster_id": "crystal_slime", "goal": 2, "gold": 120, "item_id": "mega_potion", "item_count": 1},
+	{"id": "bounty_layer1", "title": "阿比斯浅层生态调查", "desc": "在深界一层击败 2 只丝牙蛇或锤喙鸟", "monster_id": "layer1_fauna", "goal": 2, "gold": 110, "item_id": "mega_potion", "item_count": 1},
+	{"id": "bounty_layer2", "title": "诱惑之森泣尸鸟讨伐", "desc": "在深界二层击败 2 只泣尸鸟或暗影茵必幼", "monster_id": "layer2_fauna", "goal": 2, "gold": 160, "item_id": "mega_potion", "item_count": 2},
 ]
 
 
@@ -303,6 +304,10 @@ func record_monster_kill(monster_id: String) -> void:
 	if monster_id.is_empty():
 		return
 	bounty_kills[monster_id] = int(bounty_kills.get(monster_id, 0)) + 1
+	if monster_id == "silkfang" or monster_id == "hammerbeak" or monster_id == "crystal_slime":
+		bounty_kills["layer1_fauna"] = int(bounty_kills.get("layer1_fauna", 0)) + 1
+	elif monster_id == "corpse_weeper" or monster_id == "inbyo":
+		bounty_kills["layer2_fauna"] = int(bounty_kills.get("layer2_fauna", 0)) + 1
 
 
 func get_bounty_progress(bounty_id: String) -> int:
@@ -472,14 +477,20 @@ func get_quest_objective_text() -> String:
 			return "【启动吊台】携艾拉前往森林东侧「星辉神庙」，按石碑线索点亮三座符文火盆激活深渊升降机"
 		5:
 			if current_zone_id != "abyss_1":
-				return "【下潜深渊】前往森林最北端「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深渊第一层！"
+				return "【下潜深渊】前往森林最北端「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深界一层！"
 			if not get_flag("abyss1_gate_open"):
-				return "【翠影浅渊】解开神庙「西侧推石压力板 + 东侧共鸣晶柱」双机关"
-			return "【翠影浅渊】进入中央祭坛，击败第一层守层 Boss「浅渊守望者」！"
+				return "【深界一层·阿比斯之渊】跨越瀑布吊桥，激活西崖推石压力板与东崖共鸣晶柱！"
+			return "【深界一层·阿比斯之渊】前往北侧露天祈祷祭坛，击败一层守层头目「浅渊守望者」！"
+		6:
+			if current_zone_id != "abyss_2":
+				return "【踏入诱惑之森】前往深界一层最北断崖，乘索道下潜至深界二层「诱惑之森 / 逆之森」！"
+			if not get_flag("abyss2_gate_open"):
+				return "【深界二层·诱惑之森】探访树洞监视基地，并点亮逆之森三座遗物共鸣灯塔驱散紫瘴！"
+			return "【深界二层·诱惑之森】迎战北侧林海霸主「逆森泣尸巨枭」，开赴深界三层大断层断崖！"
 		_:
 			if not get_flag("chapter1_reported"):
-				return "【第一章尾声】查看深渊二层绝壁阶梯，或乘吊台回渊畔镇向老学者汇报发现"
-			return "【第一章完结】已开启深渊二层阶梯，可继续清悬赏、买神装与自由探索"
+				return "【第一章大结局】在深界三层大断层崖口查看先辈纪念碑，或返回大渊畔镇向老学者汇报！"
+			return "【第一章完结】已解锁双层深渊全地图，可自由探索、清悬赏、购神装！"
 
 
 func to_save_dict() -> Dictionary:

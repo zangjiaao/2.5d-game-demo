@@ -21,8 +21,9 @@ func _initialize() -> void:
 	_build_town_zone()
 	_build_forest_zone()
 	_build_abyss_layer1_zone()
+	_build_abyss_layer2_zone()
 	_build_game_root()
-	print("=== All Monumental Milestone 3 scenes saved successfully ===")
+	print("=== All Dual-Layer Open-World Abyss scenes saved successfully ===")
 	quit(0)
 
 
@@ -347,28 +348,47 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 	spores.lifetime = 3.6
 	chasm.add_child(spores)
 
-	# Overhanging Delver Wooden Gantry & Gondola Lift over the cliff edge!
+	# Overhanging Delver Wooden Gantry & Gondola Lift flush with surface Y = 0.0!
 	if include_gondola_gantry:
 		var gantry := Node3D.new()
 		gantry.name = "DelverGondolaGantry"
-		gantry.position = Vector3(0.0, 0.0, rim_z - center.z)
+		gantry.position = Vector3(0.0, -center.y, rim_z - center.z)
 		chasm.add_child(gantry)
-		# Overhanging timber deck jutting 3.2m over the Abyss!
-		_add_box_static(gantry, "GondolaDeck", Vector3(5.4, 0.35, 3.8), Vector3(0.0, -0.1, -1.3), mat_wood, Vector3.ZERO, true)
+		# Overhanging timber deck flush with ground (top Y = +0.01, overlapping MeadowGround by 0.8m -> zero step/seam!)
+		_add_box_static(gantry, "GondolaDeck", Vector3(6.2, 0.40, 4.4), Vector3(0.0, -0.19, -1.4), mat_wood, Vector3.ZERO, true)
+		# Low visible wooden guardrails along left, right & north edges of the overhanging deck
+		_add_box_static(gantry, "GondolaRailL", Vector3(0.24, 0.55, 4.4), Vector3(-2.85, 0.28, -1.4), mat_wood, Vector3.ZERO, true)
+		_add_box_static(gantry, "GondolaRailR", Vector3(0.24, 0.55, 4.4), Vector3(2.85, 0.28, -1.4), mat_wood, Vector3.ZERO, true)
+		_add_box_static(gantry, "GondolaRailN", Vector3(5.9, 0.55, 0.24), Vector3(0.0, 0.28, -3.35), mat_wood, Vector3.ZERO, true)
+		# Full-height invisible safety colliders around left/right/north of gantry so player can never clip off the rim
+		for gbound in [
+			["BoundGondolaL", Vector3(0.6, 4.0, 5.2), Vector3(-2.85, 2.0, -1.2)],
+			["BoundGondolaR", Vector3(0.6, 4.0, 5.2), Vector3(2.85, 2.0, -1.2)],
+			["BoundGondolaN", Vector3(6.4, 4.0, 0.6), Vector3(0.0, 2.0, -3.25)],
+		]:
+			var gb := StaticBody3D.new()
+			gb.name = gbound[0]
+			gb.position = gbound[2]
+			var gcs := CollisionShape3D.new()
+			var gsh := BoxShape3D.new()
+			gsh.size = gbound[1]
+			gcs.shape = gsh
+			gb.add_child(gcs)
+			gantry.add_child(gb)
 		# Twin tall crane posts + crossbeam + hanging ropes into the Abyss
-		_add_box_static(gantry, "CranePostL", Vector3(0.45, 5.2, 0.45), Vector3(-2.3, 2.5, -2.7), mat_wood, Vector3.ZERO, true)
-		_add_box_static(gantry, "CranePostR", Vector3(0.45, 5.2, 0.45), Vector3(2.3, 2.5, -2.7), mat_wood, Vector3.ZERO, true)
-		_add_box_static(gantry, "CraneTopBeam", Vector3(5.8, 0.45, 0.55), Vector3(0.0, 5.1, -2.7), mat_wood, Vector3.ZERO, false)
-		_add_box_static(gantry, "CraneOverhangArm", Vector3(0.45, 0.45, 3.8), Vector3(0.0, 4.9, -4.0), mat_wood, Vector3.ZERO, false)
+		_add_box_static(gantry, "CranePostL", Vector3(0.45, 5.0, 0.45), Vector3(-2.35, 2.5, -2.75), mat_wood, Vector3.ZERO, true)
+		_add_box_static(gantry, "CranePostR", Vector3(0.45, 5.0, 0.45), Vector3(2.35, 2.5, -2.75), mat_wood, Vector3.ZERO, true)
+		_add_box_static(gantry, "CraneTopBeam", Vector3(5.8, 0.45, 0.55), Vector3(0.0, 5.0, -2.75), mat_wood, Vector3.ZERO, false)
+		_add_box_static(gantry, "CraneOverhangArm", Vector3(0.45, 0.45, 3.8), Vector3(0.0, 4.8, -4.05), mat_wood, Vector3.ZERO, false)
 		# Suspended wooden gondola basket hanging right off the rim!
-		_add_box_static(gantry, "GondolaBasketFloor", Vector3(2.8, 0.25, 2.6), Vector3(0.0, -0.35, -4.4), mat_wood, Vector3.ZERO, false)
+		_add_box_static(gantry, "GondolaBasketFloor", Vector3(2.8, 0.25, 2.6), Vector3(0.0, -0.55, -4.45), mat_wood, Vector3.ZERO, false)
 		for cx in [-1.2, 1.2]:
-			for cz in [-3.3, -5.4]:
-				_add_box_static(gantry, "GondolaCable_%d_%d" % [int(cx * 10), int(cz * 10)], Vector3(0.10, 5.6, 0.10), Vector3(cx, 2.2, cz), mat_wood, Vector3.ZERO, false)
+			for cz in [-3.35, -5.45]:
+				_add_box_static(gantry, "GondolaCable_%d_%d" % [int(cx * 10), int(cz * 10)], Vector3(0.10, 5.6, 0.10), Vector3(cx, 2.1, cz), mat_wood, Vector3.ZERO, false)
 		# Warm crane lanterns
-		for lx in [-2.3, 2.3]:
+		for lx in [-2.35, 2.35]:
 			var l := OmniLight3D.new()
-			l.position = Vector3(lx, 3.4, -2.5)
+			l.position = Vector3(lx, 3.3, -2.55)
 			l.light_color = Color(1.0, 0.72, 0.34)
 			l.light_energy = 2.4
 			l.omni_range = 8.0
@@ -1170,20 +1190,23 @@ func _build_town_zone() -> void:
 	_add_box_static(geo, "EastGateRoad", Vector3(11.0, 0.05, 4.4), Vector3(15.5, 0.015, 0.5), mat_cobble, Vector3.ZERO, false)
 	_add_box_static(geo, "NorthOverlookAvenue", Vector3(8.5, 0.05, 8.0), Vector3(0.0, 0.015, -9.5), mat_stone, Vector3.ZERO, false)
 
-	# North Cliff Wooden Observation Deck overlooking the Colossal Abyss!
-	_add_box_static(geo, "OverlookDeck", Vector3(14.5, 0.26, 4.4), Vector3(0.0, 0.05, -13.6), mat_wood, Vector3.ZERO, true)
-	# Low wooden guardrails along the north cliff edge (low so they never block the Abyss view!)
-	_add_box_static(geo, "OverlookRailN", Vector3(14.5, 0.55, 0.22), Vector3(0.0, 0.45, -15.6), mat_wood)
-	_add_box_static(geo, "OverlookRailL", Vector3(0.22, 0.55, 4.4), Vector3(-7.2, 0.45, -13.6), mat_wood)
-	_add_box_static(geo, "OverlookRailR", Vector3(0.22, 0.55, 4.4), Vector3(7.2, 0.45, -13.6), mat_wood)
+	# North Cliff Wooden Observation Deck overlooking the Colossal Abyss (flush top Y = +0.03)!
+	_add_box_static(geo, "OverlookDeck", Vector3(14.8, 0.36, 4.8), Vector3(0.0, -0.15, -13.6), mat_wood, Vector3.ZERO, true)
+	# Low wooden guardrails along the north cliff edge (low visually so they never block the Abyss view!)
+	_add_box_static(geo, "OverlookRailN", Vector3(14.8, 0.55, 0.22), Vector3(0.0, 0.30, -15.7), mat_wood)
+	_add_box_static(geo, "OverlookRailL", Vector3(0.22, 0.55, 4.8), Vector3(-7.25, 0.30, -13.6), mat_wood)
+	_add_box_static(geo, "OverlookRailR", Vector3(0.22, 0.55, 4.8), Vector3(7.25, 0.30, -13.6), mat_wood)
 
 	# COLOSSAL 3D ABYSS CHASM visible right beyond Town's North Overlook!
 	_add_colossal_abyss_chasm(geo, "TownAbyssChasm", Vector3(0.0, -0.5, -36.5), 22.0, 28.0, false, -15.8)
 
-	# Perimeter invisible walls (leaving East Gate open to Forest!)
+	# Perimeter invisible walls (airtight around OverlookDeck too, leaving East Gate open to Forest!)
 	for wdef in [
-		["BoundN_L", Vector3(15.0, 4.0, 0.8), Vector3(-14.5, 2.0, -13.6)],
-		["BoundN_R", Vector3(15.0, 4.0, 0.8), Vector3(14.5, 2.0, -13.6)],
+		["BoundN_L", Vector3(15.2, 4.0, 0.8), Vector3(-14.4, 2.0, -13.6)],
+		["BoundN_R", Vector3(15.2, 4.0, 0.8), Vector3(14.4, 2.0, -13.6)],
+		["BoundOverlookN", Vector3(15.2, 4.0, 0.6), Vector3(0.0, 2.0, -15.7)],
+		["BoundOverlookL", Vector3(0.6, 4.0, 5.0), Vector3(-7.25, 2.0, -13.6)],
+		["BoundOverlookR", Vector3(0.6, 4.0, 5.0), Vector3(7.25, 2.0, -13.6)],
 		["BoundS", Vector3(44.0, 4.0, 0.8), Vector3(0.0, 2.0, 16.5)],
 		["BoundW", Vector3(0.8, 4.0, 32.0), Vector3(-20.2, 2.0, 1.5)],
 		["BoundE_N", Vector3(0.8, 4.0, 14.0), Vector3(20.2, 2.0, -8.5)],
@@ -1310,7 +1333,7 @@ func _build_town_zone() -> void:
 	_make_npc(inter, "FriendA", "npc_friend_a", "res://assets/sprites/characters/friend_a_idle.png", Vector3(15.2, 0.02, -1.6))
 
 	# Townsfolk NPCs bringing the grand town to life
-	var v1 := _make_npc(inter, "VillagerOverlook", "villager_overlook", "res://assets/sprites/characters/npc_villager.png", Vector3(3.4, 0.18, -13.2))
+	var v1 := _make_npc(inter, "VillagerOverlook", "villager_overlook", "res://assets/sprites/characters/npc_villager.png", Vector3(3.4, 0.04, -13.2))
 	var vd1 := DialogueData.new()
 	vd1.speaker_name = "眺望深渊的镇民"
 	vd1.lines = PackedStringArray([
@@ -1391,11 +1414,11 @@ func _build_forest_zone() -> void:
 	# COLOSSAL 3D GREAT ABYSS CHASM + OVERHANGING DELVER GONDOLA LIFT at North Rim (z = -20.5)!
 	_add_colossal_abyss_chasm(geo, "GreatAbyssChasm", Vector3(0.0, -0.5, -43.0), 23.0, 30.0, true, -20.5)
 
-	# Perimeter walls (leaving Rim boardwalk open up to cliff rail at z=-22.5)
+	# Perimeter walls (airtight overlap with Gondola gantry side & north bounds!)
 	for wall_def in [
-		["BoundN_L", Vector3(22.0, 4.0, 0.8), Vector3(-14.0, 2.0, -20.2)],
-		["BoundN_R", Vector3(22.0, 4.0, 0.8), Vector3(14.0, 2.0, -20.2)],
-		["BoundN_GondolaEdge", Vector3(6.2, 1.2, 0.5), Vector3(0.0, 0.6, -23.4)],
+		["BoundN_L", Vector3(22.4, 4.0, 0.8), Vector3(-13.8, 2.0, -20.2)],
+		["BoundN_R", Vector3(22.4, 4.0, 0.8), Vector3(13.8, 2.0, -20.2)],
+		["BoundN_GondolaEdge", Vector3(6.6, 4.0, 0.6), Vector3(0.0, 2.0, -23.7)],
 		["BoundS_Far", Vector3(54.0, 4.0, 0.8), Vector3(0.0, 2.0, 22.0)],
 		["BoundW", Vector3(0.8, 4.0, 46.0), Vector3(-24.2, 2.0, 1.0)],
 		["BoundE", Vector3(0.8, 4.0, 46.0), Vector3(24.2, 2.0, 1.0)],
@@ -1618,7 +1641,7 @@ func _build_forest_zone() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Zone 2: Monumental Abyss Layer 1 — Towering Chasm Interior (40m x 34m!)
+# Zone 2: 深界一层 · 阿比斯之渊 (Sunlit Open-Air Highland Canyon, 56m x 48m!)
 # ---------------------------------------------------------------------------
 
 func _build_abyss_layer1_zone() -> void:
@@ -1626,51 +1649,69 @@ func _build_abyss_layer1_zone() -> void:
 	root.name = "AbyssLayer1"
 	root.set_script(load("res://scripts/overworld/OverworldZone.gd"))
 	root.set("zone_id", "abyss_1")
-	root.set("display_name", "深渊第一层 · 翠影浅渊")
-	root.set("battle_theme", "abyss")
+	root.set("display_name", "深界一层 · 阿比斯之渊 (0~1350m)")
+	root.set("battle_theme", "abyss_sunlit")
 
-	root.add_child(_make_world_env(Color(0.02, 0.10, 0.12), Color(0.06, 0.23, 0.24), Color(0.18, 0.48, 0.44), 0.72, Color(0.06, 0.22, 0.23), 0.013))
+	# Rich Ghibli-like sunlit azure sky & warm contrast lighting (vivid emerald greens + crisp shadows!)
+	root.add_child(_make_world_env(Color(0.18, 0.48, 0.86), Color(0.56, 0.80, 0.92), Color(0.58, 0.72, 0.66), 0.52, Color(0.54, 0.78, 0.88), 0.0028))
 
-	var abyss_light := DirectionalLight3D.new()
-	abyss_light.name = "AbyssCanopyLight"
-	abyss_light.rotation_degrees = Vector3(-56, 20, 0)
-	abyss_light.light_color = Color(0.48, 0.96, 0.86)
-	abyss_light.light_energy = 0.65
-	abyss_light.shadow_enabled = true
-	root.add_child(abyss_light)
+	var sun := DirectionalLight3D.new()
+	sun.name = "AbyssSunLight"
+	sun.rotation_degrees = Vector3(-42, -32, 0)
+	sun.light_color = Color(1.0, 0.91, 0.72)
+	sun.light_energy = 0.92
+	sun.shadow_enabled = true
+	root.add_child(sun)
 
 	var geo := Node3D.new()
-	geo.name = "CavernAndTemple"
+	geo.name = "SunlitHighlandCanyon"
 	root.add_child(geo)
 
-	var mat_floor := _make_pixel_mat("res://assets/textures/abyss_floor.png", Vector3(0.5, 0.5, 0.5))
-	var mat_wall := _make_pixel_mat("res://assets/textures/abyss_wall.png", Vector3(0.4, 0.4, 0.4))
+	var mat_grass := _make_pixel_mat("res://assets/textures/sunlit_grass.png", Vector3(0.45, 0.45, 0.45))
+	var mat_cliff := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.32, 0.32, 0.32))
+	var mat_water := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.4, 0.4, 0.4), true, 0.35)
+	mat_water.emission_enabled = true
+	mat_water.emission = Color(0.24, 0.72, 0.82)
+	mat_water.emission_energy_multiplier = 0.32
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
+	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.45, 0.45, 0.45))
 	var mat_pillar := _make_pixel_mat("res://assets/textures/stone_pillar.png", Vector3(1.0, 1.0, 1.0), false)
 	var mat_block := _make_pixel_mat("res://assets/textures/push_block.png", Vector3(1.0, 1.0, 1.0), false)
 	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.6, 0.6, 0.6))
+	var mat_dirt := _make_pixel_mat("res://assets/textures/dirt_path.png", Vector3(0.5, 0.5, 0.5))
 
-	# Floor stops at z = -14.8 where the Layer 2 secondary Abyss chasm drops deeper!
-	_add_box_static(geo, "AbyssCavernFloor", Vector3(48.0, 0.5, 36.0), Vector3(0.0, -0.25, 3.2), mat_floor)
+	# Lush sunlit emerald valley floor (ends cleanly at z = -19.5 so North Overlook gazes freely into Layer 2!)
+	_add_box_static(geo, "MeadowGround", Vector3(54.0, 0.5, 42.0), Vector3(0.0, -0.25, 1.5), mat_grass)
+	# Sunlit dirt trails connecting landing dock -> suspension bridge -> ruins -> burial altar
+	_add_box_static(geo, "SouthTrail", Vector3(4.4, 0.04, 8.5), Vector3(0.0, 0.012, 13.5), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "CenterTrail", Vector3(4.4, 0.04, 10.0), Vector3(0.0, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "WestRuinPath", Vector3(9.5, 0.04, 3.2), Vector3(-5.0, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "EastRuinPath", Vector3(9.5, 0.04, 3.2), Vector3(5.0, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
 
-	# Towering 18m circular outer Abyss Chasm walls rising high above the player!
-	var rim_segs := 16
-	for i in range(rim_segs):
-		var ang := (float(i) / float(rim_segs)) * TAU
-		var sx := sin(ang) * 23.5
-		var sz := cos(ang) * 21.5
-		_add_box_static(geo, "ToweringChasmWall_%d" % i, Vector3(10.5, 18.0, 2.5), Vector3(sx, 8.5, sz), mat_wall, Vector3(0.0, rad_to_deg(ang), 0.0), false)
+	# Distant 1km-scale misty Abyss Rim Horizon Cliffs (placed FAR away at r = 56m, NEVER enclosing the north drop!)
+	var far_segs := 16
+	for i in range(far_segs):
+		var ang := (float(i) / float(far_segs)) * TAU
+		# Leave north view completely open toward Layer 2 violet mist canopy!
+		if cos(ang) < -0.45:
+			continue
+		var r_far := 56.0
+		var fx := sin(ang) * r_far
+		var fz := cos(ang) * r_far
+		var fh := 28.0 + float((i * 5) % 4) * 5.0
+		_add_box_static(geo, "DistantHorizonCliff_%d" % i, Vector3(26.0, fh, 6.0), Vector3(fx, fh * 0.42 - 4.0, fz), mat_cliff, Vector3(0.0, rad_to_deg(ang), 0.0), false)
 
-	# Descending Volumetric Surface Light Shafts piercing down smoothly without flat floor discs!
-	for bdef in [
-		[Vector3(-8.2, 12.0, 3.0), Vector3(10, 0, -12), 2.3],
-		[Vector3(0.4, 13.0, -2.5), Vector3(8, 0, -8), 2.9],
-		[Vector3(8.8, 12.0, 2.0), Vector3(12, 0, -14), 2.1],
+	# 3 Soft Golden Diagonal Sunbeams streaming down from the 1km bright sky opening
+	for sdef in [
+		[Vector3(-12.0, 16.0, 2.0), Vector3(12, 0, -14), 3.0],
+		[Vector3(2.0, 18.0, -4.0), Vector3(10, 0, -10), 3.6],
+		[Vector3(14.0, 16.0, 4.0), Vector3(14, 0, -16), 2.8],
 	]:
 		var beam := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = bdef[2] * 0.55
-		cyl.bottom_radius = bdef[2] * 1.35
-		cyl.height = 38.0
+		cyl.top_radius = sdef[2] * 0.6
+		cyl.bottom_radius = sdef[2] * 1.5
+		cyl.height = 60.0
 		cyl.radial_segments = 16
 		cyl.cap_top = false
 		cyl.cap_bottom = false
@@ -1679,23 +1720,165 @@ func _build_abyss_layer1_zone() -> void:
 		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		bmat.albedo_color = Color(0.28, 0.88, 0.82, 0.068)
+		bmat.albedo_color = Color(1.0, 0.95, 0.72, 0.055)
 		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		cyl.material = bmat
 		beam.mesh = cyl
-		beam.position = bdef[0]
-		beam.rotation_degrees = bdef[1]
+		beam.position = sdef[0]
+		beam.rotation_degrees = sdef[1]
 		geo.add_child(beam)
 
-	# Secondary Deep Abyss Layer 2 Chasm visible beyond north boss altar!
-	_add_colossal_abyss_chasm(geo, "Layer2ChasmDrop", Vector3(0.0, -0.5, -31.0), 17.0, 24.0, false, -14.8)
+	# West Sunlit Cliff Waterfall & Sparkling Turquoise Canyon Stream!
+	_add_box_static(geo, "WaterfallCliffW", Vector3(6.5, 14.0, 11.0), Vector3(-26.0, 6.8, 6.5), mat_cliff, Vector3.ZERO, false)
+	_add_box_static(geo, "WaterfallSheet", Vector3(0.45, 13.0, 5.0), Vector3(-22.6, 6.4, 6.5), mat_water, Vector3.ZERO, false)
+	var splash := _make_ember_particles(Color(0.84, 0.98, 1.0, 0.85), Color(0.45, 0.92, 1.0), 28, Vector3(1.8, 0.6, 3.0))
+	splash.position = Vector3(-21.5, 0.5, 6.5)
+	geo.add_child(splash)
+	_add_box_static(geo, "CanyonStream", Vector3(48.0, 0.02, 4.4), Vector3(0.0, 0.006, 6.5), mat_water, Vector3.ZERO, false)
+	# Invisible river bank colliders leaving the central Wooden Suspension Bridge wide open
+	for rbank in [
+		["BoundRiverW", Vector3(21.0, 2.5, 4.0), Vector3(-14.0, 1.25, 6.5)],
+		["BoundRiverE", Vector3(21.0, 2.5, 4.0), Vector3(14.0, 1.25, 6.5)],
+	]:
+		var rb_b := StaticBody3D.new()
+		rb_b.name = rbank[0]
+		rb_b.position = rbank[2]
+		var rcs := CollisionShape3D.new()
+		var rsh := BoxShape3D.new()
+		rsh.size = rbank[1]
+		rcs.shape = rsh
+		rb_b.add_child(rcs)
+		geo.add_child(rb_b)
 
-	# Walkable perimeter bounds
+	# Wide Wooden Suspension Rope Bridge sitting crisply ABOVE the turquoise stream (top Y = +0.08)!
+	_add_box_static(geo, "SuspensionBridgeDeck", Vector3(6.6, 0.24, 6.8), Vector3(0.0, -0.04, 6.5), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "BridgeRailL", Vector3(0.22, 0.65, 6.8), Vector3(-3.2, 0.40, 6.5), mat_wood)
+	_add_box_static(geo, "BridgeRailR", Vector3(0.22, 0.65, 6.8), Vector3(3.2, 0.40, 6.5), mat_wood)
+	for bpost in [Vector3(-3.2, 0.9, 3.3), Vector3(3.2, 0.9, 3.3), Vector3(-3.2, 0.9, 9.7), Vector3(3.2, 0.9, 9.7)]:
+		_add_box_static(geo, "BridgePost_%d_%d" % [int(bpost.x), int(bpost.z)], Vector3(0.32, 1.8, 0.32), bpost, mat_wood, Vector3.ZERO, false)
+
+	# South Delver Gondola Landing Deck & Windmill Tower
+	_add_box_static(geo, "GondolaLandingDeck", Vector3(8.2, 0.24, 4.8), Vector3(0.0, -0.09, 17.5), mat_wood, Vector3.ZERO, true)
+	for cx in [-4.2, 4.2]:
+		_add_box_static(geo, "LiftMooringPost_%d" % int(cx * 10), Vector3(0.38, 4.6, 0.38), Vector3(cx, 2.3, 18.2), mat_wood, Vector3.ZERO, false)
+	var windmill := _make_sprite3d("res://assets/sprites/props/windmill_prop.png", 1, 1, 0.036, 54.0, true)
+	windmill.position = Vector3(-7.4, 0.02, 15.8)
+	geo.add_child(windmill)
+
+	# West Mossy Cliffside Ruin Terrace (y = +1.2m, smooth east-facing ramp!)
+	_add_box_static(geo, "WestRuinTerrace", Vector3(9.6, 1.2, 7.6), Vector3(-14.8, 0.6, -1.0), mat_cliff)
+	_add_box_static(geo, "WestRuinFloorCap", Vector3(9.4, 0.06, 7.4), Vector3(-14.8, 1.21, -1.0), mat_stone, Vector3.ZERO, false)
+	var wramp := StaticBody3D.new()
+	wramp.name = "WestRuinRampCollider"
+	var w_ang := deg_to_rad(23.5)
+	var w_thick := 0.30
+	var w_top := Vector3(-8.5, 0.61, -1.0)
+	var w_norm := Vector3(sin(w_ang), cos(w_ang), 0.0)
+	wramp.position = w_top - w_norm * (w_thick * 0.5)
+	wramp.rotation = Vector3(0.0, 0.0, -w_ang)
+	var wr_cs := CollisionShape3D.new()
+	var wr_sh := BoxShape3D.new()
+	wr_sh.size = Vector3(3.4, w_thick, 4.0)
+	wr_cs.shape = wr_sh
+	wramp.add_child(wr_cs)
+	geo.add_child(wramp)
+	for s in range(6):
+		var sh := 0.2 * (s + 1)
+		_add_box_static(geo, "WestStair_%d" % s, Vector3(0.48, sh, 4.0), Vector3(-7.3 - s * 0.48, sh * 0.5, -1.0), mat_stone, Vector3.ZERO, false)
+
+	# East Sunlit Windmill Ruin Terrace (y = +1.2m, smooth west-facing ramp!)
+	_add_box_static(geo, "EastRuinTerrace", Vector3(9.6, 1.2, 7.6), Vector3(14.8, 0.6, -1.0), mat_cliff)
+	_add_box_static(geo, "EastRuinFloorCap", Vector3(9.4, 0.06, 7.4), Vector3(14.8, 1.21, -1.0), mat_stone, Vector3.ZERO, false)
+	var eramp := StaticBody3D.new()
+	eramp.name = "EastRuinRampCollider"
+	var e_ang := deg_to_rad(23.5)
+	var e_thick := 0.30
+	var e_top := Vector3(8.5, 0.61, -1.0)
+	var e_norm := Vector3(-sin(e_ang), cos(e_ang), 0.0)
+	eramp.position = e_top - e_norm * (e_thick * 0.5)
+	eramp.rotation = Vector3(0.0, 0.0, e_ang)
+	var er_cs := CollisionShape3D.new()
+	var er_sh := BoxShape3D.new()
+	er_sh.size = Vector3(3.4, e_thick, 4.0)
+	er_cs.shape = er_sh
+	eramp.add_child(er_cs)
+	geo.add_child(eramp)
+	for s in range(6):
+		var sh := 0.2 * (s + 1)
+		_add_box_static(geo, "EastStair_%d" % s, Vector3(0.48, sh, 4.0), Vector3(7.3 + s * 0.48, sh * 0.5, -1.0), mat_stone, Vector3.ZERO, false)
+
+	# North Open-Air Ancient Burial Altar (sunlit columns & low stone railings — ZERO dark dungeon walls!)
+	_add_box_static(geo, "BurialAltarFloor", Vector3(16.0, 0.08, 9.6), Vector3(0.0, 0.02, -10.8), mat_stone, Vector3.ZERO, false)
+	# Low weathered balustrade walls (height 1.15m) framing the open-air seal gate
+	_add_box_static(geo, "AltarWallL", Vector3(10.5, 1.15, 0.65), Vector3(-7.4, 0.575, -6.2), mat_wall)
+	_add_box_static(geo, "AltarWallR", Vector3(10.5, 1.15, 0.65), Vector3(7.4, 0.575, -6.2), mat_wall)
+	for ppos in [
+		Vector3(-2.3, 0, -6.2), Vector3(2.3, 0, -6.2),
+		Vector3(-7.5, 0, -14.2), Vector3(7.5, 0, -14.2),
+		Vector3(-18.5, 1.2, -3.8), Vector3(18.5, 1.2, -3.8),
+	]:
+		_add_pillar(geo, "SunlitPillar_%d_%d" % [int(ppos.x), int(ppos.z)], ppos, 3.8, mat_pillar, 0.48)
+	_add_brazier(geo, "AltarBrazierL", Vector3(-3.6, 0.04, -7.2), Color(1.0, 0.72, 0.30))
+	_add_brazier(geo, "AltarBrazierR", Vector3(3.6, 0.04, -7.2), Color(1.0, 0.72, 0.30))
+
+	# North Cliff Overlook Deck gazing directly down into Layer 2's Violet-Emerald Mist Canopy!
+	_add_box_static(geo, "Layer2OverlookDeck", Vector3(11.4, 0.28, 4.6), Vector3(0.0, -0.11, -17.6), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "OverlookRailN", Vector3(11.4, 0.55, 0.24), Vector3(0.0, 0.28, -19.7), mat_wood)
+	_add_box_static(geo, "OverlookRailL", Vector3(0.24, 0.55, 4.6), Vector3(-5.6, 0.28, -17.6), mat_wood)
+	_add_box_static(geo, "OverlookRailR", Vector3(0.24, 0.55, 4.6), Vector3(5.6, 0.28, -17.6), mat_wood)
+
+	# Layer 2 Swirling Violet-Emerald Forest Canopy Vista clearly visible below the North Cliff (ZERO clipping walls!)
+	var l2_preview := Node3D.new()
+	l2_preview.name = "Layer2CanopyDropVista"
+	l2_preview.position = Vector3(0.0, -4.5, -34.0)
+	geo.add_child(l2_preview)
+	# Flanking canyon drop cliffs framing the plunge into Layer 2's Inverted Forest
+	_add_box_static(l2_preview, "DropCliffL", Vector3(12.0, 18.0, 22.0), Vector3(-24.0, -2.0, 2.0), mat_cliff, Vector3(0.0, 16.0, 0.0), false)
+	_add_box_static(l2_preview, "DropCliffR", Vector3(12.0, 18.0, 22.0), Vector3(24.0, -2.0, 2.0), mat_cliff, Vector3(0.0, -16.0, 0.0), false)
+	for midx in range(3):
+		var mi := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 25.0 - midx * 3.0
+		cyl.bottom_radius = 25.0 - midx * 3.0
+		cyl.height = 0.35
+		cyl.radial_segments = 24
+		var mmat := StandardMaterial3D.new()
+		mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var mcol := Color(0.28, 0.12, 0.48, 0.48 + midx * 0.20) if midx != 1 else Color(0.14, 0.38, 0.46, 0.45)
+		mmat.albedo_color = mcol
+		mmat.emission_enabled = true
+		mmat.emission = Color(mcol.r, mcol.g, mcol.b)
+		mmat.emission_energy_multiplier = 1.15
+		cyl.material = mmat
+		mi.mesh = cyl
+		mi.position = Vector3(0.0, -midx * 3.8, 0.0)
+		l2_preview.add_child(mi)
+	# Distant eerie silhouettes of Layer 2's giant mushrooms & hanging vines peeking through the mist!
+	for px in [-10.0, -4.5, 4.5, 10.0]:
+		var dsh := _make_sprite3d("res://assets/sprites/props/giant_mushroom.png", 1, 1, 0.075, 36.0, false)
+		dsh.position = Vector3(px, -3.0, -2.0 + absf(px) * 0.25)
+		l2_preview.add_child(dsh)
+	var l2_glow := OmniLight3D.new()
+	l2_glow.position = Vector3(0.0, 2.0, 6.0)
+	l2_glow.light_color = Color(0.62, 0.34, 0.98)
+	l2_glow.light_energy = 4.5
+	l2_glow.omni_range = 32.0
+	l2_preview.add_child(l2_glow)
+	var l2_spores := _make_ember_particles(Color(0.76, 0.54, 1.0, 0.90), Color(0.62, 0.38, 0.98), 36, Vector3(16.0, 2.5, 10.0))
+	l2_spores.position = Vector3(0.0, 2.0, 4.0)
+	l2_preview.add_child(l2_spores)
+
+	# Airtight Perimeter Safety Colliders
 	for wdef in [
-		["BoundN", Vector3(34.0, 4.0, 0.8), Vector3(0.0, 2.0, -14.8)],
-		["BoundS", Vector3(34.0, 4.0, 0.8), Vector3(0.0, 2.0, 14.8)],
-		["BoundW", Vector3(0.8, 4.0, 32.0), Vector3(-16.5, 2.0, 0.0)],
-		["BoundE", Vector3(0.8, 4.0, 32.0), Vector3(16.5, 2.0, 0.0)],
+		["BoundN_L", Vector3(17.0, 4.0, 0.8), Vector3(-13.8, 2.0, -15.6)],
+		["BoundN_R", Vector3(17.0, 4.0, 0.8), Vector3(13.8, 2.0, -15.6)],
+		["BoundOverlookN", Vector3(12.0, 4.0, 0.6), Vector3(0.0, 2.0, -19.7)],
+		["BoundOverlookL", Vector3(0.6, 4.0, 5.2), Vector3(-5.6, 2.0, -17.6)],
+		["BoundOverlookR", Vector3(0.6, 4.0, 5.2), Vector3(5.6, 2.0, -17.6)],
+		["BoundS", Vector3(52.0, 4.0, 0.8), Vector3(0.0, 2.0, 20.2)],
+		["BoundW", Vector3(0.8, 4.0, 44.0), Vector3(-22.2, 2.0, 0.0)],
+		["BoundE", Vector3(0.8, 4.0, 44.0), Vector3(22.2, 2.0, 0.0)],
 	]:
 		var wb := StaticBody3D.new()
 		wb.name = wdef[0]
@@ -1707,94 +1890,97 @@ func _build_abyss_layer1_zone() -> void:
 		wb.add_child(wcs)
 		geo.add_child(wb)
 
-	# South Gondola Landing Deck & wide-set side winch posts (placed at flanks so they never obstruct the center camera!)
-	_add_box_static(geo, "GondolaLandingDeck", Vector3(7.6, 0.22, 4.4), Vector3(0.0, 0.05, 12.2), mat_wood, Vector3.ZERO, false)
-	for cx in [-4.2, 4.2]:
-		_add_box_static(geo, "LiftMooringPost_%d" % int(cx * 10), Vector3(0.36, 4.6, 0.36), Vector3(cx, 2.3, 12.6), mat_wood, Vector3.ZERO, false)
-		_add_box_static(geo, "LiftSideCable_%d" % int(cx * 10), Vector3(0.09, 18.0, 0.09), Vector3(cx, 11.0, 12.6), mat_wood, Vector3.ZERO, false)
-
-	# Sanctum dividing walls at z = -4.2 (fade transparently via FollowCamera!)
-	_add_box_static(geo, "SanctumWallL", Vector3(14.0, 2.6, 0.7), Vector3(-9.0, 1.3, -4.2), mat_wall)
-	_add_box_static(geo, "SanctumWallR", Vector3(14.0, 2.6, 0.7), Vector3(9.0, 1.3, -4.2), mat_wall)
-
-	for ppos in [
-		Vector3(-11.0, 0, 7.5), Vector3(11.0, 0, 7.5),
-		Vector3(-2.4, 0, -3.5), Vector3(2.4, 0, -3.5),
-		Vector3(-7.8, 0, -10.5), Vector3(7.8, 0, -10.5),
+	# Lush sunlit highland trees & bushes framing the valley
+	var foliage := Node3D.new()
+	foliage.name = "Foliage"
+	root.add_child(foliage)
+	for tpos in [
+		Vector3(-14.5, 0, 16.5), Vector3(-18.5, 0, 12.2), Vector3(13.5, 0, 16.2), Vector3(18.5, 0, 11.8),
+		Vector3(-19.5, 0, -9.5), Vector3(19.5, 0, -9.5), Vector3(-12.2, 0, -13.5), Vector3(12.2, 0, -13.5),
+		Vector3(-8.2, 0, 2.2), Vector3(8.5, 0, 2.4),
 	]:
-		_add_pillar(geo, "AbyssPillar_%d_%d" % [int(ppos.x), int(ppos.z)], ppos, 4.2, mat_pillar, 0.54)
+		var t := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.032, 56.0, true)
+		t.position = tpos
+		foliage.add_child(t)
+	for bpos in [
+		Vector3(-5.5, 0, 12.0), Vector3(5.8, 0, 12.5), Vector3(-11.2, 0, 10.5),
+		Vector3(10.8, 0, 10.2), Vector3(-5.5, 0, -4.2), Vector3(5.5, 0, -4.2),
+	]:
+		var b := _make_sprite3d("res://assets/sprites/props/bush.png", 1, 1, 0.026, 14.0, true)
+		b.position = bpos
+		foliage.add_child(b)
 
-	_add_brazier(geo, "AbyssBrazierL", Vector3(-3.4, 0.0, -5.2), Color(0.32, 0.96, 0.84))
-	_add_brazier(geo, "AbyssBrazierR", Vector3(3.4, 0.0, -5.2), Color(0.32, 0.96, 0.84))
-
-	# Vista Zone at North Layer 2 Chasm Rim
+	# Panoramic Vista Zone at North Layer 2 Overlook!
 	var vistas := Node3D.new()
 	vistas.name = "Vistas"
 	root.add_child(vistas)
-	_add_vista_zone(vistas, "Layer2ChasmVista", Vector3(0.0, 1.0, -12.8), Vector3(12.0, 3.0, 4.4), Vector3(0.0, 10.6, 15.2), Vector3(0.0, -3.6, -9.5), 45.0)
+	_add_vista_zone(vistas, "Layer2CanopyVista", Vector3(0.0, 1.0, -17.4), Vector3(11.6, 3.0, 5.2), Vector3(0.0, 10.8, 15.8), Vector3(0.0, -3.8, -11.0), 46.0)
 
 	# Spawns
 	var spawns := Node3D.new()
 	spawns.name = "Spawns"
 	root.add_child(spawns)
-	_add_spawn(spawns, "surface_lift", Vector3(0.0, 0.1, 10.0))
-	_add_spawn(spawns, "campfire_respawn", Vector3(2.4, 0.1, 10.2))
+	_add_spawn(spawns, "surface_lift", Vector3(0.0, 0.1, 15.2))
+	_add_spawn(spawns, "layer2_return", Vector3(0.0, 0.1, -15.8))
+	_add_spawn(spawns, "campfire_respawn", Vector3(3.2, 0.1, 15.2))
 
 	# Interactables
 	var inter := Node3D.new()
 	inter.name = "Interactables"
 	root.add_child(inter)
-	_make_campfire(inter, "AbyssCampfire", Vector3(4.5, 0.02, 10.5), "abyss_campfire")
+	_make_campfire(inter, "AbyssCampfire", Vector3(5.4, 0.02, 16.0), "abyss_campfire")
 
-	# Return Gondola Lift at South Deck
-	var rlift := _make_npc(inter, "AbyssReturnLift", "abyss_return_lift", "res://assets/sprites/props/crystal_switch_sheet.png", Vector3(0.0, 0.15, 12.6), 2, 1, 3.0, 1.1)
+	var rlift := _make_npc(inter, "AbyssReturnLift", "abyss_return_lift", "res://assets/sprites/props/crystal_switch_sheet.png", Vector3(0.0, 0.06, 18.2), 2, 1, 3.0, 1.1)
 	var rlbl := Label3D.new()
 	rlbl.text = "↑ 乘坐吊台返回森林绝壁"
 	rlbl.position = Vector3(0.0, 2.25, 0.0)
 	rlbl.font_size = 26
 	rlbl.outline_size = 8
-	rlbl.modulate = Color(0.45, 0.96, 1.0)
+	rlbl.modulate = Color(1.0, 0.92, 0.56)
 	rlbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	rlbl.no_depth_test = true
 	rlift.add_child(rlbl)
 
-	var clue := _make_npc(inter, "AbyssTempleStele", "abyss_stele", "res://assets/sprites/props/signpost.png", Vector3(-2.8, 0.02, 6.2), 1, 1)
+	var clue := _make_npc(inter, "AbyssPrayerStele", "abyss_stele", "res://assets/sprites/props/signpost.png", Vector3(-3.0, 0.02, 13.5), 1, 1)
 	var cdlg := DialogueData.new()
-	cdlg.speaker_name = "浅渊神庙石碑"
+	cdlg.speaker_name = "阿比斯之渊 · 探窟祈祷石碑"
 	cdlg.lines = PackedStringArray([
-		"『双契同辉，祭坛乃开：』",
-		"『西侧：将符文石块推至地面压力板（站在石块南侧按 E 向前推动；若推偏可互动旁边的复位石碑）。』",
-		"『东侧：触碰共鸣晶柱激活深渊星能。两者皆亮后，秘藏宝箱与中央守层祭坛即刻解封！』"
+		"『深界一层 · 阿比斯之渊（0~1350米）：阳光普照的高原秘境，上升负荷为轻度眩晕与恶心，乃赤笛探窟家的试炼之地。』",
+		"『跨越瀑布木吊桥后，先登西侧青苔高台推石压住压力板，再登东侧风车遗迹触碰共鸣晶柱。』",
+		"『双契同辉，北侧露天祈祷祭坛与通往深界二层「诱惑之森」的索道便会解封！』"
 	])
 	clue.set("dialogue", cdlg)
 
-	_make_npc(inter, "ResetAltar", "abyss_reset_altar", "res://assets/sprites/props/signpost.png", Vector3(-9.5, 0.02, 1.0), 1, 1)
-	_make_chest(inter, "AbyssSecretChest", "abyss_chest_01", Vector3(6.8, 0.02, -8.2), "res://data/items/mega_potion.tres", 2, "res://data/items/azure_dew.tres", 2)
+	_make_npc(inter, "ResetAltar", "abyss_reset_altar", "res://assets/sprites/props/signpost.png", Vector3(-17.8, 1.22, 1.0), 1, 1)
+	_make_chest(inter, "AbyssSecretChest", "abyss_chest_01", Vector3(17.5, 1.22, 1.2), "res://data/items/mega_potion.tres", 2, "res://data/items/azure_dew.tres", 2)
 
-	var boss_npc := _make_npc(inter, "AbyssalWardenBoss", "boss_abyss_warden_npc", "res://assets/sprites/characters/boss_warden.png", Vector3(0.0, 0.02, -8.8), 8, 1, 5.0, 1.38)
+	var boss_npc := _make_npc(inter, "AbyssalWardenBoss", "boss_abyss_warden_npc", "res://assets/sprites/characters/boss_warden.png", Vector3(0.0, 0.04, -11.4), 8, 1, 5.0, 1.38)
 	var bglow := OmniLight3D.new()
 	bglow.position = Vector3(0.0, 1.4, 0.3)
-	bglow.light_color = Color(0.32, 1.0, 0.80)
-	bglow.light_energy = 2.8
-	bglow.omni_range = 7.5
+	bglow.light_color = Color(0.42, 0.98, 0.78)
+	bglow.light_energy = 2.4
+	bglow.omni_range = 7.0
 	boss_npc.add_child(bglow)
 
-	var stairs2 := _make_npc(inter, "AbyssLayer2Stairs", "abyss_layer2_stairs", "res://assets/sprites/props/crystal_switch_sheet.png", Vector3(0.0, 0.02, -13.2), 2, 1, 3.0, 1.35)
-	var s2glow := OmniLight3D.new()
-	s2glow.position = Vector3(0.0, 1.3, 0.2)
-	s2glow.light_color = Color(0.68, 0.45, 1.0)
-	s2glow.light_energy = 3.2
-	s2glow.omni_range = 8.0
-	stairs2.add_child(s2glow)
+	var lift2 := _make_npc(inter, "AbyssLayer2Lift", "abyss_layer2_lift", "res://assets/sprites/props/relic_beacon_sheet.png", Vector3(0.0, 0.06, -18.4), 2, 1, 3.0, 1.25)
+	var l2lbl := Label3D.new()
+	l2lbl.text = "↓ 乘索道下潜 · 深界二层「诱惑之森」"
+	l2lbl.position = Vector3(0.0, 2.35, 0.0)
+	l2lbl.font_size = 28
+	l2lbl.outline_size = 8
+	l2lbl.modulate = Color(0.84, 0.62, 1.0)
+	l2lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l2lbl.no_depth_test = true
+	lift2.add_child(l2lbl)
 
-	# Puzzles (West PushBlock + Plate, East Crystal, Center BossBarrierGate)
+	# Puzzles (West Ruin PushBlock + Plate, East Ruin Crystal, North Open-Air BossBarrierGate)
 	var puzzles := Node3D.new()
 	puzzles.name = "Puzzles"
 	root.add_child(puzzles)
 
 	var pb := StaticBody3D.new()
 	pb.name = "RunePushBlock"
-	pb.position = Vector3(-6.5, 0.0, 1.0)
+	pb.position = Vector3(-14.5, 1.21, 1.0)
 	pb.set_script(load("res://scripts/overworld/puzzles/PushBlock.gd"))
 	puzzles.add_child(pb)
 	var pb_mesh := MeshInstance3D.new()
@@ -1815,7 +2001,7 @@ func _build_abyss_layer1_zone() -> void:
 
 	var plate := Node3D.new()
 	plate.name = "WestPressurePlate"
-	plate.position = Vector3(-6.5, 0.03, -2.0)
+	plate.position = Vector3(-14.5, 1.25, -2.0)
 	plate.set_script(load("res://scripts/overworld/puzzles/PressurePlate.gd"))
 	plate.set("flag_id", "abyss1_plate_lit")
 	puzzles.add_child(plate)
@@ -1836,7 +2022,7 @@ func _build_abyss_layer1_zone() -> void:
 
 	var crys := Node3D.new()
 	crys.name = "EastCrystalSwitch"
-	crys.position = Vector3(7.5, 0.02, -0.8)
+	crys.position = Vector3(14.8, 1.22, -1.0)
 	crys.set_script(load("res://scripts/overworld/puzzles/CrystalSwitch.gd"))
 	crys.set("flag_id", "abyss1_crystal_lit")
 	crys.set("interact_id", "abyss_crystal_east")
@@ -1855,26 +2041,311 @@ func _build_abyss_layer1_zone() -> void:
 	cl.visible = false
 	crys.add_child(cl)
 
-	_add_sealed_gate(puzzles, "BossBarrierGate", Vector3(0.0, 1.3, -4.2), Vector3(3.8, 2.6, 0.6), PackedStringArray(["abyss1_plate_lit", "abyss1_crystal_lit"]), Color(0.24, 0.96, 0.78, 0.82))
+	_add_sealed_gate(puzzles, "BossBarrierGate", Vector3(0.0, 1.3, -6.2), Vector3(4.2, 2.6, 0.6), PackedStringArray(["abyss1_plate_lit", "abyss1_crystal_lit"]), Color(0.32, 0.96, 0.82, 0.72))
 
 	var portals := Node3D.new()
 	portals.name = "Portals"
 	root.add_child(portals)
 
+	# Made-in-Abyss Layer 1 Fauna: 丝牙蛇 (Silkfang) + 锤喙鸟 (Hammerbeak)!
 	var enemies := Node3D.new()
 	enemies.name = "Enemies"
 	root.add_child(enemies)
-	var cslime := _make_overworld_enemy("CrystalSlimeEnemy", "enemy_abyss_slime_01", "res://data/encounters/encounter_crystal_slime.tres", "res://assets/sprites/monsters/crystal_slime_sheet.png", 4, 1, Vector3(1.2, 0.1, 2.2), [Vector3(-2.6, 0.0, 0.5), Vector3(2.8, 0.0, -0.8)])
-	var csglow := OmniLight3D.new()
-	csglow.position = Vector3(0.0, 0.65, 0.1)
-	csglow.light_color = Color(0.32, 1.0, 0.82)
-	csglow.light_energy = 1.6
-	csglow.omni_range = 4.5
-	cslime.add_child(csglow)
-	enemies.add_child(cslime)
+	var sf := _make_overworld_enemy("SilkfangEnemy", "enemy_abyss_silkfang_01", "res://data/encounters/encounter_silkfang.tres", "res://assets/sprites/monsters/silkfang_sheet.png", 4, 1, Vector3(-9.2, 0.1, 11.6), [Vector3(-2.6, 0.0, 0.8), Vector3(2.6, 0.0, -0.8)])
+	enemies.add_child(sf)
+	var hb := _make_overworld_enemy("HammerbeakEnemy", "enemy_abyss_hammerbeak_01", "res://data/encounters/encounter_hammerbeak.tres", "res://assets/sprites/monsters/hammerbeak_sheet.png", 4, 1, Vector3(6.2, 0.1, -1.8), [Vector3(-2.4, 0.0, -1.4), Vector3(2.4, 0.0, 1.4)])
+	enemies.add_child(hb)
 
-	_add_player_and_follower(root, Vector3(0.0, 0.1, 10.0), Vector2(-14.0, -13.5), Vector2(14.0, 13.0))
+	_add_player_and_follower(root, Vector3(0.0, 0.1, 15.2), Vector2(-19.0, -18.0), Vector2(19.0, 18.0))
 	_save_scene(root, "res://scenes/overworld/AbyssLayer1.tscn")
+
+
+# ---------------------------------------------------------------------------
+# Zone 3: 深界二层 · 诱惑之森 / 逆之森 (Surreal Violet-Emerald Inverted Forest, 56m x 48m!)
+# ---------------------------------------------------------------------------
+
+func _add_inverted_giant_tree(parent: Node3D, node_name: String, pos: Vector3, mat_bark: StandardMaterial3D) -> void:
+	"""Build a Made-in-Abyss Inverted Tree visibly hanging downward into the HD-2D camera frame!"""
+	var tree := Node3D.new()
+	tree.name = node_name
+	tree.position = pos
+	parent.add_child(tree)
+
+	# Massive gnarled inverted trunk descending from high canopy (y=+12m) right down to y=+3.2m (clearly in camera view!)
+	_add_box_static(tree, "TrunkMain", Vector3(1.5, 8.5, 1.5), Vector3(0.0, 7.6, 0.0), mat_bark, Vector3(0.0, 18.0, 0.0), false)
+	# Flared crown boughs branching outward & downward
+	_add_box_static(tree, "InvertedBranchL", Vector3(2.8, 0.75, 0.85), Vector3(-1.3, 4.1, 0.0), mat_bark, Vector3(0.0, 0.0, -24.0), false)
+	_add_box_static(tree, "InvertedBranchR", Vector3(2.8, 0.75, 0.85), Vector3(1.3, 4.1, 0.0), mat_bark, Vector3(0.0, 0.0, 24.0), false)
+	# Hanging bioluminescent emerald-violet foliage & vine curtains dangling downward right into the mid-ground (y=+2.3..+3.5m)!
+	for foff in [Vector3(0.0, 3.3, 0.25), Vector3(-1.5, 2.7, -0.15), Vector3(1.5, 2.7, -0.15)]:
+		var fol := _make_sprite3d("res://assets/sprites/props/hanging_foliage.png", 1, 1, 0.044, 0.0, false)
+		fol.position = foff
+		fol.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+		tree.add_child(fol)
+
+
+func _build_abyss_layer2_zone() -> void:
+	var root := Node3D.new()
+	root.name = "AbyssLayer2"
+	root.set_script(load("res://scripts/overworld/OverworldZone.gd"))
+	root.set("zone_id", "abyss_2")
+	root.set("display_name", "深界二层 · 诱惑之森 / 逆之森 (1350~2600m)")
+	root.set("battle_theme", "abyss_inverted")
+
+	# Surreal deep violet-indigo twilight sky & eerie bioluminescent mist fog!
+	root.add_child(_make_world_env(Color(0.07, 0.04, 0.16), Color(0.24, 0.13, 0.38), Color(0.32, 0.24, 0.52), 0.78, Color(0.18, 0.12, 0.30), 0.0095))
+
+	var canopy_light := DirectionalLight3D.new()
+	canopy_light.name = "InvertedForestLight"
+	canopy_light.rotation_degrees = Vector3(-48, 24, 0)
+	canopy_light.light_color = Color(0.76, 0.58, 1.0)
+	canopy_light.light_energy = 0.72
+	canopy_light.shadow_enabled = true
+	root.add_child(canopy_light)
+
+	var geo := Node3D.new()
+	geo.name = "InvertedForestWorld"
+	root.add_child(geo)
+
+	var mat_moss := _make_pixel_mat("res://assets/textures/inverted_moss.png", Vector3(0.45, 0.45, 0.45))
+	var mat_bark := _make_pixel_mat("res://assets/textures/inverted_bark.png", Vector3(0.35, 0.35, 0.35))
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.6, 0.6, 0.6))
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
+
+	# Main bioluminescent moss forest floor (ends at z = -19.5 for Layer 3 Great Fault cliff!)
+	_add_box_static(geo, "InvertedForestFloor", Vector3(54.0, 0.5, 42.0), Vector3(0.0, -0.25, 1.5), mat_moss)
+
+	# Glowing violet mist ravine bisecting z = +1.5 (crossed cleanly via Central Root Bridge!)
+	var mat_mist_ravine := StandardMaterial3D.new()
+	mat_mist_ravine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat_mist_ravine.albedo_color = Color(0.22, 0.11, 0.38)
+	mat_mist_ravine.emission_enabled = true
+	mat_mist_ravine.emission = Color(0.44, 0.22, 0.76)
+	mat_mist_ravine.emission_energy_multiplier = 0.85
+	_add_box_static(geo, "MiasmaRavineVisual", Vector3(48.0, 0.02, 4.2), Vector3(0.0, 0.006, 2.0), mat_mist_ravine, Vector3.ZERO, false)
+	for rbank in [
+		["BoundRavineW", Vector3(17.5, 2.5, 3.8), Vector3(-12.5, 1.25, 2.0)],
+		["BoundRavineE", Vector3(17.5, 2.5, 3.8), Vector3(12.5, 1.25, 2.0)],
+	]:
+		var rb_b := StaticBody3D.new()
+		rb_b.name = rbank[0]
+		rb_b.position = rbank[2]
+		var rcs := CollisionShape3D.new()
+		var rsh := BoxShape3D.new()
+		rsh.size = rbank[1]
+		rcs.shape = rsh
+		rb_b.add_child(rcs)
+		geo.add_child(rb_b)
+
+	# Central Suspended Root Walkway Bridge sitting crisply ABOVE the violet mist ravine (top Y = +0.08)!
+	_add_box_static(geo, "RootBridgeDeck", Vector3(7.0, 0.24, 6.8), Vector3(0.0, -0.04, 2.0), mat_bark, Vector3.ZERO, true)
+	_add_box_static(geo, "RootBridgeRailL", Vector3(0.28, 0.55, 6.8), Vector3(-3.35, 0.35, 2.0), mat_bark)
+	_add_box_static(geo, "RootBridgeRailR", Vector3(0.28, 0.55, 6.8), Vector3(3.35, 0.35, 2.0), mat_bark)
+
+	# South-West 「门之大树 · 树洞监视基地」 (Seeker Camp Outpost built inside colossal hollowed tree!)
+	_add_box_static(geo, "SeekerCampDeck", Vector3(10.5, 0.24, 8.2), Vector3(-11.2, -0.09, 11.2), mat_wood, Vector3.ZERO, true)
+	# Hollowed giant tree trunk walls wrapping back & west of Seeker Camp (fade via FollowCamera if needed)
+	_add_box_static(geo, "SeekerTrunkBack", Vector3(11.0, 6.5, 1.4), Vector3(-11.2, 3.25, 6.8), mat_bark)
+	_add_box_static(geo, "SeekerTrunkWest", Vector3(1.6, 6.5, 8.6), Vector3(-16.6, 3.25, 11.2), mat_bark)
+	_add_box_static(geo, "SeekerCanopyRoof", Vector3(12.0, 1.4, 9.0), Vector3(-11.4, 7.0, 11.0), mat_bark, Vector3.ZERO, false)
+	# Warm cozy Seeker Camp outpost lantern lights
+	for sl_pos in [Vector3(-14.2, 2.2, 8.2), Vector3(-7.2, 2.2, 8.2), Vector3(-14.2, 2.2, 14.2)]:
+		var sl := OmniLight3D.new()
+		sl.position = sl_pos
+		sl.light_color = Color(1.0, 0.72, 0.34)
+		sl.light_energy = 2.6
+		sl.omni_range = 9.0
+		geo.add_child(sl)
+
+	# South Arrival Rope-Lift Deck (back to Layer 1)
+	_add_box_static(geo, "ArrivalLiftDeck", Vector3(7.4, 0.24, 4.4), Vector3(0.0, -0.09, 17.5), mat_wood, Vector3.ZERO, true)
+
+	# COLOSSAL INVERTED TREES (逆之森 — visibly flanking the root bridge, trails & boss clearing!)
+	var inv_positions := [
+		Vector3(-6.2, 0.0, -1.8), Vector3(6.2, 0.0, -1.8),
+		Vector3(-14.5, 0.0, -6.5), Vector3(14.5, 0.0, -6.5),
+		Vector3(-18.5, 0.0, -12.5), Vector3(18.5, 0.0, -12.5),
+		Vector3(11.0, 0.0, 8.5), Vector3(17.5, 0.0, 5.5),
+		Vector3(-6.5, 0.0, -13.5), Vector3(6.5, 0.0, -13.5),
+	]
+	for idx in range(inv_positions.size()):
+		_add_inverted_giant_tree(geo, "InvertedTree_%d" % idx, inv_positions[idx], mat_bark)
+
+	# Drifting violet-cyan bioluminescent spores filling the Inverted Forest!
+	var forest_spores := _make_ember_particles(Color(0.76, 0.56, 1.0, 0.82), Color(0.36, 0.96, 0.88), 44, Vector3(22.0, 5.0, 18.0))
+	forest_spores.position = Vector3(0.0, 2.8, 0.0)
+	forest_spores.lifetime = 4.2
+	geo.add_child(forest_spores)
+
+	# Giant Glowing Mushrooms scattered vividly alongside the root bridge, mushroom hollow & west trail!
+	var flora := Node3D.new()
+	flora.name = "InvertedFlora"
+	root.add_child(flora)
+	for mpos in [
+		Vector3(-5.2, 0.02, -3.2), Vector3(5.2, 0.02, -3.2),
+		Vector3(-5.8, 0.02, 5.8), Vector3(5.8, 0.02, 5.8),
+		Vector3(11.5, 0.02, -5.2), Vector3(17.5, 0.02, -1.8), Vector3(15.2, 0.02, -8.5),
+		Vector3(9.5, 0.02, 7.2), Vector3(-12.5, 0.02, -4.5), Vector3(-18.2, 0.02, -1.2),
+		Vector3(-16.5, 0.02, -9.2), Vector3(7.5, 0.02, 13.5),
+	]:
+		var shroom := _make_sprite3d("res://assets/sprites/props/giant_mushroom.png", 1, 1, 0.040, 36.0, true)
+		shroom.position = mpos
+		flora.add_child(shroom)
+	# Soft glowing cyan-purple accent lights in East Mushroom Hollow & West Trail
+	for ml_pos in [Vector3(15.0, 1.8, -3.5), Vector3(-15.0, 1.8, -3.5), Vector3(0.0, 1.8, 2.0)]:
+		var ml := OmniLight3D.new()
+		ml.position = ml_pos
+		ml.light_color = Color(0.45, 0.94, 0.92) if ml_pos.x > 0 else Color(0.72, 0.44, 1.0)
+		ml.light_energy = 2.4
+		ml.omni_range = 10.5
+		geo.add_child(ml)
+
+	# North Boss Clearing & Miasma Barrier framing
+	_add_box_static(geo, "BossClearingStone", Vector3(15.0, 0.06, 9.0), Vector3(0.0, 0.015, -11.5), mat_stone, Vector3.ZERO, false)
+	_add_box_static(geo, "MiasmaArchL", Vector3(9.5, 1.2, 0.65), Vector3(-7.0, 0.6, -7.2), mat_bark)
+	_add_box_static(geo, "MiasmaArchR", Vector3(9.5, 1.2, 0.65), Vector3(7.0, 0.6, -7.2), mat_bark)
+
+	# North 「深界三层 · 大断层」 Overlook Deck (flush & airtight!)
+	_add_box_static(geo, "GreatFaultDeck", Vector3(11.4, 0.28, 4.6), Vector3(0.0, -0.11, -17.6), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "FaultRailN", Vector3(11.4, 0.55, 0.24), Vector3(0.0, 0.28, -19.7), mat_wood)
+	_add_box_static(geo, "FaultRailL", Vector3(0.24, 0.55, 4.6), Vector3(-5.6, 0.28, -17.6), mat_wood)
+	_add_box_static(geo, "FaultRailR", Vector3(0.24, 0.55, 4.6), Vector3(5.6, 0.28, -17.6), mat_wood)
+
+	# Colossal Sheer Drop of Layer 3 (大断层) beyond z = -20!
+	_add_colossal_abyss_chasm(geo, "Layer3GreatFaultChasm", Vector3(0.0, -0.8, -42.0), 21.0, 32.0, false, -19.8)
+
+	# Airtight Perimeter Safety Bounds
+	for wdef in [
+		["BoundN_L", Vector3(17.0, 4.0, 0.8), Vector3(-13.8, 2.0, -15.6)],
+		["BoundN_R", Vector3(17.0, 4.0, 0.8), Vector3(13.8, 2.0, -15.6)],
+		["BoundFaultN", Vector3(12.0, 4.0, 0.6), Vector3(0.0, 2.0, -19.7)],
+		["BoundFaultL", Vector3(0.6, 4.0, 5.2), Vector3(-5.6, 2.0, -17.6)],
+		["BoundFaultR", Vector3(0.6, 4.0, 5.2), Vector3(5.6, 2.0, -17.6)],
+		["BoundS", Vector3(52.0, 4.0, 0.8), Vector3(0.0, 2.0, 20.2)],
+		["BoundW", Vector3(0.8, 4.0, 44.0), Vector3(-22.2, 2.0, 0.0)],
+		["BoundE", Vector3(0.8, 4.0, 44.0), Vector3(22.2, 2.0, 0.0)],
+	]:
+		var wb := StaticBody3D.new()
+		wb.name = wdef[0]
+		wb.position = wdef[2]
+		var wcs := CollisionShape3D.new()
+		var wsh := BoxShape3D.new()
+		wsh.size = wdef[1]
+		wcs.shape = wsh
+		wb.add_child(wcs)
+		geo.add_child(wb)
+
+	# Panoramic Vista Zone at North Layer 3 Great Fault Overlook!
+	var vistas := Node3D.new()
+	vistas.name = "Vistas"
+	root.add_child(vistas)
+	_add_vista_zone(vistas, "GreatFaultVista", Vector3(0.0, 1.0, -17.4), Vector3(11.6, 3.0, 5.2), Vector3(0.0, 11.2, 16.0), Vector3(0.0, -4.0, -11.5), 47.0)
+
+	# Spawns
+	var spawns := Node3D.new()
+	spawns.name = "Spawns"
+	root.add_child(spawns)
+	_add_spawn(spawns, "layer1_arrival", Vector3(0.0, 0.1, 15.0))
+	_add_spawn(spawns, "campfire_respawn", Vector3(-8.5, 0.1, 12.2))
+
+	# Interactables
+	var inter := Node3D.new()
+	inter.name = "Interactables"
+	root.add_child(inter)
+	_make_campfire(inter, "SeekerCampfire", Vector3(-9.4, 0.04, 11.0), "abyss2_campfire")
+	_make_npc(inter, "WatcherWillNpc", "npc_watcher_will", "res://assets/sprites/characters/npc_watcher.png", Vector3(-12.6, 0.04, 11.4))
+
+	var rlift2 := _make_npc(inter, "Abyss2ReturnLift", "abyss2_return_lift", "res://assets/sprites/props/relic_beacon_sheet.png", Vector3(0.0, 0.06, 18.0), 2, 1, 3.0, 1.15)
+	var rlbl2 := Label3D.new()
+	rlbl2.text = "↑ 沿索道返回深界一层（注意上升负荷）"
+	rlbl2.position = Vector3(0.0, 2.25, 0.0)
+	rlbl2.font_size = 26
+	rlbl2.outline_size = 8
+	rlbl2.modulate = Color(0.84, 0.72, 1.0)
+	rlbl2.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	rlbl2.no_depth_test = true
+	rlift2.add_child(rlbl2)
+
+	var sign2 := _make_npc(inter, "SeekerCampSign", "abyss2_sign", "res://assets/sprites/props/signpost.png", Vector3(-4.5, 0.02, 12.5), 1, 1)
+	var sd2 := DialogueData.new()
+	sd2.speaker_name = "门之大树 · 监视基地路牌"
+	sd2.lines = PackedStringArray([
+		"← 西南树洞：监视基地（黑笛守望者维尔 · 安全篝火与补给）",
+		"↑ 跨过中央树根桥，点亮西、中、东三座【遗物共鸣灯塔】，即可驱散北侧紫瘴屏障！"
+	])
+	sign2.set("dialogue", sd2)
+
+	_make_chest(inter, "Abyss2ChestWest", "abyss2_chest_west", Vector3(-18.5, 0.02, -5.8), "res://data/items/mega_potion.tres", 2, "res://data/items/azure_dew.tres", 2)
+	_make_chest(inter, "Abyss2ChestEast", "abyss2_chest_east", Vector3(18.5, 0.02, -5.8), "res://data/items/mega_potion.tres", 2, "res://data/items/herb_potion.tres", 3)
+
+	# Layer 2 Boss: 逆森泣尸巨枭 (Sovereign Corpse-Weeper!)
+	var boss2 := _make_npc(inter, "CorpseSovereignBoss", "boss_corpse_sovereign_npc", "res://assets/sprites/monsters/boss_corpse_sovereign.png", Vector3(0.0, 0.05, -11.8), 4, 1, 5.5, 1.48, 38.0)
+	var b2glow := OmniLight3D.new()
+	b2glow.position = Vector3(0.0, 1.6, 0.3)
+	b2glow.light_color = Color(0.88, 0.32, 0.96)
+	b2glow.light_energy = 3.2
+	b2glow.omni_range = 8.5
+	boss2.add_child(b2glow)
+
+	# North Layer 3 Great Fault Monument
+	var mon3 := _make_npc(inter, "Layer3FaultMonument", "layer3_fault_monument", "res://assets/sprites/props/relic_beacon_sheet.png", Vector3(0.0, 0.06, -18.2), 2, 1, 3.0, 1.35)
+	var m3lbl := Label3D.new()
+	m3lbl.text = "◆ 深界三层「大断层」先辈纪念碑"
+	m3lbl.position = Vector3(0.0, 2.35, 0.0)
+	m3lbl.font_size = 28
+	m3lbl.outline_size = 8
+	m3lbl.modulate = Color(1.0, 0.86, 0.52)
+	m3lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	m3lbl.no_depth_test = true
+	mon3.add_child(m3lbl)
+
+	# Puzzles: 3 Hanging Relic Beacons + MiasmaBarrierGate!
+	var puzzles := Node3D.new()
+	puzzles.name = "Puzzles"
+	root.add_child(puzzles)
+	for bdef in [
+		["RelicBeaconWest", "abyss2_beacon_west", Vector3(-14.2, 0.02, -4.2)],
+		["RelicBeaconCenter", "abyss2_beacon_center", Vector3(0.0, 0.05, -0.5)],
+		["RelicBeaconEast", "abyss2_beacon_east", Vector3(14.2, 0.02, -4.2)],
+	]:
+		var bc := Node3D.new()
+		bc.name = bdef[0]
+		bc.position = bdef[2]
+		bc.set_script(load("res://scripts/overworld/puzzles/CrystalSwitch.gd"))
+		bc.set("flag_id", bdef[1])
+		bc.set("interact_id", bdef[1])
+		puzzles.add_child(bc)
+		var bsp := _make_sprite3d("res://assets/sprites/props/relic_beacon_sheet.png", 2, 1, PIXEL_SIZE, FOOT_OFFSET_Y, false)
+		bsp.name = "Sprite3D"
+		bc.add_child(bsp)
+		bc.add_child(_make_prompt_icon())
+		bc.add_child(_make_interact_trigger(1.55))
+		var bl := OmniLight3D.new()
+		bl.name = "GlowLight"
+		bl.position = Vector3(0.0, 1.1, 0.2)
+		bl.light_color = Color(0.84, 0.56, 1.0)
+		bl.light_energy = 2.8
+		bl.omni_range = 7.5
+		bl.visible = false
+		bc.add_child(bl)
+
+	_add_sealed_gate(puzzles, "MiasmaBarrierGate", Vector3(0.0, 1.35, -7.2), Vector3(4.6, 2.7, 0.65), PackedStringArray(["abyss2_beacon_west", "abyss2_beacon_center", "abyss2_beacon_east"]), Color(0.38, 0.14, 0.68, 0.66))
+
+	var portals := Node3D.new()
+	portals.name = "Portals"
+	root.add_child(portals)
+
+	# Made-in-Abyss Layer 2 Predators: 泣尸鸟 (Corpse-Weeper) & 暗影茵必幼 (Inbyo)!
+	var enemies := Node3D.new()
+	enemies.name = "Enemies"
+	root.add_child(enemies)
+	var cw := _make_overworld_enemy("CorpseWeeperEnemy", "enemy_abyss2_weeper_01", "res://data/encounters/encounter_corpse_weeper.tres", "res://assets/sprites/monsters/corpse_weeper_sheet.png", 4, 1, Vector3(-10.0, 0.1, -3.5), [Vector3(-2.6, 0.0, -1.2), Vector3(2.6, 0.0, 1.2)])
+	enemies.add_child(cw)
+	var inb := _make_overworld_enemy("InbyoEnemy", "enemy_abyss2_inbyo_01", "res://data/encounters/encounter_inbyo.tres", "res://assets/sprites/monsters/inbyo_sheet.png", 4, 1, Vector3(10.5, 0.1, -3.5), [Vector3(-2.4, 0.0, 1.2), Vector3(2.6, 0.0, -1.2)])
+	enemies.add_child(inb)
+
+	_add_player_and_follower(root, Vector3(0.0, 0.1, 15.0), Vector2(-19.0, -18.0), Vector2(19.0, 18.0))
+	_save_scene(root, "res://scenes/overworld/AbyssLayer2.tscn")
 
 
 # ---------------------------------------------------------------------------

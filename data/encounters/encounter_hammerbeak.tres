@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/EncounterData.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/combatants/hammerbeak.tres" id="2_u1"]
+[ext_resource type="Resource" path="res://data/items/azure_dew.tres" id="3_drop"]
+
+[resource]
+script = ExtResource("1_enc")
+encounter_id = "enc_hammerbeak"
+title = "深界一层生态 · 锤喙鸟"
+enemy_units = Array[Resource]([ExtResource("2_u1")])
+exp_bonus = 14
+gold_bonus = 18
+drop_item = ExtResource("3_drop")
+drop_count = 1
+can_flee = true
+is_scripted_rescue = false
+battle_theme = "abyss_sunlit"

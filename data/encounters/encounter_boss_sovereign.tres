@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/EncounterData.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/combatants/boss_corpse_sovereign.tres" id="2_boss"]
+[ext_resource type="Resource" path="res://data/items/mega_potion.tres" id="3_drop"]
+
+[resource]
+script = ExtResource("1_enc")
+encounter_id = "boss_corpse_sovereign"
+title = "深界二层霸主 · 逆森泣尸巨枭"
+enemy_units = Array[Resource]([ExtResource("2_boss")])
+exp_bonus = 60
+gold_bonus = 90
+drop_item = ExtResource("3_drop")
+drop_count = 2
+can_flee = false
+is_scripted_rescue = false
+battle_theme = "abyss_inverted"

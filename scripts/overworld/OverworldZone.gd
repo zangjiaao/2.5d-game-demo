@@ -71,7 +71,10 @@ func _wire_puzzles() -> void:
 			)
 		elif child is CrystalSwitch:
 			child.crystal_activated.connect(func(fid: String) -> void:
-				puzzle_flag_triggered.emit(fid, "共鸣晶柱绽放出耀眼翠光！深渊力量正流向中央祭坛！")
+				var msg := "共鸣晶柱绽放出耀眼星光！古代遗迹的机关力量正流向祭坛！"
+				if fid.begins_with("abyss2_beacon_"):
+					msg = "远古遗物共鸣灯塔点亮了！紫金光芒驱散了林间一阵浓重瘴气！"
+				puzzle_flag_triggered.emit(fid, msg)
 			)
 
 	if _rune_puzzle != null and interactables_root != null:
@@ -186,9 +189,15 @@ func _sync_story_actor_visibility(actor: OverworldInteractable, party: PartyStat
 		"boss_abyss_warden_npc":
 			# Layer 1 Boss stands on central altar until defeated
 			actor.visible = not party.is_enemy_defeated("boss_abyss_warden")
-		"abyss_layer2_stairs":
-			# Layer 2 teaser stairs appear/glow once Layer 1 Boss is defeated
+		"abyss_layer2_stairs", "abyss_layer2_lift":
+			# Layer 2 descent rope-lift unlocks once Layer 1 Boss is defeated
 			actor.visible = party.is_enemy_defeated("boss_abyss_warden")
+		"boss_corpse_sovereign_npc":
+			# Layer 2 Boss stands in North Clearing until defeated
+			actor.visible = not party.is_enemy_defeated("boss_corpse_sovereign")
+		"layer3_fault_monument":
+			# Layer 3 Great Fault monument glows after Layer 2 Boss is defeated
+			actor.visible = party.is_enemy_defeated("boss_corpse_sovereign")
 
 
 func reset_push_block() -> void:

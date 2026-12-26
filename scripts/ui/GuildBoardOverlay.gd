@@ -50,17 +50,17 @@ func refresh() -> void:
 		var prog := _party.get_bounty_progress(bid)
 		var goal: int = int(b["goal"])
 		var claimed := _party.is_bounty_claimed(bid)
-		var ready := _party.can_claim_bounty(bid)
+		var is_ready := _party.can_claim_bounty(bid)
 		var btn := Button.new()
 		if claimed:
 			btn.text = "✓ [已领奖] %s — %s" % [b["title"], b["desc"]]
-		elif ready:
+		elif is_ready:
 			btn.text = "★ [点击领奖!] %s (%d/%d) — 奖励 %d G + 补给" % [b["title"], prog, goal, int(b["gold"])]
 		else:
 			btn.text = "○ [进行中 %d/%d] %s — %s (赏金 %d G)" % [prog, goal, b["title"], b["desc"], int(b["gold"])]
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		UiThemeHelper.style_button(btn)
-		btn.disabled = not ready
+		btn.disabled = not is_ready
 		btn.pressed.connect(func() -> void:
 			AudioManager.play_sfx("victory", -6.0)
 			claim_bounty_requested.emit(bid)

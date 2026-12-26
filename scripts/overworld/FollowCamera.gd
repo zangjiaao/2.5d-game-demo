@@ -32,9 +32,9 @@ func _ready() -> void:
 		look_at(_target.global_position + _cur_look_offset, Vector3.UP)
 
 
-func enter_vista(v_offset: Vector3, v_look: Vector3, v_fov: float) -> void:
+func enter_vista(vista_cam_offset: Vector3, v_look: Vector3, v_fov: float) -> void:
 	_in_vista = true
-	_vista_offset = v_offset
+	_vista_offset = vista_cam_offset
 	_vista_look_offset = v_look
 	_vista_fov = v_fov
 
@@ -134,7 +134,7 @@ func _is_valid_occluder(collider: Object, hit_normal: Vector3) -> bool:
 		return false
 	var node := collider as Node3D
 	var nname := node.name
-	if nname.contains("Ground") or nname.contains("Floor") or nname.contains("Meadow") or nname.contains("Terrace") or nname.contains("Ramp") or nname.contains("Bound") or nname.contains("PushBlock") or nname.contains("Chasm") or nname.contains("Deck"):
+	if nname.contains("Ground") or nname.contains("Floor") or nname.contains("Meadow") or nname.contains("Terrace") or nname.contains("Ramp") or nname.contains("Bound") or nname.contains("PushBlock") or nname.contains("Chasm") or nname.contains("Deck") or nname.contains("Bridge") or nname.contains("Stream") or nname.contains("Waterfall"):
 		return false
 	if hit_normal.y > 0.85 and node.global_position.y < _target.global_position.y + 0.3:
 		return false

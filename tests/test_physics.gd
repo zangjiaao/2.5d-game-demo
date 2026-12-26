@@ -18,10 +18,11 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	print("=== Running Milestone 3 Grand World, Vista & Puzzle Jolt Physics Tests ===")
+	print("=== Running Dual-Layer Abyss Open-World Jolt Physics Tests ===")
 	await _test_town_overlook_vista_and_elder_ramp()
 	await _test_forest_shrine_ramp_and_abyss_rim_vista()
-	await _test_abyss_layer1_puzzles_and_wall_fade()
+	await _test_abyss_layer1_sunlit_canyon_and_puzzles()
+	await _test_abyss_layer2_inverted_forest_and_beacons()
 	print("=== Physics Result: %d passed, %d failed ===" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
 
@@ -53,12 +54,29 @@ func _test_town_overlook_vista_and_elder_ramp() -> void:
 		await get_tree().physics_frame
 	_assert(player.global_position.x < -11.5 and player.global_position.y >= 0.95, "Player climbs Town West Elder Terrace ramp smoothly")
 
-	# Step onto North Abyss Overlook Deck -> triggers CameraVistaZone!
-	player.global_position = Vector3(0.0, 0.25, -13.2)
+	# Step onto North Abyss Overlook Deck -> triggers CameraVistaZone + airtight side/north guardrails + walk back smoothly!
+	player.global_position = Vector3(0.0, 0.1, -10.5)
+	await get_tree().physics_frame
+	for _i in range(70):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
 	for _i in range(25):
 		await get_tree().physics_frame
 		await get_tree().process_frame
 	_assert(town.overworld_camera.is_in_vista() and town.overworld_camera.fov > 40.0, "Town North Abyss Overlook activates panoramic CameraVistaZone (fov=%.1f)" % town.overworld_camera.fov)
+	# Push hard left along OverlookDeck edge -> must stay safely on deck!
+	for _i in range(110):
+		player.velocity = Vector3(-player.move_speed, 0.0, -1.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.y >= -0.08 and player.global_position.x > -7.3, "Town OverlookDeck left guardrail prevents falling (pos=%s)" % str(player.global_position))
+	# Walk back south off OverlookDeck -> must smoothly return!
+	for _i in range(75):
+		player.velocity = Vector3(0.0, 0.0, player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z > -11.0 and player.global_position.y >= -0.08, "Player smoothly walks back south off Town OverlookDeck (z=%.2f)" % player.global_position.z)
 
 	town.queue_free()
 	await get_tree().process_frame
@@ -92,19 +110,44 @@ func _test_forest_shrine_ramp_and_abyss_rim_vista() -> void:
 		await get_tree().physics_frame
 	_assert(player.global_position.x > 11.0 and player.global_position.y >= 1.15, "Player climbs East Forest Shrine ramp smoothly onto y=1.2m terrace")
 
-	# Step onto North Great Abyss Rim Boardwalk -> triggers GreatAbyssRimVista!
-	player.global_position = Vector3(0.0, 0.15, -19.0)
+	# Walk north onto Great Abyss Rim GondolaDeck -> triggers vista, stays flush, left/right rails block falling, and walks smoothly back south!
+	player.global_position = Vector3(0.0, 0.1, -18.5)
+	await get_tree().physics_frame
+	for _i in range(65):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
 	for _i in range(25):
 		await get_tree().physics_frame
 		await get_tree().process_frame
 	_assert(forest.overworld_camera.is_in_vista() and forest.overworld_camera.fov > 41.0, "Forest Great Abyss Rim activates panoramic CameraVistaZone (fov=%.1f)" % forest.overworld_camera.fov)
+	_assert(player.global_position.z < -21.0 and player.global_position.y >= -0.05, "Player walks cleanly onto flush GondolaDeck (pos=%s)" % str(player.global_position))
+	# Slam hard LEFT on GondolaDeck -> must NOT fall off the side!
+	for _i in range(80):
+		player.velocity = Vector3(-player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.y >= -0.05 and player.global_position.x > -3.0, "GondolaDeck left rail prevents falling into Abyss (pos=%s)" % str(player.global_position))
+	# Slam hard RIGHT on GondolaDeck -> must NOT fall off the side!
+	for _i in range(110):
+		player.velocity = Vector3(player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.y >= -0.05 and player.global_position.x < 3.0, "GondolaDeck right rail prevents falling into Abyss (pos=%s)" % str(player.global_position))
+	# Center & walk BACK SOUTH off GondolaDeck onto MeadowGround -> must NEVER get trapped!
+	player.global_position.x = 0.0
+	for _i in range(85):
+		player.velocity = Vector3(0.0, 0.0, player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z > -18.5 and player.global_position.y >= -0.05, "Player walks smoothly BACK south off GondolaDeck (z=%.2f)" % player.global_position.z)
 
 	forest.queue_free()
 	await get_tree().process_frame
 
 
-func _test_abyss_layer1_puzzles_and_wall_fade() -> void:
-	print("-- Monumental Abyss Layer 1: PushBlock, Plate, Crystal, Barrier & Wall Fade --")
+func _test_abyss_layer1_sunlit_canyon_and_puzzles() -> void:
+	print("-- Layer 1 Sunlit Highland Canyon: Bridge, Ramps, Puzzles & Layer 2 Vista --")
 	var ab: OverworldZone = (load("res://scenes/overworld/AbyssLayer1.tscn") as PackedScene).instantiate() as OverworldZone
 	add_child(ab)
 	await get_tree().physics_frame
@@ -117,30 +160,114 @@ func _test_abyss_layer1_puzzles_and_wall_fade() -> void:
 	ab.sync_world_from_party(party)
 	await get_tree().physics_frame
 
+	var player := ab.player
+	player.control_enabled = false
+
+	# Walk north across Wooden Suspension Bridge over waterfall stream (z=+11 -> z=+1)
+	player.global_position = Vector3(0.0, 0.1, 11.2)
+	await get_tree().physics_frame
+	for _i in range(135):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z < 2.0 and player.global_position.y >= -0.05, "Player crosses Layer 1 Suspension Bridge cleanly (z=%.2f)" % player.global_position.z)
+
+	# Climb West Mossy Cliffside Ruin ramp (x=-6.0 -> x=-12.5 at z=-1.0)
+	player.global_position = Vector3(-6.0, 0.1, -1.0)
+	await get_tree().physics_frame
+	for _i in range(95):
+		player.velocity = Vector3(-player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.x < -11.0 and player.global_position.y >= 1.15, "Player climbs Layer 1 West Ruin Terrace ramp smoothly (y=%.2f)" % player.global_position.y)
+
+	# Climb East Sunlit Windmill Ruin ramp (x=+6.0 -> x=+12.5 at z=-1.0)
+	player.global_position = Vector3(6.0, 0.1, -1.0)
+	await get_tree().physics_frame
+	for _i in range(95):
+		player.velocity = Vector3(player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.x > 11.0 and player.global_position.y >= 1.15, "Player climbs Layer 1 East Ruin Terrace ramp smoothly (y=%.2f)" % player.global_position.y)
+
+	# Twin puzzle: PushBlock on West Terrace + East Crystal unlocks BossBarrierGate
 	var gate: SealedGate = ab.puzzles_root.get_node("BossBarrierGate") as SealedGate
 	var block: PushBlock = ab.puzzles_root.get_node("RunePushBlock") as PushBlock
 	var plate: PressurePlate = ab.puzzles_root.get_node("WestPressurePlate") as PressurePlate
 	var crystal: CrystalSwitch = ab.puzzles_root.get_node("EastCrystalSwitch") as CrystalSwitch
 
-	_assert(not gate.is_open and gate.collision_layer == 1, "BossBarrierGate starts locked")
+	_assert(not gate.is_open and gate.collision_layer == 1, "Layer 1 BossBarrierGate starts locked")
 	for _s in range(3):
 		await block.try_push_from(block.global_position + Vector3(0.0, 0.0, 1.1), ab.player.get_rid())
 	await get_tree().physics_frame
-	_assert(plate.is_pressed and block.locked, "PushBlock snaps onto WestPressurePlate")
+	_assert(plate.is_pressed and block.locked, "Layer 1 PushBlock snaps onto WestPressurePlate")
 
 	crystal.activate()
 	party.set_flag("abyss1_plate_lit", true)
 	party.set_flag("abyss1_crystal_lit", true)
 	ab.sync_world_from_party(party)
 	await get_tree().physics_frame
-	_assert(gate.is_open and gate.collision_layer == 0, "BossBarrierGate opens when both switches lit")
+	_assert(gate.is_open and gate.collision_layer == 0, "Layer 1 BossBarrierGate opens when both highland ruins are lit")
 
-	# Wall occlusion fade behind SanctumWallL
-	var wall_mesh := ab.get_node("CavernAndTemple/SanctumWallL/Mesh") as MeshInstance3D
-	ab.player.global_position = Vector3(-5.0, 0.1, -5.6)
-	for _i in range(45):
+	# Step onto North Layer 2 Overlook Deck -> panoramic vista + airtight guardrail
+	player.global_position = Vector3(0.0, 0.1, -17.5)
+	for _i in range(25):
+		await get_tree().physics_frame
 		await get_tree().process_frame
-	_assert(wall_mesh.transparency > 0.5, "FollowCamera fades occluding SanctumWallL (transparency=%.2f)" % wall_mesh.transparency)
+	_assert(ab.overworld_camera.is_in_vista() and ab.overworld_camera.fov > 41.0, "Layer 1 North Overlook activates Layer 2 Canopy Vista (fov=%.1f)" % ab.overworld_camera.fov)
 
 	ab.queue_free()
+	await get_tree().process_frame
+
+
+func _test_abyss_layer2_inverted_forest_and_beacons() -> void:
+	print("-- Layer 2 Inverted Forest: Root Bridge, 3 Relic Beacons, Miasma Gate & Great Fault Vista --")
+	var l2: OverworldZone = (load("res://scenes/overworld/AbyssLayer2.tscn") as PackedScene).instantiate() as OverworldZone
+	add_child(l2)
+	await get_tree().physics_frame
+
+	var party := PartyState.new()
+	party.initialize_from_hero(load("res://data/combatants/hero.tres"))
+	party.recruit_companion(load("res://data/combatants/eira.tres"))
+	party.set_quest_stage(6)
+	l2.place_party_at_spawn("layer1_arrival", party)
+	l2.sync_world_from_party(party)
+	await get_tree().physics_frame
+
+	var player := l2.player
+	player.control_enabled = false
+
+	# Walk north across Central Root Bridge (z=+6.5 -> z=-2.5)
+	player.global_position = Vector3(0.0, 0.1, 6.5)
+	await get_tree().physics_frame
+	for _i in range(135):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z < -1.5 and player.global_position.y >= -0.05, "Player crosses Layer 2 Root Bridge cleanly (z=%.2f)" % player.global_position.z)
+
+	# 3 Hanging Relic Beacons unlock MiasmaBarrierGate!
+	var miasma_gate: SealedGate = l2.puzzles_root.get_node("MiasmaBarrierGate") as SealedGate
+	_assert(not miasma_gate.is_open and miasma_gate.collision_layer == 1, "Layer 2 MiasmaBarrierGate starts locked")
+	for flag in ["abyss2_beacon_west", "abyss2_beacon_center", "abyss2_beacon_east"]:
+		party.set_flag(flag, true)
+	l2.sync_world_from_party(party)
+	await get_tree().physics_frame
+	_assert(miasma_gate.is_open and miasma_gate.collision_layer == 0, "Layer 2 MiasmaBarrierGate opens when all 3 Relic Beacons are lit")
+
+	# Seeker Camp Tree-Hollow wall occlusion fade works smoothly
+	var trunk_mesh := l2.get_node("InvertedForestWorld/SeekerTrunkBack/Mesh") as MeshInstance3D
+	player.global_position = Vector3(-11.0, 0.1, 5.2)
+	for _i in range(45):
+		await get_tree().process_frame
+	_assert(trunk_mesh.transparency > 0.5, "FollowCamera fades Seeker Camp hollow trunk wall when behind it (transparency=%.2f)" % trunk_mesh.transparency)
+
+	# North Great Fault Overlook Deck -> panoramic vista + airtight guardrail
+	player.global_position = Vector3(0.0, 0.1, -17.5)
+	for _i in range(30):
+		await get_tree().physics_frame
+		await get_tree().process_frame
+	_assert(l2.overworld_camera.is_in_vista() and l2.overworld_camera.fov > 42.0, "Layer 2 Great Fault Overlook activates panoramic vista (fov=%.1f)" % l2.overworld_camera.fov)
+
+	l2.queue_free()
 	await get_tree().process_frame

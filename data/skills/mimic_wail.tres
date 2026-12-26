@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "mimic_wail"
+display_name = "拟声悲鸣"
+description = "泣尸鸟模仿遇难探窟者的惨叫震慑并重创全队"
+mp_cost = 0
+power_multiplier = 1.15
+heal_ratio = 0.0
+target_type = 3
+vfx_type = 1

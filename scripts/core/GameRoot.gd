@@ -7,6 +7,7 @@ const ZONE_SCENES := {
 	"town": "res://scenes/overworld/AbyssEdgeTown.tscn",
 	"forest": "res://scenes/overworld/RuinsCampOverworld.tscn",
 	"abyss_1": "res://scenes/overworld/AbyssLayer1.tscn",
+	"abyss_2": "res://scenes/overworld/AbyssLayer2.tscn",
 }
 
 @export var hero_data: CombatantData
@@ -165,9 +166,12 @@ func _on_puzzle_flag_triggered(flag_id: String, message: String) -> void:
 	if flag_id == "forest_shrine_solved":
 		party.set_quest_stage(5)
 		message = "三座星象火盆共鸣齐亮！一道青蓝星光直冲北方悬崖——「深渊升降机启钥」已激活！\n快前往森林最北端的「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深渊第一层吧！"
-	if party.get_flag("abyss1_plate_lit") and party.get_flag("abyss1_crystal_lit"):
+	if party.get_flag("abyss1_plate_lit") and party.get_flag("abyss1_crystal_lit") and not party.get_flag("abyss1_gate_open"):
 		party.set_flag("abyss1_gate_open", true)
-		message += "\n★ 两处神庙机关均已共鸣！中央 Boss 祭坛屏障与秘藏宝箱室一同开启了！"
+		message += "\n★ 东西两座高崖遗迹均已共鸣！北侧露天祈祷祭坛的封印屏障开启了！"
+	if party.get_flag("abyss2_beacon_west") and party.get_flag("abyss2_beacon_center") and party.get_flag("abyss2_beacon_east") and not party.get_flag("abyss2_gate_open"):
+		party.set_flag("abyss2_gate_open", true)
+		message += "\n★ 逆之森三座遗物灯塔全部点亮！北侧阻挡去路的紫瘴屏障彻底消散了！"
 	if current_zone != null:
 		current_zone.sync_world_from_party(party, true)
 	_start_dialogue("神庙共鸣", PackedStringArray([message]))
@@ -225,8 +229,25 @@ func _on_interactable_activated(target: Node) -> void:
 				current_zone.reset_push_block()
 			_start_dialogue("复位石碑", PackedStringArray(["石碑微光一闪，未锁定的符文石块回到了初始位置。"]))
 			return
-		"abyss_layer2_stairs":
-			_handle_layer2_stairs()
+		"abyss_layer2_stairs", "abyss_layer2_lift":
+			_handle_layer2_descent()
+			return
+		"abyss2_return_lift":
+			_post_dialogue_callback = func() -> void:
+				_transition_to_zone("abyss_1", "layer2_return")
+			_start_dialogue("深界二层上升索道", PackedStringArray([
+				"拉动索道绞盘向深界一层缓缓攀升……一股强烈的眩晕与寒意袭来（深界二层的『上升负荷』诅咒！）。",
+				"艾拉连忙扶住你：『深渊的诅咒越深越剧烈……还好只是短距折返，深呼吸，我们回到了阳光明媚的深界一层！』"
+			]))
+			return
+		"npc_watcher_will":
+			_handle_watcher_will_dialogue()
+			return
+		"boss_corpse_sovereign_npc":
+			_handle_boss_sovereign_event()
+			return
+		"layer3_fault_monument":
+			_handle_layer3_monument()
 			return
 
 	# Standard Campfire (heal + save)
@@ -253,9 +274,9 @@ func _on_interactable_activated(target: Node) -> void:
 		if inter.chest_item_2 != null and inter.chest_count_2 > 0:
 			party.add_item(inter.chest_item_2, inter.chest_count_2)
 			gained_parts.append("%s ×%d" % [inter.chest_item_2.display_name, inter.chest_count_2])
-		if inter.interact_id == "abyss_chest_01":
-			party.add_gold(60)
-			gained_parts.append("60 金币")
+		if inter.interact_id == "abyss_chest_01" or inter.interact_id == "abyss2_chest_west" or inter.interact_id == "abyss2_chest_east":
+			party.add_gold(75)
+			gained_parts.append("75 金币")
 		AudioManager.play_sfx("victory", -8.0)
 		_start_dialogue("秘藏宝箱", PackedStringArray(["打开了古老的宝箱！", "获得补给：" + "、".join(gained_parts) + "。"]))
 		return
@@ -287,13 +308,15 @@ func _handle_elder_dialogue() -> void:
 				"森林神庙高台的三座符文火盆，按『左 → 右 → 中』顺序点亮，就能解开深渊入口的石门封印。一路保重！"
 			]))
 		5:
-			_start_dialogue("守火老学者", PackedStringArray(["深渊第一层「翠影浅渊」布满古代神庙机关与守层强敌。遇到 Boss 蓄力时记得防御，祝你们平安凯旋！"]))
+			_start_dialogue("守火老学者", PackedStringArray(["深界一层「阿比斯之渊」是一片阳光普照的巨型高原峡谷，但千万小心潜伏草丛的丝牙蛇与锤喙鸟，以及守层强敌！"]))
+		6:
+			_start_dialogue("守火老学者", PackedStringArray(["你们已经打通了深界一层，踏入了深界二层「诱惑之森」吗？！一定要先找到『树洞监视基地』的黑笛守望者维尔，万万小心拟声泣尸鸟与剧烈的上升负荷！"]))
 		_:
 			party.set_flag("chapter1_reported", true)
 			_start_dialogue("守火老学者", PackedStringArray([
-				"你们竟然真的击败了深渊第一层的「浅渊守望者」，还唤醒了艾拉的碎片记忆！",
-				"『在更深的第二层，有人在等待着她』……看来先辈们留下的谜团才刚刚揭开序幕。",
-				"★ 恭喜完成《深渊的呼唤 · 第一章》！你们已开启通往深渊第二层的阶梯，可在篝火处存档并继续自由探索。"
+				"你们竟然穿越了深界一层「阿比斯之渊」与深界二层「诱惑之森」，直抵「深界三层 · 大断层」崖口！！",
+				"维尔说得没错……艾拉果然是来自绝界深处的稀世古代遗物。你们的探窟传说，现在才真正开始！",
+				"★ 恭喜通关《深渊的呼唤 · 第一章（双层深渊篇）》！可在篝火存档、清完工会悬赏或随时重返两层异世界探索。"
 			]))
 
 
@@ -408,11 +431,53 @@ func _handle_boss_warden_event() -> void:
 	]))
 
 
-func _handle_layer2_stairs() -> void:
-	_start_dialogue("通往深渊第二层的悬崖阶梯", PackedStringArray([
-		"脚下是更深邃的第二层深渊裂谷，幽蓝与紫金交织的奇异微风从无底深渊中吹拂上来……",
-		"艾拉凝望深处：『我的核心在回应更下方的呼唤。下一层，我们一定能找到更多关于我与先辈们的真相。』",
-		"（第一章「深渊的呼唤」主线已达成！可以乘南侧升降吊台返回渊畔镇向老学者复命，或清完工会悬赏、备齐装备。）"
+func _handle_layer2_descent() -> void:
+	_post_dialogue_callback = func() -> void:
+		_transition_to_zone("abyss_2", "layer1_arrival", "机械少女 · 艾拉", PackedStringArray([
+			"穿破厚重的紫蓝色云雾，脚下豁然变成一片上下颠倒、光影诡谲的远古密林——",
+			"艾拉抬头望向从高空岩壁倒垂而下的参天巨树：『这里就是深界二层「诱惑之森 · 逆之森」……空气里有甜腻的瘴气，小心模仿人声的泣尸鸟！』",
+			"『西南方向那棵被掏空的巨树里有温暖灯火，好像是先辈探窟者建的「树洞监视基地」，先去看看吧！』"
+		]))
+	_start_dialogue("深界二层下降索道", PackedStringArray([
+		"下方 1350 米深处翻涌着神秘的紫绿雾海——深界二层「诱惑之森」就在脚下！",
+		"挂好探窟滑轮扣，与艾拉一同沿悬崖索道滑入迷雾深处……"
+	]))
+
+
+func _handle_watcher_will_dialogue() -> void:
+	if not party.get_flag("met_watcher_will"):
+		party.set_flag("met_watcher_will", true)
+		party.add_item(mega_potion, 1)
+		_start_dialogue("黑笛守望者 · 维尔", PackedStringArray([
+			"哟？居然有这么年轻的赤笛小鬼能活着下到 1350 米以下的「诱惑之森」……咦？！你身旁那位银发少女……",
+			"维尔目光骤凝：『这不是普通机械——这种无缝合金与星辉核心，是连白笛都只在绝界深层见过传闻的「干涉级遗物」！』",
+			"『听好了：二层的上升负荷会引发剧烈呕吐与麻痹，林间的【泣尸鸟】会模仿遇难探窟者的哭声诱杀猎物。』",
+			"『若你们真要去北边的深界三层【大断层】，先点亮散落在西、中、东三处的「遗物共鸣灯塔」驱散紫瘴，再打倒霸占林海的【逆森泣尸巨枭】！』",
+			"（维尔赠送了「秘境大药水 ×1」；再次与他对话可随时进行监视基地补给！）"
+		]))
+		return
+	_set_state(State.SHOP)
+	shop_overlay.open_shop(party)
+
+
+func _handle_boss_sovereign_event() -> void:
+	var enc: EncounterData = load("res://data/encounters/encounter_boss_sovereign.tres")
+	_post_dialogue_callback = func() -> void:
+		_start_battle_with_encounter(enc, "boss_corpse_sovereign", null)
+	_start_dialogue("逆森泣尸巨枭", PackedStringArray([
+		"一阵令人毛骨悚然、宛如无数探窟者呼救的诡异悲鸣从倒悬树冠间炸响！",
+		"一头翼展巨大的深紫巨枭俯冲而下，苍白的骨面下三只妖瞳死死锁定了你们！",
+		"（提示：当逆森泣尸巨枭蓄力准备释放【万骸哀鸣】时，及时【防御】可大幅减伤并回复 MP！）"
+	]))
+
+
+func _handle_layer3_monument() -> void:
+	party.set_flag("chapter1_reported", true)
+	_start_dialogue("深界三层 · 大断层先辈纪念碑", PackedStringArray([
+		"你们站在深界二层最北端的悬崖边，脚下是垂直落差数千米、云海翻腾的【深界三层 · 大断层】！",
+		"艾拉按住胸口共鸣的核心，眼中泛起微光：『我想起来了……创造我的那位白笛前辈，就在比大断层还要遥远的深渊尽头等着我。』",
+		"主角迎着深渊吹来的炽烈上升气流露出笑容：『不管有多深，我都会一直陪你走到底！』",
+		"★ 恭喜完成《深渊的呼唤 · 第一章（双层异世界篇）》！深界三层「大断层」篇敬请期待，你可继续探索、清理工会悬赏与挑战收集！"
 	]))
 
 
@@ -426,8 +491,8 @@ func _handle_gondola_lift_descent() -> void:
 	_post_dialogue_callback = func() -> void:
 		_transition_to_zone("abyss_1", "surface_lift")
 	_start_dialogue("探窟升降吊台", PackedStringArray([
-		"升降机核心亮起耀眼青光！木制吊台缓缓滑出悬崖边缘，笔直垂入云雾翻涌的巨大深渊——",
-		"艾拉紧握栏杆望向下方：『风变凉了……我们真的来到深渊第一层「翠影浅渊」了！』"
+		"升降机核心亮起耀眼青光！木制吊台缓缓滑出悬崖边缘，笔直垂入阳光普照的巨大深渊峡谷——",
+		"艾拉迎着峡谷清风望向远方瀑布与绿野：『好辽阔的天空……这就是深界一层「阿比斯之渊」！我们出发吧！』"
 	]))
 
 
@@ -536,9 +601,17 @@ func _on_battle_finished(result: Dictionary) -> void:
 			SaveManager.save_game(party)
 			post_speaker = "机械少女 · 艾拉"
 			post_lines = PackedStringArray([
-				"浅渊守望者缓缓跪倒化作翠绿星尘，一块古代记忆水晶随之落入艾拉掌心！",
-				"艾拉轻声道：『一段记忆回来了……在深渊更深处，曾有一位温柔的探窟前辈托付给我一项重要使命。』",
-				"★ 祭坛后方通往【深渊第二层】的石阶封印已解开！可上前查看，或返回渊畔镇向守火老学者复命完成第一章！"
+				"浅渊守望者化作金色光尘消散，北侧悬崖通往【深界二层 · 诱惑之森】的下降索道随之亮起！",
+				"艾拉凝望下方翻涌的紫色雾海：『我的核心正回应着更深处的呼唤……走吧，下潜至深界二层「诱惑之森」！』"
+			])
+		elif _pending_enemy_id == "boss_corpse_sovereign":
+			party.set_flag("boss_sovereign_defeated", true)
+			party.set_quest_stage(7)
+			SaveManager.save_game(party)
+			post_speaker = "机械少女 · 艾拉"
+			post_lines = PackedStringArray([
+				"伴随着最后一声凄厉悲鸣，霸占逆之森的【逆森泣尸巨枭】彻底倒下了！",
+				"北侧迷雾缓缓散开——前方就是直坠数千米的【深界三层 · 大断层】先辈纪念碑崖口！快上前看看吧！"
 			])
 
 		if current_zone != null:

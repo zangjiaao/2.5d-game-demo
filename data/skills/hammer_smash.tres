@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "hammer_smash"
+display_name = "铁喙重砸"
+description = "锤喙鸟挥动宛如铁锤般的巨喙猛力重击"
+mp_cost = 0
+power_multiplier = 1.38
+heal_ratio = 0.0
+target_type = 0
+vfx_type = 1

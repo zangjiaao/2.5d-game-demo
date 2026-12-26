@@ -15,4 +15,4 @@ drop_item = ExtResource("3_drop")
 drop_count = 1
 can_flee = false
 is_scripted_rescue = false
-battle_theme = "abyss"
+battle_theme = "abyss_sunlit"

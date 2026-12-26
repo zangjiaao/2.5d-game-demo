@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CombatantData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/CombatantData.gd" id="1_comb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monsters/boss_corpse_sovereign.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/skills/mimic_wail.tres" id="3_sk1"]
+[ext_resource type="Resource" path="res://data/skills/sovereign_requiem.tres" id="4_sk2"]
+
+[resource]
+script = ExtResource("1_comb")
+id = "boss_corpse_sovereign"
+display_name = "逆森泣尸巨枭"
+max_hp = 230
+max_mp = 0
+attack = 27
+defense = 11
+speed = 14
+exp_reward = 140
+gold_reward = 130
+is_player = false
+is_boss = true
+sprite_texture = ExtResource("2_tex")
+hframes = 4
+vframes = 1
+battle_row = 0
+flip_h_in_battle = false
+battle_scale = 1.48
+foot_offset_y = 38.0
+skills = Array[Resource]([ExtResource("3_sk1"), ExtResource("4_sk2")])
