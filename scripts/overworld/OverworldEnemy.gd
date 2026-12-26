@@ -25,6 +25,9 @@ var _player: Node3D = null
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var alert_icon: Sprite3D = $AlertIcon
 @onready var trigger_area: Area3D = $TriggerArea
+@onready var body_collider: CollisionShape3D = $CollisionShape3D
+
+var _defeated: bool = false
 
 
 func _ready() -> void:
@@ -33,6 +36,25 @@ func _ready() -> void:
 		alert_icon.visible = false
 	if trigger_area != null:
 		trigger_area.body_entered.connect(_on_trigger_body_entered)
+
+
+func set_defeated(dead: bool) -> void:
+	_defeated = dead
+	visible = not dead
+	ai_enabled = not dead
+	process_mode = Node.PROCESS_MODE_DISABLED if dead else Node.PROCESS_MODE_INHERIT
+	collision_layer = 0 if dead else 1
+	collision_mask = 0 if dead else 1
+	if body_collider != null:
+		body_collider.set_deferred("disabled", dead)
+		body_collider.disabled = dead
+	if trigger_area != null:
+		trigger_area.set_deferred("monitoring", not dead)
+		trigger_area.set_deferred("monitorable", not dead)
+		trigger_area.monitoring = not dead
+		trigger_area.monitorable = not dead
+	if dead and alert_icon != null:
+		alert_icon.visible = false
 
 
 func set_player_ref(p: Node3D) -> void:

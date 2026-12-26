@@ -47,8 +47,7 @@ func sync_world_from_party(party: PartyState) -> void:
 		for child in enemies_root.get_children():
 			if child is OverworldEnemy:
 				var dead := party.is_enemy_defeated(child.enemy_id)
-				child.visible = not dead
-				child.process_mode = Node.PROCESS_MODE_DISABLED if dead else Node.PROCESS_MODE_INHERIT
+				child.set_defeated(dead)
 	if interactables_root != null:
 		for child in interactables_root.get_children():
 			if child is OverworldInteractable and child.kind == OverworldInteractable.Kind.CHEST:

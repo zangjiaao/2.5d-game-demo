@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/ui/DialogueBox.gd" id="1_2c88n"]
 
-[node name="DialogueBox" type="Control" unique_id=290233188]
+[node name="DialogueBox" type="Control" unique_id=1614917033]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_2c88n")
 
-[node name="BoxPanel" type="PanelContainer" parent="." unique_id=482744975]
+[node name="BoxPanel" type="PanelContainer" parent="." unique_id=1820269232]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -19,23 +19,23 @@ offset_top = -195.0
 offset_right = -80.0
 offset_bottom = -24.0
 
-[node name="VBox" type="VBoxContainer" parent="BoxPanel" unique_id=1552098485]
+[node name="VBox" type="VBoxContainer" parent="BoxPanel" unique_id=319072411]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SpeakerLabel" type="Label" parent="BoxPanel/VBox" unique_id=1060588502]
+[node name="SpeakerLabel" type="Label" parent="BoxPanel/VBox" unique_id=1010074901]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.98, 0.84, 0.45, 1)
 text = "◆ 守火老学者"
 
-[node name="BodyLabel" type="RichTextLabel" parent="BoxPanel/VBox" unique_id=1337166375]
+[node name="BodyLabel" type="RichTextLabel" parent="BoxPanel/VBox" unique_id=122198734]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 19
 theme_override_colors/default_color = Color(0.95, 0.95, 0.98, 1)
 
-[node name="PromptLabel" type="Label" parent="BoxPanel/VBox" unique_id=454894673]
+[node name="PromptLabel" type="Label" parent="BoxPanel/VBox" unique_id=1687939494]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.82, 0.78, 0.62, 1)

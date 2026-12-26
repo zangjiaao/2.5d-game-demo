@@ -756,22 +756,29 @@ func _build_overworld() -> void:
 	_add_box_static(geo, "TerraceFrontWallL", Vector3(5.6, 1.35, 0.55), Vector3(-4.95, 0.675, -3.25), mat_wall)
 	_add_box_static(geo, "TerraceFrontWallR", Vector3(5.6, 1.35, 0.55), Vector3(4.95, 0.675, -3.25), mat_wall)
 
-	# Smooth walkable stone ramp + stepped visual treads from z=-1.3 to z=-3.3
+	# Smooth walkable stone ramp seamlessly bridging y=0 (z=-0.8) to y=1.20 (z=-3.45)
+	# Top surface equation: y(z) = 1.22 - (z + 3.40) * tan(24.5 deg) -> y(-3.30) = 1.174, y(-3.40) = 1.22, y(-0.73) = 0.0
 	var ramp_body := StaticBody3D.new()
 	ramp_body.name = "StairsRampCollider"
-	ramp_body.position = Vector3(0.0, 0.45, -2.35)
-	ramp_body.rotation_degrees = Vector3(26.5, 0.0, 0.0)
+	var ramp_angle := deg_to_rad(24.5)
+	var ramp_len := 3.1
+	var ramp_thick := 0.30
+	# Place top surface center at (0, 0.61, -2.06) so top face goes cleanly from y=0 to y=1.22 into terrace
+	var top_center := Vector3(0.0, 0.61, -2.06)
+	var top_normal := Vector3(0.0, cos(ramp_angle), sin(ramp_angle))
+	ramp_body.position = top_center - top_normal * (ramp_thick * 0.5)
+	ramp_body.rotation = Vector3(ramp_angle, 0.0, 0.0)
 	var ramp_cs := CollisionShape3D.new()
 	var ramp_sh := BoxShape3D.new()
-	ramp_sh.size = Vector3(4.2, 0.3, 2.75)
+	ramp_sh.size = Vector3(4.2, ramp_thick, ramp_len)
 	ramp_cs.shape = ramp_sh
 	ramp_body.add_child(ramp_cs)
 	geo.add_child(ramp_body)
 
 	for s in range(6):
 		var step_h := 0.2 * (s + 1)
-		var step_z := -1.35 - s * 0.36
-		_add_box_static(geo, "StairVisual_%d" % s, Vector3(4.2, step_h, 0.42), Vector3(0.0, step_h * 0.5, step_z), mat_stone, Vector3.ZERO, false)
+		var step_z := -1.15 - s * 0.40
+		_add_box_static(geo, "StairVisual_%d" % s, Vector3(4.2, step_h, 0.44), Vector3(0.0, step_h * 0.5, step_z), mat_stone, Vector3.ZERO, false)
 
 	# Back ruins walls & ancient columns on terrace
 	_add_box_static(geo, "RuinsBackWallL", Vector3(5.2, 2.3, 0.65), Vector3(-4.8, 2.35, -10.2), mat_wall)
