@@ -69,5 +69,22 @@ func _run() -> void:
 		print("  Player pos at x=%.1f after climbing: " % test_x, player.global_position)
 		_assert(player.global_position.z < -5.5 and player.global_position.y >= 1.15, "Player climbs smoothly along stairs at x=%.1f" % test_x)
 
+	# Test leash boundary stability: lure Skeleton to edge of leash while player stands nearby
+	# Verify it commits to RETURN, climbs back up stairs, and does NOT thrash alert state!
+	skel.set_defeated(false)
+	skel.reset_to_home()
+	skel.global_position = Vector3(-1.4, 0.1, 1.65) # dist_home ~= 8.17 >= leash_radius (8.0)
+	skel.ai_state = OverworldEnemy.AiState.CHASE
+	skel.alert_count = 0
+	player.global_position = Vector3(-2.6, 0.1, 3.6) # Within detect_radius (~2.3m away), just like user screenshot!
+	await get_tree().physics_frame
+
+	for _i in range(210):
+		await get_tree().physics_frame
+
+	print("  Skeleton pos after leash return: ", skel.global_position, " state=", skel.ai_state, " alerts=", skel.alert_count)
+	_assert(skel.alert_count == 0, "Leashed enemy does not thrash/re-aggro while returning home")
+	_assert(skel.global_position.z < -4.5 and skel.global_position.y >= 1.15, "Leashed Skeleton climbs stairs cleanly back onto ruins terrace")
+
 	print("=== Physics Result: %d passed, %d failed ===" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
