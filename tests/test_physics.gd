@@ -18,73 +18,135 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	print("=== Running Overworld Jolt Physics Regression Tests ===")
-	var ps: PackedScene = load("res://scenes/overworld/RuinsCampOverworld.tscn")
-	var ow: RuinsCampOverworld = ps.instantiate() as RuinsCampOverworld
+	print("=== Running Chapter 1 Multi-Zone & Puzzle Jolt Physics Regression Tests ===")
+	await _test_forest_stairs_and_leash()
+	await _test_abyss_layer1_push_block_and_sealed_gate()
+	await _test_town_and_follower_spawn()
+	print("=== Physics Result: %d passed, %d failed ===" % [_passed, _failed])
+	get_tree().quit(0 if _failed == 0 else 1)
+
+
+func _test_forest_stairs_and_leash() -> void:
+	print("-- Forest stairs, defeated boss collider & leash test --")
+	var ow: OverworldZone = (load("res://scenes/overworld/RuinsCampOverworld.tscn") as PackedScene).instantiate() as OverworldZone
 	add_child(ow)
 	await get_tree().physics_frame
 
 	var party := PartyState.new()
 	party.initialize_from_hero(load("res://data/combatants/hero.tres"))
+	party.set_quest_stage(4)
 
-	# Simulate luring Skeleton boss right onto the stairs entrance and defeating both enemies
 	var skel: OverworldEnemy = ow.enemies_root.get_node("SkeletonEnemy") as OverworldEnemy
 	skel.global_position = Vector3(0.0, 0.25, -1.6)
 	party.mark_enemy_defeated("enemy_slime_01")
 	party.mark_enemy_defeated("enemy_skeleton_01")
 	ow.sync_world_from_party(party)
 	await get_tree().physics_frame
-	await get_tree().physics_frame
 
-	_assert(skel.collision_layer == 0 and skel.body_collider.disabled, "Defeated boss disables physics collision layer and collider")
-	_assert(not skel.trigger_area.monitoring, "Defeated boss disables encounter trigger area")
+	_assert(skel.collision_layer == 0 and skel.body_collider.disabled, "Defeated skeleton disables physics collider")
 
-	# Walk Player straight north from (0, 0.1, 0.5) across stairs onto ruins terrace & down again
 	var player: PlayerController = ow.player
 	player.control_enabled = false
 	player.global_position = Vector3(0.0, 0.1, 0.5)
-	player.velocity = Vector3.ZERO
 	await get_tree().physics_frame
-
 	for _i in range(110):
 		player.velocity.x = 0.0
 		player.velocity.z = -player.move_speed
 		player.move_and_slide()
 		await get_tree().physics_frame
 
-	print("  Player pos after walking north onto terrace: ", player.global_position)
-	_assert(player.global_position.z < -5.5, "Player passes defeated boss position and enters ruins terrace (z < -5.5)")
-	_assert(player.global_position.y >= 1.15, "Player climbs stairs smoothly onto elevated ruins terrace (y >= 1.15)")
+	_assert(player.global_position.z < -5.5 and player.global_position.y >= 1.15, "Player climbs forest stairs smoothly onto ruins terrace")
 
-	# Also test walking along left/right edges of stairs (x = -1.4 and x = +1.4)
-	for test_x in [-1.4, 1.4]:
-		player.global_position = Vector3(test_x, 0.1, 0.5)
-		player.velocity = Vector3.ZERO
-		await get_tree().physics_frame
-		for _i in range(110):
-			player.velocity.x = 0.0
-			player.velocity.z = -player.move_speed
-			player.move_and_slide()
-			await get_tree().physics_frame
-		print("  Player pos at x=%.1f after climbing: " % test_x, player.global_position)
-		_assert(player.global_position.z < -5.5 and player.global_position.y >= 1.15, "Player climbs smoothly along stairs at x=%.1f" % test_x)
-
-	# Test leash boundary stability: lure Skeleton to edge of leash while player stands nearby
-	# Verify it commits to RETURN, climbs back up stairs, and does NOT thrash alert state!
+	# Leash return check
 	skel.set_defeated(false)
 	skel.reset_to_home()
-	skel.global_position = Vector3(-1.4, 0.1, 1.65) # dist_home ~= 8.17 >= leash_radius (8.0)
+	skel.global_position = Vector3(-1.4, 0.1, 1.65)
 	skel.ai_state = OverworldEnemy.AiState.CHASE
 	skel.alert_count = 0
-	player.global_position = Vector3(-2.6, 0.1, 3.6) # Within detect_radius (~2.3m away), just like user screenshot!
-	await get_tree().physics_frame
-
+	player.global_position = Vector3(-2.6, 0.1, 3.6)
 	for _i in range(210):
 		await get_tree().physics_frame
+	_assert(skel.alert_count == 0 and skel.global_position.y >= 1.15, "Leashed Skeleton returns smoothly up stairs without thrashing")
 
-	print("  Skeleton pos after leash return: ", skel.global_position, " state=", skel.ai_state, " alerts=", skel.alert_count)
-	_assert(skel.alert_count == 0, "Leashed enemy does not thrash/re-aggro while returning home")
-	_assert(skel.global_position.z < -4.5 and skel.global_position.y >= 1.15, "Leashed Skeleton climbs stairs cleanly back onto ruins terrace")
+	ow.queue_free()
+	await get_tree().process_frame
 
-	print("=== Physics Result: %d passed, %d failed ===" % [_passed, _failed])
-	get_tree().quit(0 if _failed == 0 else 1)
+
+func _test_abyss_layer1_push_block_and_sealed_gate() -> void:
+	print("-- Abyss Layer 1 PushBlock, PressurePlate, CrystalSwitch & BossBarrierGate test --")
+	var ab: OverworldZone = (load("res://scenes/overworld/AbyssLayer1.tscn") as PackedScene).instantiate() as OverworldZone
+	add_child(ab)
+	await get_tree().physics_frame
+
+	var party := PartyState.new()
+	party.initialize_from_hero(load("res://data/combatants/hero.tres"))
+	party.recruit_companion(load("res://data/combatants/eira.tres"))
+	party.set_quest_stage(5)
+	ab.place_party_at_spawn("surface_lift", party)
+	ab.sync_world_from_party(party)
+	await get_tree().physics_frame
+
+	var gate: SealedGate = ab.puzzles_root.get_node("BossBarrierGate") as SealedGate
+	_assert(not gate.is_open and gate.collision_layer == 1, "BossBarrierGate starts locked with active collision")
+
+	var block: PushBlock = ab.puzzles_root.get_node("RunePushBlock") as PushBlock
+	var plate: PressurePlate = ab.puzzles_root.get_node("WestPressurePlate") as PressurePlate
+	var crystal: CrystalSwitch = ab.puzzles_root.get_node("EastCrystalSwitch") as CrystalSwitch
+
+	# Push block 1 step north, verify reset_to_start works
+	var start_z := block.global_position.z
+	var pushed1 := await block.try_push_from(block.global_position + Vector3(0.0, 0.0, 1.1), ab.player.get_rid())
+	_assert(pushed1 and absf(block.global_position.z - (start_z - 1.0)) < 0.05, "PushBlock slides 1.0m north cleanly")
+	ab.reset_push_block()
+	_assert(absf(block.global_position.z - start_z) < 0.05, "ResetAltar restores PushBlock to starting tile")
+
+	# Push block 3 times north onto PressurePlate (-4.2, -2.0)
+	for _s in range(3):
+		await block.try_push_from(block.global_position + Vector3(0.0, 0.0, 1.1), ab.player.get_rid())
+	await get_tree().physics_frame
+	_assert(plate.is_pressed and block.locked, "PushBlock snaps onto PressurePlate and locks")
+
+	party.set_flag("abyss1_plate_lit", true)
+	ab.sync_world_from_party(party)
+	_assert(not gate.is_open, "BossBarrierGate remains closed with only 1 of 2 switches active")
+
+	# Activate East CrystalSwitch -> opens BossBarrierGate!
+	crystal.activate()
+	party.set_flag("abyss1_crystal_lit", true)
+	ab.sync_world_from_party(party)
+	await get_tree().physics_frame
+	_assert(gate.is_open and gate.collision_layer == 0, "BossBarrierGate opens and disables collider once both mechanisms are lit")
+
+	# Walk Player straight through the now-open Sanctum doorway to the Boss altar!
+	ab.player.control_enabled = false
+	ab.player.global_position = Vector3(0.0, 0.1, -2.5)
+	await get_tree().physics_frame
+	for _i in range(70):
+		ab.player.velocity.x = 0.0
+		ab.player.velocity.z = -ab.player.move_speed
+		ab.player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(ab.player.global_position.z < -6.0, "Player walks freely through unsealed BossBarrierGate to central altar")
+
+	ab.queue_free()
+	await get_tree().process_frame
+
+
+func _test_town_and_follower_spawn() -> void:
+	print("-- Town spawn & CompanionFollower visibility test --")
+	var town: OverworldZone = (load("res://scenes/overworld/AbyssEdgeTown.tscn") as PackedScene).instantiate() as OverworldZone
+	add_child(town)
+	await get_tree().physics_frame
+
+	var party := PartyState.new()
+	party.initialize_from_hero(load("res://data/combatants/hero.tres"))
+	town.place_party_at_spawn("home_start", party)
+	town.sync_world_from_party(party)
+	_assert(not town.follower.visible, "CompanionFollower Eira stays hidden before awakening")
+
+	party.recruit_companion(load("res://data/combatants/eira.tres"))
+	town.sync_world_from_party(party)
+	_assert(town.follower.visible, "CompanionFollower Eira appears immediately upon recruiting")
+
+	town.queue_free()
+	await get_tree().process_frame

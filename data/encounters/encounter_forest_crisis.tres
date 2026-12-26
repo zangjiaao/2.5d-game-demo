@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/EncounterData.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/combatants/abyss_beast.tres" id="2_beast"]
+
+[resource]
+script = ExtResource("1_enc")
+encounter_id = "event_forest_crisis"
+title = "高台危机 · 深渊暴走兽"
+enemy_units = Array[Resource]([ExtResource("2_beast")])
+exp_bonus = 20
+gold_bonus = 25
+drop_count = 0
+can_flee = false
+is_scripted_rescue = true
+battle_theme = "forest"

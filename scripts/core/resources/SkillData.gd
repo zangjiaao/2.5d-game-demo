@@ -1,8 +1,8 @@
 class_name SkillData
 extends Resource
 
-enum TargetType { ENEMY_SINGLE, SELF }
-enum VfxType { SLASH, EMBER, HEAL }
+enum TargetType { ENEMY_SINGLE, SELF, ALLY_ALL, ENEMY_ALL }
+enum VfxType { SLASH, EMBER, HEAL, BEAM }
 
 @export var id: String = ""
 @export var display_name: String = ""

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ShopOverlay.gd" id="1_oxubb"]
+
+[node name="ShopOverlay" type="Control" unique_id=286692131]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_oxubb")
+
+[node name="CenterPanel" type="PanelContainer" parent="." unique_id=311636847]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -195.0
+offset_right = 310.0
+offset_bottom = 195.0
+
+[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=1396587637]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="@Label@9" type="Label" parent="CenterPanel/VBox" unique_id=637694798]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
+text = "◆ 渊畔镇 · 药师补给摊"
+
+[node name="GoldLabel" type="Label" parent="CenterPanel/VBox" unique_id=1980904749]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.9, 0.48, 1)
+text = "当前金币：20 G"
+
+[node name="StockList" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=1902442065]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="MsgLabel" type="Label" parent="CenterPanel/VBox" unique_id=1234147099]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.75, 0.94, 0.82, 1)
+
+[node name="CloseBtn" type="Button" parent="CenterPanel/VBox" unique_id=590654694]
+layout_mode = 2
+text = "离开商店 [Esc]"

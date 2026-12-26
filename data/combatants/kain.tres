@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CombatantData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/CombatantData.gd" id="1_comb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/friend_a_idle.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_comb")
+id = "kain"
+display_name = "凯恩"
+max_hp = 64
+max_mp = 12
+attack = 14
+defense = 6
+speed = 11
+exp_reward = 0
+gold_reward = 0
+is_player = true
+is_boss = false
+sprite_texture = ExtResource("2_tex")
+hframes = 8
+vframes = 1
+battle_row = 0
+flip_h_in_battle = false
+battle_scale = 1.0
+foot_offset_y = 26.0
+skills = Array[Resource]([])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CombatantData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/CombatantData.gd" id="1_comb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/eira_walk.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/skills/starlight_bolt.tres" id="3_sk1"]
+[ext_resource type="Resource" path="res://data/skills/starlit_grace.tres" id="4_sk2"]
+
+[resource]
+script = ExtResource("1_comb")
+id = "eira"
+display_name = "艾拉"
+max_hp = 70
+max_mp = 34
+attack = 17
+defense = 7
+speed = 14
+exp_reward = 0
+gold_reward = 0
+is_player = true
+is_boss = false
+sprite_texture = ExtResource("2_tex")
+hframes = 8
+vframes = 4
+battle_row = 3
+flip_h_in_battle = false
+battle_scale = 1.0
+foot_offset_y = 26.0
+skills = Array[Resource]([ExtResource("3_sk1"), ExtResource("4_sk2")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/EncounterData.gd" id="1_enc"]
+[ext_resource type="Resource" path="res://data/combatants/crystal_slime.tres" id="2_cs"]
+[ext_resource type="Resource" path="res://data/items/herb_potion.tres" id="3_drop"]
+
+[resource]
+script = ExtResource("1_enc")
+encounter_id = "enemy_abyss_slime_01"
+title = "翠影浅渊 · 晶化群"
+enemy_units = Array[Resource]([ExtResource("2_cs"), ExtResource("2_cs")])
+exp_bonus = 12
+gold_bonus = 20
+drop_item = ExtResource("3_drop")
+drop_count = 1
+can_flee = true
+is_scripted_rescue = false
+battle_theme = "abyss"

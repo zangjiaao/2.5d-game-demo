@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "starlight_bolt"
+display_name = "星辉脉冲"
+description = "艾拉释放深渊核心能量束，对单体造成 1.6 倍星能伤害"
+mp_cost = 5
+power_multiplier = 1.6
+heal_ratio = 0.0
+target_type = 0
+vfx_type = 3

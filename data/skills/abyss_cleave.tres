@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/SkillData.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+id = "abyss_cleave"
+display_name = "翠渊破灭斩"
+description = "守望者积蓄深渊之力横扫我方全员的强力斩击"
+mp_cost = 0
+power_multiplier = 1.55
+heal_ratio = 0.0
+target_type = 3
+vfx_type = 1

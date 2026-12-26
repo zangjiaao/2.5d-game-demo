@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = "mega_potion"
+display_name = "圣愈灵药"
+description = "深渊神庙珍藏秘药，大幅恢复 90 点生命与 15 点魔力"
+hp_restore = 90
+mp_restore = 15

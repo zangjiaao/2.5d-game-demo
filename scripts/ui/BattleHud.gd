@@ -5,6 +5,7 @@ signal command_attack(target: BattleEngine.BattleActor)
 signal command_skill(skill: SkillData, target: BattleEngine.BattleActor)
 signal command_defend
 signal command_item(item_id: String)
+signal command_flee
 signal target_hovered(target: BattleEngine.BattleActor)
 signal victory_confirmed
 
@@ -14,18 +15,15 @@ enum MenuMode { NONE, ROOT, SKILL, ITEM, TARGET }
 @onready var turn_order_label: Label = $TurnOrderPanel/TurnOrderLabel
 @onready var banner_panel: PanelContainer = $BannerPanel
 @onready var banner_label: Label = $BannerPanel/BannerLabel
-@onready var hero_panel: PanelContainer = $BottomRow/HeroStatusPanel
-@onready var hero_name_label: Label = $BottomRow/HeroStatusPanel/VBox/HeroName
-@onready var hero_hp_bar: ProgressBar = $BottomRow/HeroStatusPanel/VBox/HpRow/HpBar
-@onready var hero_hp_val: Label = $BottomRow/HeroStatusPanel/VBox/HpRow/HpVal
-@onready var hero_mp_bar: ProgressBar = $BottomRow/HeroStatusPanel/VBox/MpRow/MpBar
-@onready var hero_mp_val: Label = $BottomRow/HeroStatusPanel/VBox/MpRow/MpVal
+@onready var party_panel: PanelContainer = $BottomRow/HeroStatusPanel
+@onready var party_vbox: VBoxContainer = $BottomRow/HeroStatusPanel/VBox
 
 @onready var cmd_panel: PanelContainer = $BottomRow/CommandPanel
 @onready var btn_attack: Button = $BottomRow/CommandPanel/Grid/AttackBtn
 @onready var btn_skill: Button = $BottomRow/CommandPanel/Grid/SkillBtn
 @onready var btn_defend: Button = $BottomRow/CommandPanel/Grid/DefendBtn
 @onready var btn_item: Button = $BottomRow/CommandPanel/Grid/ItemBtn
+@onready var btn_flee: Button = get_node_or_null("BottomRow/CommandPanel/Grid/FleeBtn") as Button
 
 @onready var sub_panel: PanelContainer = $SubMenuPanel
 @onready var sub_title: Label = $SubMenuPanel/VBox/SubTitle
@@ -38,21 +36,18 @@ enum MenuMode { NONE, ROOT, SKILL, ITEM, TARGET }
 
 var _engine: BattleEngine
 var _party: PartyState
+var _active_actor: BattleEngine.BattleActor = null
 var _mode: MenuMode = MenuMode.NONE
 var _pending_skill: SkillData = null
 
 
 func _ready() -> void:
-	for p in [turn_bar_panel, banner_panel, hero_panel, cmd_panel, sub_panel, victory_panel]:
+	for p in [turn_bar_panel, banner_panel, party_panel, cmd_panel, sub_panel, victory_panel]:
 		if p != null:
 			p.add_theme_stylebox_override("panel", UiThemeHelper.make_panel_style())
-	for b in [btn_attack, btn_skill, btn_defend, btn_item, sub_back_btn, victory_btn]:
+	for b in [btn_attack, btn_skill, btn_defend, btn_item, btn_flee, sub_back_btn, victory_btn]:
 		if b != null:
 			UiThemeHelper.style_button(b)
-	if hero_hp_bar != null:
-		UiThemeHelper.style_bar(hero_hp_bar, Color(0.28, 0.78, 0.45))
-	if hero_mp_bar != null:
-		UiThemeHelper.style_bar(hero_mp_bar, Color(0.30, 0.62, 0.94))
 
 	if btn_attack != null:
 		btn_attack.pressed.connect(_on_attack_pressed)
@@ -62,6 +57,8 @@ func _ready() -> void:
 		btn_defend.pressed.connect(_on_defend_pressed)
 	if btn_item != null:
 		btn_item.pressed.connect(_on_item_pressed)
+	if btn_flee != null:
+		btn_flee.pressed.connect(_on_flee_pressed)
 	if sub_back_btn != null:
 		sub_back_btn.pressed.connect(_return_to_root_menu)
 	if victory_btn != null:
@@ -79,6 +76,8 @@ func _ready() -> void:
 func bind_state(engine: BattleEngine, party: PartyState) -> void:
 	_engine = engine
 	_party = party
+	if btn_flee != null:
+		btn_flee.text = "↩  逃跑" if _engine.can_flee() else "✕  无法逃跑"
 	refresh_all(null)
 
 
@@ -91,6 +90,8 @@ func set_commands_enabled(enabled: bool) -> void:
 	for b in [btn_attack, btn_skill, btn_defend, btn_item]:
 		if b != null:
 			b.disabled = not enabled
+	if btn_flee != null:
+		btn_flee.disabled = (not enabled) or (_engine != null and not _engine.can_flee())
 	if not enabled:
 		_mode = MenuMode.NONE
 		if sub_panel != null:
@@ -98,10 +99,13 @@ func set_commands_enabled(enabled: bool) -> void:
 		target_hovered.emit(null)
 
 
-func open_player_menu() -> void:
+func open_player_menu(actor: BattleEngine.BattleActor = null) -> void:
+	_active_actor = actor if actor != null else _engine.hero
 	_mode = MenuMode.ROOT
 	_pending_skill = null
 	set_commands_enabled(true)
+	if btn_skill != null:
+		btn_skill.disabled = (_active_actor == null or _active_actor.skills.is_empty())
 	if sub_panel != null:
 		sub_panel.visible = false
 	target_hovered.emit(null)
@@ -112,20 +116,8 @@ func open_player_menu() -> void:
 func refresh_all(active_actor: BattleEngine.BattleActor) -> void:
 	if _engine == null:
 		return
-	var h := _engine.hero
-	if hero_name_label != null:
-		var def_tag := "  [防御中]" if h.is_defending else ""
-		hero_name_label.text = "%s  Lv.%d%s" % [h.display_name, _party.level, def_tag]
-	if hero_hp_bar != null:
-		hero_hp_bar.max_value = h.max_hp
-		hero_hp_bar.value = h.hp
-	if hero_hp_val != null:
-		hero_hp_val.text = "%d / %d" % [h.hp, h.max_hp]
-	if hero_mp_bar != null:
-		hero_mp_bar.max_value = h.max_mp
-		hero_mp_bar.value = h.mp
-	if hero_mp_val != null:
-		hero_mp_val.text = "%d / %d" % [h.mp, h.max_mp]
+	_active_actor = active_actor
+	_rebuild_party_cards(active_actor)
 
 	if turn_order_label != null:
 		var parts: PackedStringArray = PackedStringArray()
@@ -136,12 +128,62 @@ func refresh_all(active_actor: BattleEngine.BattleActor) -> void:
 		turn_order_label.text = "回合 %d  行动顺位:  " % _engine.round_number + "  →  ".join(parts)
 
 
+func _rebuild_party_cards(active_actor: BattleEngine.BattleActor) -> void:
+	if party_vbox == null:
+		return
+	for c in party_vbox.get_children():
+		c.queue_free()
+
+	for a in _engine.allies:
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 3)
+		var name_lbl := Label.new()
+		var mark := "▶ " if (a == active_actor) else "   "
+		var def_tag := " [防御]" if a.is_defending else ""
+		var dead_tag := " [倒下]" if not a.is_alive() else ""
+		name_lbl.text = "%s%s%s%s" % [mark, a.display_name, def_tag, dead_tag]
+		name_lbl.add_theme_font_size_override("font_size", 15)
+		name_lbl.add_theme_color_override("font_color", Color(1.0, 0.90, 0.45) if a == active_actor else Color(0.90, 0.92, 0.96))
+		box.add_child(name_lbl)
+
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var hp_bar := ProgressBar.new()
+		hp_bar.custom_minimum_size = Vector2(115, 14)
+		hp_bar.max_value = a.max_hp
+		hp_bar.value = a.hp
+		UiThemeHelper.style_bar(hp_bar, Color(0.28, 0.78, 0.45))
+		row.add_child(hp_bar)
+
+		var hp_val := Label.new()
+		hp_val.text = "HP %d/%d" % [a.hp, a.max_hp]
+		hp_val.custom_minimum_size = Vector2(78, 0)
+		hp_val.add_theme_font_size_override("font_size", 13)
+		row.add_child(hp_val)
+
+		var mp_bar := ProgressBar.new()
+		mp_bar.custom_minimum_size = Vector2(76, 14)
+		mp_bar.max_value = maxi(1, a.max_mp)
+		mp_bar.value = a.mp
+		UiThemeHelper.style_bar(mp_bar, Color(0.30, 0.62, 0.94))
+		row.add_child(mp_bar)
+
+		var mp_val := Label.new()
+		mp_val.text = "MP %d" % a.mp
+		mp_val.custom_minimum_size = Vector2(48, 0)
+		mp_val.add_theme_font_size_override("font_size", 13)
+		row.add_child(mp_val)
+
+		box.add_child(row)
+		party_vbox.add_child(box)
+
+
 func show_victory(rewards: Dictionary) -> void:
 	set_commands_enabled(false)
 	var lines: PackedStringArray = PackedStringArray()
-	lines.append("获得经验值：+%d EXP" % int(rewards.get("exp_gained", 0)))
+	lines.append("获得经验值：+%d EXP    金币：+%d G" % [int(rewards.get("exp_gained", 0)), int(rewards.get("gold_gained", 0))])
 	if rewards.get("leveled_up", false):
-		lines.append("★ 等级提升！当前 Lv.%d（生命/魔力/攻防提升）" % int(rewards.get("new_level", 1)))
+		lines.append("★ 小队升级！当前 Lv.%d（生命/魔力/攻防提升）" % int(rewards.get("new_level", 1)))
 	if not String(rewards.get("drop_name", "")).is_empty():
 		lines.append("获得战利品：%s × %d" % [String(rewards["drop_name"]), int(rewards.get("drop_count", 1))])
 	if victory_text != null:
@@ -185,21 +227,23 @@ func _on_attack_pressed() -> void:
 
 
 func _on_skill_pressed() -> void:
+	if _active_actor == null or _active_actor.skills.is_empty():
+		return
 	AudioManager.play_sfx("ui_confirm")
 	_mode = MenuMode.SKILL
 	_clear_sub_list()
-	sub_title.text = "◆ 选择技能"
+	sub_title.text = "◆ %s 的技能" % _active_actor.display_name
 	var first_btn: Button = null
-	for sk in _engine.hero.skills:
+	for sk in _active_actor.skills:
 		var btn := Button.new()
 		btn.text = "%s  (%d MP) — %s" % [sk.display_name, sk.mp_cost, sk.description]
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		UiThemeHelper.style_button(btn)
-		btn.disabled = not _engine.can_use_skill(_engine.hero, sk)
+		btn.disabled = not _engine.can_use_skill(_active_actor, sk)
 		btn.pressed.connect(func() -> void:
 			AudioManager.play_sfx("ui_confirm")
-			if sk.target_type == SkillData.TargetType.SELF:
-				command_skill.emit(sk, _engine.hero)
+			if sk.target_type in [SkillData.TargetType.SELF, SkillData.TargetType.ALLY_ALL, SkillData.TargetType.ENEMY_ALL]:
+				command_skill.emit(sk, _active_actor)
 			else:
 				_pending_skill = sk
 				var alive := _engine.get_alive_enemies()
@@ -221,6 +265,10 @@ func _on_skill_pressed() -> void:
 func _on_defend_pressed() -> void:
 	AudioManager.play_sfx("ui_confirm")
 	command_defend.emit()
+
+
+func _on_flee_pressed() -> void:
+	command_flee.emit()
 
 
 func _on_item_pressed() -> void:

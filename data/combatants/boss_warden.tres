@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CombatantData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/resources/CombatantData.gd" id="1_comb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/boss_warden.png" id="2_tex"]
+[ext_resource type="Resource" path="res://data/skills/bone_cleave.tres" id="3_sk1"]
+[ext_resource type="Resource" path="res://data/skills/abyss_cleave.tres" id="4_sk2"]
+
+[resource]
+script = ExtResource("1_comb")
+id = "boss_warden"
+display_name = "浅渊守望者"
+max_hp = 175
+max_mp = 0
+attack = 22
+defense = 9
+speed = 11
+exp_reward = 90
+gold_reward = 80
+is_player = false
+is_boss = true
+sprite_texture = ExtResource("2_tex")
+hframes = 8
+vframes = 1
+battle_row = 0
+flip_h_in_battle = false
+battle_scale = 1.38
+foot_offset_y = 26.0
+skills = Array[Resource]([ExtResource("3_sk1"), ExtResource("4_sk2")])

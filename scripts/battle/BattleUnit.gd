@@ -18,6 +18,7 @@ const VFX_TEXTURES := {
 	SkillData.VfxType.SLASH: "res://assets/sprites/vfx/vfx_slash.png",
 	SkillData.VfxType.EMBER: "res://assets/sprites/vfx/vfx_ember.png",
 	SkillData.VfxType.HEAL: "res://assets/sprites/vfx/vfx_heal.png",
+	SkillData.VfxType.BEAM: "res://assets/sprites/vfx/vfx_beam.png",
 }
 
 
@@ -32,8 +33,15 @@ func setup(p_actor: BattleEngine.BattleActor, p_home: Vector3) -> void:
 		sprite.hframes = maxi(1, actor.data.hframes)
 		sprite.vframes = maxi(1, actor.data.vframes)
 		sprite.flip_h = actor.data.flip_h_in_battle
+		sprite.offset = Vector2(0.0, actor.data.foot_offset_y)
+		var sc := maxf(0.5, actor.data.battle_scale)
+		sprite.scale = Vector3(sc, sc, sc)
 		var row := clampi(actor.data.battle_row, 0, sprite.vframes - 1)
 		sprite.frame = row * sprite.hframes
+	if hp_label != null and actor.data != null:
+		hp_label.position.y = minf(2.02, 1.72 * maxf(1.0, actor.data.battle_scale))
+	if target_arrow != null and actor.data != null:
+		target_arrow.position.y = minf(2.32, 2.08 * maxf(1.0, actor.data.battle_scale))
 	if vfx_sprite != null:
 		vfx_sprite.visible = false
 	if target_arrow != null:
@@ -47,7 +55,6 @@ func _process(delta: float) -> void:
 	if sprite != null and actor.data != null:
 		var cols := maxi(1, sprite.hframes)
 		var row := clampi(actor.data.battle_row, 0, maxi(1, sprite.vframes) - 1)
-		# Gentle breathing idle: cycle 4 frames for slime, or subtle 2-frame bob for 8-frame walk sheets
 		_anim_t += delta * (5.0 if cols <= 4 else 4.0)
 		if cols <= 4:
 			sprite.frame = row * cols + (int(floor(_anim_t)) % cols)
@@ -63,7 +70,8 @@ func _process(delta: float) -> void:
 		else:
 			vfx_sprite.frame = f
 	if target_arrow != null and _selected:
-		target_arrow.position.y = 2.05 + sin(Time.get_ticks_msec() * 0.008) * 0.09
+		var base_y := 2.08 * (maxf(1.0, actor.data.battle_scale) if actor.data != null else 1.0)
+		target_arrow.position.y = base_y + sin(Time.get_ticks_msec() * 0.008) * 0.09
 
 
 func refresh_status() -> void:
@@ -73,8 +81,13 @@ func refresh_status() -> void:
 		hp_label.visible = false
 		return
 	hp_label.visible = actor.is_alive()
-	var def_tag := " [防御]" if actor.is_defending else ""
-	hp_label.text = "%s\nHP %d/%d%s" % [actor.display_name, actor.hp, actor.max_hp, def_tag]
+	var tags := ""
+	if actor.is_defending:
+		tags += " [防御]"
+	if actor.is_charging:
+		tags += " [蓄力!]"
+	hp_label.text = "%s\nHP %d/%d%s" % [actor.display_name, actor.hp, actor.max_hp, tags]
+	hp_label.modulate = Color(1.0, 0.85, 0.35) if actor.is_charging else Color(0.96, 0.95, 0.90)
 
 
 func set_selected(sel: bool) -> void:
@@ -121,6 +134,7 @@ func play_vfx(vfx_type: SkillData.VfxType) -> void:
 		vfx_sprite.texture = load(path)
 	vfx_sprite.hframes = 4
 	vfx_sprite.frame = 0
+	vfx_sprite.pixel_size = 0.048 if vfx_type == SkillData.VfxType.BEAM else 0.032
 	vfx_sprite.visible = true
 	_vfx_t = 0.0
 	_vfx_playing = true
@@ -132,6 +146,15 @@ func play_defend_pulse() -> void:
 	var tw := create_tween()
 	tw.tween_property(sprite, "modulate", Color(0.75, 0.9, 1.4, 1.0), 0.12)
 	tw.tween_property(sprite, "modulate", Color.WHITE, 0.18)
+	await tw.finished
+
+
+func play_charge_glow() -> void:
+	if sprite == null:
+		return
+	var tw := create_tween()
+	tw.tween_property(sprite, "modulate", Color(0.7, 2.2, 1.8, 1.0), 0.22)
+	tw.tween_property(sprite, "modulate", Color(1.15, 1.35, 1.25, 1.0), 0.22)
 	await tw.finished
 
 
