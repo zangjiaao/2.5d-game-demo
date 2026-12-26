@@ -97,10 +97,25 @@ func _ready() -> void:
 	_refresh_hud()
 
 
+func _play_zone_bgm(zone_id: String) -> void:
+	match zone_id:
+		"town":
+			AudioManager.play_bgm("town", -10.5)
+		"forest":
+			AudioManager.play_bgm("forest", -10.5)
+		"abyss_1":
+			AudioManager.play_bgm("sunlit_abyss", -10.5)
+		"abyss_2":
+			AudioManager.play_bgm("inverted_forest", -10.5)
+		_:
+			AudioManager.play_bgm("sunlit_abyss", -10.5)
+
+
 func _on_title_new_game() -> void:
 	if title_overlay != null:
 		title_overlay.visible = false
 	_set_state(State.EXPLORING)
+	_play_zone_bgm(party.current_zone_id)
 
 
 func _on_title_continue_save() -> void:
@@ -161,10 +176,10 @@ func _mount_zone(zone_id: String, spawn_id: String) -> void:
 
 	current_zone.place_party_at_spawn(spawn_id, party)
 	current_zone.sync_world_from_party(party, false)
-	if zone_id == "abyss_2":
-		AudioManager.play_bgm("inverted_forest", -10.5)
-	else:
+	if state == State.TITLE:
 		AudioManager.play_bgm("sunlit_abyss", -10.5)
+	else:
+		_play_zone_bgm(zone_id)
 	_refresh_hud()
 
 
@@ -564,6 +579,12 @@ func _start_battle_with_encounter(encounter: EncounterData, enemy_id: String, gu
 
 	await transition.fade_from_black(0.25)
 	_set_state(State.BATTLE)
+	var is_boss_enc := false
+	for u in encounter.enemy_units:
+		if u != null and u.is_boss:
+			is_boss_enc = true
+			break
+	AudioManager.play_bgm("battle_boss" if is_boss_enc else "battle_normal", -9.5)
 	_active_battle.start_battle(party, encounter, guest_ally)
 
 
@@ -583,6 +604,7 @@ func _on_battle_finished(result: Dictionary) -> void:
 				current_zone.overworld_camera.current = true
 		await transition.fade_from_black(0.22)
 		_set_state(State.EXPLORING)
+		_play_zone_bgm(party.current_zone_id)
 		return
 
 	# 2. Scripted Forest Rescue climax -> carry unconscious Eira back to Town!
@@ -651,6 +673,7 @@ func _on_battle_finished(result: Dictionary) -> void:
 			if current_zone.overworld_camera != null:
 				current_zone.overworld_camera.current = true
 		await transition.fade_from_black(0.25)
+		_play_zone_bgm(party.current_zone_id)
 		if not post_lines.is_empty():
 			_start_dialogue(post_speaker, post_lines)
 		else:
@@ -698,3 +721,4 @@ func _on_respawn_pressed() -> void:
 			current_zone.overworld_camera.current = true
 	await transition.fade_from_black(0.28)
 	_set_state(State.EXPLORING)
+	_play_zone_bgm(party.current_zone_id)

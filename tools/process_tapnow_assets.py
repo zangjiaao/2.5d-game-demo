@@ -13,6 +13,7 @@ RAW = ROOT / "tools" / "nb3_work" / "tapnow_raw"
 NB3_TOOLS = ROOT / "tools" / "nb3-pixel-character-craft" / "tools"
 CHAR_DIR = ROOT / "assets" / "sprites" / "characters"
 MON_DIR = ROOT / "assets" / "sprites" / "monsters"
+PROP_DIR = ROOT / "assets" / "sprites" / "props"
 
 
 def remove_magenta(img: Image.Image) -> Image.Image:
@@ -130,12 +131,53 @@ def build_boss_sovereign() -> None:
     save_strip(frames, MON_DIR / "boss_corpse_sovereign.png")
 
 
+def build_all_town_npcs() -> None:
+    npc_jobs = [
+        ("npc_blacksmith_2x4.png", CHAR_DIR / "npc_blacksmith.png"),
+        ("npc_apothecary_2x4.png", CHAR_DIR / "npc_apothecary.png"),
+        ("npc_guild_2x4.png", CHAR_DIR / "npc_guild.png"),
+        ("npc_villager_2x4.png", CHAR_DIR / "npc_villager.png"),
+        ("friend_a_2x4.png", CHAR_DIR / "friend_a_idle.png"),
+        ("friend_b_2x4.png", CHAR_DIR / "friend_b_idle.png"),
+    ]
+    for raw_name, out_path in npc_jobs:
+        raw_p = RAW / raw_name
+        if raw_p.exists():
+            frames = extract_grid_cells(raw_p, 4, 2, 64, 64, foot_margin=5, strip_border_px=8)
+            save_strip(frames, out_path)
+
+    # Sleeping Eira (single crisp 64x64 prop sprite)
+    sleep_raw = RAW / "eira_sleeping_1x1.png"
+    if sleep_raw.exists():
+        frames = extract_grid_cells(sleep_raw, 1, 1, 64, 64, foot_margin=6, strip_border_px=8, center_vertical=True)
+        frames[0].save(PROP_DIR / "eira_sleeping.png", format="PNG")
+        print(f"  Saved prop: {(PROP_DIR / 'eira_sleeping.png').relative_to(ROOT)} (64x64)")
+
+
+def build_all_monsters() -> None:
+    mon_jobs = [
+        ("mon_slime_1x4.png", MON_DIR / "slime_sheet.png", 64, 64, False),
+        ("mon_abyss_beast_1x4.png", MON_DIR / "abyss_beast_sheet.png", 96, 96, False),
+        ("mon_silkfang_1x4.png", MON_DIR / "silkfang_sheet.png", 64, 64, False),
+        ("mon_hammerbeak_1x4.png", MON_DIR / "hammerbeak_sheet.png", 64, 64, False),
+        ("mon_corpse_weeper_1x4.png", MON_DIR / "corpse_weeper_sheet.png", 64, 64, True),
+        ("mon_inbyo_1x4.png", MON_DIR / "inbyo_sheet.png", 64, 64, False),
+    ]
+    for raw_name, out_path, cw, ch, cvert in mon_jobs:
+        raw_p = RAW / raw_name
+        if raw_p.exists():
+            frames = extract_grid_cells(raw_p, 4, 1, cw, ch, foot_margin=4, strip_border_px=4, center_vertical=cvert)
+            save_strip(frames, out_path)
+
+
 def main() -> None:
     print("=== Processing TapNow HD-2D Pixel Sprite Sheets ===")
     build_eira_walk()
     build_boss_warden()
     build_watcher_npc()
     build_boss_sovereign()
+    build_all_town_npcs()
+    build_all_monsters()
     print("=== Done ===")
 
 

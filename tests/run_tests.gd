@@ -211,8 +211,12 @@ func _test_data_resources_and_scenes() -> void:
 		"res://assets/art/portraits/portrait_hero.png",
 		"res://assets/art/portraits/portrait_eira.png",
 		"res://assets/art/portraits/portrait_watcher.png",
+		"res://assets/audio/bgm/bgm_town.mp3",
+		"res://assets/audio/bgm/bgm_forest.mp3",
 		"res://assets/audio/bgm/bgm_sunlit_abyss.mp3",
 		"res://assets/audio/bgm/bgm_inverted_forest.mp3",
+		"res://assets/audio/bgm/bgm_battle_normal.mp3",
+		"res://assets/audio/bgm/bgm_battle_boss.mp3",
 	]
 	for p in res_paths:
 		_assert(load(p) != null, "Loads resource " + p)

@@ -16,8 +16,12 @@ const SFX_PATHS := {
 }
 
 const BGM_PATHS := {
+	"town": "res://assets/audio/bgm/bgm_town.mp3",
+	"forest": "res://assets/audio/bgm/bgm_forest.mp3",
 	"sunlit_abyss": "res://assets/audio/bgm/bgm_sunlit_abyss.mp3",
 	"inverted_forest": "res://assets/audio/bgm/bgm_inverted_forest.mp3",
+	"battle_normal": "res://assets/audio/bgm/bgm_battle_normal.mp3",
+	"battle_boss": "res://assets/audio/bgm/bgm_battle_boss.mp3",
 }
 
 var _streams: Dictionary = {}
