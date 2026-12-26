@@ -204,6 +204,15 @@ func _test_data_resources_and_scenes() -> void:
 		"res://data/skills/mimic_wail.tres",
 		"res://data/skills/shadow_pounce.tres",
 		"res://data/skills/sovereign_requiem.tres",
+		"res://assets/art/keyart/cover_keyart.jpg",
+		"res://assets/art/cg/cg_eira_rescue.jpg",
+		"res://assets/art/cg/cg_town_overlook.jpg",
+		"res://assets/art/cg/cg_inverted_forest.jpg",
+		"res://assets/art/portraits/portrait_hero.png",
+		"res://assets/art/portraits/portrait_eira.png",
+		"res://assets/art/portraits/portrait_watcher.png",
+		"res://assets/audio/bgm/bgm_sunlit_abyss.mp3",
+		"res://assets/audio/bgm/bgm_inverted_forest.mp3",
 	]
 	for p in res_paths:
 		_assert(load(p) != null, "Loads resource " + p)
@@ -219,6 +228,7 @@ func _test_data_resources_and_scenes() -> void:
 		"res://scenes/ui/ShopOverlay.tscn",
 		"res://scenes/ui/BlacksmithOverlay.tscn",
 		"res://scenes/ui/GuildBoardOverlay.tscn",
+		"res://scenes/ui/TitleOverlay.tscn",
 	]
 	for sp in scene_paths:
 		var ps: PackedScene = load(sp)

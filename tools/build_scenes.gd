@@ -8,6 +8,7 @@ func _initialize() -> void:
 	print("=== Building Monumental Milestone 3 HD-2D Abyss World ===")
 	_ensure_dirs()
 	_build_transition_overlay()
+	_build_title_overlay()
 	_build_overworld_hud()
 	_build_dialogue_box()
 	_build_pause_menu()
@@ -757,23 +758,150 @@ func _build_overworld_hud() -> void:
 	_save_scene(root, "res://scenes/ui/OverworldHud.tscn")
 
 
+func _build_title_overlay() -> void:
+	var root := Control.new()
+	root.name = "TitleOverlay"
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_script(load("res://scripts/ui/TitleOverlay.gd"))
+
+	var cover := TextureRect.new()
+	cover.name = "CoverRect"
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if ResourceLoader.exists("res://assets/art/keyart/cover_keyart.jpg"):
+		cover.texture = load("res://assets/art/keyart/cover_keyart.jpg")
+	root.add_child(cover)
+
+	# Subtle top & bottom dark atmospheric bands so golden title & buttons pop crisply over the 2K art
+	var top_band := ColorRect.new()
+	top_band.name = "TopShade"
+	top_band.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_band.offset_bottom = 170
+	top_band.color = Color(0.03, 0.06, 0.12, 0.56)
+	top_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(top_band)
+
+	var bot_band := ColorRect.new()
+	bot_band.name = "BottomShade"
+	bot_band.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bot_band.offset_top = -175
+	bot_band.color = Color(0.03, 0.05, 0.10, 0.62)
+	bot_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bot_band)
+
+	var title_box := VBoxContainer.new()
+	title_box.name = "TitleBox"
+	title_box.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	title_box.offset_top = 34
+	title_box.offset_bottom = 158
+	title_box.add_theme_constant_override("separation", 6)
+	root.add_child(title_box)
+
+	var tlbl := Label.new()
+	tlbl.text = "深 渊 的 呼 唤"
+	tlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tlbl.add_theme_font_size_override("font_size", 52)
+	tlbl.add_theme_color_override("font_color", Color(1.0, 0.92, 0.62))
+	tlbl.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.16, 0.96))
+	tlbl.add_theme_constant_override("outline_size", 10)
+	title_box.add_child(tlbl)
+
+	var sub := Label.new()
+	sub.text = "CALL OF THE ABYSS  ·  HD-2D 奇幻解谜探窟 RPG（第一章 · 双层异世界篇）"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 17)
+	sub.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0))
+	sub.add_theme_color_override("font_outline_color", Color(0.04, 0.06, 0.14, 0.95))
+	sub.add_theme_constant_override("outline_size", 6)
+	title_box.add_child(sub)
+
+	var menu := HBoxContainer.new()
+	menu.name = "MenuBox"
+	menu.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	menu.offset_left = 340
+	menu.offset_right = -340
+	menu.offset_top = -112
+	menu.offset_bottom = -52
+	menu.add_theme_constant_override("separation", 24)
+	root.add_child(menu)
+
+	var sbtn := Button.new()
+	sbtn.name = "StartBtn"
+	sbtn.text = "✦  开始全新探窟冒险"
+	sbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sbtn.add_theme_font_size_override("font_size", 20)
+	menu.add_child(sbtn)
+
+	var cbtn := Button.new()
+	cbtn.name = "ContinueBtn"
+	cbtn.text = "◈  继续上次篝火存档"
+	cbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cbtn.add_theme_font_size_override("font_size", 20)
+	menu.add_child(cbtn)
+
+	_save_scene(root, "res://scenes/ui/TitleOverlay.tscn")
+
+
 func _build_dialogue_box() -> void:
 	var root := Control.new()
 	root.name = "DialogueBox"
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.set_script(load("res://scripts/ui/DialogueBox.gd"))
+
+	# Fullscreen Story CG Cutscene Layer (displayed cleanly behind the dialogue box during key moments!)
+	var cg_bg := ColorRect.new()
+	cg_bg.name = "CgBackdrop"
+	cg_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cg_bg.color = Color(0.02, 0.03, 0.07, 0.92)
+	cg_bg.visible = false
+	cg_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(cg_bg)
+
+	var cg_img := TextureRect.new()
+	cg_img.name = "CgImage"
+	cg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cg_img.offset_left = 36
+	cg_img.offset_right = -36
+	cg_img.offset_top = 18
+	cg_img.offset_bottom = -205
+	cg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cg_bg.add_child(cg_img)
+
 	var panel := PanelContainer.new()
 	panel.name = "BoxPanel"
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	panel.offset_left = 80
-	panel.offset_right = -80
-	panel.offset_top = -195
-	panel.offset_bottom = -24
+	panel.offset_left = 72
+	panel.offset_right = -72
+	panel.offset_top = -196
+	panel.offset_bottom = -20
 	root.add_child(panel)
+
+	var hbox := HBoxContainer.new()
+	hbox.name = "HBox"
+	hbox.add_theme_constant_override("separation", 16)
+	panel.add_child(hbox)
+
+	var ppanel := PanelContainer.new()
+	ppanel.name = "PortraitPanel"
+	ppanel.custom_minimum_size = Vector2(146, 146)
+	ppanel.visible = false
+	hbox.add_child(ppanel)
+
+	var prect := TextureRect.new()
+	prect.name = "PortraitRect"
+	prect.custom_minimum_size = Vector2(138, 138)
+	prect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	prect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	ppanel.add_child(prect)
+
 	var vbox := VBoxContainer.new()
 	vbox.name = "VBox"
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_theme_constant_override("separation", 8)
-	panel.add_child(vbox)
+	hbox.add_child(vbox)
 	var spk := Label.new()
 	spk.name = "SpeakerLabel"
 	spk.add_theme_font_size_override("font_size", 20)
@@ -2381,6 +2509,7 @@ func _build_game_root() -> void:
 	ui_layer.add_child((load("res://scenes/ui/ShopOverlay.tscn") as PackedScene).instantiate())
 	ui_layer.add_child((load("res://scenes/ui/BlacksmithOverlay.tscn") as PackedScene).instantiate())
 	ui_layer.add_child((load("res://scenes/ui/GuildBoardOverlay.tscn") as PackedScene).instantiate())
+	ui_layer.add_child((load("res://scenes/ui/TitleOverlay.tscn") as PackedScene).instantiate())
 
 	var gop := PanelContainer.new()
 	gop.name = "GameOverPanel"

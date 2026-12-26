@@ -1,14 +1,22 @@
-# 2.5D HD-2D Abyss RPG (Godot 4.8)
+# 2.5D HD-2D Abyss RPG — Call of the Abyss (Godot 4.8)
+
+![Call of the Abyss Key Art Title Screen](docs/screenshots/m5_title_screen.png)
 
 An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** built with **Godot 4.8** (`Forward Plus` + `Jolt Physics`), inspired by *Made in Abyss*, *Octopath Traveler*, and *Sea of Stars*.
 
 ## Screenshots
 
-| Town North Cliff — Colossal Abyss Overlook | Forest Great Abyss Rim & Gondola Lift | Layer 1 — Sunlit Edge of the Abyss | Layer 2 — Surreal Inverted Forest |
+| Story CG Cutscene & Character Portraits | Town North Cliff — Colossal Abyss Overlook | Layer 1 — Sunlit Edge of the Abyss | Layer 2 — Inverted Forest & Seeker Camp |
 |---|---|---|---|
-| ![Town Overlook](docs/screenshots/m3_town_overlook.png) | ![Forest Abyss Rim](docs/screenshots/m3_forest_abyss_rim.png) | ![Layer 1 Sunlit Canyon](docs/screenshots/m4_layer1_sunlit_valley.png) | ![Layer 2 Inverted Forest](docs/screenshots/m4_layer2_inverted_forest.png) |
+| ![CG Cutscene](docs/screenshots/m5_dialogue_cg_portrait.png) | ![Town Overlook](docs/screenshots/m3_town_overlook.png) | ![Layer 1 Sunlit Canyon](docs/screenshots/m4_layer1_sunlit_valley.png) | ![Layer 2 Seeker Camp](docs/screenshots/m5_upgraded_sprites_l2.png) |
 
 ## Chapter 1 Story & Dual-Layer Open-World Abyss Features
+
+- **Full Title Screen, Story CG Cutscenes, Character Bust Portraits & Original Orchestral BGM:**
+  - **2K Key Art Title Screen (`TitleOverlay`)** with New Game & Continue Campfire Save support.
+  - **3 Fullscreen Painterly Story CGs** (Eira's moonlit starlight rescue, Town Sunset Abyss Overlook, and Descending into the Inverted Forest) + **Dialogue Character Bust Portraits** (Hero, Mechanical Girl Eira, Black-Whistle Watcher Will).
+  - **2 Original Looping Orchestral Abyss BGM Tracks** (`AudioManager`) automatically switching between the sunlit town/canyon adventure theme and the eerie twilight Inverted Forest theme.
+  - **Upgraded Commercial-Grade HD-2D Pixel Sprites** for Hero, Eira (4-direction 8-frame walk), Abyssal Warden Boss, Sovereign Corpse-Weeper Boss, and Black-Whistle Watcher Will.
 
 - **4 Connected HD-2D Open-World Zones with Distinct Biomes, Skies & Dynamic Panoramic Camera (`CameraVistaZone`):**
   1. **大渊畔镇 · 探窟者之城 (`AbyssEdgeTown`, `44m × 36m`)** — Warm sunset delver city featuring a central cobblestone plaza, **Blacksmith Equipment Shop**, **Apothecary Supply Shop**, **Delver's Guild Bounty Board**, **West Elevated Elder Research Terrace**, townsfolk NPCs, and a **North Cliff Observation Deck** gazing directly into the colossal mist-filled Abyss Chasm.

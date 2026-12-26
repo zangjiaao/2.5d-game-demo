@@ -1,7 +1,7 @@
 class_name GameRoot
 extends Node
 
-enum State { EXPLORING, DIALOGUE, PAUSED, SHOP, TRANSITION, BATTLE, GAME_OVER }
+enum State { TITLE, EXPLORING, DIALOGUE, PAUSED, SHOP, TRANSITION, BATTLE, GAME_OVER }
 
 const ZONE_SCENES := {
 	"town": "res://scenes/overworld/AbyssEdgeTown.tscn",
@@ -26,6 +26,7 @@ const ZONE_SCENES := {
 @onready var shop_overlay: ShopOverlay = $UiLayer/ShopOverlay
 @onready var blacksmith_overlay: BlacksmithOverlay = get_node_or_null("UiLayer/BlacksmithOverlay") as BlacksmithOverlay
 @onready var guild_overlay: GuildBoardOverlay = get_node_or_null("UiLayer/GuildBoardOverlay") as GuildBoardOverlay
+@onready var title_overlay: TitleOverlay = get_node_or_null("UiLayer/TitleOverlay") as TitleOverlay
 @onready var game_over_panel: PanelContainer = $UiLayer/GameOverPanel
 @onready var respawn_btn: Button = $UiLayer/GameOverPanel/VBox/RespawnBtn
 @onready var transition: TransitionOverlay = $TransitionOverlay
@@ -82,10 +83,30 @@ func _ready() -> void:
 		UiThemeHelper.style_button(respawn_btn)
 		respawn_btn.pressed.connect(_on_respawn_pressed)
 
-	# Mount starting zone (Abyss Edge Town)
+	if title_overlay != null:
+		title_overlay.new_game_requested.connect(_on_title_new_game)
+		title_overlay.continue_save_requested.connect(_on_title_continue_save)
+
+	# Mount starting zone behind Title Screen & launch orchestral Abyss BGM!
 	_mount_zone(party.current_zone_id, party.current_spawn_id)
-	_set_state(State.EXPLORING)
+	if title_overlay != null:
+		_set_state(State.TITLE)
+		title_overlay.open_title(SaveManager.has_save())
+	else:
+		_set_state(State.EXPLORING)
 	_refresh_hud()
+
+
+func _on_title_new_game() -> void:
+	if title_overlay != null:
+		title_overlay.visible = false
+	_set_state(State.EXPLORING)
+
+
+func _on_title_continue_save() -> void:
+	if title_overlay != null:
+		title_overlay.visible = false
+	_on_load_save_requested()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -140,17 +161,21 @@ func _mount_zone(zone_id: String, spawn_id: String) -> void:
 
 	current_zone.place_party_at_spawn(spawn_id, party)
 	current_zone.sync_world_from_party(party, false)
+	if zone_id == "abyss_2":
+		AudioManager.play_bgm("inverted_forest", -10.5)
+	else:
+		AudioManager.play_bgm("sunlit_abyss", -10.5)
 	_refresh_hud()
 
 
-func _transition_to_zone(target_zone: String, target_spawn: String, post_dialogue_speaker: String = "", post_dialogue_lines: PackedStringArray = PackedStringArray()) -> void:
+func _transition_to_zone(target_zone: String, target_spawn: String, post_dialogue_speaker: String = "", post_dialogue_lines: PackedStringArray = PackedStringArray(), post_cg_id: String = "") -> void:
 	_set_state(State.TRANSITION)
 	AudioManager.play_sfx("step", -8.0, 0.85)
 	await transition.fade_to_black(0.24)
 	_mount_zone(target_zone, target_spawn)
 	await transition.fade_from_black(0.24)
 	if not post_dialogue_lines.is_empty():
-		_start_dialogue(post_dialogue_speaker, post_dialogue_lines)
+		_start_dialogue(post_dialogue_speaker, post_dialogue_lines, post_cg_id)
 	else:
 		_set_state(State.EXPLORING)
 
@@ -248,6 +273,10 @@ func _on_interactable_activated(target: Node) -> void:
 			return
 		"layer3_fault_monument":
 			_handle_layer3_monument()
+			return
+		"villager_overlook":
+			if inter.dialogue != null:
+				_start_dialogue(inter.dialogue.speaker_name, inter.dialogue.lines, "town_overlook")
 			return
 
 	# Standard Campfire (heal + save)
@@ -407,7 +436,7 @@ func _handle_eira_recharge() -> void:
 		"主角握紧剑柄：『既然你救了我和伙伴，这一次换我陪你一起下到深渊深处，找回你的记忆与使命吧！』",
 		"★ 机械少女「艾拉」正式加入探窟小队！（大地图随行 + 2 人协同作战，掌握【星辉脉冲】与全队治愈【星辉共鸣】！）",
 		"老学者递来先辈的『星象拓片』：去森林神庙高台，按『左 → 右 → 中』顺序点亮三座符文火盆，就能开启深渊之门！"
-	]))
+	]), "town_overlook")
 
 
 func _handle_forest_crisis_event() -> void:
@@ -437,7 +466,7 @@ func _handle_layer2_descent() -> void:
 			"穿破厚重的紫蓝色云雾，脚下豁然变成一片上下颠倒、光影诡谲的远古密林——",
 			"艾拉抬头望向从高空岩壁倒垂而下的参天巨树：『这里就是深界二层「诱惑之森 · 逆之森」……空气里有甜腻的瘴气，小心模仿人声的泣尸鸟！』",
 			"『西南方向那棵被掏空的巨树里有温暖灯火，好像是先辈探窟者建的「树洞监视基地」，先去看看吧！』"
-		]))
+		]), "inverted_forest")
 	_start_dialogue("深界二层下降索道", PackedStringArray([
 		"下方 1350 米深处翻涌着神秘的紫绿雾海——深界二层「诱惑之森」就在脚下！",
 		"挂好探窟滑轮扣，与艾拉一同沿悬崖索道滑入迷雾深处……"
@@ -496,9 +525,9 @@ func _handle_gondola_lift_descent() -> void:
 	]))
 
 
-func _start_dialogue(speaker: String, lines: PackedStringArray) -> void:
+func _start_dialogue(speaker: String, lines: PackedStringArray, cg_id: String = "", portrait_id: String = "") -> void:
 	_set_state(State.DIALOGUE)
-	dialogue_box.start_dialogue(speaker, lines)
+	dialogue_box.start_dialogue(speaker, lines, cg_id, portrait_id)
 
 
 func _on_dialogue_finished() -> void:
@@ -571,11 +600,11 @@ func _on_battle_finished(result: Dictionary) -> void:
 		_mount_zone("town", "town_hearth")
 		SaveManager.save_game(party)
 		await transition.fade_from_black(0.30)
-		_start_dialogue("守火老学者", PackedStringArray([
-			"你们把昏迷的机械少女安全带回了渊畔镇，米拉也平安脱险了。",
-			"老学者仔细检查后惊叹道：『这是深渊深处才存在的古代机械少女！刚才那一击耗尽了她的全部能量。』",
-			"『想把她充电唤醒，请先向镇上药师拿「导能药液」，再去镇外森林击败夜光史莱姆取得「微光晶核」吧！』"
-		]))
+		_start_dialogue("机械少女 · 艾拉", PackedStringArray([
+			"千钧一发之际，银发机械少女自星夜高空疾落，一记耀眼星辉光束击退了恐怖的深渊暴走兽！",
+			"你们把耗尽能量昏迷的少女安全带回了大渊畔镇，米拉也平安脱险了。",
+			"守火老学者惊叹道：『这是来自深渊极深处的古代遗物少女！想为她充电唤醒，请先向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧！』"
+		]), "eira_rescue")
 		return
 
 	# 3. Normal or Boss Victory
