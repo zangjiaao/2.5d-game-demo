@@ -128,6 +128,18 @@ func _test_abyss_layer1_push_block_and_sealed_gate() -> void:
 		await get_tree().physics_frame
 	_assert(ab.player.global_position.z < -6.0, "Player walks freely through unsealed BossBarrierGate to central altar")
 
+	# Test Camera Occlusion Fade when standing behind SanctumWallL
+	var wall_mesh := ab.get_node("CavernAndTemple/SanctumWallL/Mesh") as MeshInstance3D
+	ab.player.global_position = Vector3(-4.2, 0.1, -5.6)
+	for _i in range(45):
+		await get_tree().process_frame
+	_assert(wall_mesh.transparency > 0.5, "FollowCamera fades occluding SanctumWallL behind player (transparency=%.2f)" % wall_mesh.transparency)
+
+	ab.player.global_position = Vector3(0.0, 0.1, 2.5)
+	for _i in range(45):
+		await get_tree().process_frame
+	_assert(wall_mesh.transparency < 0.05, "FollowCamera restores SanctumWallL to opaque when unoccluded (transparency=%.2f)" % wall_mesh.transparency)
+
 	ab.queue_free()
 	await get_tree().process_frame
 

@@ -337,11 +337,11 @@ func execute_skill(attacker: BattleActor, skill: SkillData, target: BattleActor 
 		var hits: Array[Dictionary] = []
 		var max_dmg := 0
 		for t in targets:
-			var calc := _compute_damage(attacker, t, skill.power_multiplier)
-			var d: int = calc["damage"]
+			var aoe_calc := _compute_damage(attacker, t, skill.power_multiplier)
+			var d: int = aoe_calc["damage"]
 			t.hp = maxi(0, t.hp - d)
 			max_dmg = maxi(max_dmg, d)
-			hits.append({"target": t, "damage": d, "is_crit": calc["is_crit"]})
+			hits.append({"target": t, "damage": d, "is_crit": aoe_calc["is_crit"]})
 		return {
 			"ok": true,
 			"action": ActionType.SKILL,

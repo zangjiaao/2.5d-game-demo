@@ -10,6 +10,7 @@ class PartyMember extends RefCounted:
 	var id: String = ""
 	var data: CombatantData
 	var level: int = 1
+	@warning_ignore("shadowed_global_identifier")
 	var exp: int = 0
 	var hp: int = 80
 	var mp: int = 24
@@ -104,6 +105,7 @@ var level: int:
 	get: return members[0].level if members.size() > 0 else 1
 	set(v):
 		if members.size() > 0: members[0].level = v
+@warning_ignore("shadowed_global_identifier")
 var exp: int:
 	get: return members[0].exp if members.size() > 0 else 0
 	set(v):

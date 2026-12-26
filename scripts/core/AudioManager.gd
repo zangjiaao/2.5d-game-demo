@@ -33,14 +33,14 @@ func _ready() -> void:
 			_streams[key] = load(path)
 
 
-func play_sfx(name: String, volume_db: float = -6.0, pitch_scale: float = 1.0) -> void:
+func play_sfx(sfx_name: String, volume_db: float = -6.0, pitch_scale: float = 1.0) -> void:
 	if muted or DisplayServer.get_name() == "headless":
 		return
-	if not _streams.has(name) or _players.is_empty():
+	if not _streams.has(sfx_name) or _players.is_empty():
 		return
 	var p := _players[_cursor]
 	_cursor = (_cursor + 1) % _players.size()
-	p.stream = _streams[name]
+	p.stream = _streams[sfx_name]
 	p.volume_db = volume_db
 	p.pitch_scale = pitch_scale
 	p.play()

@@ -45,10 +45,10 @@ func submit_id(brazier_id: String) -> Dictionary:
 		return {"state": "reset"}
 
 
-func _play_sfx(name: String, vol: float = -6.0, pitch: float = 1.0) -> void:
+func _play_sfx(sfx_name: String, vol: float = -6.0, pitch: float = 1.0) -> void:
 	var am := get_node_or_null("/root/AudioManager")
 	if am != null and am.has_method("play_sfx"):
-		am.play_sfx(name, vol, pitch)
+		am.play_sfx(sfx_name, vol, pitch)
 
 
 func _on_brazier_activated(brazier_id: String) -> void:
