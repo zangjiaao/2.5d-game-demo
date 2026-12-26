@@ -513,6 +513,7 @@ func compute_victory_rewards() -> Dictionary:
 		if e.data != null:
 			total_exp += e.data.exp_reward
 			total_gold += e.data.gold_reward
+			party_state.record_monster_kill(e.data.id)
 	party_state.sync_members_after_battle(allies)
 	party_state.add_gold(total_gold)
 	var level_info := party_state.grant_exp(total_exp)

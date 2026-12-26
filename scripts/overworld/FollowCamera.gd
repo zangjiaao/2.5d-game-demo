@@ -3,38 +3,71 @@ extends Camera3D
 
 @export var target_path: NodePath
 @export var offset: Vector3 = Vector3(0.0, 8.2, 11.2)
+@export var base_fov: float = 35.0
 @export var smooth_speed: float = 6.5
-@export var min_bounds: Vector2 = Vector2(-10.5, -9.5)
-@export var max_bounds: Vector2 = Vector2(10.5, 9.5)
+@export var min_bounds: Vector2 = Vector2(-22.0, -22.0)
+@export var max_bounds: Vector2 = Vector2(22.0, 22.0)
 @export var occluder_transparency: float = 0.74
 @export var fade_speed: float = 10.0
 
 var _target: Node3D
-# Tracks MeshInstance3D -> current fade target (0.0 opaque, occluder_transparency faded)
 var _faded_meshes: Dictionary = {}
+
+# Dynamic Panoramic Vista Override (for Abyss Overlook & Great Rim!)
+var _in_vista: bool = false
+var _vista_offset: Vector3 = Vector3(0.0, 10.6, 15.6)
+var _vista_look_offset: Vector3 = Vector3(0.0, -2.2, -7.2)
+var _vista_fov: float = 46.0
+var _cur_offset: Vector3 = Vector3(0.0, 8.2, 11.2)
+var _cur_look_offset: Vector3 = Vector3(0.0, 0.7, 0.0)
 
 
 func _ready() -> void:
+	_cur_offset = offset
+	fov = base_fov
 	if not target_path.is_empty():
 		_target = get_node_or_null(target_path) as Node3D
 	if _target != null:
 		global_position = _desired_pos()
-		look_at(_target.global_position + Vector3(0.0, 0.7, 0.0), Vector3.UP)
+		look_at(_target.global_position + _cur_look_offset, Vector3.UP)
+
+
+func enter_vista(v_offset: Vector3, v_look: Vector3, v_fov: float) -> void:
+	_in_vista = true
+	_vista_offset = v_offset
+	_vista_look_offset = v_look
+	_vista_fov = v_fov
+
+
+func exit_vista() -> void:
+	_in_vista = false
+
+
+func is_in_vista() -> bool:
+	return _in_vista
 
 
 func _process(delta: float) -> void:
 	if _target == null:
 		return
+	var blend := 1.0 - exp(-4.2 * delta)
+	var goal_off := _vista_offset if _in_vista else offset
+	var goal_look := _vista_look_offset if _in_vista else Vector3(0.0, 0.7, 0.0)
+	var goal_fov := _vista_fov if _in_vista else base_fov
+	_cur_offset = _cur_offset.lerp(goal_off, blend)
+	_cur_look_offset = _cur_look_offset.lerp(goal_look, blend)
+	fov = lerpf(fov, goal_fov, blend)
+
 	var desired := _desired_pos()
 	global_position = global_position.lerp(desired, 1.0 - exp(-smooth_speed * delta))
-	look_at(_target.global_position + Vector3(0.0, 0.7, 0.0), Vector3.UP)
+	look_at(_target.global_position + _cur_look_offset, Vector3.UP)
 	_update_occlusion_fade(delta)
 
 
 func _desired_pos() -> Vector3:
 	var tx := clampf(_target.global_position.x, min_bounds.x, max_bounds.x)
 	var tz := clampf(_target.global_position.z, min_bounds.y, max_bounds.y)
-	return Vector3(tx, _target.global_position.y, tz) + offset
+	return Vector3(tx, _target.global_position.y, tz) + _cur_offset
 
 
 func _update_occlusion_fade(delta: float) -> void:
@@ -57,7 +90,6 @@ func _update_occlusion_fade(delta: float) -> void:
 		var exclude: Array[RID] = []
 		if target_rid.is_valid():
 			exclude.append(target_rid)
-		# Cast repeatedly through overlapping occluders (e.g. pillar + wall)
 		for _step in range(5):
 			var query := PhysicsRayQueryParameters3D.create(global_position, dest)
 			query.exclude = exclude
@@ -73,12 +105,10 @@ func _update_occlusion_fade(delta: float) -> void:
 			if _is_valid_occluder(collider, hit.get("normal", Vector3.ZERO)):
 				_collect_meshes_for_collider(collider, hit_meshes)
 
-	# Register newly hit meshes
 	for m in hit_meshes.keys():
 		if not _faded_meshes.has(m):
 			_faded_meshes[m] = 0.0
 
-	# Smoothly interpolate transparency and release fully opaque meshes
 	var to_remove: Array = []
 	var blend := 1.0 - exp(-fade_speed * delta)
 	for m in _faded_meshes.keys():
@@ -104,10 +134,8 @@ func _is_valid_occluder(collider: Object, hit_normal: Vector3) -> bool:
 		return false
 	var node := collider as Node3D
 	var nname := node.name
-	# Never fade walkable floors, terraces, ramps, push blocks, or invisible boundary walls
-	if nname.contains("Ground") or nname.contains("Floor") or nname.contains("Meadow") or nname.contains("Terrace") or nname.contains("Ramp") or nname.contains("Bound") or nname.contains("PushBlock"):
+	if nname.contains("Ground") or nname.contains("Floor") or nname.contains("Meadow") or nname.contains("Terrace") or nname.contains("Ramp") or nname.contains("Bound") or nname.contains("PushBlock") or nname.contains("Chasm") or nname.contains("Deck"):
 		return false
-	# Skip flat floor tops below player feet
 	if hit_normal.y > 0.85 and node.global_position.y < _target.global_position.y + 0.3:
 		return false
 	return true
@@ -117,7 +145,6 @@ func _collect_meshes_for_collider(collider: Node, out_map: Dictionary) -> void:
 	for child in collider.get_children():
 		if child is GeometryInstance3D:
 			out_map[child] = true
-	# Also fade matching House roof sibling (e.g. ElderWorkshop -> ElderWorkshop_Roof)
 	var parent := collider.get_parent()
 	if parent != null:
 		var roof := parent.get_node_or_null(collider.name + "_Roof")

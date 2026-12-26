@@ -5,3 +5,6 @@
 # External character-craft tooling & raw intermediate work files
 tools/nb3-pixel-character-craft/
 tools/nb3_work/
+
+__pycache__/
+*.pyc

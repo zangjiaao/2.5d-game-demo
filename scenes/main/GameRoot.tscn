@@ -1,73 +1,93 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/core/GameRoot.gd" id="1_rypmg"]
-[ext_resource type="Resource" path="res://data/combatants/hero.tres" id="2_g7bm7"]
-[ext_resource type="Resource" path="res://data/combatants/eira.tres" id="3_hqqhm"]
-[ext_resource type="Resource" path="res://data/combatants/kain.tres" id="4_lbt8n"]
-[ext_resource type="Resource" path="res://data/items/herb_potion.tres" id="5_pbims"]
-[ext_resource type="Resource" path="res://data/items/azure_dew.tres" id="6_q618m"]
-[ext_resource type="Resource" path="res://data/items/mega_potion.tres" id="7_hxg8e"]
-[ext_resource type="PackedScene" path="res://scenes/battle/BattleArena.tscn" id="8_4r87s"]
-[ext_resource type="PackedScene" path="res://scenes/ui/OverworldHud.tscn" id="9_fpy2w"]
-[ext_resource type="Script" path="res://scripts/ui/OverworldHud.gd" id="10_yp0f8"]
-[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="11_sorby"]
-[ext_resource type="Script" path="res://scripts/ui/DialogueBox.gd" id="12_yvmj8"]
-[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="13_qpu5h"]
-[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="14_obfvd"]
-[ext_resource type="PackedScene" path="res://scenes/ui/ShopOverlay.tscn" id="15_b6o5k"]
-[ext_resource type="Script" path="res://scripts/ui/ShopOverlay.gd" id="16_f5kvl"]
-[ext_resource type="PackedScene" path="res://scenes/main/TransitionOverlay.tscn" id="17_cstdl"]
-[ext_resource type="Script" path="res://scripts/ui/TransitionOverlay.gd" id="18_qdfhl"]
+[ext_resource type="Script" path="res://scripts/core/GameRoot.gd" id="1_pbims"]
+[ext_resource type="Resource" path="res://data/combatants/hero.tres" id="2_q618m"]
+[ext_resource type="Resource" path="res://data/combatants/eira.tres" id="3_hxg8e"]
+[ext_resource type="Resource" path="res://data/combatants/kain.tres" id="4_4r87s"]
+[ext_resource type="Resource" path="res://data/items/herb_potion.tres" id="5_fpy2w"]
+[ext_resource type="Resource" path="res://data/items/azure_dew.tres" id="6_yp0f8"]
+[ext_resource type="Resource" path="res://data/items/mega_potion.tres" id="7_sorby"]
+[ext_resource type="PackedScene" path="res://scenes/battle/BattleArena.tscn" id="8_yvmj8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/OverworldHud.tscn" id="9_qpu5h"]
+[ext_resource type="Script" path="res://scripts/ui/OverworldHud.gd" id="10_obfvd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueBox.tscn" id="11_b6o5k"]
+[ext_resource type="Script" path="res://scripts/ui/DialogueBox.gd" id="12_f5kvl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="13_cstdl"]
+[ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="14_qdfhl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ShopOverlay.tscn" id="15_aerhd"]
+[ext_resource type="Script" path="res://scripts/ui/ShopOverlay.gd" id="16_8lqw6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BlacksmithOverlay.tscn" id="17_h8vpp"]
+[ext_resource type="Script" path="res://scripts/ui/BlacksmithOverlay.gd" id="18_aufek"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GuildBoardOverlay.tscn" id="19_ss7xt"]
+[ext_resource type="Script" path="res://scripts/ui/GuildBoardOverlay.gd" id="20_xok1e"]
+[ext_resource type="PackedScene" path="res://scenes/main/TransitionOverlay.tscn" id="21_ywl2o"]
+[ext_resource type="Script" path="res://scripts/ui/TransitionOverlay.gd" id="22_lxet0"]
 
-[node name="GameRoot" type="Node" unique_id=692137012]
-script = ExtResource("1_rypmg")
-hero_data = ExtResource("2_g7bm7")
-eira_data = ExtResource("3_hqqhm")
-kain_data = ExtResource("4_lbt8n")
-starting_potion = ExtResource("5_pbims")
-starting_dew = ExtResource("6_q618m")
-mega_potion = ExtResource("7_hxg8e")
-battle_arena_scene = ExtResource("8_4r87s")
+[node name="GameRoot" type="Node" unique_id=1086982623]
+script = ExtResource("1_pbims")
+hero_data = ExtResource("2_q618m")
+eira_data = ExtResource("3_hxg8e")
+kain_data = ExtResource("4_4r87s")
+starting_potion = ExtResource("5_fpy2w")
+starting_dew = ExtResource("6_yp0f8")
+mega_potion = ExtResource("7_sorby")
+battle_arena_scene = ExtResource("8_yvmj8")
 
-[node name="ZoneHolder" type="Node" parent="." unique_id=61213818]
+[node name="ZoneHolder" type="Node" parent="." unique_id=1966814780]
 
-[node name="BattleHolder" type="Node" parent="." unique_id=938101623]
+[node name="BattleHolder" type="Node" parent="." unique_id=2136115122]
 
-[node name="UiLayer" type="CanvasLayer" parent="." unique_id=1490036723]
+[node name="UiLayer" type="CanvasLayer" parent="." unique_id=716795321]
 layer = 5
 
-[node name="OverworldHud" type="Control" parent="UiLayer" unique_id=694730911 instance=ExtResource("9_fpy2w")]
+[node name="OverworldHud" type="Control" parent="UiLayer" unique_id=1217308152 instance=ExtResource("9_qpu5h")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("10_yp0f8")
+script = ExtResource("10_obfvd")
 
-[node name="DialogueBox" type="Control" parent="UiLayer" unique_id=1067258491 instance=ExtResource("11_sorby")]
+[node name="DialogueBox" type="Control" parent="UiLayer" unique_id=1063694948 instance=ExtResource("11_b6o5k")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("12_yvmj8")
+script = ExtResource("12_f5kvl")
 
-[node name="PauseMenu" type="Control" parent="UiLayer" unique_id=1156529051 instance=ExtResource("13_qpu5h")]
+[node name="PauseMenu" type="Control" parent="UiLayer" unique_id=663314652 instance=ExtResource("13_cstdl")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("14_obfvd")
+script = ExtResource("14_qdfhl")
 
-[node name="ShopOverlay" type="Control" parent="UiLayer" unique_id=286692131 instance=ExtResource("15_b6o5k")]
+[node name="ShopOverlay" type="Control" parent="UiLayer" unique_id=1171736346 instance=ExtResource("15_aerhd")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("16_f5kvl")
+script = ExtResource("16_8lqw6")
 
-[node name="GameOverPanel" type="PanelContainer" parent="UiLayer" unique_id=385795577]
+[node name="BlacksmithOverlay" type="Control" parent="UiLayer" unique_id=1228411072 instance=ExtResource("17_h8vpp")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("18_aufek")
+
+[node name="GuildBoardOverlay" type="Control" parent="UiLayer" unique_id=977672966 instance=ExtResource("19_ss7xt")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("20_xok1e")
+
+[node name="GameOverPanel" type="PanelContainer" parent="UiLayer" unique_id=51861481]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -79,27 +99,27 @@ offset_top = -110.0
 offset_right = 240.0
 offset_bottom = 110.0
 
-[node name="VBox" type="VBoxContainer" parent="UiLayer/GameOverPanel" unique_id=1328121124]
+[node name="VBox" type="VBoxContainer" parent="UiLayer/GameOverPanel" unique_id=2020693068]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="@Label@110" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=2131162278]
+[node name="@Label@170" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=102945605]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 theme_override_colors/font_color = Color(0.95, 0.45, 0.42, 1)
 text = "旅途暂歇……"
 horizontal_alignment = 1
 
-[node name="@Label@111" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=303886260]
+[node name="@Label@171" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=925348945]
 layout_mode = 2
 text = "小队在深渊的夜色中力竭倒下，篝火的微光仍在等待你们苏醒。"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="RespawnBtn" type="Button" parent="UiLayer/GameOverPanel/VBox" unique_id=65919049]
+[node name="RespawnBtn" type="Button" parent="UiLayer/GameOverPanel/VBox" unique_id=710900347]
 layout_mode = 2
 text = "在篝火处苏醒（全队恢复满状态）"
 
-[node name="TransitionOverlay" type="CanvasLayer" parent="." unique_id=217641889 instance=ExtResource("17_cstdl")]
+[node name="TransitionOverlay" type="CanvasLayer" parent="." unique_id=2109038689 instance=ExtResource("21_ywl2o")]
 layer = 100
-script = ExtResource("18_qdfhl")
+script = ExtResource("22_lxet0")

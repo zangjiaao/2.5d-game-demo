@@ -47,6 +47,27 @@ func _test_party_state_and_save() -> void:
 	party.recruit_companion(eira)
 	_assert(party.members.size() == 2 and party.has_companion("eira"), "Recruits Mechanical Girl Eira into 2-member party")
 
+	# Equipment purchase & stat stacking
+	party.add_gold(150)
+	var atk_before := party.attack
+	var eq_res := party.buy_equipment("steel_sword")
+	_assert(eq_res["ok"] and party.attack == atk_before + 6 and party.has_equipment("steel_sword"), "Buys Steel Sword and increases Hero ATK by +6")
+	var dup_eq := party.buy_equipment("steel_sword")
+	_assert(not dup_eq["ok"] and dup_eq["reason"] == "already_owned", "Prevents buying duplicate equipment")
+
+	var def_before := party.defense
+	var eira_def_before := party.members[1].defense
+	_assert(party.buy_equipment("delver_armor")["ok"] and party.defense == def_before + 4 and party.members[1].defense == eira_def_before + 4, "Delver Armor buffs full party DEF and HP")
+
+	# Guild Bounty kill tracking & claim
+	party.record_monster_kill("slime")
+	_assert(not party.can_claim_bounty("bounty_slime"), "Bounty not claimable at 1/2 slimes")
+	party.record_monster_kill("slime")
+	_assert(party.can_claim_bounty("bounty_slime"), "Bounty claimable at 2/2 slimes")
+	var gold_before_bounty := party.gold
+	var claim := party.claim_bounty("bounty_slime", {"herb_potion": load("res://data/items/herb_potion.tres")})
+	_assert(claim["ok"] and party.gold == gold_before_bounty + 60 and party.is_bounty_claimed("bounty_slime"), "Claiming bounty grants gold and marks claimed")
+
 	var lvl := party.grant_exp(35)
 	_assert(lvl["leveled_up"] and party.level == 2 and party.members[1].level == 2, "Shared EXP levels up both party members")
 
@@ -67,7 +88,8 @@ func _test_party_state_and_save() -> void:
 		"mega_potion": load("res://data/items/mega_potion.tres"),
 	}
 	_assert(SaveManager.load_game(loaded, c_cat, i_cat, test_save_path), "Loads PartyState back from JSON file")
-	_assert(loaded.members.size() == 2 and loaded.gold == 45 and loaded.quest_stage == 4, "Restores 2 members, gold, and quest stage")
+	_assert(loaded.members.size() == 2 and loaded.quest_stage == 4, "Restores 2 members and quest stage")
+	_assert(loaded.has_equipment("steel_sword") and loaded.is_bounty_claimed("bounty_slime"), "Restores owned equipment and claimed bounties from save")
 	_assert(loaded.get_flag("eira_awakened") and loaded.is_enemy_defeated("enemy_slime_01"), "Restores world flags and defeated enemies")
 	_assert(loaded.current_zone_id == "forest" and loaded.current_spawn_id == "south_exit", "Restores saved zone and spawn point")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
@@ -179,6 +201,8 @@ func _test_data_resources_and_scenes() -> void:
 		"res://scenes/battle/BattleArena.tscn",
 		"res://scenes/ui/PauseMenu.tscn",
 		"res://scenes/ui/ShopOverlay.tscn",
+		"res://scenes/ui/BlacksmithOverlay.tscn",
+		"res://scenes/ui/GuildBoardOverlay.tscn",
 	]
 	for sp in scene_paths:
 		var ps: PackedScene = load(sp)

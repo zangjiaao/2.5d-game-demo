@@ -40,6 +40,13 @@ func _ready() -> void:
 		for child in portals_root.get_children():
 			if child is ZonePortal:
 				child.portal_triggered.connect(_on_portal_triggered)
+			elif child is CameraVistaZone and overworld_camera != null:
+				child.bind_camera(overworld_camera)
+	var vistas := get_node_or_null("Vistas")
+	if vistas != null and overworld_camera != null:
+		for child in vistas.get_children():
+			if child is CameraVistaZone:
+				child.bind_camera(overworld_camera)
 	_wire_puzzles()
 
 

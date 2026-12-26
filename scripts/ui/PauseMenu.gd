@@ -51,7 +51,9 @@ func refresh() -> void:
 		return
 	var lines: PackedStringArray = PackedStringArray()
 	lines.append("当前任务：%s" % _party.get_quest_objective_text())
-	lines.append("持有金币：%d G" % _party.gold)
+	var eq_names := _party.get_owned_equipment_names()
+	var eq_str := "、".join(eq_names) if not eq_names.is_empty() else "无（可在渊畔镇铁匠铺锻造）"
+	lines.append("持有金币：%d G   |   已装备：%s" % [_party.gold, eq_str])
 	for m in _party.members:
 		var nm := m.data.display_name if m.data != null else m.id
 		lines.append("• %s Lv.%d | HP %d/%d | MP %d/%d | 攻 %d 防 %d 速 %d" % [nm, m.level, m.hp, m.max_hp, m.mp, m.max_mp, m.attack, m.defense, m.speed])

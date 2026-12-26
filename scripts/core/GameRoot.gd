@@ -23,6 +23,8 @@ const ZONE_SCENES := {
 @onready var dialogue_box: DialogueBox = $UiLayer/DialogueBox
 @onready var pause_menu: PauseMenu = $UiLayer/PauseMenu
 @onready var shop_overlay: ShopOverlay = $UiLayer/ShopOverlay
+@onready var blacksmith_overlay: BlacksmithOverlay = get_node_or_null("UiLayer/BlacksmithOverlay") as BlacksmithOverlay
+@onready var guild_overlay: GuildBoardOverlay = get_node_or_null("UiLayer/GuildBoardOverlay") as GuildBoardOverlay
 @onready var game_over_panel: PanelContainer = $UiLayer/GameOverPanel
 @onready var respawn_btn: Button = $UiLayer/GameOverPanel/VBox/RespawnBtn
 @onready var transition: TransitionOverlay = $TransitionOverlay
@@ -65,6 +67,12 @@ func _ready() -> void:
 	if shop_overlay != null:
 		shop_overlay.shop_closed.connect(func() -> void: _set_state(State.EXPLORING))
 		shop_overlay.buy_requested.connect(_on_shop_buy)
+	if blacksmith_overlay != null:
+		blacksmith_overlay.shop_closed.connect(func() -> void: _set_state(State.EXPLORING))
+		blacksmith_overlay.buy_equipment_requested.connect(func(eid: String) -> void: party.buy_equipment(eid))
+	if guild_overlay != null:
+		guild_overlay.board_closed.connect(func() -> void: _set_state(State.EXPLORING))
+		guild_overlay.claim_bounty_requested.connect(func(bid: String) -> void: party.claim_bounty(bid, _item_catalog()))
 
 	if game_over_panel != null:
 		game_over_panel.add_theme_stylebox_override("panel", UiThemeHelper.make_panel_style(Color(0.08, 0.06, 0.12, 0.95), Color(0.85, 0.35, 0.35, 0.95), 2, 6))
@@ -156,6 +164,7 @@ func _on_puzzle_flag_triggered(flag_id: String, message: String) -> void:
 	party.set_flag(flag_id, true)
 	if flag_id == "forest_shrine_solved":
 		party.set_quest_stage(5)
+		message = "三座星象火盆共鸣齐亮！一道青蓝星光直冲北方悬崖——「深渊升降机启钥」已激活！\n快前往森林最北端的「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深渊第一层吧！"
 	if party.get_flag("abyss1_plate_lit") and party.get_flag("abyss1_crystal_lit"):
 		party.set_flag("abyss1_gate_open", true)
 		message += "\n★ 两处神庙机关均已共鸣！中央 Boss 祭坛屏障与秘藏宝箱室一同开启了！"
@@ -183,6 +192,24 @@ func _on_interactable_activated(target: Node) -> void:
 			return
 		"npc_apothecary":
 			_handle_apothecary_interact()
+			return
+		"npc_blacksmith":
+			if blacksmith_overlay != null:
+				_set_state(State.SHOP)
+				blacksmith_overlay.open_forge(party)
+			return
+		"npc_guild", "town_bounty_board":
+			if guild_overlay != null:
+				_set_state(State.SHOP)
+				guild_overlay.open_board(party)
+			return
+		"abyss_gondola_lift":
+			_handle_gondola_lift_descent()
+			return
+		"abyss_return_lift":
+			_post_dialogue_callback = func() -> void:
+				_transition_to_zone("forest", "abyss_rim")
+			_start_dialogue("探窟升降吊台", PackedStringArray(["拉动绞盘把手，木制升降吊台嘎吱作响，载着小队缓缓升回森林大深渊绝壁崖口！"]))
 			return
 		"npc_eira_sleeping":
 			_handle_eira_recharge()
@@ -382,10 +409,25 @@ func _handle_boss_warden_event() -> void:
 
 
 func _handle_layer2_stairs() -> void:
-	_start_dialogue("通往深渊第二层的阶梯", PackedStringArray([
-		"深邃的石阶螺旋向下延伸，幽蓝与紫金交织的奇异微风从下方吹拂上来……",
+	_start_dialogue("通往深渊第二层的悬崖阶梯", PackedStringArray([
+		"脚下是更深邃的第二层深渊裂谷，幽蓝与紫金交织的奇异微风从无底深渊中吹拂上来……",
 		"艾拉凝望深处：『我的核心在回应更下方的呼唤。下一层，我们一定能找到更多关于我与先辈们的真相。』",
-		"（第一章「深渊的呼唤」主线已达成！可以返回渊畔镇向守火老学者复命，或继续在三张地图探索存档。）"
+		"（第一章「深渊的呼唤」主线已达成！可以乘南侧升降吊台返回渊畔镇向老学者复命，或清完工会悬赏、备齐装备。）"
+	]))
+
+
+func _handle_gondola_lift_descent() -> void:
+	if not party.get_flag("forest_shrine_solved"):
+		_start_dialogue("探窟升降吊台", PackedStringArray([
+			"悬空在巨大深渊裂谷上方的古老木制升降吊台，目前绞盘符文锁处于熄灭状态。",
+			"需要前往森林东侧的「星辉森林神庙」点亮三座符文火盆，激活『深渊升降机启钥』才能启动吊台下潜！"
+		]))
+		return
+	_post_dialogue_callback = func() -> void:
+		_transition_to_zone("abyss_1", "surface_lift")
+	_start_dialogue("探窟升降吊台", PackedStringArray([
+		"升降机核心亮起耀眼青光！木制吊台缓缓滑出悬崖边缘，笔直垂入云雾翻涌的巨大深渊——",
+		"艾拉紧握栏杆望向下方：『风变凉了……我们真的来到深渊第一层「翠影浅渊」了！』"
 	]))
 
 
@@ -482,7 +524,7 @@ func _on_battle_finished(result: Dictionary) -> void:
 
 		var post_speaker := ""
 		var post_lines := PackedStringArray()
-		if _pending_enemy_id == "enemy_slime_01" and not party.get_flag("has_luminous_core"):
+		if (_pending_enemy_id == "enemy_slime_01" or _pending_enemy_id == "enemy_slime_02") and not party.get_flag("has_luminous_core"):
 			party.set_flag("has_luminous_core", true)
 			if party.quest_stage == 2 and party.get_flag("has_conductive_solution"):
 				party.set_quest_stage(3)

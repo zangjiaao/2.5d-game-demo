@@ -5,6 +5,19 @@ signal stats_changed
 signal inventory_changed
 signal quest_changed
 
+const EQUIPMENT_CATALOG := [
+	{"id": "steel_sword", "name": "精钢长剑", "desc": "主角攻击 +6", "price": 55, "target": "hero", "atk": 6, "def": 0, "hp": 0, "mp": 0},
+	{"id": "starlight_blade", "name": "星辉符文剑", "desc": "主角攻击 +13", "price": 110, "target": "hero", "atk": 13, "def": 0, "hp": 0, "mp": 0},
+	{"id": "star_amplifier", "name": "星能增幅器", "desc": "艾拉攻击 +6、最大MP +10", "price": 65, "target": "eira", "atk": 6, "def": 0, "hp": 0, "mp": 10},
+	{"id": "delver_armor", "name": "探窟皮甲", "desc": "全队防御 +4、最大HP +20", "price": 60, "target": "all", "atk": 0, "def": 4, "hp": 20, "mp": 0},
+]
+
+const BOUNTY_CATALOG := [
+	{"id": "bounty_slime", "title": "微光古林清剿", "desc": "在镇外森林击败 2 只夜光史莱姆", "monster_id": "slime", "goal": 2, "gold": 60, "item_id": "herb_potion", "item_count": 2},
+	{"id": "bounty_skeleton", "title": "神庙骷髅讨伐", "desc": "击败森林神庙的遗迹骷髅兵", "monster_id": "skeleton", "goal": 1, "gold": 80, "item_id": "azure_dew", "item_count": 2},
+	{"id": "bounty_crystal", "title": "浅渊晶化危机", "desc": "在深渊第一层击败 2 只晶化史莱姆", "monster_id": "crystal_slime", "goal": 2, "gold": 120, "item_id": "mega_potion", "item_count": 1},
+]
+
 
 class PartyMember extends RefCounted:
 	var id: String = ""
@@ -92,11 +105,13 @@ var quest_stage: int = 0
 var current_zone_id: String = "town"
 var current_spawn_id: String = "home_start"
 
-# Maps item_id -> {"item": ItemData, "count": int}
 var inventory: Dictionary = {}
 var defeated_enemy_ids: Dictionary = {}
 var opened_chest_ids: Dictionary = {}
 var world_flags: Dictionary = {}
+var owned_equipment: Dictionary = {}
+var bounty_kills: Dictionary = {}
+var claimed_bounties: Dictionary = {}
 
 # Backward-compatible Hero accessors (members[0])
 var hero_data: CombatantData:
@@ -155,6 +170,9 @@ func initialize_from_hero(data: CombatantData) -> void:
 	defeated_enemy_ids.clear()
 	opened_chest_ids.clear()
 	world_flags.clear()
+	owned_equipment.clear()
+	bounty_kills.clear()
+	claimed_bounties.clear()
 	stats_changed.emit()
 	inventory_changed.emit()
 	quest_changed.emit()
@@ -165,7 +183,6 @@ func recruit_companion(data: CombatantData) -> void:
 		return
 	var m := PartyMember.new()
 	m.init_from_data(data)
-	# Match hero's level slightly if hero already leveled up
 	if members.size() > 0 and members[0].level > 1:
 		var bonus_lvls := members[0].level - 1
 		m.level += bonus_lvls
@@ -174,8 +191,17 @@ func recruit_companion(data: CombatantData) -> void:
 		m.attack += 2 * bonus_lvls
 		m.defense += 2 * bonus_lvls
 		m.speed += bonus_lvls
-		m.hp = m.max_hp
-		m.mp = m.max_mp
+	# Retroactively apply any already-bought equipment affecting this companion
+	for eq in EQUIPMENT_CATALOG:
+		if owned_equipment.has(eq["id"]):
+			var tgt: String = eq["target"]
+			if tgt == "all" or tgt == m.id:
+				m.attack += int(eq["atk"])
+				m.defense += int(eq["def"])
+				m.max_hp += int(eq["hp"])
+				m.max_mp += int(eq["mp"])
+	m.hp = m.max_hp
+	m.mp = m.max_mp
 	members.append(m)
 	stats_changed.emit()
 
@@ -232,6 +258,87 @@ func spend_gold(amount: int) -> bool:
 	gold -= amount
 	stats_changed.emit()
 	return true
+
+
+func has_equipment(equip_id: String) -> bool:
+	return owned_equipment.has(equip_id)
+
+
+func buy_equipment(equip_id: String) -> Dictionary:
+	if owned_equipment.has(equip_id):
+		return {"ok": false, "reason": "already_owned"}
+	var entry: Dictionary = {}
+	for eq in EQUIPMENT_CATALOG:
+		if eq["id"] == equip_id:
+			entry = eq
+			break
+	if entry.is_empty():
+		return {"ok": false, "reason": "unknown_equipment"}
+	var price: int = int(entry["price"])
+	if not spend_gold(price):
+		return {"ok": false, "reason": "insufficient_gold"}
+	owned_equipment[equip_id] = true
+	var tgt: String = entry["target"]
+	for m in members:
+		if tgt == "all" or tgt == m.id:
+			m.attack += int(entry["atk"])
+			m.defense += int(entry["def"])
+			m.max_hp += int(entry["hp"])
+			m.max_mp += int(entry["mp"])
+			m.hp = mini(m.max_hp, m.hp + int(entry["hp"]))
+			m.mp = mini(m.max_mp, m.mp + int(entry["mp"]))
+	stats_changed.emit()
+	return {"ok": true, "name": entry["name"], "desc": entry["desc"]}
+
+
+func get_owned_equipment_names() -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	for eq in EQUIPMENT_CATALOG:
+		if owned_equipment.has(eq["id"]):
+			out.append(String(eq["name"]))
+	return out
+
+
+func record_monster_kill(monster_id: String) -> void:
+	if monster_id.is_empty():
+		return
+	bounty_kills[monster_id] = int(bounty_kills.get(monster_id, 0)) + 1
+
+
+func get_bounty_progress(bounty_id: String) -> int:
+	for b in BOUNTY_CATALOG:
+		if b["id"] == bounty_id:
+			return mini(int(b["goal"]), int(bounty_kills.get(b["monster_id"], 0)))
+	return 0
+
+
+func is_bounty_claimed(bounty_id: String) -> bool:
+	return claimed_bounties.has(bounty_id)
+
+
+func can_claim_bounty(bounty_id: String) -> bool:
+	if is_bounty_claimed(bounty_id):
+		return false
+	for b in BOUNTY_CATALOG:
+		if b["id"] == bounty_id:
+			return int(bounty_kills.get(b["monster_id"], 0)) >= int(b["goal"])
+	return false
+
+
+func claim_bounty(bounty_id: String, item_catalog: Dictionary) -> Dictionary:
+	if not can_claim_bounty(bounty_id):
+		return {"ok": false}
+	for b in BOUNTY_CATALOG:
+		if b["id"] == bounty_id:
+			claimed_bounties[bounty_id] = true
+			add_gold(int(b["gold"]))
+			var item_name := ""
+			var iid: String = b["item_id"]
+			if item_catalog.has(iid):
+				add_item(item_catalog[iid], int(b["item_count"]))
+				item_name = (item_catalog[iid] as ItemData).display_name
+			return {"ok": true, "title": b["title"], "gold": int(b["gold"]), "item_name": item_name, "item_count": int(b["item_count"])}
+	return {"ok": false}
 
 
 func set_quest_stage(stage: int) -> void:
@@ -345,32 +452,34 @@ func get_quest_objective_text() -> String:
 	match quest_stage:
 		0:
 			if not get_flag("talked_elder_start"):
-				return "【渊畔镇】找守火老学者领取今日收集委托"
-			return "【渊畔镇】镇北口的好友凯恩似乎有急事，快去问问！"
+				return "【大渊畔镇】前往西侧高台研究所找守火老学者（北侧崖台可远眺巨大深渊）"
+			return "【大渊畔镇】东侧出镇大门旁的好友凯恩似乎有急事，快去问问！"
 		1:
-			return "【紧急营救】立刻前往镇外森林高台，营救被困的好友米拉！"
+			return "【紧急营救】从东门进入镇外广阔森林，赶往东侧「森林神庙高台」营救米拉！"
 		2:
 			var has_core := get_flag("has_luminous_core")
 			var has_sol := get_flag("has_conductive_solution")
 			if not has_core and not has_sol:
-				return "【唤醒少女】向镇上药师取「导能药液」，并击败森林史莱姆取得「微光晶核」"
+				return "【唤醒少女】向集市药师取「导能药液」，并击败森林西侧古林史莱姆取得「微光晶核」"
 			elif not has_sol:
-				return "【唤醒少女】找渊畔镇药师取得「导能药液」"
+				return "【唤醒少女】找渊畔镇集市药师取得「导能药液」"
 			elif not has_core:
-				return "【唤醒少女】前往镇外森林击败夜光史莱姆取得「微光晶核」"
-			return "【唤醒少女】带着充能材料返回渊畔镇，为休眠中的机械少女充电！"
+				return "【唤醒少女】前往森林西侧微光古林击败夜光史莱姆取得「微光晶核」"
+			return "【唤醒少女】带齐材料返回渊畔镇西高台，为休眠中的机械少女充电！"
 		3:
-			return "【唤醒少女】与工坊旁休眠的机械少女互动，为她充能！"
+			return "【唤醒少女】前往西侧高台研究所旁，为休眠中的机械少女充能！"
 		4:
-			return "【开启深渊】携艾拉前往森林神庙高台，按石碑线索点亮三座符文火盆"
+			return "【启动吊台】携艾拉前往森林东侧「星辉神庙」，按石碑线索点亮三座符文火盆激活深渊升降机"
 		5:
+			if current_zone_id != "abyss_1":
+				return "【下潜深渊】前往森林最北端「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深渊第一层！"
 			if not get_flag("abyss1_gate_open"):
-				return "【翠影浅渊】潜入深渊第一层，解开「推石压力板 + 共鸣晶柱」双机关"
+				return "【翠影浅渊】解开神庙「西侧推石压力板 + 东侧共鸣晶柱」双机关"
 			return "【翠影浅渊】进入中央祭坛，击败第一层守层 Boss「浅渊守望者」！"
 		_:
 			if not get_flag("chapter1_reported"):
-				return "【第一章尾声】查看深渊二层阶梯，或返回渊畔镇向老学者汇报发现"
-			return "【第一章完结】已开启深渊第二层入口，可自由探索与篝火存档"
+				return "【第一章尾声】查看深渊二层绝壁阶梯，或乘吊台回渊畔镇向老学者汇报发现"
+			return "【第一章完结】已开启深渊二层阶梯，可继续清悬赏、买神装与自由探索"
 
 
 func to_save_dict() -> Dictionary:
@@ -381,7 +490,7 @@ func to_save_dict() -> Dictionary:
 	for k in inventory.keys():
 		inv_dict[k] = int(inventory[k]["count"])
 	return {
-		"version": 1,
+		"version": 2,
 		"gold": gold,
 		"quest_stage": quest_stage,
 		"current_zone_id": current_zone_id,
@@ -391,6 +500,9 @@ func to_save_dict() -> Dictionary:
 		"defeated_enemy_ids": defeated_enemy_ids.keys(),
 		"opened_chest_ids": opened_chest_ids.keys(),
 		"world_flags": world_flags.duplicate(),
+		"owned_equipment": owned_equipment.keys(),
+		"bounty_kills": bounty_kills.duplicate(),
+		"claimed_bounties": claimed_bounties.keys(),
 	}
 
 
@@ -428,6 +540,17 @@ func from_save_dict(d: Dictionary, combatant_catalog: Dictionary, item_catalog: 
 		opened_chest_ids[String(cid)] = true
 
 	world_flags = d.get("world_flags", {}).duplicate()
+
+	owned_equipment.clear()
+	for eq_id in d.get("owned_equipment", []):
+		owned_equipment[String(eq_id)] = true
+
+	bounty_kills = d.get("bounty_kills", {}).duplicate()
+
+	claimed_bounties.clear()
+	for bid in d.get("claimed_bounties", []):
+		claimed_bounties[String(bid)] = true
+
 	stats_changed.emit()
 	inventory_changed.emit()
 	quest_changed.emit()
