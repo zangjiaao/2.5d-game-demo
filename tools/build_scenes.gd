@@ -279,11 +279,11 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 		# Skip the near south edge where the playable ground already connects to the rim
 		if cos_a > 0.68:
 			continue
-		var skirt_r := radius + 11.5
+		var skirt_r := radius + 11.5 + float(i % 2) * 0.04
 		var sx := sin(ang) * skirt_r
 		var sz := cos(ang) * skirt_r
 		var skirt_w := (TAU * skirt_r / float(segs)) * 1.45
-		_add_box_static(chasm, "OuterPlateau_%d" % i, Vector3(skirt_w, 1.4, 24.0), Vector3(sx, -0.35, sz), mat_rim_earth, Vector3(0.0, rad_to_deg(ang), 0.0), false)
+		_add_box_static(chasm, "OuterPlateau_%d" % i, Vector3(skirt_w, 1.4, 24.0), Vector3(sx, -0.35 - float(i % 3) * 0.015, sz), mat_rim_earth, Vector3(0.0, rad_to_deg(ang), 0.0), false)
 		# Distant silhouetted rocky ridges along the far Abyss rim for monumental Made-in-Abyss scale
 		if cos_a < -0.15 and (i % 2 == 0):
 			var ridge_r := radius + 4.8
@@ -304,9 +304,10 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 		var mat := mat_upper if tier == 0 else mat_abyss
 		for i in range(segs):
 			var ang := (float(i) / float(segs)) * TAU
-			var sx := sin(ang) * r
-			var sz := cos(ang) * r
-			var seg_pos := Vector3(sx, y_mid, sz)
+			var ri := r + float(i % 2) * 0.04
+			var sx := sin(ang) * ri
+			var sz := cos(ang) * ri
+			var seg_pos := Vector3(sx, y_mid - float(i % 2) * 0.01, sz)
 			var rot_y := rad_to_deg(ang)
 			_add_box_static(chasm, "ChasmWall_%d_%d" % [tier, i], Vector3(seg_w, h, 2.2), seg_pos, mat, Vector3(0.0, rot_y, 0.0), false)
 
@@ -385,10 +386,10 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 		chasm.add_child(gantry)
 		# Overhanging timber deck flush with ground (top Y = +0.01, overlapping MeadowGround by 0.8m -> zero step/seam!)
 		_add_box_static(gantry, "GondolaDeck", Vector3(6.2, 0.40, 4.4), Vector3(0.0, -0.19, -1.4), mat_wood, Vector3.ZERO, true)
-		# Low visible wooden guardrails along left, right & north edges of the overhanging deck
-		_add_box_static(gantry, "GondolaRailL", Vector3(0.24, 0.55, 4.4), Vector3(-2.85, 0.28, -1.4), mat_wood, Vector3.ZERO, true)
-		_add_box_static(gantry, "GondolaRailR", Vector3(0.24, 0.55, 4.4), Vector3(2.85, 0.28, -1.4), mat_wood, Vector3.ZERO, true)
-		_add_box_static(gantry, "GondolaRailN", Vector3(5.9, 0.55, 0.24), Vector3(0.0, 0.28, -3.35), mat_wood, Vector3.ZERO, true)
+		# Low visible wooden guardrails along left, right & north edges of the overhanging deck (flush corners, zero Z-fighting)
+		_add_box_static(gantry, "GondolaRailL", Vector3(0.24, 0.55, 4.04), Vector3(-2.85, 0.28, -1.21), mat_wood, Vector3.ZERO, true)
+		_add_box_static(gantry, "GondolaRailR", Vector3(0.24, 0.55, 4.04), Vector3(2.85, 0.28, -1.21), mat_wood, Vector3.ZERO, true)
+		_add_box_static(gantry, "GondolaRailN", Vector3(5.94, 0.55, 0.24), Vector3(0.0, 0.28, -3.35), mat_wood, Vector3.ZERO, true)
 		# Full-height invisible safety colliders around left/right/north of gantry so player can never clip off the rim
 		for gbound in [
 			["BoundGondolaL", Vector3(0.6, 4.0, 5.2), Vector3(-2.85, 2.0, -1.2)],
@@ -1344,18 +1345,18 @@ func _build_town_zone() -> void:
 
 	# Ground ENDS cleanly at z = -14.2 so the colossal Abyss Chasm gapes open right to the north!
 	_add_box_static(geo, "MeadowGround", Vector3(72.0, 0.5, 42.0), Vector3(0.0, -0.25, 6.8), mat_grass)
-	# Grand Central Cobblestone Market Plaza + avenues
+	# Grand Central Cobblestone Market Plaza + flush non-overlapping avenues (ZERO Z-fighting!)
 	_add_box_static(geo, "MarketPlaza", Vector3(22.0, 0.05, 18.0), Vector3(1.0, 0.015, 2.0), mat_cobble, Vector3.ZERO, false)
-	_add_box_static(geo, "SouthResRoad", Vector3(12.0, 0.05, 9.0), Vector3(0.0, 0.015, 12.0), mat_cobble, Vector3.ZERO, false)
-	_add_box_static(geo, "EastGateRoad", Vector3(11.0, 0.05, 4.4), Vector3(15.5, 0.015, 0.5), mat_cobble, Vector3.ZERO, false)
-	_add_box_static(geo, "NorthOverlookAvenue", Vector3(8.5, 0.05, 8.0), Vector3(0.0, 0.015, -9.5), mat_stone, Vector3.ZERO, false)
+	_add_box_static(geo, "SouthResRoad", Vector3(12.0, 0.05, 5.5), Vector3(0.0, 0.015, 13.75), mat_cobble, Vector3.ZERO, false)
+	_add_box_static(geo, "EastGateRoad", Vector3(9.0, 0.05, 4.4), Vector3(16.5, 0.015, 0.5), mat_cobble, Vector3.ZERO, false)
+	_add_box_static(geo, "NorthOverlookAvenue", Vector3(8.5, 0.05, 4.2), Vector3(0.0, 0.015, -9.1), mat_stone, Vector3.ZERO, false)
 
 	# North Cliff Wooden Observation Deck overlooking the Colossal Abyss (flush top Y = +0.03)!
 	_add_box_static(geo, "OverlookDeck", Vector3(14.8, 0.36, 4.8), Vector3(0.0, -0.15, -13.6), mat_wood, Vector3.ZERO, true)
-	# Low wooden guardrails along the north cliff edge (low visually so they never block the Abyss view!)
-	_add_box_static(geo, "OverlookRailN", Vector3(14.8, 0.55, 0.22), Vector3(0.0, 0.30, -15.7), mat_wood)
-	_add_box_static(geo, "OverlookRailL", Vector3(0.22, 0.55, 4.8), Vector3(-7.25, 0.30, -13.6), mat_wood)
-	_add_box_static(geo, "OverlookRailR", Vector3(0.22, 0.55, 4.8), Vector3(7.25, 0.30, -13.6), mat_wood)
+	# Low wooden guardrails along the north cliff edge (flush corners, zero Z-fighting!)
+	_add_box_static(geo, "OverlookRailN", Vector3(14.72, 0.55, 0.22), Vector3(0.0, 0.30, -15.7), mat_wood)
+	_add_box_static(geo, "OverlookRailL", Vector3(0.22, 0.55, 4.38), Vector3(-7.25, 0.30, -13.40), mat_wood)
+	_add_box_static(geo, "OverlookRailR", Vector3(0.22, 0.55, 4.38), Vector3(7.25, 0.30, -13.40), mat_wood)
 
 	# COLOSSAL 3D ABYSS CHASM visible right beyond Town's North Overlook!
 	_add_colossal_abyss_chasm(geo, "TownAbyssChasm", Vector3(0.0, -0.5, -36.5), 22.0, 28.0, false, -15.8)
@@ -1636,17 +1637,17 @@ func _build_forest_zone() -> void:
 		wb.add_child(wcs)
 		geo.add_child(wb)
 
-	# Branching Forest Paths!
+	# Branching Forest Paths (flush non-overlapping edges — ZERO Z-fighting!)
 	# 1. South Entry Camp + Main North Road to Great Abyss Rim
 	_add_box_static(geo, "SouthCampClearing", Vector3(9.5, 0.04, 7.0), Vector3(0.0, 0.01, 15.8), mat_dirt, Vector3.ZERO, false)
-	_add_box_static(geo, "MainNorthTrail", Vector3(3.8, 0.04, 34.0), Vector3(0.0, 0.012, -2.5), mat_dirt, Vector3.ZERO, false)
-	# Wooden cliff approach boardwalk to the Abyss Rim
-	_add_box_static(geo, "AbyssRimBoardwalk", Vector3(7.4, 0.08, 7.6), Vector3(0.0, 0.03, -16.8), mat_wood, Vector3.ZERO, false)
-	# 2. West Branch -> Winding Luminous Grove
-	_add_box_static(geo, "WestBranchRoad1", Vector3(14.0, 0.04, 3.4), Vector3(-8.5, 0.012, 6.2), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "MainNorthTrail", Vector3(3.8, 0.04, 25.3), Vector3(0.0, 0.012, -0.35), mat_dirt, Vector3.ZERO, false)
+	# Wooden cliff approach boardwalk to the Abyss Rim (flush against GondolaDeck at z = -19.7)
+	_add_box_static(geo, "AbyssRimBoardwalk", Vector3(7.4, 0.06, 6.7), Vector3(0.0, -0.01, -16.35), mat_wood, Vector3.ZERO, false)
+	# 2. West Branch -> Winding Luminous Grove (flush between MainNorthTrail x=-1.9 and WestGroveClearing x=-10.75)
+	_add_box_static(geo, "WestBranchRoad1", Vector3(8.85, 0.04, 3.4), Vector3(-6.325, 0.012, 6.2), mat_dirt, Vector3.ZERO, false)
 	_add_box_static(geo, "WestGroveClearing", Vector3(10.5, 0.04, 11.5), Vector3(-16.0, 0.012, 1.5), mat_dirt, Vector3.ZERO, false)
-	# 3. East Branch -> Starlight Forest Shrine Terrace
-	_add_box_static(geo, "EastBranchRoad", Vector3(10.0, 0.04, 3.6), Vector3(4.5, 0.014, 0.0), mat_stone, Vector3.ZERO, false)
+	# 3. East Branch -> Starlight Forest Shrine Terrace (flush between MainNorthTrail x=+1.9 and RuinsTerrace x=+9.0)
+	_add_box_static(geo, "EastBranchRoad", Vector3(7.1, 0.04, 3.6), Vector3(5.45, 0.014, 0.0), mat_stone, Vector3.ZERO, false)
 
 	# East Elevated Starlight Forest Shrine Terrace (x: +9.0 .. +22.5, z: -8.5 .. +8.5, y = +1.2)
 	_add_box_static(geo, "RuinsTerrace", Vector3(13.5, 1.2, 17.0), Vector3(15.75, 0.6, 0.0), mat_stone)
@@ -1908,11 +1909,11 @@ func _build_abyss_layer1_zone() -> void:
 
 	# Lush sunlit emerald valley floor (ends cleanly at z = -19.5 so North Overlook gazes freely into Layer 2!)
 	_add_box_static(geo, "MeadowGround", Vector3(54.0, 0.5, 42.0), Vector3(0.0, -0.25, 1.5), mat_grass)
-	# Sunlit dirt trails connecting landing dock -> suspension bridge -> ruins -> burial altar
-	_add_box_static(geo, "SouthTrail", Vector3(4.4, 0.04, 8.5), Vector3(0.0, 0.012, 13.5), mat_dirt, Vector3.ZERO, false)
-	_add_box_static(geo, "CenterTrail", Vector3(4.4, 0.04, 10.0), Vector3(0.0, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
-	_add_box_static(geo, "WestRuinPath", Vector3(9.5, 0.04, 3.2), Vector3(-5.0, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
-	_add_box_static(geo, "EastRuinPath", Vector3(9.5, 0.04, 3.2), Vector3(5.0, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
+	# Sunlit dirt trails connecting landing dock -> suspension bridge -> ruins -> burial altar (flush non-overlapping — ZERO Z-fighting!)
+	_add_box_static(geo, "SouthTrail", Vector3(4.4, 0.04, 5.2), Vector3(0.0, 0.012, 12.5), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "CenterTrail", Vector3(4.4, 0.04, 9.1), Vector3(0.0, 0.012, -1.45), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "WestRuinPath", Vector3(5.1, 0.04, 3.2), Vector3(-4.75, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
+	_add_box_static(geo, "EastRuinPath", Vector3(5.1, 0.04, 3.2), Vector3(4.75, 0.012, -1.0), mat_dirt, Vector3.ZERO, false)
 
 	# Distant 1km-scale misty Abyss Rim Horizon Cliffs (placed FAR away at r = 56m, NEVER enclosing the north drop!)
 	var far_segs := 16
@@ -2047,11 +2048,11 @@ func _build_abyss_layer1_zone() -> void:
 	_add_brazier(geo, "AltarBrazierL", Vector3(-3.6, 0.04, -7.2), Color(1.0, 0.72, 0.30))
 	_add_brazier(geo, "AltarBrazierR", Vector3(3.6, 0.04, -7.2), Color(1.0, 0.72, 0.30))
 
-	# North Cliff Overlook Deck gazing directly down into Layer 2's Violet-Emerald Mist Canopy!
+	# North Cliff Overlook Deck gazing directly down into Layer 2's Violet-Emerald Mist Canopy (flush rails, zero Z-fighting!)
 	_add_box_static(geo, "Layer2OverlookDeck", Vector3(11.4, 0.28, 4.6), Vector3(0.0, -0.11, -17.6), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "OverlookRailN", Vector3(11.4, 0.55, 0.24), Vector3(0.0, 0.28, -19.7), mat_wood)
-	_add_box_static(geo, "OverlookRailL", Vector3(0.24, 0.55, 4.6), Vector3(-5.6, 0.28, -17.6), mat_wood)
-	_add_box_static(geo, "OverlookRailR", Vector3(0.24, 0.55, 4.6), Vector3(5.6, 0.28, -17.6), mat_wood)
+	_add_box_static(geo, "OverlookRailN", Vector3(11.44, 0.55, 0.24), Vector3(0.0, 0.28, -19.7), mat_wood)
+	_add_box_static(geo, "OverlookRailL", Vector3(0.24, 0.55, 4.28), Vector3(-5.6, 0.28, -17.44), mat_wood)
+	_add_box_static(geo, "OverlookRailR", Vector3(0.24, 0.55, 4.28), Vector3(5.6, 0.28, -17.44), mat_wood)
 
 	# Layer 2 Swirling Violet-Emerald Forest Canopy Vista clearly visible below the North Cliff (Staggered cliffs + mist + asymmetric depth silhouettes!)
 	var l2_preview := Node3D.new()
@@ -2572,11 +2573,11 @@ func _build_abyss_layer2_zone() -> void:
 	_add_box_static(geo, "MiasmaArchL", Vector3(9.5, 1.2, 0.65), Vector3(-7.0, 0.6, -7.2), mat_bark)
 	_add_box_static(geo, "MiasmaArchR", Vector3(9.5, 1.2, 0.65), Vector3(7.0, 0.6, -7.2), mat_bark)
 
-	# North 「深界三层 · 大断层」 Overlook Deck (flush & airtight!)
+	# North 「深界三层 · 大断层」 Overlook Deck (flush & airtight, zero rail corner Z-fighting!)
 	_add_box_static(geo, "GreatFaultDeck", Vector3(11.4, 0.28, 4.6), Vector3(0.0, -0.11, -17.6), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "FaultRailN", Vector3(11.4, 0.55, 0.24), Vector3(0.0, 0.28, -19.7), mat_wood)
-	_add_box_static(geo, "FaultRailL", Vector3(0.24, 0.55, 4.6), Vector3(-5.6, 0.28, -17.6), mat_wood)
-	_add_box_static(geo, "FaultRailR", Vector3(0.24, 0.55, 4.6), Vector3(5.6, 0.28, -17.6), mat_wood)
+	_add_box_static(geo, "FaultRailN", Vector3(11.44, 0.55, 0.24), Vector3(0.0, 0.28, -19.7), mat_wood)
+	_add_box_static(geo, "FaultRailL", Vector3(0.24, 0.55, 4.28), Vector3(-5.6, 0.28, -17.44), mat_wood)
+	_add_box_static(geo, "FaultRailR", Vector3(0.24, 0.55, 4.28), Vector3(5.6, 0.28, -17.44), mat_wood)
 
 	# Colossal Sheer Drop of Layer 3 (大断层) beyond z = -20!
 	_add_colossal_abyss_chasm(geo, "Layer3GreatFaultChasm", Vector3(0.0, -0.8, -42.0), 21.0, 32.0, false, -19.8)

@@ -99,11 +99,11 @@ size = Vector3(22, 0.05, 18)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gu88y"]
 material = SubResource("StandardMaterial3D_8jhuw")
-size = Vector3(12, 0.05, 9)
+size = Vector3(12, 0.05, 5.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0uutf"]
 material = SubResource("StandardMaterial3D_8jhuw")
-size = Vector3(11, 0.05, 4.4)
+size = Vector3(9, 0.05, 4.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tygly"]
 albedo_texture = ExtResource("5_5pgmu")
@@ -117,7 +117,7 @@ texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_subxu"]
 material = SubResource("StandardMaterial3D_tygly")
-size = Vector3(8.5, 0.05, 8)
+size = Vector3(8.5, 0.05, 4.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgikd"]
 albedo_texture = ExtResource("7_j7vu8")
@@ -138,24 +138,24 @@ size = Vector3(14.8, 0.36, 4.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2rtoe"]
 material = SubResource("StandardMaterial3D_qgikd")
-size = Vector3(14.8, 0.55, 0.22)
+size = Vector3(14.72, 0.55, 0.22)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4qhgp"]
-size = Vector3(14.8, 0.55, 0.22)
+size = Vector3(14.72, 0.55, 0.22)
 
 [sub_resource type="BoxMesh" id="BoxMesh_pr54q"]
 material = SubResource("StandardMaterial3D_qgikd")
-size = Vector3(0.22, 0.55, 4.8)
+size = Vector3(0.22, 0.55, 4.38)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ru2kp"]
-size = Vector3(0.22, 0.55, 4.8)
+size = Vector3(0.22, 0.55, 4.38)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mdahj"]
 material = SubResource("StandardMaterial3D_qgikd")
-size = Vector3(0.22, 0.55, 4.8)
+size = Vector3(0.22, 0.55, 4.38)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dno70"]
-size = Vector3(0.22, 0.55, 4.8)
+size = Vector3(0.22, 0.55, 4.38)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lne6t"]
 albedo_texture = ExtResource("2_ws6or")
@@ -166,7 +166,7 @@ texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_rjwa8"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tu6a5"]
 material = SubResource("StandardMaterial3D_lne6t")
@@ -174,7 +174,7 @@ size = Vector3(16.955873, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_h7a8x"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5nccp"]
 material = SubResource("StandardMaterial3D_lne6t")
@@ -193,7 +193,7 @@ size = Vector3(12.208229, 5.6, 4.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8fkpn"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bp8i0"]
 material = SubResource("StandardMaterial3D_lne6t")
@@ -205,7 +205,7 @@ size = Vector3(12.208229, 3.2, 4.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yysuh"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2htfg"]
 material = SubResource("StandardMaterial3D_lne6t")
@@ -217,7 +217,7 @@ size = Vector3(12.208229, 5.6, 4.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_j6yxh"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0dfl1"]
 material = SubResource("StandardMaterial3D_lne6t")
@@ -229,7 +229,7 @@ size = Vector3(12.208229, 3.2, 4.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7j3pm"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_cadp4"]
 material = SubResource("StandardMaterial3D_lne6t")
@@ -237,7 +237,7 @@ size = Vector3(16.955873, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_d3qag"]
 material = SubResource("StandardMaterial3D_lne6t")
-size = Vector3(16.955873, 1.4, 24)
+size = Vector3(16.97612, 1.4, 24)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lkmx0"]
 material = SubResource("StandardMaterial3D_82tm8")
@@ -836,15 +836,15 @@ dof_blur_far_distance = 32.0
 dof_blur_far_transition = 14.0
 dof_blur_amount = 0.05
 
-[node name="AbyssEdgeTown" type="Node3D" unique_id=1624381643]
+[node name="AbyssEdgeTown" type="Node3D" unique_id=706763057]
 script = ExtResource("1_hptd8")
 zone_id = "town"
 display_name = "大渊畔镇 · 探窟者之城"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=288909275]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=204247925]
 environment = SubResource("Environment_i7uep")
 
-[node name="DuskSun" type="DirectionalLight3D" parent="." unique_id=876065663]
+[node name="DuskSun" type="DirectionalLight3D" parent="." unique_id=1911979447]
 transform = Transform3D(0.76604444, 0.37782106, -0.5200261, 0, 0.809017, 0.58778524, 0.6427876, -0.4502696, 0.619743, 0, 0, 0)
 light_color = Color(1, 0.78, 0.54, 1)
 light_energy = 0.85
@@ -853,111 +853,111 @@ directional_shadow_mode = 1
 directional_shadow_fade_start = 0.82
 directional_shadow_max_distance = 46.0
 
-[node name="TerrainAndHouses" type="Node3D" parent="." unique_id=1693708964]
+[node name="TerrainAndHouses" type="Node3D" parent="." unique_id=940462603]
 
-[node name="MeadowGround" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1155156743]
+[node name="MeadowGround" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1794844547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 6.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/MeadowGround" unique_id=1503104996]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/MeadowGround" unique_id=481670779]
 mesh = SubResource("BoxMesh_vuyl7")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/MeadowGround" unique_id=74150177]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/MeadowGround" unique_id=1578226671]
 shape = SubResource("BoxShape3D_7oxwc")
 
-[node name="MarketPlaza" type="Node3D" parent="TerrainAndHouses" unique_id=1468637375]
+[node name="MarketPlaza" type="Node3D" parent="TerrainAndHouses" unique_id=796231415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.015, 2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/MarketPlaza" unique_id=1381033576]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/MarketPlaza" unique_id=884946742]
 mesh = SubResource("BoxMesh_ggcpq")
 
-[node name="SouthResRoad" type="Node3D" parent="TerrainAndHouses" unique_id=1812411555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 12)
+[node name="SouthResRoad" type="Node3D" parent="TerrainAndHouses" unique_id=894681470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 13.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/SouthResRoad" unique_id=1486825017]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/SouthResRoad" unique_id=1928037565]
 mesh = SubResource("BoxMesh_gu88y")
 
-[node name="EastGateRoad" type="Node3D" parent="TerrainAndHouses" unique_id=1186675318]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0.015, 0.5)
+[node name="EastGateRoad" type="Node3D" parent="TerrainAndHouses" unique_id=1874316735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0.015, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGateRoad" unique_id=367853229]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGateRoad" unique_id=100693130]
 mesh = SubResource("BoxMesh_0uutf")
 
-[node name="NorthOverlookAvenue" type="Node3D" parent="TerrainAndHouses" unique_id=1246141855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -9.5)
+[node name="NorthOverlookAvenue" type="Node3D" parent="TerrainAndHouses" unique_id=1418829849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -9.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/NorthOverlookAvenue" unique_id=1771787443]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/NorthOverlookAvenue" unique_id=1121427216]
 mesh = SubResource("BoxMesh_subxu")
 
-[node name="OverlookDeck" type="StaticBody3D" parent="TerrainAndHouses" unique_id=348699720]
+[node name="OverlookDeck" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1327790256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -13.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookDeck" unique_id=1688460914]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookDeck" unique_id=2095046501]
 mesh = SubResource("BoxMesh_2qt8l")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookDeck" unique_id=2116829107]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookDeck" unique_id=427112115]
 shape = SubResource("BoxShape3D_4je1h")
 
-[node name="OverlookRailN" type="StaticBody3D" parent="TerrainAndHouses" unique_id=842007230]
+[node name="OverlookRailN" type="StaticBody3D" parent="TerrainAndHouses" unique_id=2002137704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -15.7)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookRailN" unique_id=1658764631]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookRailN" unique_id=486208712]
 mesh = SubResource("BoxMesh_2rtoe")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookRailN" unique_id=1380961713]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookRailN" unique_id=81695200]
 shape = SubResource("BoxShape3D_4qhgp")
 
-[node name="OverlookRailL" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1321481116]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 0.3, -13.6)
+[node name="OverlookRailL" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1198484668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 0.3, -13.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookRailL" unique_id=861076349]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookRailL" unique_id=1760776548]
 mesh = SubResource("BoxMesh_pr54q")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookRailL" unique_id=647255668]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookRailL" unique_id=944776394]
 shape = SubResource("BoxShape3D_ru2kp")
 
-[node name="OverlookRailR" type="StaticBody3D" parent="TerrainAndHouses" unique_id=2050943227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0.3, -13.6)
+[node name="OverlookRailR" type="StaticBody3D" parent="TerrainAndHouses" unique_id=22204426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0.3, -13.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookRailR" unique_id=77089103]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/OverlookRailR" unique_id=1241709315]
 mesh = SubResource("BoxMesh_mdahj")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookRailR" unique_id=1503413940]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/OverlookRailR" unique_id=845292956]
 shape = SubResource("BoxShape3D_dno70")
 
-[node name="TownAbyssChasm" type="Node3D" parent="TerrainAndHouses" unique_id=1097380725]
+[node name="TownAbyssChasm" type="Node3D" parent="TerrainAndHouses" unique_id=405525046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -36.5)
 
-[node name="OuterPlateau_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=876787009]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 29.01185, -0.35, 16.75)
+[node name="OuterPlateau_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=383564169]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 29.046492, -0.35, 16.77)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_3" unique_id=1384146175]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_3" unique_id=288548378]
 mesh = SubResource("BoxMesh_rjwa8")
 
-[node name="OuterPlateau_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=503111531]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 32.99106, -0.35, 5.817214)
+[node name="OuterPlateau_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=390455830]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 32.99106, -0.365, 5.817214)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_4" unique_id=1682404184]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_4" unique_id=1702053545]
 mesh = SubResource("BoxMesh_tu6a5")
 
-[node name="OuterPlateau_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=467906661]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 32.99106, -0.35, -5.817214)
+[node name="OuterPlateau_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=784904822]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 33.030453, -0.38, -5.82416)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_5" unique_id=988086077]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_5" unique_id=300901835]
 mesh = SubResource("BoxMesh_h7a8x")
 
-[node name="OuterPlateau_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1613530691]
+[node name="OuterPlateau_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1043068810]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 29.01185, -0.35, -16.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_6" unique_id=1041434811]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_6" unique_id=38768667]
 mesh = SubResource("BoxMesh_5nccp")
 
-[node name="FarRidge_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1609415787]
+[node name="FarRidge_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2113119887]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 23.20948, 2.5, -13.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_6" unique_id=1667604464]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_6" unique_id=1246424483]
 mesh = SubResource("BoxMesh_dllfc")
 
-[node name="@Sprite3D@24" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=934834865]
+[node name="@Sprite3D@24" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=99501194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.304224, 0.25, -12.3)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -967,25 +967,25 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="OuterPlateau_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=379165213]
-transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 21.533384, -0.35, -25.662489)
+[node name="OuterPlateau_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=870224284]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 21.559097, -0.365, -25.69313)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_7" unique_id=50641384]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_7" unique_id=2013781166]
 mesh = SubResource("BoxMesh_8fkpn")
 
-[node name="OuterPlateau_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=58974068]
-transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 11.457675, -0.35, -31.479702)
+[node name="OuterPlateau_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1746360899]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 11.457675, -0.38, -31.479702)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_8" unique_id=709847355]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_8" unique_id=1340009604]
 mesh = SubResource("BoxMesh_bp8i0")
 
-[node name="FarRidge_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=757500751]
+[node name="FarRidge_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1315722221]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 9.16614, 1.3, -25.183762)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_8" unique_id=1889043158]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_8" unique_id=1667443682]
 mesh = SubResource("BoxMesh_i8pye")
 
-[node name="@Sprite3D@25" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1664701553]
+[node name="@Sprite3D@25" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1636800894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.413695, 0.25, -23.116438)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -996,25 +996,25 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="OuterPlateau_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=515187033]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.102567e-15, -0.35, -33.5)
+[node name="OuterPlateau_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=374779774]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.107465e-15, -0.35, -33.54)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_9" unique_id=901458912]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_9" unique_id=1998751046]
 mesh = SubResource("BoxMesh_yysuh")
 
-[node name="OuterPlateau_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2127329953]
-transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -11.457675, -0.35, -31.479702)
+[node name="OuterPlateau_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2077819913]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -11.457675, -0.365, -31.479702)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_10" unique_id=1273831929]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_10" unique_id=1334468688]
 mesh = SubResource("BoxMesh_2htfg")
 
-[node name="FarRidge_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=266729012]
+[node name="FarRidge_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1596410226]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -9.16614, 2.5, -25.183762)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_10" unique_id=981175395]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_10" unique_id=1848745043]
 mesh = SubResource("BoxMesh_p4dv0")
 
-[node name="@Sprite3D@26" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1653875583]
+[node name="@Sprite3D@26" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1062196425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.413695, 0.25, -23.116438)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -1024,25 +1024,25 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="OuterPlateau_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=950298356]
-transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -21.533384, -0.35, -25.662489)
+[node name="OuterPlateau_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=543237543]
+transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -21.559097, -0.38, -25.69313)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_11" unique_id=1763858298]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_11" unique_id=1229419440]
 mesh = SubResource("BoxMesh_j6yxh")
 
-[node name="OuterPlateau_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=532161966]
+[node name="OuterPlateau_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1884638217]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -29.01185, -0.35, -16.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_12" unique_id=1623349219]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_12" unique_id=699313875]
 mesh = SubResource("BoxMesh_0dfl1")
 
-[node name="FarRidge_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=14684971]
+[node name="FarRidge_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=902975278]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -23.20948, 1.3, -13.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_12" unique_id=36635330]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/FarRidge_12" unique_id=137378623]
 mesh = SubResource("BoxMesh_kcqf1")
 
-[node name="@Sprite3D@27" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1481117244]
+[node name="@Sprite3D@27" type="Sprite3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=476447151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.304224, 0.25, -12.3)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -1053,620 +1053,620 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="OuterPlateau_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=200915767]
-transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -32.99106, -0.35, -5.817214)
+[node name="OuterPlateau_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1069456075]
+transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -33.030453, -0.365, -5.82416)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_13" unique_id=2049661804]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_13" unique_id=941497522]
 mesh = SubResource("BoxMesh_7j3pm")
 
-[node name="OuterPlateau_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1801048166]
-transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -32.99106, -0.35, 5.817214)
+[node name="OuterPlateau_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=947681573]
+transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -32.99106, -0.38, 5.817214)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_14" unique_id=728497836]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_14" unique_id=22101491]
 mesh = SubResource("BoxMesh_cadp4")
 
-[node name="OuterPlateau_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=766589815]
-transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -29.01185, -0.35, 16.75)
+[node name="OuterPlateau_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=6047324]
+transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -29.046492, -0.35, 16.77)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_15" unique_id=1466183549]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/OuterPlateau_15" unique_id=1633374911]
 mesh = SubResource("BoxMesh_d3qag")
 
-[node name="ChasmWall_0_0" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=364112576]
+[node name="ChasmWall_0_0" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=526946322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5666666, 22)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_0" unique_id=1193162288]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_0" unique_id=1375976224]
 mesh = SubResource("BoxMesh_lkmx0")
 
-[node name="ChasmWall_0_1" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=59745414]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 7.524443, -5.5666666, 20.673237)
+[node name="ChasmWall_0_1" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=170948044]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 7.538124, -5.576667, 20.710825)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_1" unique_id=192231614]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_1" unique_id=666293653]
 mesh = SubResource("BoxMesh_tn7sk")
 
-[node name="ChasmWall_0_2" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=499885945]
+[node name="ChasmWall_0_2" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=359941702]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 14.141328, -5.5666666, 16.852978)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_2" unique_id=286393000]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_2" unique_id=1291219197]
 mesh = SubResource("BoxMesh_5bbe5")
 
-[node name="ChasmWall_0_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1917756256]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 19.052559, -5.5666666, 11)
+[node name="ChasmWall_0_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1819293766]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 19.0872, -5.576667, 11.02)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_3" unique_id=2087714311]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_3" unique_id=1075619191]
 mesh = SubResource("BoxMesh_qnjcp")
 
-[node name="ChasmWall_0_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2102745832]
+[node name="ChasmWall_0_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1963355886]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 21.665771, -5.5666666, 3.8202598)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_4" unique_id=2006858848]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_4" unique_id=1582420696]
 mesh = SubResource("BoxMesh_qxq7n")
 
-[node name="ChasmWall_0_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=255648563]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 21.665771, -5.5666666, -3.8202598)
+[node name="ChasmWall_0_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=626862672]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 21.705162, -5.576667, -3.827206)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_5" unique_id=1591885976]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_5" unique_id=170515622]
 mesh = SubResource("BoxMesh_eufdf")
 
-[node name="ChasmWall_0_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=145245414]
+[node name="ChasmWall_0_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=876861584]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 19.052559, -5.5666666, -11)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_6" unique_id=1307276414]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_6" unique_id=1576769242]
 mesh = SubResource("BoxMesh_8s65b")
 
-[node name="ChasmWall_0_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2087644133]
-transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 14.141328, -5.5666666, -16.852978)
+[node name="ChasmWall_0_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1664910713]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 14.167039, -5.576667, -16.88362)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_7" unique_id=1134903918]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_7" unique_id=313272369]
 mesh = SubResource("BoxMesh_tlvwr")
 
-[node name="ChasmWall_0_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1733638255]
+[node name="ChasmWall_0_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1897094480]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 7.524443, -5.5666666, -20.673237)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_8" unique_id=1464553090]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_8" unique_id=1101101826]
 mesh = SubResource("BoxMesh_56hlv")
 
-[node name="ChasmWall_0_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=709360241]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.694223e-15, -5.5666666, -22)
+[node name="ChasmWall_0_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2052576450]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6991215e-15, -5.576667, -22.04)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_9" unique_id=201296675]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_9" unique_id=546483513]
 mesh = SubResource("BoxMesh_moeqm")
 
-[node name="ChasmWall_0_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=567270967]
+[node name="ChasmWall_0_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1714912835]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -7.524443, -5.5666666, -20.673237)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_10" unique_id=1840537610]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_10" unique_id=567299557]
 mesh = SubResource("BoxMesh_ik767")
 
-[node name="ChasmWall_0_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1512660430]
-transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -14.141328, -5.5666666, -16.852978)
+[node name="ChasmWall_0_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1206537333]
+transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -14.167039, -5.576667, -16.88362)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_11" unique_id=213126040]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_11" unique_id=1238710986]
 mesh = SubResource("BoxMesh_2epps")
 
-[node name="ChasmWall_0_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=494211508]
+[node name="ChasmWall_0_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=997555955]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -19.052559, -5.5666666, -11)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_12" unique_id=1293588879]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_12" unique_id=1826561966]
 mesh = SubResource("BoxMesh_084er")
 
-[node name="ChasmWall_0_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=385094454]
-transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -21.665771, -5.5666666, -3.8202598)
+[node name="ChasmWall_0_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=30155304]
+transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -21.705162, -5.576667, -3.827206)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_13" unique_id=1652164398]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_13" unique_id=580111807]
 mesh = SubResource("BoxMesh_tut0c")
 
-[node name="ChasmWall_0_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1702584238]
+[node name="ChasmWall_0_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1130885521]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -21.665771, -5.5666666, 3.8202598)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_14" unique_id=650427740]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_14" unique_id=1478203948]
 mesh = SubResource("BoxMesh_pknwl")
 
-[node name="ChasmWall_0_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1808792126]
-transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -19.052559, -5.5666666, 11)
+[node name="ChasmWall_0_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1051716802]
+transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -19.0872, -5.576667, 11.02)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_15" unique_id=747859139]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_15" unique_id=911801053]
 mesh = SubResource("BoxMesh_jxvhq")
 
-[node name="ChasmWall_0_16" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1666991736]
+[node name="ChasmWall_0_16" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=994014635]
 transform = Transform3D(0.7660443, 0, -0.64278775, 0, 1, 0, 0.64278775, 0, 0.7660443, -14.141328, -5.5666666, 16.852978)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_16" unique_id=1454010091]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_16" unique_id=620328906]
 mesh = SubResource("BoxMesh_gba02")
 
-[node name="ChasmWall_0_17" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=279003447]
-transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -7.524443, -5.5666666, 20.673237)
+[node name="ChasmWall_0_17" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1118683649]
+transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -7.538124, -5.576667, 20.710825)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_17" unique_id=1922305507]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_0_17" unique_id=998736374]
 mesh = SubResource("BoxMesh_32mal")
 
-[node name="ChasmWall_1_0" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=130280717]
+[node name="ChasmWall_1_0" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1872245239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.9, 20.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_0" unique_id=505977550]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_0" unique_id=916119747]
 mesh = SubResource("BoxMesh_3cgpj")
 
-[node name="ChasmWall_1_1" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1466591429]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.8746047, -14.9, 18.887821)
+[node name="ChasmWall_1_1" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=710821110]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.8882856, -14.91, 18.92541)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_1" unique_id=1905485161]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_1" unique_id=735310190]
 mesh = SubResource("BoxMesh_ns847")
 
-[node name="ChasmWall_1_2" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=914896095]
+[node name="ChasmWall_1_2" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=126261257]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 12.920031, -14.9, 15.397493)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_2" unique_id=1029391884]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_2" unique_id=19408785]
 mesh = SubResource("BoxMesh_u4004")
 
-[node name="ChasmWall_1_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=54785487]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 17.40711, -14.9, 10.05)
+[node name="ChasmWall_1_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1550647220]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 17.441751, -14.91, 10.07)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_3" unique_id=324038443]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_3" unique_id=2094020539]
 mesh = SubResource("BoxMesh_lppnf")
 
-[node name="ChasmWall_1_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=423862092]
+[node name="ChasmWall_1_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=718064863]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 19.794636, -14.9, 3.4903283)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_4" unique_id=1855424260]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_4" unique_id=2062520292]
 mesh = SubResource("BoxMesh_0exoe")
 
-[node name="ChasmWall_1_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1338748748]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 19.794636, -14.9, -3.4903283)
+[node name="ChasmWall_1_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2133793203]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 19.834028, -14.91, -3.4972744)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_5" unique_id=687586460]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_5" unique_id=1234818486]
 mesh = SubResource("BoxMesh_v1sca")
 
-[node name="ChasmWall_1_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=121673639]
+[node name="ChasmWall_1_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1207781529]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 17.40711, -14.9, -10.05)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_6" unique_id=799391978]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_6" unique_id=167759713]
 mesh = SubResource("BoxMesh_rxgcb")
 
-[node name="ChasmWall_1_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=331981857]
-transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 12.920031, -14.9, -15.397493)
+[node name="ChasmWall_1_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=403055242]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 12.945743, -14.91, -15.428135)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_7" unique_id=1805785450]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_7" unique_id=2085956128]
 mesh = SubResource("BoxMesh_j3eud")
 
-[node name="ChasmWall_1_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1901374488]
+[node name="ChasmWall_1_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2012911678]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 6.8746047, -14.9, -18.887821)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_8" unique_id=1986223407]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_8" unique_id=2086409177]
 mesh = SubResource("BoxMesh_smoq6")
 
-[node name="ChasmWall_1_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1501137657]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.46154e-15, -14.9, -20.1)
+[node name="ChasmWall_1_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2077488273]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.4664386e-15, -14.91, -20.14)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_9" unique_id=1827399298]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_9" unique_id=324451778]
 mesh = SubResource("BoxMesh_dqybl")
 
-[node name="ChasmWall_1_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1853347792]
+[node name="ChasmWall_1_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=303440691]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -6.8746047, -14.9, -18.887821)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_10" unique_id=2106329802]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_10" unique_id=494445210]
 mesh = SubResource("BoxMesh_du0u8")
 
-[node name="ChasmWall_1_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1630647304]
-transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -12.920031, -14.9, -15.397493)
+[node name="ChasmWall_1_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=477006408]
+transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -12.945743, -14.91, -15.428135)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_11" unique_id=34522479]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_11" unique_id=94046669]
 mesh = SubResource("BoxMesh_ajcej")
 
-[node name="ChasmWall_1_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1820565911]
+[node name="ChasmWall_1_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=400846941]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -17.40711, -14.9, -10.05)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_12" unique_id=249740313]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_12" unique_id=886626508]
 mesh = SubResource("BoxMesh_8fooa")
 
-[node name="ChasmWall_1_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=120931880]
-transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -19.794636, -14.9, -3.4903283)
+[node name="ChasmWall_1_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1073963408]
+transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -19.834028, -14.91, -3.4972744)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_13" unique_id=682124934]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_13" unique_id=486311064]
 mesh = SubResource("BoxMesh_g10t6")
 
-[node name="ChasmWall_1_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=362392789]
+[node name="ChasmWall_1_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1140460721]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -19.794636, -14.9, 3.4903283)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_14" unique_id=1052035112]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_14" unique_id=1545401748]
 mesh = SubResource("BoxMesh_1p5eo")
 
-[node name="ChasmWall_1_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=777588038]
-transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -17.40711, -14.9, 10.05)
+[node name="ChasmWall_1_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1551172620]
+transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -17.441751, -14.91, 10.07)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_15" unique_id=648678258]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_15" unique_id=621563356]
 mesh = SubResource("BoxMesh_liij1")
 
-[node name="ChasmWall_1_16" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=114499787]
+[node name="ChasmWall_1_16" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1081974185]
 transform = Transform3D(0.7660443, 0, -0.64278775, 0, 1, 0, 0.64278775, 0, 0.7660443, -12.920031, -14.9, 15.397493)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_16" unique_id=2011032999]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_16" unique_id=666061385]
 mesh = SubResource("BoxMesh_ydptq")
 
-[node name="ChasmWall_1_17" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1262119645]
-transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -6.8746047, -14.9, 18.887821)
+[node name="ChasmWall_1_17" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=444357049]
+transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -6.8882856, -14.91, 18.92541)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_17" unique_id=203925451]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_1_17" unique_id=1001501242]
 mesh = SubResource("BoxMesh_fcb0f")
 
-[node name="ChasmWall_2_0" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1157943110]
+[node name="ChasmWall_2_0" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=62791968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -24.233334, 18.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_0" unique_id=1577928868]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_0" unique_id=1295663242]
 mesh = SubResource("BoxMesh_y2gse")
 
-[node name="ChasmWall_2_1" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1410266669]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.2247667, -24.233334, 17.102406)
+[node name="ChasmWall_2_1" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=354113605]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.238447, -24.243334, 17.139994)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_1" unique_id=157156035]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_1" unique_id=672970360]
 mesh = SubResource("BoxMesh_sol2e")
 
-[node name="ChasmWall_2_2" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1483954924]
+[node name="ChasmWall_2_2" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=48202394]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 11.698734, -24.233334, 13.942009)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_2" unique_id=1778370566]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_2" unique_id=348353689]
 mesh = SubResource("BoxMesh_0wr04")
 
-[node name="ChasmWall_2_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1544809527]
-transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 15.7616625, -24.233334, 9.1)
+[node name="ChasmWall_2_3" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=367594451]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 15.796304, -24.243334, 9.12)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_3" unique_id=1025730110]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_3" unique_id=1156593790]
 mesh = SubResource("BoxMesh_0lqy2")
 
-[node name="ChasmWall_2_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1717152993]
+[node name="ChasmWall_2_4" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1239538966]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 17.923502, -24.233334, 3.1603968)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_4" unique_id=727649191]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_4" unique_id=1953202387]
 mesh = SubResource("BoxMesh_teuv5")
 
-[node name="ChasmWall_2_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1846911800]
-transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 17.923502, -24.233334, -3.1603968)
+[node name="ChasmWall_2_5" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=95490994]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 17.962893, -24.243334, -3.1673427)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_5" unique_id=2004912426]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_5" unique_id=1875983560]
 mesh = SubResource("BoxMesh_4wkek")
 
-[node name="ChasmWall_2_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=127409879]
+[node name="ChasmWall_2_6" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1105301367]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 15.7616625, -24.233334, -9.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_6" unique_id=1222246637]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_6" unique_id=1673984577]
 mesh = SubResource("BoxMesh_d2hpo")
 
-[node name="ChasmWall_2_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2147265757]
-transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 11.698734, -24.233334, -13.942009)
+[node name="ChasmWall_2_7" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1203181973]
+transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 11.724446, -24.243334, -13.972651)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_7" unique_id=712264382]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_7" unique_id=1659994326]
 mesh = SubResource("BoxMesh_cg6vn")
 
-[node name="ChasmWall_2_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1914079250]
+[node name="ChasmWall_2_8" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1649632609]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 6.2247667, -24.233334, -17.102406)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_8" unique_id=130110037]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_8" unique_id=1275738921]
 mesh = SubResource("BoxMesh_dvwcg")
 
-[node name="ChasmWall_2_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1605176066]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.228857e-15, -24.233334, -18.2)
+[node name="ChasmWall_2_9" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=379604822]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2337557e-15, -24.243334, -18.24)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_9" unique_id=285597912]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_9" unique_id=396692547]
 mesh = SubResource("BoxMesh_8sfyy")
 
-[node name="ChasmWall_2_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1183573236]
+[node name="ChasmWall_2_10" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1972867276]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -6.2247667, -24.233334, -17.102406)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_10" unique_id=928508267]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_10" unique_id=2145549913]
 mesh = SubResource("BoxMesh_l67iu")
 
-[node name="ChasmWall_2_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1846434273]
-transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -11.698734, -24.233334, -13.942009)
+[node name="ChasmWall_2_11" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=995411596]
+transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -11.724446, -24.243334, -13.972651)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_11" unique_id=12379234]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_11" unique_id=1769660940]
 mesh = SubResource("BoxMesh_dhf37")
 
-[node name="ChasmWall_2_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=321039161]
+[node name="ChasmWall_2_12" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=329800441]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -15.7616625, -24.233334, -9.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_12" unique_id=1552916472]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_12" unique_id=873054995]
 mesh = SubResource("BoxMesh_bieko")
 
-[node name="ChasmWall_2_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1210868605]
-transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -17.923502, -24.233334, -3.1603968)
+[node name="ChasmWall_2_13" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1945036339]
+transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -17.962893, -24.243334, -3.1673427)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_13" unique_id=523557096]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_13" unique_id=1371287730]
 mesh = SubResource("BoxMesh_sm81m")
 
-[node name="ChasmWall_2_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=651212776]
+[node name="ChasmWall_2_14" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1122287843]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -17.923502, -24.233334, 3.1603968)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_14" unique_id=1311068321]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_14" unique_id=76072313]
 mesh = SubResource("BoxMesh_n3qjw")
 
-[node name="ChasmWall_2_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=249779859]
-transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -15.7616625, -24.233334, 9.1)
+[node name="ChasmWall_2_15" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=501887796]
+transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -15.796304, -24.243334, 9.12)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_15" unique_id=955416370]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_15" unique_id=1006997315]
 mesh = SubResource("BoxMesh_wqjvp")
 
-[node name="ChasmWall_2_16" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1015926972]
+[node name="ChasmWall_2_16" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1197498891]
 transform = Transform3D(0.7660443, 0, -0.64278775, 0, 1, 0, 0.64278775, 0, 0.7660443, -11.698734, -24.233334, 13.942009)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_16" unique_id=1515095135]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_16" unique_id=2080339300]
 mesh = SubResource("BoxMesh_v5fpj")
 
-[node name="ChasmWall_2_17" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=255199224]
-transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -6.2247667, -24.233334, 17.102406)
+[node name="ChasmWall_2_17" type="Node3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=98937032]
+transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -6.238447, -24.243334, 17.139994)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_17" unique_id=615102460]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm/ChasmWall_2_17" unique_id=345426082]
 mesh = SubResource("BoxMesh_6f7r4")
 
-[node name="AbyssMist_0" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=884648381]
+[node name="AbyssMist_0" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=102547425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.5, 0)
 mesh = SubResource("CylinderMesh_33c00")
 
-[node name="AbyssMist_1" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2123780114]
+[node name="AbyssMist_1" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=760217209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.5, 0)
 mesh = SubResource("CylinderMesh_w68ml")
 
-[node name="AbyssMist_2" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=430851699]
+[node name="AbyssMist_2" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=392005157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22.5, 0)
 mesh = SubResource("CylinderMesh_pg8nn")
 
-[node name="@MeshInstance3D@28" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1347248425]
+[node name="@MeshInstance3D@28" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2088478194]
 transform = Transform3D(0.9702957, 0.2419219, 0, -0.23747711, 0.95246863, -0.190809, -0.046160877, 0.18514116, 0.98162717, -6.2, 2, 1.5)
 mesh = SubResource("CylinderMesh_mvc4o")
 
-[node name="@MeshInstance3D@29" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1248565367]
+[node name="@MeshInstance3D@29" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1991140410]
 transform = Transform3D(0.9848077, 0.17364818, 0, -0.17151028, 0.97268313, -0.15643448, -0.027164562, 0.15405788, 0.98768836, 1.8, 1.5, -2.5)
 mesh = SubResource("CylinderMesh_ci5uu")
 
-[node name="@MeshInstance3D@30" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1607201284]
+[node name="@MeshInstance3D@30" type="MeshInstance3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=2138420139]
 transform = Transform3D(0.9612617, 0.27563736, 0, -0.26857278, 0.9366246, -0.22495104, -0.062004913, 0.21623681, 0.97437006, 8.5, 2, 3.2)
 mesh = SubResource("CylinderMesh_hlgoi")
 
-[node name="@OmniLight3D@31" type="OmniLight3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=501592770]
+[node name="@OmniLight3D@31" type="OmniLight3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1346596961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 12.1)
 light_color = Color(0.28, 0.94, 0.86, 1)
 light_energy = 5.5
 omni_range = 34.0
 
-[node name="EmberParticles" type="GPUParticles3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=1711335557]
+[node name="EmberParticles" type="GPUParticles3D" parent="TerrainAndHouses/TownAbyssChasm" unique_id=677696973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 5.5)
 amount = 36
 lifetime = 3.6
 process_material = SubResource("ParticleProcessMaterial_bnami")
 draw_pass_1 = SubResource("QuadMesh_soku1")
 
-[node name="BoundN_L" type="StaticBody3D" parent="TerrainAndHouses" unique_id=226791101]
+[node name="BoundN_L" type="StaticBody3D" parent="TerrainAndHouses" unique_id=345133658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 2, -13.6)
 
-[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="TerrainAndHouses/BoundN_L" unique_id=246136313]
+[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="TerrainAndHouses/BoundN_L" unique_id=1900209696]
 shape = SubResource("BoxShape3D_0ulwv")
 
-[node name="BoundN_R" type="StaticBody3D" parent="TerrainAndHouses" unique_id=460663465]
+[node name="BoundN_R" type="StaticBody3D" parent="TerrainAndHouses" unique_id=361557089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, 2, -13.6)
 
-[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="TerrainAndHouses/BoundN_R" unique_id=587129639]
+[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="TerrainAndHouses/BoundN_R" unique_id=863078506]
 shape = SubResource("BoxShape3D_i73vt")
 
-[node name="BoundOverlookN" type="StaticBody3D" parent="TerrainAndHouses" unique_id=92133319]
+[node name="BoundOverlookN" type="StaticBody3D" parent="TerrainAndHouses" unique_id=492298510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -15.7)
 
-[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="TerrainAndHouses/BoundOverlookN" unique_id=1609944732]
+[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="TerrainAndHouses/BoundOverlookN" unique_id=1836388808]
 shape = SubResource("BoxShape3D_g1qdy")
 
-[node name="BoundOverlookL" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1526730468]
+[node name="BoundOverlookL" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1274405303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.25, 2, -13.6)
 
-[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="TerrainAndHouses/BoundOverlookL" unique_id=1210417492]
+[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="TerrainAndHouses/BoundOverlookL" unique_id=1123299739]
 shape = SubResource("BoxShape3D_rvesy")
 
-[node name="BoundOverlookR" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1045142177]
+[node name="BoundOverlookR" type="StaticBody3D" parent="TerrainAndHouses" unique_id=927344687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 2, -13.6)
 
-[node name="@CollisionShape3D@36" type="CollisionShape3D" parent="TerrainAndHouses/BoundOverlookR" unique_id=1791480724]
+[node name="@CollisionShape3D@36" type="CollisionShape3D" parent="TerrainAndHouses/BoundOverlookR" unique_id=722653352]
 shape = SubResource("BoxShape3D_ampx4")
 
-[node name="BoundS" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1521833554]
+[node name="BoundS" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1520000505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 16.5)
 
-[node name="@CollisionShape3D@37" type="CollisionShape3D" parent="TerrainAndHouses/BoundS" unique_id=135537191]
+[node name="@CollisionShape3D@37" type="CollisionShape3D" parent="TerrainAndHouses/BoundS" unique_id=1296166642]
 shape = SubResource("BoxShape3D_7jto7")
 
-[node name="BoundW" type="StaticBody3D" parent="TerrainAndHouses" unique_id=598471795]
+[node name="BoundW" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1524877311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.2, 2, 1.5)
 
-[node name="@CollisionShape3D@38" type="CollisionShape3D" parent="TerrainAndHouses/BoundW" unique_id=1985128339]
+[node name="@CollisionShape3D@38" type="CollisionShape3D" parent="TerrainAndHouses/BoundW" unique_id=2066881129]
 shape = SubResource("BoxShape3D_2pfyu")
 
-[node name="BoundE_N" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1531097713]
+[node name="BoundE_N" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1672420566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 2, -8.5)
 
-[node name="@CollisionShape3D@39" type="CollisionShape3D" parent="TerrainAndHouses/BoundE_N" unique_id=660082406]
+[node name="@CollisionShape3D@39" type="CollisionShape3D" parent="TerrainAndHouses/BoundE_N" unique_id=161726594]
 shape = SubResource("BoxShape3D_88rk1")
 
-[node name="BoundE_S" type="StaticBody3D" parent="TerrainAndHouses" unique_id=721155462]
+[node name="BoundE_S" type="StaticBody3D" parent="TerrainAndHouses" unique_id=91799434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.2, 2, 9.8)
 
-[node name="@CollisionShape3D@40" type="CollisionShape3D" parent="TerrainAndHouses/BoundE_S" unique_id=145390308]
+[node name="@CollisionShape3D@40" type="CollisionShape3D" parent="TerrainAndHouses/BoundE_S" unique_id=1445711081]
 shape = SubResource("BoxShape3D_7tbpg")
 
-[node name="BoundE_Far" type="StaticBody3D" parent="TerrainAndHouses" unique_id=695715522]
+[node name="BoundE_Far" type="StaticBody3D" parent="TerrainAndHouses" unique_id=383233114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 2, 0.5)
 
-[node name="@CollisionShape3D@41" type="CollisionShape3D" parent="TerrainAndHouses/BoundE_Far" unique_id=10190053]
+[node name="@CollisionShape3D@41" type="CollisionShape3D" parent="TerrainAndHouses/BoundE_Far" unique_id=1422721968]
 shape = SubResource("BoxShape3D_muhks")
 
-[node name="ElderResearchTerrace" type="StaticBody3D" parent="TerrainAndHouses" unique_id=2124484347]
+[node name="ElderResearchTerrace" type="StaticBody3D" parent="TerrainAndHouses" unique_id=564158076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.5, -0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderResearchTerrace" unique_id=1217604220]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderResearchTerrace" unique_id=111655556]
 mesh = SubResource("BoxMesh_dndjf")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/ElderResearchTerrace" unique_id=711948740]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/ElderResearchTerrace" unique_id=510993606]
 shape = SubResource("BoxShape3D_kfbia")
 
-[node name="ElderRampCollider" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1169374210]
+[node name="ElderRampCollider" type="StaticBody3D" parent="TerrainAndHouses" unique_id=407366924]
 transform = Transform3D(0.92050487, 0.39073113, 0, -0.39073113, 0.92050487, 0, 0, 0, 1, -9.454702, 0.38112932, 0.5)
 
-[node name="@CollisionShape3D@42" type="CollisionShape3D" parent="TerrainAndHouses/ElderRampCollider" unique_id=1459394220]
+[node name="@CollisionShape3D@42" type="CollisionShape3D" parent="TerrainAndHouses/ElderRampCollider" unique_id=1916322834]
 shape = SubResource("BoxShape3D_jr2gu")
 
-[node name="ElderStair_0" type="Node3D" parent="TerrainAndHouses" unique_id=800552716]
+[node name="ElderStair_0" type="Node3D" parent="TerrainAndHouses" unique_id=388338883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0.1, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_0" unique_id=833595468]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_0" unique_id=972280554]
 mesh = SubResource("BoxMesh_frsan")
 
-[node name="ElderStair_1" type="Node3D" parent="TerrainAndHouses" unique_id=1091514622]
+[node name="ElderStair_1" type="Node3D" parent="TerrainAndHouses" unique_id=327962938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.88, 0.2, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_1" unique_id=1446588859]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_1" unique_id=1754361530]
 mesh = SubResource("BoxMesh_6evch")
 
-[node name="ElderStair_2" type="Node3D" parent="TerrainAndHouses" unique_id=2080015528]
+[node name="ElderStair_2" type="Node3D" parent="TerrainAndHouses" unique_id=1130035797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.36, 0.3, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_2" unique_id=989937420]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_2" unique_id=1184179176]
 mesh = SubResource("BoxMesh_6flf7")
 
-[node name="ElderStair_3" type="Node3D" parent="TerrainAndHouses" unique_id=2003314502]
+[node name="ElderStair_3" type="Node3D" parent="TerrainAndHouses" unique_id=1157421822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.84, 0.4, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_3" unique_id=578288945]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_3" unique_id=1138281996]
 mesh = SubResource("BoxMesh_s7hhk")
 
-[node name="ElderStair_4" type="Node3D" parent="TerrainAndHouses" unique_id=393847943]
+[node name="ElderStair_4" type="Node3D" parent="TerrainAndHouses" unique_id=53558848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.32, 0.5, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_4" unique_id=1553424030]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderStair_4" unique_id=799431504]
 mesh = SubResource("BoxMesh_bh760")
 
-[node name="ElderHall" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1440436004]
+[node name="ElderHall" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1607033320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 2.6, -4.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderHall" unique_id=270342509]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderHall" unique_id=607278060]
 mesh = SubResource("BoxMesh_qdmvi")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/ElderHall" unique_id=1068991969]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/ElderHall" unique_id=1417036761]
 shape = SubResource("BoxShape3D_0evii")
 
-[node name="ElderHall_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=1161556133]
+[node name="ElderHall_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=314617572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 4.48, -4.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderHall_Roof" unique_id=614935555]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ElderHall_Roof" unique_id=1850220160]
 mesh = SubResource("BoxMesh_oj601")
 
-[node name="GuildHall" type="StaticBody3D" parent="TerrainAndHouses" unique_id=289601290]
+[node name="GuildHall" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1644607240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.7, -7.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/GuildHall" unique_id=1078804500]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/GuildHall" unique_id=959672209]
 mesh = SubResource("BoxMesh_kga6m")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/GuildHall" unique_id=83849497]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/GuildHall" unique_id=1070991361]
 shape = SubResource("BoxShape3D_8fck0")
 
-[node name="GuildHall_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=1686149971]
+[node name="GuildHall_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=430897700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 3.68, -7.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/GuildHall_Roof" unique_id=1875273362]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/GuildHall_Roof" unique_id=398235017]
 mesh = SubResource("BoxMesh_4h3i7")
 
-[node name="BlacksmithHouse" type="StaticBody3D" parent="TerrainAndHouses" unique_id=164395676]
+[node name="BlacksmithHouse" type="StaticBody3D" parent="TerrainAndHouses" unique_id=399912143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 1.5, -6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/BlacksmithHouse" unique_id=206968085]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/BlacksmithHouse" unique_id=1350190631]
 mesh = SubResource("BoxMesh_ulglx")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/BlacksmithHouse" unique_id=1510255317]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/BlacksmithHouse" unique_id=1109130577]
 shape = SubResource("BoxShape3D_l675o")
 
-[node name="BlacksmithHouse_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=2004486152]
+[node name="BlacksmithHouse_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=80414167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 3.28, -6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/BlacksmithHouse_Roof" unique_id=745635099]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/BlacksmithHouse_Roof" unique_id=1369698399]
 mesh = SubResource("BoxMesh_4vhqm")
 
-[node name="ApothecaryHouse" type="StaticBody3D" parent="TerrainAndHouses" unique_id=789427794]
+[node name="ApothecaryHouse" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1954165424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 1.5, 6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ApothecaryHouse" unique_id=85127510]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ApothecaryHouse" unique_id=676482922]
 mesh = SubResource("BoxMesh_it73e")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/ApothecaryHouse" unique_id=1847009585]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/ApothecaryHouse" unique_id=808244971]
 shape = SubResource("BoxShape3D_sllw3")
 
-[node name="ApothecaryHouse_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=241636214]
+[node name="ApothecaryHouse_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=335499839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 3.28, 6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ApothecaryHouse_Roof" unique_id=355599751]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/ApothecaryHouse_Roof" unique_id=1829067488]
 mesh = SubResource("BoxMesh_euyms")
 
-[node name="HeroCottage" type="StaticBody3D" parent="TerrainAndHouses" unique_id=502094810]
+[node name="HeroCottage" type="StaticBody3D" parent="TerrainAndHouses" unique_id=546672728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 1.4, 11.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/HeroCottage" unique_id=791986377]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/HeroCottage" unique_id=1259426144]
 mesh = SubResource("BoxMesh_gqwwg")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/HeroCottage" unique_id=1869392743]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/HeroCottage" unique_id=92632912]
 shape = SubResource("BoxShape3D_548v0")
 
-[node name="HeroCottage_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=138033463]
+[node name="HeroCottage_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=108066927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 3.08, 11.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/HeroCottage_Roof" unique_id=137607670]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/HeroCottage_Roof" unique_id=1279839673]
 mesh = SubResource("BoxMesh_0gcm4")
 
-[node name="FriendsCottage" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1599628133]
+[node name="FriendsCottage" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1412435960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 1.4, 12.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/FriendsCottage" unique_id=836962263]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/FriendsCottage" unique_id=627430846]
 mesh = SubResource("BoxMesh_s15w0")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/FriendsCottage" unique_id=991508254]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/FriendsCottage" unique_id=232168517]
 shape = SubResource("BoxShape3D_qtlfb")
 
-[node name="FriendsCottage_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=790673897]
+[node name="FriendsCottage_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=1606928797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3.08, 12.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/FriendsCottage_Roof" unique_id=1982727419]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/FriendsCottage_Roof" unique_id=954636548]
 mesh = SubResource("BoxMesh_gxxfn")
 
-[node name="TownInn" type="StaticBody3D" parent="TerrainAndHouses" unique_id=550942215]
+[node name="TownInn" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1812698152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 1.6, 8.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownInn" unique_id=1921637868]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownInn" unique_id=960978010]
 mesh = SubResource("BoxMesh_tmqlx")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/TownInn" unique_id=263086529]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/TownInn" unique_id=1249179709]
 shape = SubResource("BoxShape3D_2rtlu")
 
-[node name="TownInn_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=1154367872]
+[node name="TownInn_Roof" type="Node3D" parent="TerrainAndHouses" unique_id=1902164250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 3.48, 8.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownInn_Roof" unique_id=934234997]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/TownInn_Roof" unique_id=612839757]
 mesh = SubResource("BoxMesh_qbr1i")
 
-[node name="EastGatePostN" type="StaticBody3D" parent="TerrainAndHouses" unique_id=682793553]
+[node name="EastGatePostN" type="StaticBody3D" parent="TerrainAndHouses" unique_id=788619892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 1.7, -1.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGatePostN" unique_id=1874375627]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGatePostN" unique_id=1813418969]
 mesh = SubResource("BoxMesh_nxw4p")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/EastGatePostN" unique_id=1493292349]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/EastGatePostN" unique_id=1332621366]
 shape = SubResource("BoxShape3D_wv8qn")
 
-[node name="EastGatePostS" type="StaticBody3D" parent="TerrainAndHouses" unique_id=745682189]
+[node name="EastGatePostS" type="StaticBody3D" parent="TerrainAndHouses" unique_id=1001927150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 1.7, 2.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGatePostS" unique_id=1265948898]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGatePostS" unique_id=998841790]
 mesh = SubResource("BoxMesh_qo3cr")
 
-[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/EastGatePostS" unique_id=99175607]
+[node name="Collision" type="CollisionShape3D" parent="TerrainAndHouses/EastGatePostS" unique_id=623920165]
 shape = SubResource("BoxShape3D_us4lo")
 
-[node name="EastGateBeam" type="Node3D" parent="TerrainAndHouses" unique_id=151339626]
+[node name="EastGateBeam" type="Node3D" parent="TerrainAndHouses" unique_id=420558271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 3.4, 0.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGateBeam" unique_id=1132111599]
+[node name="Mesh" type="MeshInstance3D" parent="TerrainAndHouses/EastGateBeam" unique_id=1455130308]
 mesh = SubResource("BoxMesh_v4p2d")
 
-[node name="@Sprite3D@43" type="Sprite3D" parent="TerrainAndHouses" unique_id=560741276]
+[node name="@Sprite3D@43" type="Sprite3D" parent="TerrainAndHouses" unique_id=1141639147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.02, -5.8)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1675,13 +1675,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("16_7p2r0")
 
-[node name="@OmniLight3D@44" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1756180419]
+[node name="@OmniLight3D@44" type="OmniLight3D" parent="TerrainAndHouses" unique_id=172556361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.1, -5.4)
 light_color = Color(1, 0.52, 0.18, 1)
 light_energy = 2.6
 omni_range = 7.5
 
-[node name="@Sprite3D@45" type="Sprite3D" parent="TerrainAndHouses" unique_id=1584834864]
+[node name="@Sprite3D@45" type="Sprite3D" parent="TerrainAndHouses" unique_id=1987834206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.02, 5.2)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1690,13 +1690,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@46" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1764556832]
+[node name="@OmniLight3D@46" type="OmniLight3D" parent="TerrainAndHouses" unique_id=617510235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.27, 5.2999997)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@47" type="Sprite3D" parent="TerrainAndHouses" unique_id=332718638]
+[node name="@Sprite3D@47" type="Sprite3D" parent="TerrainAndHouses" unique_id=384090559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0.02, 5.2)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1705,13 +1705,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@48" type="OmniLight3D" parent="TerrainAndHouses" unique_id=142536021]
+[node name="@OmniLight3D@48" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1754003269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.27, 5.2999997)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@49" type="Sprite3D" parent="TerrainAndHouses" unique_id=1655682848]
+[node name="@Sprite3D@49" type="Sprite3D" parent="TerrainAndHouses" unique_id=364051547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.02, -3.5)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1720,13 +1720,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@50" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1880094142]
+[node name="@OmniLight3D@50" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1538199096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 1.27, -3.4)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@51" type="Sprite3D" parent="TerrainAndHouses" unique_id=261365616]
+[node name="@Sprite3D@51" type="Sprite3D" parent="TerrainAndHouses" unique_id=1434406206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.02, -3.5)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1735,13 +1735,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@52" type="OmniLight3D" parent="TerrainAndHouses" unique_id=184265153]
+[node name="@OmniLight3D@52" type="OmniLight3D" parent="TerrainAndHouses" unique_id=281931048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.27, -3.4)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@53" type="Sprite3D" parent="TerrainAndHouses" unique_id=1437352085]
+[node name="@Sprite3D@53" type="Sprite3D" parent="TerrainAndHouses" unique_id=849971749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0.02, -12.2)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1750,13 +1750,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@54" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1448432239]
+[node name="@OmniLight3D@54" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1170692935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.27, -12.099999)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@55" type="Sprite3D" parent="TerrainAndHouses" unique_id=1433205858]
+[node name="@Sprite3D@55" type="Sprite3D" parent="TerrainAndHouses" unique_id=333246699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.02, -12.2)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1765,13 +1765,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@56" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1372889546]
+[node name="@OmniLight3D@56" type="OmniLight3D" parent="TerrainAndHouses" unique_id=868621438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 1.27, -12.099999)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@57" type="Sprite3D" parent="TerrainAndHouses" unique_id=482249853]
+[node name="@Sprite3D@57" type="Sprite3D" parent="TerrainAndHouses" unique_id=1908563692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0.02, -1.8)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1780,13 +1780,13 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@58" type="OmniLight3D" parent="TerrainAndHouses" unique_id=570382539]
+[node name="@OmniLight3D@58" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1871849709]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 1.27, -1.6999999)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="@Sprite3D@59" type="Sprite3D" parent="TerrainAndHouses" unique_id=1342683947]
+[node name="@Sprite3D@59" type="Sprite3D" parent="TerrainAndHouses" unique_id=868001175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 0.02, 2.8)
 cast_shadow = 0
 offset = Vector2(0, 26)
@@ -1795,15 +1795,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_i1rvt")
 
-[node name="@OmniLight3D@60" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1278643038]
+[node name="@OmniLight3D@60" type="OmniLight3D" parent="TerrainAndHouses" unique_id=1883686266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8, 1.27, 2.8999999)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 1.6
 omni_range = 7.0
 
-[node name="Foliage" type="Node3D" parent="." unique_id=819775070]
+[node name="Foliage" type="Node3D" parent="." unique_id=1633052415]
 
-[node name="@Sprite3D@61" type="Sprite3D" parent="Foliage" unique_id=759717521]
+[node name="@Sprite3D@61" type="Sprite3D" parent="Foliage" unique_id=105620611]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -18.5, 0, 14.5)
 offset = Vector2(0, 60)
 pixel_size = 0.028
@@ -1812,7 +1812,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@62" type="Sprite3D" parent="Foliage" unique_id=1397285388]
+[node name="@Sprite3D@62" type="Sprite3D" parent="Foliage" unique_id=1629264398]
 transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, -4.5, 0, 15.2)
 offset = Vector2(0, 60)
 flip_h = true
@@ -1822,7 +1822,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@63" type="Sprite3D" parent="Foliage" unique_id=995856983]
+[node name="@Sprite3D@63" type="Sprite3D" parent="Foliage" unique_id=1473255211]
 transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, 4.5, 0, 15.2)
 offset = Vector2(0, 60)
 pixel_size = 0.028
@@ -1831,7 +1831,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@64" type="Sprite3D" parent="Foliage" unique_id=37030401]
+[node name="@Sprite3D@64" type="Sprite3D" parent="Foliage" unique_id=77528330]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 17.5, 0, 14.5)
 offset = Vector2(0, 60)
 flip_h = true
@@ -1841,7 +1841,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@65" type="Sprite3D" parent="Foliage" unique_id=1299747284]
+[node name="@Sprite3D@65" type="Sprite3D" parent="Foliage" unique_id=1030176615]
 transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, -19, 0, -11.5)
 offset = Vector2(0, 60)
 pixel_size = 0.028
@@ -1850,7 +1850,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@66" type="Sprite3D" parent="Foliage" unique_id=91793592]
+[node name="@Sprite3D@66" type="Sprite3D" parent="Foliage" unique_id=884020239]
 transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, 18.5, 0, -11.5)
 offset = Vector2(0, 60)
 flip_h = true
@@ -1860,7 +1860,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@67" type="Sprite3D" parent="Foliage" unique_id=1905187719]
+[node name="@Sprite3D@67" type="Sprite3D" parent="Foliage" unique_id=1628608214]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 16.5, 0, 9.5)
 offset = Vector2(0, 60)
 pixel_size = 0.028
@@ -1869,7 +1869,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@68" type="Sprite3D" parent="Foliage" unique_id=2067847450]
+[node name="@Sprite3D@68" type="Sprite3D" parent="Foliage" unique_id=1860495581]
 transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, -14.5, 0, -12)
 offset = Vector2(0, 60)
 flip_h = true
@@ -1879,7 +1879,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@69" type="Sprite3D" parent="Foliage" unique_id=1860984427]
+[node name="@Sprite3D@69" type="Sprite3D" parent="Foliage" unique_id=613950012]
 transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, -17.8, 0, 11.2)
 offset = Vector2(0, 60)
 pixel_size = 0.028
@@ -1888,7 +1888,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@70" type="Sprite3D" parent="Foliage" unique_id=783247908]
+[node name="@Sprite3D@70" type="Sprite3D" parent="Foliage" unique_id=278695223]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 16.8, 0, -9.8)
 offset = Vector2(0, 60)
 flip_h = true
@@ -1898,7 +1898,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_sr6fb")
 
-[node name="@Sprite3D@71" type="Sprite3D" parent="Foliage" unique_id=18714491]
+[node name="@Sprite3D@71" type="Sprite3D" parent="Foliage" unique_id=1475798890]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 10.5, 0.02, -3.5)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -1908,7 +1908,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_1e12u")
 
-[node name="@Sprite3D@72" type="Sprite3D" parent="Foliage" unique_id=1920041661]
+[node name="@Sprite3D@72" type="Sprite3D" parent="Foliage" unique_id=203387029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0.02, 4.2)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -1919,7 +1919,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_1e12u")
 
-[node name="@Sprite3D@73" type="Sprite3D" parent="Foliage" unique_id=1545427334]
+[node name="@Sprite3D@73" type="Sprite3D" parent="Foliage" unique_id=1413554756]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -6.5, 0.02, -7.2)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -1929,7 +1929,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_1e12u")
 
-[node name="@Sprite3D@74" type="Sprite3D" parent="Foliage" unique_id=622535786]
+[node name="@Sprite3D@74" type="Sprite3D" parent="Foliage" unique_id=1379983792]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, -5.8, 0.04, -14.2)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -1940,7 +1940,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_1e12u")
 
-[node name="@Sprite3D@75" type="Sprite3D" parent="Foliage" unique_id=1046608384]
+[node name="@Sprite3D@75" type="Sprite3D" parent="Foliage" unique_id=1778593607]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 17.4, 0.02, -2.8)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -1950,7 +1950,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_1e12u")
 
-[node name="@Sprite3D@76" type="Sprite3D" parent="Foliage" unique_id=1572409168]
+[node name="@Sprite3D@76" type="Sprite3D" parent="Foliage" unique_id=1726696776]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -14.8, 1.02, -2.5)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -1961,7 +1961,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_1e12u")
 
-[node name="@Sprite3D@77" type="Sprite3D" parent="Foliage" unique_id=1235780171]
+[node name="@Sprite3D@77" type="Sprite3D" parent="Foliage" unique_id=1807795047]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -4.4, 0.02, -9.6)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -1971,7 +1971,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_64kc2")
 
-[node name="@Sprite3D@78" type="Sprite3D" parent="Foliage" unique_id=1681393035]
+[node name="@Sprite3D@78" type="Sprite3D" parent="Foliage" unique_id=1971310841]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 4.4, 0.02, -9.6)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -1982,7 +1982,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_64kc2")
 
-[node name="@Sprite3D@79" type="Sprite3D" parent="Foliage" unique_id=299057321]
+[node name="@Sprite3D@79" type="Sprite3D" parent="Foliage" unique_id=51347071]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -8.2, 0.02, -1.6)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -1992,7 +1992,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_64kc2")
 
-[node name="@Sprite3D@80" type="Sprite3D" parent="Foliage" unique_id=1787389556]
+[node name="@Sprite3D@80" type="Sprite3D" parent="Foliage" unique_id=460188282]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -8.2, 0.02, 2.6)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -2003,7 +2003,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_64kc2")
 
-[node name="@Sprite3D@81" type="Sprite3D" parent="Foliage" unique_id=1040733797]
+[node name="@Sprite3D@81" type="Sprite3D" parent="Foliage" unique_id=702478076]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -9.8, 0.02, 8.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2013,7 +2013,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_vgqwc")
 
-[node name="@Sprite3D@82" type="Sprite3D" parent="Foliage" unique_id=1162490087]
+[node name="@Sprite3D@82" type="Sprite3D" parent="Foliage" unique_id=1419844571]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 9.6, 0.02, 8.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2024,7 +2024,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_vgqwc")
 
-[node name="@Sprite3D@83" type="Sprite3D" parent="Foliage" unique_id=244410841]
+[node name="@Sprite3D@83" type="Sprite3D" parent="Foliage" unique_id=458735020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.8, 0.02, -9.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2034,7 +2034,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_vgqwc")
 
-[node name="@Sprite3D@84" type="Sprite3D" parent="Foliage" unique_id=123525147]
+[node name="@Sprite3D@84" type="Sprite3D" parent="Foliage" unique_id=487263937]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 11.2, 0.02, -9.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2045,7 +2045,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_vgqwc")
 
-[node name="@Sprite3D@85" type="Sprite3D" parent="Foliage" unique_id=844093989]
+[node name="@Sprite3D@85" type="Sprite3D" parent="Foliage" unique_id=1129903949]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -6.2, 0.02, 13.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2055,7 +2055,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_vgqwc")
 
-[node name="@Sprite3D@86" type="Sprite3D" parent="Foliage" unique_id=1806466456]
+[node name="@Sprite3D@86" type="Sprite3D" parent="Foliage" unique_id=330764100]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 6.4, 0.02, 13.6)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2066,7 +2066,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_vgqwc")
 
-[node name="@Sprite3D@87" type="Sprite3D" parent="Foliage" unique_id=1615224977]
+[node name="@Sprite3D@87" type="Sprite3D" parent="Foliage" unique_id=1781939876]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -8.8, 0.02, 9)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -2076,7 +2076,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_nm11j")
 
-[node name="@Sprite3D@88" type="Sprite3D" parent="Foliage" unique_id=2110376927]
+[node name="@Sprite3D@88" type="Sprite3D" parent="Foliage" unique_id=52605015]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 8.5, 0.02, 9.4)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -2087,7 +2087,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_nm11j")
 
-[node name="@Sprite3D@89" type="Sprite3D" parent="Foliage" unique_id=1683389642]
+[node name="@Sprite3D@89" type="Sprite3D" parent="Foliage" unique_id=1897356785]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -5.2, 0.02, 12.6)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -2097,7 +2097,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_nm11j")
 
-[node name="@Sprite3D@90" type="Sprite3D" parent="Foliage" unique_id=1036247866]
+[node name="@Sprite3D@90" type="Sprite3D" parent="Foliage" unique_id=1482054350]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 5.6, 0.02, 12.4)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -2108,7 +2108,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_nm11j")
 
-[node name="@Sprite3D@91" type="Sprite3D" parent="Foliage" unique_id=403448014]
+[node name="@Sprite3D@91" type="Sprite3D" parent="Foliage" unique_id=173644986]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 14.8, 0.02, 3.6)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -2118,7 +2118,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_nm11j")
 
-[node name="@Sprite3D@92" type="Sprite3D" parent="Foliage" unique_id=657172804]
+[node name="@Sprite3D@92" type="Sprite3D" parent="Foliage" unique_id=1776786454]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, -11.4, 0.02, -10.8)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -2129,7 +2129,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_nm11j")
 
-[node name="@Sprite3D@93" type="Sprite3D" parent="Foliage" unique_id=1130460887]
+[node name="@Sprite3D@93" type="Sprite3D" parent="Foliage" unique_id=1898187396]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -12.2, 0.02, -12.6)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2139,7 +2139,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_ywu0d")
 
-[node name="@Sprite3D@94" type="Sprite3D" parent="Foliage" unique_id=1466429012]
+[node name="@Sprite3D@94" type="Sprite3D" parent="Foliage" unique_id=1817654241]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 12.6, 0.02, -12.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2150,7 +2150,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_ywu0d")
 
-[node name="@Sprite3D@95" type="Sprite3D" parent="Foliage" unique_id=42773307]
+[node name="@Sprite3D@95" type="Sprite3D" parent="Foliage" unique_id=1665539464]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 16.6, 0.02, -3.9)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2160,34 +2160,34 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_ywu0d")
 
-[node name="Vistas" type="Node3D" parent="." unique_id=977329684]
+[node name="Vistas" type="Node3D" parent="." unique_id=1354837692]
 
-[node name="TownOverlookVista" type="Area3D" parent="Vistas" unique_id=310610271]
+[node name="TownOverlookVista" type="Area3D" parent="Vistas" unique_id=1900055725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12.8)
 script = ExtResource("23_now5j")
 vista_offset = Vector3(0, 10.8, 15.6)
 vista_look_offset = Vector3(0, -3.5, -10)
 
-[node name="@CollisionShape3D@96" type="CollisionShape3D" parent="Vistas/TownOverlookVista" unique_id=1323842681]
+[node name="@CollisionShape3D@96" type="CollisionShape3D" parent="Vistas/TownOverlookVista" unique_id=1410106192]
 shape = SubResource("BoxShape3D_v11nm")
 
-[node name="Spawns" type="Node3D" parent="." unique_id=540377779]
+[node name="Spawns" type="Node3D" parent="." unique_id=861066156]
 
-[node name="home_start" type="Marker3D" parent="Spawns" unique_id=865014687]
+[node name="home_start" type="Marker3D" parent="Spawns" unique_id=757147631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.1, 11.4)
 
-[node name="town_hearth" type="Marker3D" parent="Spawns" unique_id=269846795]
+[node name="town_hearth" type="Marker3D" parent="Spawns" unique_id=1819575031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 3.6)
 
-[node name="from_forest" type="Marker3D" parent="Spawns" unique_id=40244848]
+[node name="from_forest" type="Marker3D" parent="Spawns" unique_id=1120026736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0.1, 0.5)
 
-[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=218848959]
+[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=1969777336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.1, 3.6)
 
-[node name="Interactables" type="Node3D" parent="." unique_id=325849551]
+[node name="Interactables" type="Node3D" parent="." unique_id=401290920]
 
-[node name="TownCampfire" type="Node3D" parent="Interactables" unique_id=115251327]
+[node name="TownCampfire" type="Node3D" parent="Interactables" unique_id=1097618679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 1.6)
 script = ExtResource("24_cmn17")
 kind = 1
@@ -2195,7 +2195,7 @@ interact_id = "town_campfire"
 anim_fps = 7.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/TownCampfire" unique_id=1156220123]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/TownCampfire" unique_id=901488746]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2204,7 +2204,7 @@ texture_filter = 0
 texture = ExtResource("25_gdbty")
 hframes = 4
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/TownCampfire" unique_id=1425702939]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/TownCampfire" unique_id=1341843612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2215,15 +2215,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/TownCampfire" unique_id=1975359776]
+[node name="TriggerArea" type="Area3D" parent="Interactables/TownCampfire" unique_id=491972701]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@97" type="CollisionShape3D" parent="Interactables/TownCampfire/TriggerArea" unique_id=468860289]
+[node name="@CollisionShape3D@97" type="CollisionShape3D" parent="Interactables/TownCampfire/TriggerArea" unique_id=1947219578]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_dub5m")
 
-[node name="CampfireLight" type="OmniLight3D" parent="Interactables/TownCampfire" unique_id=580803298]
+[node name="CampfireLight" type="OmniLight3D" parent="Interactables/TownCampfire" unique_id=1673674605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.15)
 light_color = Color(1, 0.64, 0.26, 1)
 light_energy = 3.8
@@ -2231,21 +2231,21 @@ omni_range = 12.0
 script = ExtResource("27_c530m")
 base_energy = 3.8
 
-[node name="EmberParticles" type="GPUParticles3D" parent="Interactables/TownCampfire" unique_id=1363358683]
+[node name="EmberParticles" type="GPUParticles3D" parent="Interactables/TownCampfire" unique_id=498656808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 amount = 16
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_s6q42")
 draw_pass_1 = SubResource("QuadMesh_jvkvb")
 
-[node name="ElderTown" type="Node3D" parent="Interactables" unique_id=959980117]
+[node name="ElderTown" type="Node3D" parent="Interactables" unique_id=938287580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 1.02, -0.5)
 script = ExtResource("24_cmn17")
 interact_id = "npc_elder_town"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/ElderTown" unique_id=951789337]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/ElderTown" unique_id=2058444837]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2254,7 +2254,7 @@ texture_filter = 0
 texture = ExtResource("28_mvcxo")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/ElderTown" unique_id=209398712]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/ElderTown" unique_id=242623708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2265,21 +2265,21 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/ElderTown" unique_id=1140648842]
+[node name="TriggerArea" type="Area3D" parent="Interactables/ElderTown" unique_id=1431112224]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@98" type="CollisionShape3D" parent="Interactables/ElderTown/TriggerArea" unique_id=1826166924]
+[node name="@CollisionShape3D@98" type="CollisionShape3D" parent="Interactables/ElderTown/TriggerArea" unique_id=677228820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_nrnox")
 
-[node name="EiraSleeping" type="Node3D" parent="Interactables" unique_id=1241689725]
+[node name="EiraSleeping" type="Node3D" parent="Interactables" unique_id=1222860156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 1.02, 1.8)
 script = ExtResource("24_cmn17")
 interact_id = "npc_eira_sleeping"
 anim_fps = 1.0
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/EiraSleeping" unique_id=1549282215]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/EiraSleeping" unique_id=1843479877]
 offset = Vector2(0, 24)
 pixel_size = 0.025
 shaded = true
@@ -2287,7 +2287,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("29_3n2fg")
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/EiraSleeping" unique_id=1834736757]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/EiraSleeping" unique_id=204831089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2298,22 +2298,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/EiraSleeping" unique_id=675885569]
+[node name="TriggerArea" type="Area3D" parent="Interactables/EiraSleeping" unique_id=1077404888]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@99" type="CollisionShape3D" parent="Interactables/EiraSleeping/TriggerArea" unique_id=216147482]
+[node name="@CollisionShape3D@99" type="CollisionShape3D" parent="Interactables/EiraSleeping/TriggerArea" unique_id=498688783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_c2dat")
 
-[node name="FriendBTown" type="Node3D" parent="Interactables" unique_id=1633946010]
+[node name="FriendBTown" type="Node3D" parent="Interactables" unique_id=706831173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.02, 1.6)
 script = ExtResource("24_cmn17")
 interact_id = "npc_friend_b_town"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/FriendBTown" unique_id=616775820]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/FriendBTown" unique_id=1828056670]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2322,7 +2322,7 @@ texture_filter = 0
 texture = ExtResource("30_hubjd")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/FriendBTown" unique_id=1781739618]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/FriendBTown" unique_id=1140826832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2333,22 +2333,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/FriendBTown" unique_id=1511233637]
+[node name="TriggerArea" type="Area3D" parent="Interactables/FriendBTown" unique_id=1007150621]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@100" type="CollisionShape3D" parent="Interactables/FriendBTown/TriggerArea" unique_id=1193787307]
+[node name="@CollisionShape3D@100" type="CollisionShape3D" parent="Interactables/FriendBTown/TriggerArea" unique_id=2000003506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_87uih")
 
-[node name="ApothecaryNpc" type="Node3D" parent="Interactables" unique_id=265227323]
+[node name="ApothecaryNpc" type="Node3D" parent="Interactables" unique_id=439752921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.02, 5.2)
 script = ExtResource("24_cmn17")
 interact_id = "npc_apothecary"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/ApothecaryNpc" unique_id=1924146917]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/ApothecaryNpc" unique_id=951550207]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2357,7 +2357,7 @@ texture_filter = 0
 texture = ExtResource("31_t7sut")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/ApothecaryNpc" unique_id=1610297443]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/ApothecaryNpc" unique_id=2072297226]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2368,22 +2368,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/ApothecaryNpc" unique_id=576733003]
+[node name="TriggerArea" type="Area3D" parent="Interactables/ApothecaryNpc" unique_id=1114562683]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@101" type="CollisionShape3D" parent="Interactables/ApothecaryNpc/TriggerArea" unique_id=1362722007]
+[node name="@CollisionShape3D@101" type="CollisionShape3D" parent="Interactables/ApothecaryNpc/TriggerArea" unique_id=243626423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_wopt8")
 
-[node name="BlacksmithNpc" type="Node3D" parent="Interactables" unique_id=1256708313]
+[node name="BlacksmithNpc" type="Node3D" parent="Interactables" unique_id=534613393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 0.02, -4.6)
 script = ExtResource("24_cmn17")
 interact_id = "npc_blacksmith"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/BlacksmithNpc" unique_id=1412374995]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/BlacksmithNpc" unique_id=1483578462]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2392,7 +2392,7 @@ texture_filter = 0
 texture = ExtResource("32_b8dwu")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/BlacksmithNpc" unique_id=804891410]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/BlacksmithNpc" unique_id=169661331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2403,22 +2403,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/BlacksmithNpc" unique_id=643048736]
+[node name="TriggerArea" type="Area3D" parent="Interactables/BlacksmithNpc" unique_id=2059569656]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@102" type="CollisionShape3D" parent="Interactables/BlacksmithNpc/TriggerArea" unique_id=1204101292]
+[node name="@CollisionShape3D@102" type="CollisionShape3D" parent="Interactables/BlacksmithNpc/TriggerArea" unique_id=354637910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_nt5h4")
 
-[node name="GuildReceptionist" type="Node3D" parent="Interactables" unique_id=96754519]
+[node name="GuildReceptionist" type="Node3D" parent="Interactables" unique_id=1460657187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.02, -4.4)
 script = ExtResource("24_cmn17")
 interact_id = "npc_guild"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/GuildReceptionist" unique_id=1538946817]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/GuildReceptionist" unique_id=631660440]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2427,7 +2427,7 @@ texture_filter = 0
 texture = ExtResource("33_oa5uj")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/GuildReceptionist" unique_id=1241194999]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/GuildReceptionist" unique_id=1919977342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2438,21 +2438,21 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/GuildReceptionist" unique_id=649215046]
+[node name="TriggerArea" type="Area3D" parent="Interactables/GuildReceptionist" unique_id=578376799]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@103" type="CollisionShape3D" parent="Interactables/GuildReceptionist/TriggerArea" unique_id=2010985289]
+[node name="@CollisionShape3D@103" type="CollisionShape3D" parent="Interactables/GuildReceptionist/TriggerArea" unique_id=1679792202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_gv4pa")
 
-[node name="BountyBoard" type="Node3D" parent="Interactables" unique_id=2051049863]
+[node name="BountyBoard" type="Node3D" parent="Interactables" unique_id=1501721438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.02, -5.2)
 script = ExtResource("24_cmn17")
 interact_id = "town_bounty_board"
 anim_fps = 5.5
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/BountyBoard" unique_id=110380698]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/BountyBoard" unique_id=1057586979]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2460,7 +2460,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("34_0loee")
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/BountyBoard" unique_id=1705572245]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/BountyBoard" unique_id=1612059263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2471,22 +2471,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/BountyBoard" unique_id=697533986]
+[node name="TriggerArea" type="Area3D" parent="Interactables/BountyBoard" unique_id=147217094]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@104" type="CollisionShape3D" parent="Interactables/BountyBoard/TriggerArea" unique_id=1720295884]
+[node name="@CollisionShape3D@104" type="CollisionShape3D" parent="Interactables/BountyBoard/TriggerArea" unique_id=1555589686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_yyoqu")
 
-[node name="FriendA" type="Node3D" parent="Interactables" unique_id=2054055608]
+[node name="FriendA" type="Node3D" parent="Interactables" unique_id=732794981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0.02, -1.6)
 script = ExtResource("24_cmn17")
 interact_id = "npc_friend_a"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/FriendA" unique_id=2109957518]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/FriendA" unique_id=187263548]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2495,7 +2495,7 @@ texture_filter = 0
 texture = ExtResource("35_g75m1")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/FriendA" unique_id=1095379656]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/FriendA" unique_id=1655490386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2506,15 +2506,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/FriendA" unique_id=1702742298]
+[node name="TriggerArea" type="Area3D" parent="Interactables/FriendA" unique_id=138386960]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@105" type="CollisionShape3D" parent="Interactables/FriendA/TriggerArea" unique_id=1094872397]
+[node name="@CollisionShape3D@105" type="CollisionShape3D" parent="Interactables/FriendA/TriggerArea" unique_id=1761030447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_18eu5")
 
-[node name="VillagerOverlook" type="Node3D" parent="Interactables" unique_id=1682809751]
+[node name="VillagerOverlook" type="Node3D" parent="Interactables" unique_id=1360764466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.04, -13.2)
 script = ExtResource("24_cmn17")
 interact_id = "villager_overlook"
@@ -2522,7 +2522,7 @@ dialogue = SubResource("Resource_nowh7")
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/VillagerOverlook" unique_id=86851337]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/VillagerOverlook" unique_id=122906170]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2531,7 +2531,7 @@ texture_filter = 0
 texture = ExtResource("37_d3bai")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/VillagerOverlook" unique_id=1735178375]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/VillagerOverlook" unique_id=562163453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2542,15 +2542,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/VillagerOverlook" unique_id=469627001]
+[node name="TriggerArea" type="Area3D" parent="Interactables/VillagerOverlook" unique_id=1790082885]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@106" type="CollisionShape3D" parent="Interactables/VillagerOverlook/TriggerArea" unique_id=1339709418]
+[node name="@CollisionShape3D@106" type="CollisionShape3D" parent="Interactables/VillagerOverlook/TriggerArea" unique_id=774165651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_c0nnv")
 
-[node name="VillagerMarket" type="Node3D" parent="Interactables" unique_id=1535676898]
+[node name="VillagerMarket" type="Node3D" parent="Interactables" unique_id=1542537944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.02, 8.8)
 script = ExtResource("24_cmn17")
 interact_id = "villager_market"
@@ -2558,7 +2558,7 @@ dialogue = SubResource("Resource_ubjdw")
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/VillagerMarket" unique_id=379468643]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/VillagerMarket" unique_id=1009023952]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2567,7 +2567,7 @@ texture_filter = 0
 texture = ExtResource("37_d3bai")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/VillagerMarket" unique_id=1301599372]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/VillagerMarket" unique_id=861151057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2578,22 +2578,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/VillagerMarket" unique_id=116952194]
+[node name="TriggerArea" type="Area3D" parent="Interactables/VillagerMarket" unique_id=816155522]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@107" type="CollisionShape3D" parent="Interactables/VillagerMarket/TriggerArea" unique_id=1990384019]
+[node name="@CollisionShape3D@107" type="CollisionShape3D" parent="Interactables/VillagerMarket/TriggerArea" unique_id=757961326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_kjc8t")
 
-[node name="TownGateSign" type="Node3D" parent="Interactables" unique_id=662618917]
+[node name="TownGateSign" type="Node3D" parent="Interactables" unique_id=1994316457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8, 0.02, 3)
 script = ExtResource("24_cmn17")
 interact_id = "town_sign"
 dialogue = SubResource("Resource_fmrfj")
 anim_fps = 5.5
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/TownGateSign" unique_id=507520752]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/TownGateSign" unique_id=299669448]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2601,7 +2601,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("38_kxu1f")
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/TownGateSign" unique_id=1398036328]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/TownGateSign" unique_id=125181951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2612,24 +2612,24 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("26_v1tq4")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/TownGateSign" unique_id=873191398]
+[node name="TriggerArea" type="Area3D" parent="Interactables/TownGateSign" unique_id=1128015608]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@108" type="CollisionShape3D" parent="Interactables/TownGateSign/TriggerArea" unique_id=1307095449]
+[node name="@CollisionShape3D@108" type="CollisionShape3D" parent="Interactables/TownGateSign/TriggerArea" unique_id=86675008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_78m87")
 
-[node name="Portals" type="Node3D" parent="." unique_id=216658328]
+[node name="Portals" type="Node3D" parent="." unique_id=2108265600]
 
-[node name="EastGatePortal" type="Area3D" parent="Portals" unique_id=193217323]
+[node name="EastGatePortal" type="Area3D" parent="Portals" unique_id=505086273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 0.6, 0.5)
 script = ExtResource("39_ns0el")
 
-[node name="@CollisionShape3D@109" type="CollisionShape3D" parent="Portals/EastGatePortal" unique_id=58036347]
+[node name="@CollisionShape3D@109" type="CollisionShape3D" parent="Portals/EastGatePortal" unique_id=1713675856]
 shape = SubResource("BoxShape3D_2hujy")
 
-[node name="PortalLabel" type="Label3D" parent="Portals/EastGatePortal" unique_id=824745536]
+[node name="PortalLabel" type="Label3D" parent="Portals/EastGatePortal" unique_id=413387811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 billboard = 1
 no_depth_test = true
@@ -2638,20 +2638,20 @@ text = "→ 前往镇外广阔森林"
 font_size = 28
 outline_size = 8
 
-[node name="Enemies" type="Node3D" parent="." unique_id=1521465135]
+[node name="Enemies" type="Node3D" parent="." unique_id=620653843]
 
-[node name="Puzzles" type="Node3D" parent="." unique_id=2060682658]
+[node name="Puzzles" type="Node3D" parent="." unique_id=892706244]
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1410892233]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=528276858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.1, 11.4)
 floor_max_angle = 0.83775806
 script = ExtResource("40_q5s0x")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=369295607]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=709365358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_gg2fi")
 
-[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=960057768]
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=1374593359]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2661,20 +2661,20 @@ texture = ExtResource("41_hsqqi")
 hframes = 8
 vframes = 4
 
-[node name="InteractArea" type="Area3D" parent="Player" unique_id=480838791]
+[node name="InteractArea" type="Area3D" parent="Player" unique_id=1970074199]
 collision_layer = 0
 collision_mask = 2
 
-[node name="@CollisionShape3D@110" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1067141765]
+[node name="@CollisionShape3D@110" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1333734510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_01jb7")
 
-[node name="CompanionFollower" type="Node3D" parent="." unique_id=1842427472]
+[node name="CompanionFollower" type="Node3D" parent="." unique_id=1597678657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.1, 12.2)
 visible = false
 script = ExtResource("42_0kpeh")
 
-[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=283369765]
+[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=994715168]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2684,7 +2684,7 @@ texture = ExtResource("43_l07va")
 hframes = 8
 vframes = 4
 
-[node name="OverworldCamera" type="Camera3D" parent="." unique_id=1611500158]
+[node name="OverworldCamera" type="Camera3D" parent="." unique_id=324354887]
 attributes = SubResource("CameraAttributesPractical_sj6e6")
 current = true
 fov = 35.0

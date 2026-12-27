@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/ui/DialogueBox.gd" id="1_2c88n"]
 
-[node name="DialogueBox" type="Control" unique_id=1771024244]
+[node name="DialogueBox" type="Control" unique_id=1143283364]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_2c88n")
 
-[node name="CgBackdrop" type="ColorRect" parent="." unique_id=69044363]
+[node name="CgBackdrop" type="ColorRect" parent="." unique_id=613765651]
 visible = false
 layout_mode = 0
 anchor_right = 1.0
@@ -17,7 +17,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.03, 0.07, 0.92)
 
-[node name="CgImage" type="TextureRect" parent="CgBackdrop" unique_id=1658204703]
+[node name="CgImage" type="TextureRect" parent="CgBackdrop" unique_id=558960388]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -29,7 +29,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BoxPanel" type="PanelContainer" parent="." unique_id=840276795]
+[node name="BoxPanel" type="PanelContainer" parent="." unique_id=208345808]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -39,38 +39,38 @@ offset_top = -196.0
 offset_right = -72.0
 offset_bottom = -20.0
 
-[node name="HBox" type="HBoxContainer" parent="BoxPanel" unique_id=1556932813]
+[node name="HBox" type="HBoxContainer" parent="BoxPanel" unique_id=1867976336]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PortraitPanel" type="PanelContainer" parent="BoxPanel/HBox" unique_id=2065109480]
+[node name="PortraitPanel" type="PanelContainer" parent="BoxPanel/HBox" unique_id=1562256381]
 visible = false
 custom_minimum_size = Vector2(146, 146)
 layout_mode = 2
 
-[node name="PortraitRect" type="TextureRect" parent="BoxPanel/HBox/PortraitPanel" unique_id=1961426333]
+[node name="PortraitRect" type="TextureRect" parent="BoxPanel/HBox/PortraitPanel" unique_id=1625101003]
 custom_minimum_size = Vector2(138, 138)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="VBox" type="VBoxContainer" parent="BoxPanel/HBox" unique_id=1906286820]
+[node name="VBox" type="VBoxContainer" parent="BoxPanel/HBox" unique_id=1928963961]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="SpeakerLabel" type="Label" parent="BoxPanel/HBox/VBox" unique_id=1849516058]
+[node name="SpeakerLabel" type="Label" parent="BoxPanel/HBox/VBox" unique_id=196116240]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.98, 0.84, 0.45, 1)
 
-[node name="BodyLabel" type="RichTextLabel" parent="BoxPanel/HBox/VBox" unique_id=607750084]
+[node name="BodyLabel" type="RichTextLabel" parent="BoxPanel/HBox/VBox" unique_id=1313769598]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 19
 theme_override_colors/default_color = Color(0.95, 0.95, 0.98, 1)
 
-[node name="PromptLabel" type="Label" parent="BoxPanel/HBox/VBox" unique_id=1346787102]
+[node name="PromptLabel" type="Label" parent="BoxPanel/HBox/VBox" unique_id=1738486559]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.82, 0.78, 0.62, 1)
