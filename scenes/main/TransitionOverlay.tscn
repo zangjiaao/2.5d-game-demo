@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/ui/TransitionOverlay.gd" id="1_q3xh8"]
 
-[node name="TransitionOverlay" type="CanvasLayer" unique_id=1601435746]
+[node name="TransitionOverlay" type="CanvasLayer" unique_id=1960877694]
 layer = 100
 script = ExtResource("1_q3xh8")
 
-[node name="FadeRect" type="ColorRect" parent="." unique_id=1472514466]
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1800435607]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

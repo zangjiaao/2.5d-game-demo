@@ -55,15 +55,35 @@ func _save_scene(root: Node, path: String) -> void:
 	root.free()
 
 
-func _make_pixel_mat(tex_path: String, uv_scale: Vector3 = Vector3(1, 1, 1), triplanar: bool = true, roughness: float = 0.92) -> StandardMaterial3D:
+func _make_pixel_mat(tex_path: String, uv_scale: Vector3 = Vector3(1, 1, 1), triplanar: bool = true, roughness: float = 0.92, normal_scale: float = 0.85) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	if ResourceLoader.exists(tex_path):
 		mat.albedo_texture = load(tex_path)
+	var norm_path := tex_path.replace(".png", "_normal.png")
+	if ResourceLoader.exists(norm_path):
+		mat.normal_enabled = true
+		mat.normal_texture = load(norm_path)
+		mat.normal_scale = normal_scale
+	var rough_path := tex_path.replace(".png", "_roughness.png")
+	if ResourceLoader.exists(rough_path) and roughness >= 0.65:
+		mat.roughness_texture = load(rough_path)
+		mat.roughness = 1.0
+	else:
+		mat.roughness = roughness
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.roughness = roughness
 	mat.uv1_triplanar = triplanar
 	mat.uv1_scale = uv_scale
 	return mat
+
+
+func _add_prop_sprite(parent: Node3D, tex_path: String, pos: Vector3, px_size: float, offset_y: float, scale_f: float = 1.0, flip_h: bool = false, shaded: bool = true, tint: Color = Color.WHITE) -> Sprite3D:
+	var sp := _make_sprite3d(tex_path, 1, 1, px_size, offset_y, shaded)
+	sp.position = pos
+	sp.scale = Vector3(scale_f, scale_f, scale_f)
+	sp.flip_h = flip_h
+	sp.modulate = tint
+	parent.add_child(sp)
+	return sp
 
 
 func _make_sprite3d(tex_path: String, hframes: int = 1, vframes: int = 1, px_size: float = PIXEL_SIZE, offset_y: float = FOOT_OFFSET_Y, shaded: bool = true) -> Sprite3D:
@@ -240,9 +260,9 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 	chasm.position = center
 	parent.add_child(chasm)
 
-	var mat_upper := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.25, 0.25, 0.25))
+	var mat_upper := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.22, 0.22, 0.22), true, 0.92, 1.05)
 	var mat_abyss := _make_pixel_mat("res://assets/textures/abyss_wall.png", Vector3(0.25, 0.25, 0.25))
-	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.5, 0.5, 0.5))
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.36, 0.36, 0.36), true, 0.88, 0.85)
 	var mat_rim_earth := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.35, 0.35, 0.35))
 
 	# Outer Earth Plateau & Distant Rim Cliffs wrapping around the Abyss so it reads as a colossal pit carved INTO the world (never a floating ring!)
@@ -263,8 +283,10 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 			var ridge_r := radius + 4.8
 			var ridge_h := 3.2 + float((i * 7) % 4) * 1.2
 			_add_box_static(chasm, "FarRidge_%d" % i, Vector3(skirt_w * 0.72, ridge_h, 4.5), Vector3(sin(ang) * ridge_r, ridge_h * 0.5 - 0.3, cos(ang) * ridge_r), mat_upper, Vector3(0.0, rad_to_deg(ang), 0.0), false)
-			var ftree := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.038, 56.0, false)
+			var ftree := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.036, 60.0, false)
 			ftree.position = Vector3(sin(ang) * (radius + 2.6), 0.25, cos(ang) * (radius + 2.6))
+			ftree.flip_h = (i % 4 == 0)
+			ftree.modulate = Color(0.76, 0.84, 0.90)
 			chasm.add_child(ftree)
 
 	# 18-segment circular sunken cliff rings descending into the Abyss
@@ -1242,9 +1264,9 @@ func _build_battle_arena() -> void:
 	var env_root := Node3D.new()
 	env_root.name = "Environment"
 	root.add_child(env_root)
-	var mat_stone_floor := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
-	var mat_grass := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.5, 0.5, 0.5))
-	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.5, 0.5, 0.5))
+	var mat_stone_floor := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
+	var mat_grass := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.45, 0.45, 0.45))
+	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.32, 0.32, 0.32), true, 0.92, 1.05)
 	var mat_pillar := _make_pixel_mat("res://assets/textures/stone_pillar.png", Vector3(1.0, 1.0, 1.0), false)
 
 	_add_box_static(env_root, "MeadowBackdrop", Vector3(36, 0.4, 28), Vector3(0, -0.4, -2), mat_grass, Vector3.ZERO, false)
@@ -1257,10 +1279,13 @@ func _build_battle_arena() -> void:
 	_add_pillar(env_root, "PillarFR", Vector3(5.2, 0.0, -2.7), 2.1, mat_pillar)
 	_add_brazier(env_root, "BrazierL", Vector3(-3.6, 0.0, -2.4), Color(1.0, 0.62, 0.24), true)
 	_add_brazier(env_root, "BrazierR", Vector3(3.6, 0.0, -2.4), Color(1.0, 0.62, 0.24), true)
-	for p_pos in [Vector3(-7.2, -0.2, -5.8), Vector3(-4.8, -0.2, -6.4), Vector3(0.0, -0.2, -6.8), Vector3(4.5, -0.2, -6.1), Vector3(7.4, -0.2, -5.5)]:
-		var tree := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.032, 56.0, true)
-		tree.position = p_pos
-		env_root.add_child(tree)
+	for tidx in range(5):
+		var p_pos: Vector3 = [Vector3(-7.2, -0.2, -5.8), Vector3(-4.8, -0.2, -6.4), Vector3(0.0, -0.2, -6.8), Vector3(4.5, -0.2, -6.1), Vector3(7.4, -0.2, -5.5)][tidx]
+		_add_prop_sprite(env_root, "res://assets/sprites/props/pine_tree.png", p_pos, 0.030, 60.0, 0.92 + float(tidx % 3) * 0.12, tidx % 2 == 1, true)
+	_add_prop_sprite(env_root, "res://assets/sprites/props/prop_boulders.png", Vector3(-6.1, -0.18, -3.2), 0.025, 24.0, 1.05, false, true)
+	_add_prop_sprite(env_root, "res://assets/sprites/props/prop_boulders.png", Vector3(6.2, -0.18, -3.1), 0.025, 24.0, 0.95, true, true)
+	_add_prop_sprite(env_root, "res://assets/sprites/props/bush.png", Vector3(-5.5, -0.18, -3.9), 0.024, 24.0, 0.95, true, true)
+	_add_prop_sprite(env_root, "res://assets/sprites/props/bush.png", Vector3(5.4, -0.18, -3.8), 0.024, 24.0, 1.05, false, true)
 
 	var units := Node3D.new()
 	units.name = "Units"
@@ -1302,13 +1327,14 @@ func _build_town_zone() -> void:
 	geo.name = "TerrainAndHouses"
 	root.add_child(geo)
 
-	var mat_grass := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.5, 0.5, 0.5))
-	var mat_cobble := _make_pixel_mat("res://assets/textures/cobble_town.png", Vector3(0.5, 0.5, 0.5))
-	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
-	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.5, 0.5, 0.5))
-	var mat_house := _make_pixel_mat("res://assets/textures/house_wall.png", Vector3(0.35, 0.35, 0.35), false)
-	var mat_roof := _make_pixel_mat("res://assets/textures/roof_tile.png", Vector3(0.5, 0.5, 0.5))
-	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.6, 0.6, 0.6))
+	var mat_grass := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.45, 0.45, 0.45))
+	var mat_cobble := _make_pixel_mat("res://assets/textures/cobble_town.png", Vector3(0.32, 0.32, 0.32), true, 0.90, 0.95)
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
+	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.32, 0.32, 0.32), true, 0.92, 1.05)
+	var mat_house := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
+	mat_house.albedo_color = Color(1.0, 0.92, 0.80)
+	var mat_roof := _make_pixel_mat("res://assets/textures/roof_tile.png", Vector3(0.36, 0.36, 0.36), true, 0.85, 0.95)
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.38, 0.38, 0.38), true, 0.88, 0.85)
 
 	# Ground ENDS cleanly at z = -14.2 so the colossal Abyss Chasm gapes open right to the north!
 	_add_box_static(geo, "MeadowGround", Vector3(72.0, 0.5, 42.0), Vector3(0.0, -0.25, 6.8), mat_grass)
@@ -1418,17 +1444,60 @@ func _build_town_zone() -> void:
 		ll.omni_range = 7.0
 		geo.add_child(ll)
 
-	# Foliage framing
+	# Foliage framing & Rule-of-3 HD-2D Town Storytelling Props (crates, stone cairns, shrubs, flower beds!)
 	var foliage := Node3D.new()
 	foliage.name = "Foliage"
 	root.add_child(foliage)
-	for tpos in [
+	var town_trees := [
 		Vector3(-18.5, 0, 14.5), Vector3(-4.5, 0, 15.2), Vector3(4.5, 0, 15.2), Vector3(17.5, 0, 14.5),
 		Vector3(-19.0, 0, -11.5), Vector3(18.5, 0, -11.5), Vector3(16.5, 0, 9.5), Vector3(-14.5, 0, -12.0),
+		Vector3(-17.8, 0, 11.2), Vector3(16.8, 0, -9.8),
+	]
+	for idx in range(town_trees.size()):
+		_add_prop_sprite(foliage, "res://assets/sprites/props/pine_tree.png", town_trees[idx], 0.028, 60.0, 0.90 + float(idx % 3) * 0.13, idx % 2 == 1, true)
+	# Explorer cargo crates beside Blacksmith, Apothecary, Guild Hall, Overlook & East Gate
+	for cdef in [
+		[Vector3(10.5, 0.02, -3.5), 0.95, false],
+		[Vector3(11.4, 0.02, 4.2), 1.0, true],
+		[Vector3(-6.5, 0.02, -7.2), 0.92, false],
+		[Vector3(-5.8, 0.04, -14.2), 0.88, true],
+		[Vector3(17.4, 0.02, -2.8), 1.05, false],
+		[Vector3(-14.8, 1.02, -2.5), 0.90, true],
 	]:
-		var t := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.028, 56.0, true)
-		t.position = tpos
-		foliage.add_child(t)
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_crates.png", cdef[0], 0.024, 28.0, cdef[1], cdef[2], true)
+	# Stone lanterns / cairns framing North Overlook Avenue & Elder Terrace stairs
+	for ldef in [
+		[Vector3(-4.4, 0.02, -9.6), 0.95, false],
+		[Vector3(4.4, 0.02, -9.6), 0.95, true],
+		[Vector3(-8.2, 0.02, -1.6), 0.90, false],
+		[Vector3(-8.2, 0.02, 2.6), 0.90, true],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_cairn.png", ldef[0], 0.024, 36.0, ldef[1], ldef[2], true)
+	# Organic grass-to-cobblestone border dressing (bushes, wildflowers & mossy boulders)
+	for bdef in [
+		[Vector3(-9.8, 0.02, 8.2), 0.95, false],
+		[Vector3(9.6, 0.02, 8.8), 1.05, true],
+		[Vector3(-11.8, 0.02, -9.2), 1.0, false],
+		[Vector3(11.2, 0.02, -9.4), 0.90, true],
+		[Vector3(-6.2, 0.02, 13.8), 1.05, false],
+		[Vector3(6.4, 0.02, 13.6), 0.95, true],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/bush.png", bdef[0], 0.024, 24.0, bdef[1], bdef[2], true)
+	for fdef in [
+		[Vector3(-8.8, 0.02, 9.0), 0.92, false],
+		[Vector3(8.5, 0.02, 9.4), 0.88, true],
+		[Vector3(-5.2, 0.02, 12.6), 0.95, false],
+		[Vector3(5.6, 0.02, 12.4), 0.90, true],
+		[Vector3(14.8, 0.02, 3.6), 0.92, false],
+		[Vector3(-11.4, 0.02, -10.8), 0.88, true],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", fdef[0], 0.022, 21.0, fdef[1], fdef[2], true)
+	for rdef in [
+		[Vector3(-12.2, 0.02, -12.6), 1.10, false],
+		[Vector3(12.6, 0.02, -12.4), 1.05, true],
+		[Vector3(16.6, 0.02, -3.9), 0.90, false],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_boulders.png", rdef[0], 0.024, 24.0, rdef[1], rdef[2], true)
 
 	# Panoramic Abyss Overlook Vista Zone!
 	var vistas := Node3D.new()
@@ -1528,13 +1597,13 @@ func _build_forest_zone() -> void:
 	geo.name = "TerrainAndRuins"
 	root.add_child(geo)
 
-	var mat_grass := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.5, 0.5, 0.5))
-	var mat_dirt := _make_pixel_mat("res://assets/textures/dirt_path.png", Vector3(0.5, 0.5, 0.5))
-	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
+	var mat_grass := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.45, 0.45, 0.45))
+	var mat_dirt := _make_pixel_mat("res://assets/textures/dirt_path.png", Vector3(0.48, 0.48, 0.48))
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
 	mat_stone.uv1_offset = Vector3(0.25, 0.0, 0.0)
-	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.5, 0.5, 0.5))
+	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.32, 0.32, 0.32), true, 0.92, 1.05)
 	var mat_pillar := _make_pixel_mat("res://assets/textures/stone_pillar.png", Vector3(1.0, 1.0, 1.0), false)
-	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.6, 0.6, 0.6))
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.38, 0.38, 0.38), true, 0.88, 0.85)
 
 	# Forest Meadow ENDS cleanly at z = -20.5 so the Colossal Great Abyss yawns open to the north!
 	_add_box_static(geo, "MeadowGround", Vector3(84.0, 0.5, 52.0), Vector3(0.0, -0.25, 5.5), mat_grass)
@@ -1614,27 +1683,48 @@ func _build_forest_zone() -> void:
 	_add_brazier(geo, "RimBrazierL", Vector3(-3.6, 0.05, -18.5), Color(0.35, 0.96, 0.88))
 	_add_brazier(geo, "RimBrazierR", Vector3(3.6, 0.05, -18.5), Color(0.35, 0.96, 0.88))
 
-	# Dense branching forest pine trees & bushes
+	# Dense branching forest pine trees, bushes, boulders, wayfinder cairns & delver camp crates
 	var foliage := Node3D.new()
 	foliage.name = "Foliage"
 	root.add_child(foliage)
-	for tpos in [
+	var forest_trees := [
 		Vector3(-8.5, 0, 17.5), Vector3(-6.2, 0, 12.2), Vector3(7.5, 0, 17.2), Vector3(6.8, 0, 11.5),
 		Vector3(-5.8, 0, 2.2), Vector3(-6.5, 0, -4.5), Vector3(-6.0, 0, -10.5),
 		Vector3(5.2, 0, -6.5), Vector3(6.5, 0, -11.5), Vector3(13.5, 0, -14.5), Vector3(-13.5, 0, -14.5),
 		Vector3(-22.0, 0, 10.5), Vector3(-22.5, 0, 3.0), Vector3(-21.8, 0, -5.5), Vector3(-16.5, 0, -9.5),
 		Vector3(16.5, 0, 13.5), Vector3(21.5, 0, 11.5), Vector3(-12.5, 0, 13.2),
-	]:
-		var t := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.030, 56.0, true)
-		t.position = tpos
-		foliage.add_child(t)
-	for bpos in [
+	]
+	for idx in range(forest_trees.size()):
+		_add_prop_sprite(foliage, "res://assets/sprites/props/pine_tree.png", forest_trees[idx], 0.030, 60.0, 0.88 + float(idx % 3) * 0.14, idx % 2 == 1, true)
+	var forest_bushes := [
 		Vector3(-4.2, 0, 14.2), Vector3(4.4, 0, 14.0), Vector3(-10.5, 0, 8.8),
 		Vector3(-12.2, 0, 1.2), Vector3(-3.4, 0, -6.2), Vector3(3.6, 0, -8.5),
+		Vector3(-8.4, 0, -17.2), Vector3(8.6, 0, -17.0),
+	]
+	for idx in range(forest_bushes.size()):
+		_add_prop_sprite(foliage, "res://assets/sprites/props/bush.png", forest_bushes[idx], 0.024, 24.0, 0.90 + float(idx % 2) * 0.16, idx % 2 == 0, true)
+	# Delver supply crates at South Camp & Great Abyss Rim Boardwalk
+	for cdef in [
+		[Vector3(-3.6, 0.02, 16.2), 0.95, false],
+		[Vector3(3.8, 0.02, 16.6), 0.88, true],
+		[Vector3(-3.2, 0.06, -15.4), 0.92, false],
+		[Vector3(3.2, 0.06, -15.6), 0.95, true],
 	]:
-		var b := _make_sprite3d("res://assets/sprites/props/bush.png", 1, 1, 0.026, 14.0, true)
-		b.position = bpos
-		foliage.add_child(b)
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_crates.png", cdef[0], 0.024, 28.0, cdef[1], cdef[2], true)
+	# Trail boulders, ancient cairns & forest flowers breaking up dirt/grass borders
+	for rdef in [
+		[Vector3(-5.2, 0.02, 9.8), 1.05, false],
+		[Vector3(5.6, 0.02, 4.4), 1.15, true],
+		[Vector3(-11.4, 0.02, -3.8), 1.10, false],
+		[Vector3(8.0, 0.02, -3.5), 1.0, true],
+		[Vector3(-7.6, 0.02, -18.5), 1.20, false],
+		[Vector3(7.8, 0.02, -18.5), 1.15, true],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_boulders.png", rdef[0], 0.024, 24.0, rdef[1], rdef[2], true)
+	for cairn_p in [Vector3(-2.6, 0.02, 8.8), Vector3(6.2, 0.02, 2.6), Vector3(-2.8, 0.02, -12.6), Vector3(2.8, 0.02, -12.6)]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_cairn.png", cairn_p, 0.024, 36.0, 0.95, cairn_p.x > 0.0, true)
+	for fl_p in [Vector3(-4.6, 0.02, 13.2), Vector3(4.8, 0.02, 13.0), Vector3(-13.8, 0.02, 7.6), Vector3(-18.2, 0.02, -0.5), Vector3(4.2, 0.02, -4.8)]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", fl_p, 0.022, 21.0, 0.92, fl_p.x > 0.0, true)
 
 	# Great Abyss Rim Panoramic Vista Zone!
 	var vistas := Node3D.new()
@@ -1795,18 +1885,19 @@ func _build_abyss_layer1_zone() -> void:
 	geo.name = "SunlitHighlandCanyon"
 	root.add_child(geo)
 
-	var mat_grass := _make_pixel_mat("res://assets/textures/sunlit_grass.png", Vector3(0.45, 0.45, 0.45))
-	var mat_cliff := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.32, 0.32, 0.32))
-	var mat_water := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.4, 0.4, 0.4), true, 0.35)
+	var mat_grass := _make_pixel_mat("res://assets/textures/sunlit_grass.png", Vector3(0.32, 0.32, 0.32), true, 0.92, 0.72)
+	var mat_cliff := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.22, 0.22, 0.22), true, 0.92, 1.10)
+	var mat_water := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.34, 0.34, 0.34), true, 0.26, 0.45)
+	mat_water.metallic = 0.12
 	mat_water.emission_enabled = true
-	mat_water.emission = Color(0.24, 0.72, 0.82)
-	mat_water.emission_energy_multiplier = 0.32
-	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
-	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.45, 0.45, 0.45))
+	mat_water.emission = Color(0.16, 0.56, 0.68)
+	mat_water.emission_energy_multiplier = 0.24
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
+	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.30, 0.30, 0.30), true, 0.92, 1.05)
 	var mat_pillar := _make_pixel_mat("res://assets/textures/stone_pillar.png", Vector3(1.0, 1.0, 1.0), false)
 	var mat_block := _make_pixel_mat("res://assets/textures/push_block.png", Vector3(1.0, 1.0, 1.0), false)
-	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.6, 0.6, 0.6))
-	var mat_dirt := _make_pixel_mat("res://assets/textures/dirt_path.png", Vector3(0.5, 0.5, 0.5))
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.38, 0.38, 0.38), true, 0.88, 0.85)
+	var mat_dirt := _make_pixel_mat("res://assets/textures/dirt_path.png", Vector3(0.45, 0.45, 0.45))
 
 	# Lush sunlit emerald valley floor (ends cleanly at z = -19.5 so North Overlook gazes freely into Layer 2!)
 	_add_box_static(geo, "MeadowGround", Vector3(54.0, 0.5, 42.0), Vector3(0.0, -0.25, 1.5), mat_grass)
@@ -1848,7 +1939,7 @@ func _build_abyss_layer1_zone() -> void:
 		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		bmat.albedo_color = Color(1.0, 0.95, 0.72, 0.055)
+		bmat.albedo_color = Color(1.0, 0.95, 0.72, 0.030)
 		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		cyl.material = bmat
 		beam.mesh = cyl
@@ -1889,7 +1980,7 @@ func _build_abyss_layer1_zone() -> void:
 	_add_box_static(geo, "GondolaLandingDeck", Vector3(8.2, 0.24, 4.8), Vector3(0.0, -0.09, 17.5), mat_wood, Vector3.ZERO, true)
 	for cx in [-4.2, 4.2]:
 		_add_box_static(geo, "LiftMooringPost_%d" % int(cx * 10), Vector3(0.38, 4.6, 0.38), Vector3(cx, 2.3, 18.2), mat_wood, Vector3.ZERO, false)
-	var windmill := _make_sprite3d("res://assets/sprites/props/windmill_prop.png", 1, 1, 0.036, 54.0, true)
+	var windmill := _make_sprite3d("res://assets/sprites/props/windmill_prop.png", 1, 1, 0.038, 68.0, true)
 	windmill.position = Vector3(-7.4, 0.02, 15.8)
 	geo.add_child(windmill)
 
@@ -1955,46 +2046,110 @@ func _build_abyss_layer1_zone() -> void:
 	_add_box_static(geo, "OverlookRailL", Vector3(0.24, 0.55, 4.6), Vector3(-5.6, 0.28, -17.6), mat_wood)
 	_add_box_static(geo, "OverlookRailR", Vector3(0.24, 0.55, 4.6), Vector3(5.6, 0.28, -17.6), mat_wood)
 
-	# Layer 2 Swirling Violet-Emerald Forest Canopy Vista clearly visible below the North Cliff (ZERO clipping walls!)
+	# Layer 2 Swirling Violet-Emerald Forest Canopy Vista clearly visible below the North Cliff (Staggered cliffs + mist + asymmetric depth silhouettes!)
 	var l2_preview := Node3D.new()
 	l2_preview.name = "Layer2CanopyDropVista"
 	l2_preview.position = Vector3(0.0, -4.5, -34.0)
 	geo.add_child(l2_preview)
-	# Flanking canyon drop cliffs framing the plunge into Layer 2's Inverted Forest
-	_add_box_static(l2_preview, "DropCliffL", Vector3(12.0, 18.0, 22.0), Vector3(-24.0, -2.0, 2.0), mat_cliff, Vector3(0.0, 16.0, 0.0), false)
-	_add_box_static(l2_preview, "DropCliffR", Vector3(12.0, 18.0, 22.0), Vector3(24.0, -2.0, 2.0), mat_cliff, Vector3(0.0, -16.0, 0.0), false)
-	for midx in range(3):
+	# Multi-tiered staggered rocky cliff shoulders framing the plunge into Layer 2 (NO flat rectangular blocks!)
+	for cdef in [
+		["DropCliffL_Near", Vector3(11.0, 16.0, 13.0), Vector3(-20.5, -2.5, 8.5), Vector3(0.0, 22.0, 0.0)],
+		["DropCliffL_Mid", Vector3(13.0, 19.0, 15.0), Vector3(-25.5, -1.5, -1.5), Vector3(0.0, 11.0, 0.0)],
+		["DropCliffL_Far", Vector3(14.0, 22.0, 14.0), Vector3(-23.0, -3.5, -12.5), Vector3(0.0, -14.0, 0.0)],
+		["DropCliffR_Near", Vector3(11.0, 16.0, 13.0), Vector3(20.5, -2.5, 8.5), Vector3(0.0, -22.0, 0.0)],
+		["DropCliffR_Mid", Vector3(13.0, 19.0, 15.0), Vector3(25.5, -1.5, -1.5), Vector3(0.0, -11.0, 0.0)],
+		["DropCliffR_Far", Vector3(14.0, 22.0, 14.0), Vector3(23.0, -3.5, -12.5), Vector3(0.0, 14.0, 0.0)],
+		["DropCliffShelfL", Vector3(6.5, 4.5, 7.5), Vector3(-16.2, -1.5, 5.2), Vector3(0.0, 32.0, 0.0)],
+		["DropCliffShelfR", Vector3(6.5, 4.5, 7.5), Vector3(16.2, -1.5, 5.2), Vector3(0.0, -32.0, 0.0)],
+	]:
+		_add_box_static(l2_preview, cdef[0], cdef[1], cdef[2], mat_cliff, cdef[3], false)
+	# Overhanging pines, shrubs & boulders crowning the drop-off cliff shoulders!
+	for rim_tree in [
+		[Vector3(-17.8, 5.4, 8.2), 1.15, false],
+		[Vector3(-21.2, 7.8, 0.5), 1.35, true],
+		[Vector3(17.8, 5.4, 8.2), 1.12, true],
+		[Vector3(21.2, 7.8, 0.5), 1.30, false],
+		[Vector3(-15.5, 0.6, 4.8), 0.95, false],
+		[Vector3(15.5, 0.6, 4.8), 0.95, true],
+		[Vector3(-24.2, 8.0, -7.5), 1.25, false],
+		[Vector3(24.2, 8.0, -7.5), 1.25, true],
+	]:
+		_add_prop_sprite(l2_preview, "res://assets/sprites/props/pine_tree.png", rim_tree[0], 0.034, 60.0, rim_tree[1], rim_tree[2], true, Color(0.84, 0.90, 0.94))
+	for rim_rock in [
+		[Vector3(-16.2, 0.7, 5.8), 1.15, false],
+		[Vector3(16.2, 0.7, 5.8), 1.15, true],
+		[Vector3(-19.5, 5.5, 6.2), 1.25, true],
+		[Vector3(19.5, 5.5, 6.2), 1.25, false],
+	]:
+		_add_prop_sprite(l2_preview, "res://assets/sprites/props/prop_boulders.png", rim_rock[0], 0.028, 24.0, rim_rock[1], rim_rock[2], true, Color(0.86, 0.90, 0.94))
+	# 4 Soft layered atmospheric mist strata descending smoothly into Layer 2's twilight violet-emerald canopy!
+	var mist_defs := [
+		[-1.8, 28.0, Color(0.42, 0.62, 0.80, 0.16), 0.45],
+		[-4.4, 26.0, Color(0.28, 0.36, 0.64, 0.28), 0.70],
+		[-7.2, 24.0, Color(0.24, 0.16, 0.48, 0.48), 0.95],
+		[-10.4, 22.0, Color(0.15, 0.09, 0.32, 0.80), 1.10],
+	]
+	for midx in range(mist_defs.size()):
+		var md = mist_defs[midx]
 		var mi := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 25.0 - midx * 3.0
-		cyl.bottom_radius = 25.0 - midx * 3.0
-		cyl.height = 0.35
-		cyl.radial_segments = 24
+		cyl.top_radius = md[1]
+		cyl.bottom_radius = md[1]
+		cyl.height = 0.32
+		cyl.radial_segments = 28
 		var mmat := StandardMaterial3D.new()
 		mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		var mcol := Color(0.28, 0.12, 0.48, 0.48 + midx * 0.20) if midx != 1 else Color(0.14, 0.38, 0.46, 0.45)
-		mmat.albedo_color = mcol
+		mmat.albedo_color = md[2]
 		mmat.emission_enabled = true
-		mmat.emission = Color(mcol.r, mcol.g, mcol.b)
-		mmat.emission_energy_multiplier = 1.15
+		mmat.emission = Color(md[2].r, md[2].g, md[2].b)
+		mmat.emission_energy_multiplier = md[3]
 		cyl.material = mmat
 		mi.mesh = cyl
-		mi.position = Vector3(0.0, -midx * 3.8, 0.0)
+		mi.position = Vector3(0.0, md[0], -1.0)
 		l2_preview.add_child(mi)
-	# Distant eerie silhouettes of Layer 2's giant mushrooms & hanging vines peeking through the mist!
-	for px in [-10.0, -4.5, 4.5, 10.0]:
-		var dsh := _make_sprite3d("res://assets/sprites/props/giant_mushroom.png", 1, 1, 0.075, 36.0, false)
-		dsh.position = Vector3(px, -3.0, -2.0 + absf(px) * 0.25)
-		l2_preview.add_child(dsh)
+	# Subtle, asymmetric, multi-scale mist-veiled silhouettes of Layer 2's colossal bioluminescent flora (deep below, NEVER lined up!)
+	for dsh_def in [
+		[Vector3(-12.2, -5.6, -2.5), 0.92, false, Color(0.56, 0.48, 0.80, 0.84)],
+		[Vector3(-5.8, -7.2, -9.8), 1.12, true, Color(0.48, 0.44, 0.74, 0.78)],
+		[Vector3(3.4, -7.8, -11.5), 0.76, false, Color(0.50, 0.46, 0.76, 0.72)],
+		[Vector3(10.8, -5.9, -4.2), 1.02, true, Color(0.58, 0.50, 0.82, 0.84)],
+		[Vector3(15.2, -6.6, -8.5), 0.68, false, Color(0.46, 0.42, 0.72, 0.74)],
+	]:
+		_add_prop_sprite(l2_preview, "res://assets/sprites/props/giant_mushroom.png", dsh_def[0], 0.056, 52.0, dsh_def[1], dsh_def[2], false, dsh_def[3])
+	# Twin soft volumetric violet-cyan mist shafts rising from the Inverted Forest chasm
+	for sdef in [
+		[Vector3(-6.0, -1.0, -4.0), Vector3(8, 0, -10), 2.8],
+		[Vector3(7.5, -1.5, -5.5), Vector3(10, 0, 12), 3.4],
+	]:
+		var l2beam := MeshInstance3D.new()
+		var bcyl := CylinderMesh.new()
+		bcyl.top_radius = sdef[2] * 1.4
+		bcyl.bottom_radius = sdef[2] * 0.7
+		bcyl.height = 24.0
+		bcyl.radial_segments = 16
+		bcyl.cap_top = false
+		bcyl.cap_bottom = false
+		var bmat := StandardMaterial3D.new()
+		bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		bmat.albedo_color = Color(0.52, 0.42, 0.92, 0.038)
+		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		bcyl.material = bmat
+		l2beam.mesh = bcyl
+		l2beam.position = sdef[0]
+		l2beam.rotation_degrees = sdef[1]
+		l2_preview.add_child(l2beam)
 	var l2_glow := OmniLight3D.new()
 	l2_glow.position = Vector3(0.0, 2.0, 6.0)
-	l2_glow.light_color = Color(0.62, 0.34, 0.98)
-	l2_glow.light_energy = 4.5
-	l2_glow.omni_range = 32.0
+	l2_glow.light_color = Color(0.56, 0.36, 0.96)
+	l2_glow.light_energy = 3.8
+	l2_glow.omni_range = 30.0
 	l2_preview.add_child(l2_glow)
-	var l2_spores := _make_ember_particles(Color(0.76, 0.54, 1.0, 0.90), Color(0.62, 0.38, 0.98), 36, Vector3(16.0, 2.5, 10.0))
-	l2_spores.position = Vector3(0.0, 2.0, 4.0)
+	var l2_spores := _make_ember_particles(Color(0.76, 0.62, 1.0, 0.85), Color(0.58, 0.42, 0.98), 42, Vector3(18.0, 3.0, 11.0))
+	l2_spores.position = Vector3(0.0, 2.2, 3.5)
 	l2_preview.add_child(l2_spores)
 
 	# Airtight Perimeter Safety Colliders
@@ -2018,25 +2173,68 @@ func _build_abyss_layer1_zone() -> void:
 		wb.add_child(wcs)
 		geo.add_child(wb)
 
-	# Lush sunlit highland trees & bushes framing the valley
+	# Lush sunlit highland trees, Rule-of-3 rock/flower/shrub clusters, stone cairns & delver cargo!
 	var foliage := Node3D.new()
 	foliage.name = "Foliage"
 	root.add_child(foliage)
-	for tpos in [
+	var l1_trees := [
 		Vector3(-14.5, 0, 16.5), Vector3(-18.5, 0, 12.2), Vector3(13.5, 0, 16.2), Vector3(18.5, 0, 11.8),
 		Vector3(-19.5, 0, -9.5), Vector3(19.5, 0, -9.5), Vector3(-12.2, 0, -13.5), Vector3(12.2, 0, -13.5),
-		Vector3(-8.2, 0, 2.2), Vector3(8.5, 0, 2.4),
-	]:
-		var t := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.032, 56.0, true)
-		t.position = tpos
-		foliage.add_child(t)
-	for bpos in [
+		Vector3(-8.2, 0, 2.2), Vector3(8.5, 0, 2.4), Vector3(-15.5, 0, -14.8), Vector3(15.5, 0, -14.8),
+	]
+	for idx in range(l1_trees.size()):
+		_add_prop_sprite(foliage, "res://assets/sprites/props/pine_tree.png", l1_trees[idx], 0.030, 60.0, 0.88 + float(idx % 3) * 0.14, idx % 2 == 1, true)
+	var l1_bushes := [
 		Vector3(-5.5, 0, 12.0), Vector3(5.8, 0, 12.5), Vector3(-11.2, 0, 10.5),
 		Vector3(10.8, 0, 10.2), Vector3(-5.5, 0, -4.2), Vector3(5.5, 0, -4.2),
+		Vector3(-8.6, 0, -14.8), Vector3(8.6, 0, -14.8), Vector3(-10.2, 0, -11.4), Vector3(10.2, 0, -11.4),
+	]
+	for idx in range(l1_bushes.size()):
+		_add_prop_sprite(foliage, "res://assets/sprites/props/bush.png", l1_bushes[idx], 0.024, 24.0, 0.90 + float(idx % 3) * 0.14, idx % 2 == 0, true)
+	# Organic boulder clusters lining the waterfall, turquoise riverbanks, ruin cliff bases & north cliff rim!
+	for rdef in [
+		[Vector3(-19.8, 0.02, 8.8), 1.35, false],
+		[Vector3(-17.2, 0.02, 4.2), 1.15, true],
+		[Vector3(-8.5, 0.02, 8.6), 1.05, false],
+		[Vector3(-4.4, 0.02, 4.1), 0.95, true],
+		[Vector3(4.6, 0.02, 4.2), 1.02, false],
+		[Vector3(10.4, 0.02, 8.8), 1.18, true],
+		[Vector3(16.8, 0.02, 4.1), 1.25, false],
+		[Vector3(-9.2, 0.02, -4.6), 1.10, false],
+		[Vector3(9.4, 0.02, -4.5), 1.08, true],
+		[Vector3(-7.4, 0.02, -16.2), 1.15, false],
+		[Vector3(7.4, 0.02, -16.2), 1.12, true],
+		[Vector3(-11.5, 0.02, -16.4), 1.28, true],
+		[Vector3(11.5, 0.02, -16.4), 1.22, false],
 	]:
-		var b := _make_sprite3d("res://assets/sprites/props/bush.png", 1, 1, 0.026, 14.0, true)
-		b.position = bpos
-		foliage.add_child(b)
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_boulders.png", rdef[0], 0.025, 24.0, rdef[1], rdef[2], true)
+	# Sunlit wildflowers softening trail borders, altar edges & cliff overlooks
+	for fdef in [
+		[Vector3(-3.8, 0.02, 11.2), 0.95, false],
+		[Vector3(4.2, 0.02, 10.8), 0.90, true],
+		[Vector3(-6.2, 0.02, 3.6), 0.95, false],
+		[Vector3(6.4, 0.02, 3.8), 0.92, true],
+		[Vector3(-4.2, 0.02, -3.6), 0.88, false],
+		[Vector3(4.4, 0.02, -3.5), 0.92, true],
+		[Vector3(-8.8, 0.02, -13.2), 0.96, false],
+		[Vector3(8.8, 0.02, -13.2), 0.92, true],
+		[Vector3(-6.6, 0.02, -17.2), 0.90, true],
+		[Vector3(6.6, 0.02, -17.2), 0.90, false],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", fdef[0], 0.023, 21.0, fdef[1], fdef[2], true)
+	# Delver cargo crates beside Gondola Landing Deck, Campfire & Windmill
+	for cdef in [
+		[Vector3(-4.6, 0.02, 16.8), 0.98, false],
+		[Vector3(4.6, 0.02, 17.8), 0.92, true],
+		[Vector3(-5.8, 0.02, 15.2), 0.88, true],
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_crates.png", cdef[0], 0.024, 28.0, cdef[1], cdef[2], true)
+	# Ancient explorer stone cairns framing the Burial Altar, ramps & Layer 2 Overlook Deck!
+	for cairn_p in [
+		Vector3(-4.8, 0.02, -15.4), Vector3(4.8, 0.02, -15.4),
+		Vector3(-6.6, 0.02, 1.4), Vector3(6.6, 0.02, 1.4),
+	]:
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_cairn.png", cairn_p, 0.024, 36.0, 0.96, cairn_p.x > 0.0, true)
 
 	# Panoramic Vista Zone at North Layer 2 Overlook!
 	var vistas := Node3D.new()
@@ -2204,10 +2402,11 @@ func _add_inverted_giant_tree(parent: Node3D, node_name: String, pos: Vector3, m
 	# Flared crown boughs branching outward & downward
 	_add_box_static(tree, "InvertedBranchL", Vector3(2.8, 0.75, 0.85), Vector3(-1.3, 4.1, 0.0), mat_bark, Vector3(0.0, 0.0, -24.0), false)
 	_add_box_static(tree, "InvertedBranchR", Vector3(2.8, 0.75, 0.85), Vector3(1.3, 4.1, 0.0), mat_bark, Vector3(0.0, 0.0, 24.0), false)
-	# Hanging bioluminescent emerald-violet foliage & vine curtains dangling downward right into the mid-ground (y=+2.3..+3.5m)!
-	for foff in [Vector3(0.0, 3.3, 0.25), Vector3(-1.5, 2.7, -0.15), Vector3(1.5, 2.7, -0.15)]:
-		var fol := _make_sprite3d("res://assets/sprites/props/hanging_foliage.png", 1, 1, 0.044, 0.0, false)
+	# Hanging bioluminescent emerald-violet foliage & vine curtains dangling downward right into the mid-ground!
+	for foff in [Vector3(0.0, 4.3, 0.25), Vector3(-1.5, 3.8, -0.15), Vector3(1.5, 3.8, -0.15)]:
+		var fol := _make_sprite3d("res://assets/sprites/props/hanging_foliage.png", 1, 1, 0.036, -48.0, false)
 		fol.position = foff
+		fol.flip_h = foff.x > 0.0
 		fol.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 		tree.add_child(fol)
 
@@ -2235,21 +2434,21 @@ func _build_abyss_layer2_zone() -> void:
 	geo.name = "InvertedForestWorld"
 	root.add_child(geo)
 
-	var mat_moss := _make_pixel_mat("res://assets/textures/inverted_moss.png", Vector3(0.45, 0.45, 0.45))
-	var mat_bark := _make_pixel_mat("res://assets/textures/inverted_bark.png", Vector3(0.35, 0.35, 0.35))
-	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.6, 0.6, 0.6))
-	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.5, 0.5, 0.5))
+	var mat_moss := _make_pixel_mat("res://assets/textures/inverted_moss.png", Vector3(0.32, 0.32, 0.32), true, 0.90, 0.85)
+	var mat_bark := _make_pixel_mat("res://assets/textures/inverted_bark.png", Vector3(0.24, 0.24, 0.24), true, 0.92, 1.15)
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.38, 0.38, 0.38), true, 0.88, 0.85)
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
 
 	# Main bioluminescent moss forest floor (ends at z = -19.5 for Layer 3 Great Fault cliff!)
 	_add_box_static(geo, "InvertedForestFloor", Vector3(54.0, 0.5, 42.0), Vector3(0.0, -0.25, 1.5), mat_moss)
 
-	# Glowing violet mist ravine bisecting z = +1.5 (crossed cleanly via Central Root Bridge!)
-	var mat_mist_ravine := StandardMaterial3D.new()
-	mat_mist_ravine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat_mist_ravine.albedo_color = Color(0.22, 0.11, 0.38)
+	# Glowing rippled violet-indigo liquid mist ravine bisecting z = +2.0 (crossed cleanly via Central Root Bridge!)
+	var mat_mist_ravine := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.34, 0.34, 0.34), true, 0.24, 0.55)
+	mat_mist_ravine.albedo_color = Color(0.44, 0.22, 0.76)
+	mat_mist_ravine.metallic = 0.14
 	mat_mist_ravine.emission_enabled = true
-	mat_mist_ravine.emission = Color(0.44, 0.22, 0.76)
-	mat_mist_ravine.emission_energy_multiplier = 0.85
+	mat_mist_ravine.emission = Color(0.32, 0.14, 0.62)
+	mat_mist_ravine.emission_energy_multiplier = 0.58
 	_add_box_static(geo, "MiasmaRavineVisual", Vector3(48.0, 0.02, 4.2), Vector3(0.0, 0.006, 2.0), mat_mist_ravine, Vector3.ZERO, false)
 	for rbank in [
 		["BoundRavineW", Vector3(17.5, 2.5, 3.8), Vector3(-12.5, 1.25, 2.0)],
@@ -2305,20 +2504,53 @@ func _build_abyss_layer2_zone() -> void:
 	forest_spores.lifetime = 4.2
 	geo.add_child(forest_spores)
 
-	# Giant Glowing Mushrooms scattered vividly alongside the root bridge, mushroom hollow & west trail!
+	# Giant Bioluminescent Mushroom Clusters (multi-scale, asymmetric Rule-of-3) + Seeker Camp crates & mossy rocks!
 	var flora := Node3D.new()
 	flora.name = "InvertedFlora"
 	root.add_child(flora)
-	for mpos in [
-		Vector3(-5.2, 0.02, -3.2), Vector3(5.2, 0.02, -3.2),
-		Vector3(-5.8, 0.02, 5.8), Vector3(5.8, 0.02, 5.8),
-		Vector3(11.5, 0.02, -5.2), Vector3(17.5, 0.02, -1.8), Vector3(15.2, 0.02, -8.5),
-		Vector3(9.5, 0.02, 7.2), Vector3(-12.5, 0.02, -4.5), Vector3(-18.2, 0.02, -1.2),
-		Vector3(-16.5, 0.02, -9.2), Vector3(7.5, 0.02, 13.5),
+	var shroom_defs := [
+		[Vector3(-5.2, 0.02, -3.2), 1.05, false, Color(1.0, 0.96, 1.04)],
+		[Vector3(-6.4, 0.02, -2.5), 0.72, true, Color(0.86, 0.98, 1.05)],
+		[Vector3(5.2, 0.02, -3.2), 1.12, true, Color(0.95, 0.92, 1.05)],
+		[Vector3(6.5, 0.02, -2.4), 0.76, false, Color(0.84, 1.0, 1.02)],
+		[Vector3(-5.8, 0.02, 5.8), 0.96, false, Color(1.0, 0.95, 1.05)],
+		[Vector3(5.8, 0.02, 5.8), 1.08, true, Color(0.88, 0.98, 1.05)],
+		[Vector3(11.5, 0.02, -5.2), 1.18, false, Color(1.02, 0.92, 1.06)],
+		[Vector3(12.8, 0.02, -4.4), 0.74, true, Color(0.85, 1.0, 1.02)],
+		[Vector3(17.5, 0.02, -1.8), 1.24, true, Color(0.96, 0.90, 1.06)],
+		[Vector3(15.2, 0.02, -8.5), 1.02, false, Color(0.88, 0.98, 1.04)],
+		[Vector3(9.5, 0.02, 7.2), 0.94, true, Color(1.0, 0.92, 1.05)],
+		[Vector3(-12.5, 0.02, -4.5), 1.16, false, Color(0.90, 0.96, 1.06)],
+		[Vector3(-18.2, 0.02, -1.2), 1.22, true, Color(1.02, 0.90, 1.05)],
+		[Vector3(-16.5, 0.02, -9.2), 0.98, false, Color(0.86, 1.0, 1.04)],
+		[Vector3(7.5, 0.02, 13.5), 1.04, true, Color(0.96, 0.94, 1.04)],
+	]
+	for sdef in shroom_defs:
+		_add_prop_sprite(flora, "res://assets/sprites/props/giant_mushroom.png", sdef[0], 0.032, 52.0, sdef[1], sdef[2], true, sdef[3])
+	# Seeker Camp outpost cargo crates & Arrival Lift supplies
+	for cdef in [
+		[Vector3(-14.6, 0.04, 9.2), 0.98, false],
+		[Vector3(-7.4, 0.04, 9.4), 0.90, true],
+		[Vector3(-14.2, 0.04, 13.8), 0.94, true],
+		[Vector3(-3.8, 0.04, 17.6), 0.92, false],
+		[Vector3(3.8, 0.04, 17.6), 0.95, true],
 	]:
-		var shroom := _make_sprite3d("res://assets/sprites/props/giant_mushroom.png", 1, 1, 0.040, 36.0, true)
-		shroom.position = mpos
-		flora.add_child(shroom)
+		_add_prop_sprite(flora, "res://assets/sprites/props/prop_crates.png", cdef[0], 0.024, 28.0, cdef[1], cdef[2], true)
+	# Twilight mossy boulders & ancient cairns framing the Miasma Ravine, Root Bridge & Great Fault Overlook
+	var twilight_tint := Color(0.76, 0.72, 0.90)
+	for rdef in [
+		[Vector3(-5.0, 0.02, 4.4), 1.10, false],
+		[Vector3(5.0, 0.02, 4.4), 1.08, true],
+		[Vector3(-5.2, 0.02, -0.4), 1.02, true],
+		[Vector3(5.2, 0.02, -0.4), 1.05, false],
+		[Vector3(-9.2, 0.02, -13.2), 1.15, false],
+		[Vector3(9.2, 0.02, -13.2), 1.12, true],
+		[Vector3(-7.6, 0.02, -16.4), 1.18, true],
+		[Vector3(7.6, 0.02, -16.4), 1.15, false],
+	]:
+		_add_prop_sprite(flora, "res://assets/sprites/props/prop_boulders.png", rdef[0], 0.025, 24.0, rdef[1], rdef[2], true, twilight_tint)
+	for cairn_p in [Vector3(-4.2, 0.02, 6.2), Vector3(4.2, 0.02, 6.2), Vector3(-4.8, 0.02, -15.4), Vector3(4.8, 0.02, -15.4)]:
+		_add_prop_sprite(flora, "res://assets/sprites/props/prop_cairn.png", cairn_p, 0.024, 36.0, 0.96, cairn_p.x > 0.0, true, twilight_tint)
 	# Soft glowing cyan-purple accent lights in East Mushroom Hollow & West Trail
 	for ml_pos in [Vector3(15.0, 1.8, -3.5), Vector3(-15.0, 1.8, -3.5), Vector3(0.0, 1.8, 2.0)]:
 		var ml := OmniLight3D.new()

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/GuildBoardOverlay.gd" id="1_2ma2v"]
 
-[node name="GuildBoardOverlay" type="Control" unique_id=1068912720]
+[node name="GuildBoardOverlay" type="Control" unique_id=662761112]
 visible = false
 layout_mode = 3
 anchors_preset = 0
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_2ma2v")
 
-[node name="CenterPanel" type="PanelContainer" parent="." unique_id=1575023027]
+[node name="CenterPanel" type="PanelContainer" parent="." unique_id=2034862218]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -21,32 +21,32 @@ offset_top = -220.0
 offset_right = 350.0
 offset_bottom = 220.0
 
-[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=156736225]
+[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=1230250506]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="@Label@13" type="Label" parent="CenterPanel/VBox" unique_id=840714960]
+[node name="@Label@13" type="Label" parent="CenterPanel/VBox" unique_id=1868929415]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
 text = "◆ 探窟工会 · 悬赏告示板"
 
-[node name="GoldLabel" type="Label" parent="CenterPanel/VBox" unique_id=2079585757]
+[node name="GoldLabel" type="Label" parent="CenterPanel/VBox" unique_id=1579278882]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(1, 0.9, 0.48, 1)
 
-[node name="BountyList" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=165793218]
+[node name="BountyList" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=1098964493]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="MsgLabel" type="Label" parent="CenterPanel/VBox" unique_id=1634849824]
+[node name="MsgLabel" type="Label" parent="CenterPanel/VBox" unique_id=1382497212]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.75, 0.94, 0.82, 1)
 autowrap_mode = 3
 
-[node name="CloseBtn" type="Button" parent="CenterPanel/VBox" unique_id=653583421]
+[node name="CloseBtn" type="Button" parent="CenterPanel/VBox" unique_id=1452768797]
 layout_mode = 2
 text = "关闭悬赏板 [Esc]"

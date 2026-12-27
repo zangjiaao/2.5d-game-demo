@@ -101,9 +101,18 @@ func _swap_battle_ground_textures(backdrop_tex: String, stage_tex: String) -> vo
 		if mnode != null and mnode.mesh is BoxMesh and ResourceLoader.exists(pair[1]):
 			var mat := StandardMaterial3D.new()
 			mat.albedo_texture = load(pair[1])
+			var norm_path: String = pair[1].replace(".png", "_normal.png")
+			if ResourceLoader.exists(norm_path):
+				mat.normal_enabled = true
+				mat.normal_texture = load(norm_path)
+				mat.normal_scale = 0.90
+			var rough_path: String = pair[1].replace(".png", "_roughness.png")
+			if ResourceLoader.exists(rough_path):
+				mat.roughness_texture = load(rough_path)
+				mat.roughness = 1.0
 			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 			mat.uv1_triplanar = true
-			mat.uv1_scale = Vector3(0.5, 0.5, 0.5)
+			mat.uv1_scale = Vector3(0.34, 0.34, 0.34)
 			var bm := mnode.mesh.duplicate() as BoxMesh
 			bm.material = mat
 			mnode.mesh = bm

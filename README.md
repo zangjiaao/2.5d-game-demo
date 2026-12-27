@@ -6,17 +6,18 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 
 ## Screenshots
 
-| Story CG Cutscene & Character Portraits | Town North Cliff — Colossal Abyss Overlook | Layer 1 — Sunlit Edge of the Abyss | Layer 2 — Inverted Forest & Seeker Camp |
+| Town Plaza — PBR Cobblestone & Abyss Chasm | Layer 1 — Sunlit Highland Valley & Waterfall | Layer 1 — North Cliff Plunge into Layer 2 | Layer 2 — Inverted Forest & Seeker Camp |
 |---|---|---|---|
-| ![CG Cutscene](docs/screenshots/m5_dialogue_cg_portrait.png) | ![Town Overlook](docs/screenshots/m3_town_overlook.png) | ![Layer 1 Sunlit Canyon](docs/screenshots/m4_layer1_sunlit_valley.png) | ![Layer 2 Seeker Camp](docs/screenshots/m5_upgraded_sprites_l2.png) |
+| ![Town Plaza](docs/screenshots/m7_town_plaza.png) | ![Layer 1 Sunlit Canyon](docs/screenshots/m7_layer1_sunlit_valley.png) | ![Layer 1 North Overlook](docs/screenshots/m7_layer1_north_overlook.png) | ![Layer 2 Inverted Forest](docs/screenshots/m7_layer2_inverted.png) |
 
 ## Chapter 1 Story & Dual-Layer Open-World Abyss Features
 
-- **Full Title Screen, Story CG Cutscenes, Character Bust Portraits & Original Orchestral BGM:**
-  - **2K Key Art Title Screen (`TitleOverlay`)** with New Game & Continue Campfire Save support.
-  - **3 Fullscreen Painterly Story CGs** (Eira's moonlit starlight rescue, Town Sunset Abyss Overlook, and Descending into the Inverted Forest) + **Dialogue Character Bust Portraits** (Hero, Mechanical Girl Eira, Black-Whistle Watcher Will).
-  - **2 Original Looping Orchestral Abyss BGM Tracks** (`AudioManager`) automatically switching between the sunlit town/canyon adventure theme and the eerie twilight Inverted Forest theme.
-  - **Upgraded Commercial-Grade HD-2D Pixel Sprites** for Hero, Eira (4-direction 8-frame walk), Abyssal Warden Boss, Sovereign Corpse-Weeper Boss, and Black-Whistle Watcher Will.
+- **Commercial-Grade HD-2D Environment Art, PBR Relief & Full Audio/Art Overhaul:**
+  - **Seamless Octopath-Style Pixel Tilemaps + Baked PBR Normal & Roughness Maps** across sunlit grass, weathered canyon cliffs, sparkling waterfalls, cobblestones, medieval masonry, terracotta roofs, timber planks, and twilight bioluminescent moss & bark (`tools/bake_hd2d_environment.py`).
+  - **Multi-Scale Environmental Storytelling Props** (mossy boulders, delver supply crates, stone trail lanterns/cairns, wildflower patches, towering pixel windmill, pine trees, bioluminescent giant mushrooms, and cascading inverted-forest vines).
+  - **2K Key Art Title Screen (`TitleOverlay`)**, **3 Fullscreen Painterly Story CGs**, and **Dialogue Character Bust Portraits** (Hero, Mechanical Girl Eira, Black-Whistle Watcher Will).
+  - **6 Original Looping Orchestral & Battle BGM Tracks** (`AudioManager`) automatically cross-switching across Town, Night Forest, Sunlit Layer 1, Twilight Layer 2, Normal Battles, and Boss Battles.
+  - **100% Upgraded HD-2D Pixel Sprites** across all characters, townsfolk NPCs, Made-in-Abyss fauna, and Layer 1/2 Bosses.
 
 - **4 Connected HD-2D Open-World Zones with Distinct Biomes, Skies & Dynamic Panoramic Camera (`CameraVistaZone`):**
   1. **大渊畔镇 · 探窟者之城 (`AbyssEdgeTown`, `44m × 36m`)** — Warm sunset delver city featuring a central cobblestone plaza, **Blacksmith Equipment Shop**, **Apothecary Supply Shop**, **Delver's Guild Bounty Board**, **West Elevated Elder Research Terrace**, townsfolk NPCs, and a **North Cliff Observation Deck** gazing directly into the colossal mist-filled Abyss Chasm.
