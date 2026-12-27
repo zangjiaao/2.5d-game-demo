@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" path="res://scripts/ui/BattleHud.gd" id="1_83ppo"]
 
-[node name="BattleHud" type="Control" unique_id=1120535411]
+[node name="BattleHud" type="Control" unique_id=1619151397]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_83ppo")
 
-[node name="TurnOrderPanel" type="PanelContainer" parent="." unique_id=1607545256]
+[node name="TurnOrderPanel" type="PanelContainer" parent="." unique_id=665848455]
 layout_mode = 0
 anchor_right = 1.0
 offset_left = 24.0
@@ -17,12 +17,12 @@ offset_top = 14.0
 offset_right = -24.0
 offset_bottom = 56.0
 
-[node name="TurnOrderLabel" type="Label" parent="TurnOrderPanel" unique_id=2091032058]
+[node name="TurnOrderLabel" type="Label" parent="TurnOrderPanel" unique_id=210190284]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.95, 0.88, 0.65, 1)
 
-[node name="BannerPanel" type="PanelContainer" parent="." unique_id=1756137360]
+[node name="BannerPanel" type="PanelContainer" parent="." unique_id=1430079260]
 layout_mode = 0
 anchor_right = 1.0
 offset_left = 120.0
@@ -30,14 +30,14 @@ offset_top = 64.0
 offset_right = -120.0
 offset_bottom = 112.0
 
-[node name="BannerLabel" type="Label" parent="BannerPanel" unique_id=1039193882]
+[node name="BannerLabel" type="Label" parent="BannerPanel" unique_id=963526719]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.98, 0.97, 0.94, 1)
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="BottomRow" type="HBoxContainer" parent="." unique_id=1843446011]
+[node name="BottomRow" type="HBoxContainer" parent="." unique_id=1560119833]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -48,55 +48,55 @@ offset_right = -24.0
 offset_bottom = -16.0
 theme_override_constants/separation = 18
 
-[node name="HeroStatusPanel" type="PanelContainer" parent="BottomRow" unique_id=1727309016]
+[node name="HeroStatusPanel" type="PanelContainer" parent="BottomRow" unique_id=932373139]
 custom_minimum_size = Vector2(390, 0)
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="BottomRow/HeroStatusPanel" unique_id=1395609419]
+[node name="VBox" type="VBoxContainer" parent="BottomRow/HeroStatusPanel" unique_id=1866178593]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="CommandPanel" type="PanelContainer" parent="BottomRow" unique_id=1587109567]
+[node name="CommandPanel" type="PanelContainer" parent="BottomRow" unique_id=325219806]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Grid" type="GridContainer" parent="BottomRow/CommandPanel" unique_id=1331915960]
+[node name="Grid" type="GridContainer" parent="BottomRow/CommandPanel" unique_id=1350609891]
 layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 3
 
-[node name="AttackBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=258690266]
+[node name="AttackBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=1237315149]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "⚔  攻击"
 
-[node name="SkillBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=110405494]
+[node name="SkillBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=2138053572]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "✦  技能"
 
-[node name="DefendBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=1520089866]
+[node name="DefendBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=35031591]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "⛨  防御 (+3 MP)"
 
-[node name="ItemBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=147655936]
+[node name="ItemBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=217260942]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "✚  道具"
 
-[node name="FleeBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=1452611468]
+[node name="FleeBtn" type="Button" parent="BottomRow/CommandPanel/Grid" unique_id=433041518]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "↩  逃跑"
 
-[node name="SubMenuPanel" type="PanelContainer" parent="." unique_id=379427980]
+[node name="SubMenuPanel" type="PanelContainer" parent="." unique_id=1043875638]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -107,25 +107,25 @@ offset_top = -400.0
 offset_right = -24.0
 offset_bottom = -168.0
 
-[node name="VBox" type="VBoxContainer" parent="SubMenuPanel" unique_id=1486762725]
+[node name="VBox" type="VBoxContainer" parent="SubMenuPanel" unique_id=1811203380]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SubTitle" type="Label" parent="SubMenuPanel/VBox" unique_id=2117415229]
+[node name="SubTitle" type="Label" parent="SubMenuPanel/VBox" unique_id=1217109794]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.98, 0.86, 0.5, 1)
 
-[node name="SubList" type="VBoxContainer" parent="SubMenuPanel/VBox" unique_id=12812894]
+[node name="SubList" type="VBoxContainer" parent="SubMenuPanel/VBox" unique_id=48906983]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 
-[node name="BackBtn" type="Button" parent="SubMenuPanel/VBox" unique_id=23979528]
+[node name="BackBtn" type="Button" parent="SubMenuPanel/VBox" unique_id=1792291710]
 layout_mode = 2
 text = "← 返回 [Esc]"
 
-[node name="VictoryPanel" type="PanelContainer" parent="." unique_id=1085065970]
+[node name="VictoryPanel" type="PanelContainer" parent="." unique_id=2022728725]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -136,22 +136,22 @@ offset_top = -135.0
 offset_right = 270.0
 offset_bottom = 135.0
 
-[node name="VBox" type="VBoxContainer" parent="VictoryPanel" unique_id=1911806468]
+[node name="VBox" type="VBoxContainer" parent="VictoryPanel" unique_id=1499898263]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="@Label@18" type="Label" parent="VictoryPanel/VBox" unique_id=739585588]
+[node name="@Label@18" type="Label" parent="VictoryPanel/VBox" unique_id=2093358909]
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
 text = "★  战斗胜利  ★"
 horizontal_alignment = 1
 
-[node name="RewardText" type="Label" parent="VictoryPanel/VBox" unique_id=866137550]
+[node name="RewardText" type="Label" parent="VictoryPanel/VBox" unique_id=1412628062]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 horizontal_alignment = 1
 
-[node name="ContinueBtn" type="Button" parent="VictoryPanel/VBox" unique_id=1462710171]
+[node name="ContinueBtn" type="Button" parent="VictoryPanel/VBox" unique_id=1673521299]
 layout_mode = 2
 text = "继续冒险 [Enter]"

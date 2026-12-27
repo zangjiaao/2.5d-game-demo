@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/ShopOverlay.gd" id="1_oxubb"]
 
-[node name="ShopOverlay" type="Control" unique_id=1248987489]
+[node name="ShopOverlay" type="Control" unique_id=1363974167]
 visible = false
 layout_mode = 3
 anchors_preset = 0
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_oxubb")
 
-[node name="CenterPanel" type="PanelContainer" parent="." unique_id=361414547]
+[node name="CenterPanel" type="PanelContainer" parent="." unique_id=1982629932]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -21,32 +21,32 @@ offset_top = -220.0
 offset_right = 350.0
 offset_bottom = 220.0
 
-[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=802786262]
+[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=60473461]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="@Label@15" type="Label" parent="CenterPanel/VBox" unique_id=929164001]
+[node name="@Label@15" type="Label" parent="CenterPanel/VBox" unique_id=570498564]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
 text = "◆ 渊畔镇 · 药师补给店"
 
-[node name="GoldLabel" type="Label" parent="CenterPanel/VBox" unique_id=1343311829]
+[node name="GoldLabel" type="Label" parent="CenterPanel/VBox" unique_id=673895878]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(1, 0.9, 0.48, 1)
 
-[node name="StockList" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=42185756]
+[node name="StockList" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=1232276290]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="MsgLabel" type="Label" parent="CenterPanel/VBox" unique_id=630250299]
+[node name="MsgLabel" type="Label" parent="CenterPanel/VBox" unique_id=918816547]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.75, 0.94, 0.82, 1)
 autowrap_mode = 3
 
-[node name="CloseBtn" type="Button" parent="CenterPanel/VBox" unique_id=393001371]
+[node name="CloseBtn" type="Button" parent="CenterPanel/VBox" unique_id=584305296]
 layout_mode = 2
 text = "离开药店 [Esc]"

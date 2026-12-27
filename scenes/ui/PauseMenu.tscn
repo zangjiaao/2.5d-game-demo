@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/PauseMenu.gd" id="1_vb6pq"]
 
-[node name="PauseMenu" type="Control" unique_id=1689251100]
+[node name="PauseMenu" type="Control" unique_id=715080548]
 visible = false
 layout_mode = 3
 anchors_preset = 0
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_vb6pq")
 
-[node name="CenterPanel" type="PanelContainer" parent="." unique_id=434010941]
+[node name="CenterPanel" type="PanelContainer" parent="." unique_id=83114191]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -21,76 +21,76 @@ offset_top = -275.0
 offset_right = 390.0
 offset_bottom = 275.0
 
-[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=1163810232]
+[node name="VBox" type="VBoxContainer" parent="CenterPanel" unique_id=1309446526]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="@Label@9" type="Label" parent="CenterPanel/VBox" unique_id=1353456980]
+[node name="@Label@9" type="Label" parent="CenterPanel/VBox" unique_id=913360622]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 1)
 text = "◆ 探窟小队菜单与任务手记"
 
-[node name="TabsRow" type="HBoxContainer" parent="CenterPanel/VBox" unique_id=83803743]
+[node name="TabsRow" type="HBoxContainer" parent="CenterPanel/VBox" unique_id=1468467984]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TabPartyBtn" type="Button" parent="CenterPanel/VBox/TabsRow" unique_id=1799793974]
+[node name="TabPartyBtn" type="Button" parent="CenterPanel/VBox/TabsRow" unique_id=2041616169]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "◆ 小队与背包"
 
-[node name="TabQuestBtn" type="Button" parent="CenterPanel/VBox/TabsRow" unique_id=1140352640]
+[node name="TabQuestBtn" type="Button" parent="CenterPanel/VBox/TabsRow" unique_id=1860075698]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "✦ 任务日志与探窟手记"
 
-[node name="PartyView" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=1204293394]
+[node name="PartyView" type="VBoxContainer" parent="CenterPanel/VBox" unique_id=1208734320]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="StatsLabel" type="Label" parent="CenterPanel/VBox/PartyView" unique_id=540034559]
+[node name="StatsLabel" type="Label" parent="CenterPanel/VBox/PartyView" unique_id=2094956417]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 autowrap_mode = 3
 
-[node name="@Label@10" type="Label" parent="CenterPanel/VBox/PartyView" unique_id=1947884120]
+[node name="@Label@10" type="Label" parent="CenterPanel/VBox/PartyView" unique_id=1736956208]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 theme_override_colors/font_color = Color(0.85, 0.82, 0.68, 1)
 text = "— 随身背包 —"
 
-[node name="ItemsList" type="VBoxContainer" parent="CenterPanel/VBox/PartyView" unique_id=225328516]
+[node name="ItemsList" type="VBoxContainer" parent="CenterPanel/VBox/PartyView" unique_id=1199786924]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 
-[node name="QuestView" type="ScrollContainer" parent="CenterPanel/VBox" unique_id=49882025]
+[node name="QuestView" type="ScrollContainer" parent="CenterPanel/VBox" unique_id=465298861]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="QuestList" type="VBoxContainer" parent="CenterPanel/VBox/QuestView" unique_id=1585673811]
+[node name="QuestList" type="VBoxContainer" parent="CenterPanel/VBox/QuestView" unique_id=1214360630]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="FeedbackLabel" type="Label" parent="CenterPanel/VBox" unique_id=462769508]
+[node name="FeedbackLabel" type="Label" parent="CenterPanel/VBox" unique_id=2123475587]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.65, 0.92, 0.78, 1)
 
-[node name="ButtonsRow" type="HBoxContainer" parent="CenterPanel/VBox" unique_id=287120155]
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterPanel/VBox" unique_id=1213506728]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="LoadSaveBtn" type="Button" parent="CenterPanel/VBox/ButtonsRow" unique_id=1825081603]
+[node name="LoadSaveBtn" type="Button" parent="CenterPanel/VBox/ButtonsRow" unique_id=273070283]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "读取上次篝火存档"
 
-[node name="ResumeBtn" type="Button" parent="CenterPanel/VBox/ButtonsRow" unique_id=8824247]
+[node name="ResumeBtn" type="Button" parent="CenterPanel/VBox/ButtonsRow" unique_id=981946193]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "继续冒险 [Esc]"

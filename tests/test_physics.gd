@@ -29,7 +29,7 @@ func _run() -> void:
 
 
 func _test_town_overlook_vista_and_elder_ramp() -> void:
-	print("-- Grand Town: Elder terrace ramp & North Abyss Overlook CameraVistaZone --")
+	print("-- Orth 3-Tier Cliffside City: Central/Orphanage/East Stairs & Overhanging Wharf Vista --")
 	var town: OverworldZone = (load("res://scenes/overworld/AbyssEdgeTown.tscn") as PackedScene).instantiate() as OverworldZone
 	add_child(town)
 	await get_tree().physics_frame
@@ -43,41 +43,57 @@ func _test_town_overlook_vista_and_elder_ramp() -> void:
 	town.sync_world_from_party(party)
 	_assert(town.follower.visible, "CompanionFollower appears after recruiting")
 
-	# Climb West Elder Research Terrace ramp (from x=-7.0 west toward x=-13.0 at z=0.5)
 	var player := town.player
 	player.control_enabled = false
-	player.global_position = Vector3(-7.0, 0.1, 0.5)
+
+	# 1. Climb Central Grand Ceremonial Staircase: Lower Market (0.0m, z=5.0) -> Middle Abyss Promenade (+2.4m, z=-2.0)
+	player.global_position = Vector3(0.0, 0.1, 5.0)
 	await get_tree().physics_frame
-	for _i in range(85):
-		player.velocity.x = -player.move_speed
-		player.velocity.z = 0.0
+	for _i in range(135):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.x < -11.5 and player.global_position.y >= 0.95, "Player climbs Town West Elder Terrace ramp smoothly")
+	_assert(player.global_position.z < -1.2 and player.global_position.y >= 2.35, "Player climbs Central Grand Stairs to Middle Promenade (pos=%s)" % str(player.global_position))
 
-	# Step onto North Abyss Overlook Deck -> triggers CameraVistaZone + airtight side/north guardrails + walk back smoothly!
-	player.global_position = Vector3(0.0, 0.1, -10.5)
+	# 2. Climb Upper Orphanage Grand Staircase: Middle West Landing (+2.4m, x=-4.0) -> Upper Orphanage Courtyard (+4.8m, x=-11.2)
+	player.global_position = Vector3(-4.0, 2.5, -0.6)
 	await get_tree().physics_frame
-	for _i in range(70):
+	for _i in range(135):
+		player.velocity = Vector3(-player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.x < -10.2 and player.global_position.y >= 4.75, "Player climbs Orphanage Grand Stairs to Upper Belltower Terrace (pos=%s)" % str(player.global_position))
+
+	# 3. Descend East Tavern Staircase: Middle East District (+2.4m, z=1.0) -> Lower Forge Alley (0.0m, z=7.8)
+	player.global_position = Vector3(13.8, 2.5, 1.0)
+	await get_tree().physics_frame
+	for _i in range(130):
+		player.velocity = Vector3(0.0, -4.0, player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z > 6.8 and player.global_position.y <= 0.18, "Player descends East Tavern Stairs cleanly into Lower Forge Alley (pos=%s)" % str(player.global_position))
+
+	# 4. Walk onto Overhanging Wharf Crane Deck (+2.4m) -> panoramic vista + airtight left rail + smooth retreat!
+	player.global_position = Vector3(0.0, 2.5, -12.5)
+	await get_tree().physics_frame
+	for _i in range(85):
 		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
 	for _i in range(25):
 		await get_tree().physics_frame
 		await get_tree().process_frame
-	_assert(town.overworld_camera.is_in_vista() and town.overworld_camera.fov > 40.0, "Town North Abyss Overlook activates panoramic CameraVistaZone (fov=%.1f)" % town.overworld_camera.fov)
-	# Push hard left along OverlookDeck edge -> must stay safely on deck!
+	_assert(town.overworld_camera.is_in_vista() and town.overworld_camera.fov > 42.0, "Orth Overhanging Wharf activates panoramic Abyss Vista (fov=%.1f)" % town.overworld_camera.fov)
 	for _i in range(110):
 		player.velocity = Vector3(-player.move_speed, 0.0, -1.0)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.y >= -0.08 and player.global_position.x > -7.3, "Town OverlookDeck left guardrail prevents falling (pos=%s)" % str(player.global_position))
-	# Walk back south off OverlookDeck -> must smoothly return!
-	for _i in range(75):
+	_assert(player.global_position.y >= 2.25 and player.global_position.x > -5.9, "Wharf left guardrail prevents falling into Abyss (pos=%s)" % str(player.global_position))
+	for _i in range(85):
 		player.velocity = Vector3(0.0, 0.0, player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.z > -11.0 and player.global_position.y >= -0.08, "Player smoothly walks back south off Town OverlookDeck (z=%.2f)" % player.global_position.z)
+	_assert(player.global_position.z > -13.4 and player.global_position.y >= 2.25, "Player smoothly walks back south off Overhanging Wharf (z=%.2f)" % player.global_position.z)
 
 	town.queue_free()
 	await get_tree().process_frame
