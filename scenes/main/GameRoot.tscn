@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/main/TransitionOverlay.tscn" id="23_luqsq"]
 [ext_resource type="Script" path="res://scripts/ui/TransitionOverlay.gd" id="24_q02yo"]
 
-[node name="GameRoot" type="Node" unique_id=1652754709]
+[node name="GameRoot" type="Node" unique_id=718855878]
 script = ExtResource("1_hxg8e")
 hero_data = ExtResource("2_4r87s")
 eira_data = ExtResource("3_fpy2w")
@@ -35,14 +35,14 @@ starting_dew = ExtResource("6_yvmj8")
 mega_potion = ExtResource("7_qpu5h")
 battle_arena_scene = ExtResource("8_obfvd")
 
-[node name="ZoneHolder" type="Node" parent="." unique_id=178803686]
+[node name="ZoneHolder" type="Node" parent="." unique_id=2002839188]
 
-[node name="BattleHolder" type="Node" parent="." unique_id=235295214]
+[node name="BattleHolder" type="Node" parent="." unique_id=1366927726]
 
-[node name="UiLayer" type="CanvasLayer" parent="." unique_id=1978260122]
+[node name="UiLayer" type="CanvasLayer" parent="." unique_id=652802403]
 layer = 5
 
-[node name="OverworldHud" type="Control" parent="UiLayer" unique_id=1035690467 instance=ExtResource("9_b6o5k")]
+[node name="OverworldHud" type="Control" parent="UiLayer" unique_id=211264504 instance=ExtResource("9_b6o5k")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,14 +50,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("10_f5kvl")
 
-[node name="DialogueBox" type="Control" parent="UiLayer" unique_id=767337589 instance=ExtResource("11_cstdl")]
+[node name="DialogueBox" type="Control" parent="UiLayer" unique_id=1801123031 instance=ExtResource("11_cstdl")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("12_qdfhl")
 
-[node name="PauseMenu" type="Control" parent="UiLayer" unique_id=1161667182 instance=ExtResource("13_aerhd")]
+[node name="PauseMenu" type="Control" parent="UiLayer" unique_id=1689251100 instance=ExtResource("13_aerhd")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -65,7 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("14_8lqw6")
 
-[node name="ShopOverlay" type="Control" parent="UiLayer" unique_id=724843261 instance=ExtResource("15_h8vpp")]
+[node name="ShopOverlay" type="Control" parent="UiLayer" unique_id=1248987489 instance=ExtResource("15_h8vpp")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -73,7 +73,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("16_aufek")
 
-[node name="BlacksmithOverlay" type="Control" parent="UiLayer" unique_id=2065488842 instance=ExtResource("17_ss7xt")]
+[node name="BlacksmithOverlay" type="Control" parent="UiLayer" unique_id=1916258736 instance=ExtResource("17_ss7xt")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -81,7 +81,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("18_xok1e")
 
-[node name="GuildBoardOverlay" type="Control" parent="UiLayer" unique_id=58271435 instance=ExtResource("19_ywl2o")]
+[node name="GuildBoardOverlay" type="Control" parent="UiLayer" unique_id=2032017317 instance=ExtResource("19_ywl2o")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -89,14 +89,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("20_lxet0")
 
-[node name="TitleOverlay" type="Control" parent="UiLayer" unique_id=1084063096 instance=ExtResource("21_aongm")]
+[node name="TitleOverlay" type="Control" parent="UiLayer" unique_id=1511384322 instance=ExtResource("21_aongm")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("22_c1k8t")
 
-[node name="GameOverPanel" type="PanelContainer" parent="UiLayer" unique_id=150888771]
+[node name="GameOverPanel" type="PanelContainer" parent="UiLayer" unique_id=12940083]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -108,27 +108,27 @@ offset_top = -110.0
 offset_right = 240.0
 offset_bottom = 110.0
 
-[node name="VBox" type="VBoxContainer" parent="UiLayer/GameOverPanel" unique_id=1690347046]
+[node name="VBox" type="VBoxContainer" parent="UiLayer/GameOverPanel" unique_id=215887458]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="@Label@418" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=1910443776]
+[node name="@Label@519" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=1051473019]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 theme_override_colors/font_color = Color(0.95, 0.45, 0.42, 1)
 text = "旅途暂歇……"
 horizontal_alignment = 1
 
-[node name="@Label@419" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=1529105861]
+[node name="@Label@520" type="Label" parent="UiLayer/GameOverPanel/VBox" unique_id=2100185156]
 layout_mode = 2
 text = "小队在深渊的夜色中力竭倒下，篝火的微光仍在等待你们苏醒。"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="RespawnBtn" type="Button" parent="UiLayer/GameOverPanel/VBox" unique_id=2085606354]
+[node name="RespawnBtn" type="Button" parent="UiLayer/GameOverPanel/VBox" unique_id=858241084]
 layout_mode = 2
 text = "在篝火处苏醒（全队恢复满状态）"
 
-[node name="TransitionOverlay" type="CanvasLayer" parent="." unique_id=1566484080 instance=ExtResource("23_luqsq")]
+[node name="TransitionOverlay" type="CanvasLayer" parent="." unique_id=119370579 instance=ExtResource("23_luqsq")]
 layer = 100
 script = ExtResource("24_q02yo")

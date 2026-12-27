@@ -20,6 +20,8 @@ func _initialize() -> void:
 	_build_battle_unit()
 	_build_battle_arena()
 	_build_town_zone()
+	_build_orphanage_interior_zone()
+	_build_tavern_interior_zone()
 	_build_forest_zone()
 	_build_abyss_layer1_zone()
 	_build_abyss_layer2_zone()
@@ -89,6 +91,197 @@ func _configure_dir_light_shadows(light: DirectionalLight3D, max_dist: float = 4
 	light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	light.directional_shadow_max_distance = max_dist
 	light.directional_shadow_fade_start = 0.82
+
+
+func _make_water_shader_mat(tint: Color, emission_col: Color, emission_str: float, scroll: Vector2) -> ShaderMaterial:
+	var smat := ShaderMaterial.new()
+	smat.shader = load("res://assets/shaders/water_flow.gdshader")
+	if ResourceLoader.exists("res://assets/textures/waterfall_water.png"):
+		smat.set_shader_parameter("albedo_tex", load("res://assets/textures/waterfall_water.png"))
+	if ResourceLoader.exists("res://assets/textures/waterfall_water_normal.png"):
+		smat.set_shader_parameter("normal_tex", load("res://assets/textures/waterfall_water_normal.png"))
+	smat.set_shader_parameter("tint_color", tint)
+	smat.set_shader_parameter("emission_color", emission_col)
+	smat.set_shader_parameter("emission_strength", emission_str)
+	smat.set_shader_parameter("scroll_speed", scroll)
+	smat.set_shader_parameter("uv_scale", Vector2(0.32, 0.32))
+	return smat
+
+
+func _make_emissive_window_mat(col: Color = Color(1.0, 0.84, 0.44), energy: float = 1.65) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	mat.roughness = 0.25
+	mat.emission_enabled = true
+	mat.emission = col
+	mat.emission_energy_multiplier = energy
+	return mat
+
+
+func _add_storybook_building(parent: Node3D, node_name: String, base_pos: Vector3, size: Vector3, mat_plinth: Material, mat_wall: Material, mat_roof: Material, mat_wood: Material, plaque_text: String = "", has_door: bool = true, has_chimney: bool = true) -> Node3D:
+	"""Build a true Made-in-Abyss / Ghibli gabled storybook cliffside house with stone plinth, half-timbered walls, pitched PrismMesh terracotta roof, glowing mullioned windows, timber doorway & chimney!"""
+	var house := Node3D.new()
+	house.name = node_name
+	house.position = base_pos
+	parent.add_child(house)
+
+	var w := size.x
+	var h := size.y
+	var d := size.z
+	var plinth_h := 0.50
+
+	# 1. Stone foundation plinth
+	_add_box_static(house, "Plinth", Vector3(w + 0.24, plinth_h, d + 0.24), Vector3(0.0, plinth_h * 0.5, 0.0), mat_plinth, Vector3.ZERO, false)
+	# 2. Half-timbered plaster main body (solid collider)
+	_add_box_static(house, "Walls", Vector3(w, h, d), Vector3(0.0, plinth_h + h * 0.5, 0.0), mat_wall, Vector3.ZERO, true)
+	# 3. Dark oak corner timber posts & horizontal eaves trim
+	for cx in [-w * 0.5, w * 0.5]:
+		for cz in [-d * 0.5, d * 0.5]:
+			_add_box_static(house, "TimberPost_%d_%d" % [int(cx * 10), int(cz * 10)], Vector3(0.24, h + 0.1, 0.24), Vector3(cx, plinth_h + h * 0.5, cz), mat_wood, Vector3.ZERO, false)
+	_add_box_static(house, "EavesBeamS", Vector3(w + 0.55, 0.22, 0.28), Vector3(0.0, plinth_h + h, d * 0.5 + 0.12), mat_wood, Vector3.ZERO, false)
+	_add_box_static(house, "EavesBeamN", Vector3(w + 0.55, 0.22, 0.28), Vector3(0.0, plinth_h + h, -d * 0.5 - 0.12), mat_wood, Vector3.ZERO, false)
+
+	# 4. True Pitched Gabled Terracotta Roof (PrismMesh!) + top ridge beam
+	var roof_h := clampf(w * 0.34, 1.35, 2.35)
+	var roof_mi := MeshInstance3D.new()
+	roof_mi.name = "GabledRoof"
+	var pm := PrismMesh.new()
+	pm.left_to_right = 0.5
+	pm.size = Vector3(d + 0.95, roof_h, w + 0.95)
+	pm.material = mat_roof
+	roof_mi.mesh = pm
+	roof_mi.position = Vector3(0.0, plinth_h + h + roof_h * 0.5 - 0.06, 0.0)
+	roof_mi.rotation_degrees = Vector3(0.0, 90.0, 0.0)
+	house.add_child(roof_mi)
+	_add_box_static(house, "RoofRidge", Vector3(w + 1.05, 0.20, 0.24), Vector3(0.0, plinth_h + h + roof_h - 0.06, 0.0), mat_wood, Vector3.ZERO, false)
+
+	# 5. Cozy Stone Chimney
+	if has_chimney:
+		_add_box_static(house, "Chimney", Vector3(0.68, roof_h + 0.95, 0.68), Vector3(w * 0.28, plinth_h + h + roof_h * 0.55, -d * 0.18), mat_plinth, Vector3.ZERO, false)
+		_add_box_static(house, "ChimneyCap", Vector3(0.86, 0.16, 0.86), Vector3(w * 0.28, plinth_h + h + roof_h + 0.45, -d * 0.18), mat_wood, Vector3.ZERO, false)
+
+	# 6. Warm Glowing Mullioned Windows on South Facade
+	var mat_win := _make_emissive_window_mat()
+	var win_offsets: Array = [-w * 0.28, w * 0.28] if has_door else [-w * 0.26, 0.0, w * 0.26]
+	for widx in range(win_offsets.size()):
+		var wx: float = win_offsets[widx]
+		var wy := plinth_h + h * 0.56
+		var wz := d * 0.5 + 0.03
+		_add_box_static(house, "WinFrame_%d" % widx, Vector3(0.92, 0.98, 0.12), Vector3(wx, wy, wz), mat_wood, Vector3.ZERO, false)
+		_add_box_static(house, "WinGlass_%d" % widx, Vector3(0.72, 0.78, 0.14), Vector3(wx, wy, wz + 0.01), mat_win, Vector3.ZERO, false)
+		_add_box_static(house, "WinSill_%d" % widx, Vector3(1.06, 0.12, 0.24), Vector3(wx, wy - 0.52, wz + 0.06), mat_wood, Vector3.ZERO, false)
+
+	# 7. Cozy Timber Doorway, Awning Porch & Plaque
+	if has_door:
+		var door_mat := StandardMaterial3D.new()
+		door_mat.albedo_color = Color(0.24, 0.14, 0.09)
+		door_mat.roughness = 0.88
+		_add_box_static(house, "DoorFrame", Vector3(1.42, 1.98, 0.18), Vector3(0.0, plinth_h + 0.95, d * 0.5 + 0.03), mat_wood, Vector3.ZERO, false)
+		_add_box_static(house, "DoorLeaf", Vector3(1.12, 1.78, 0.20), Vector3(0.0, plinth_h + 0.88, d * 0.5 + 0.05), door_mat, Vector3.ZERO, false)
+		# Porch canopy awning over doorway
+		_add_box_static(house, "PorchCanopy", Vector3(2.15, 0.16, 0.95), Vector3(0.0, plinth_h + 2.02, d * 0.5 + 0.44), mat_roof, Vector3(14.0, 0.0, 0.0), false)
+		_add_box_static(house, "DoorStep", Vector3(1.85, 0.24, 0.65), Vector3(0.0, 0.12, d * 0.5 + 0.34), mat_plinth, Vector3.ZERO, false)
+		# Warm doorway lantern glow
+		var dl := OmniLight3D.new()
+		dl.position = Vector3(0.0, plinth_h + 1.82, d * 0.5 + 0.72)
+		dl.light_color = Color(1.0, 0.76, 0.38)
+		dl.light_energy = 1.65
+		dl.omni_range = 6.0
+		house.add_child(dl)
+
+	if not plaque_text.is_empty():
+		var lbl := Label3D.new()
+		lbl.name = "BuildingPlaque"
+		lbl.text = plaque_text
+		lbl.position = Vector3(0.0, plinth_h + h + roof_h + 0.55, d * 0.15)
+		lbl.font_size = 42
+		lbl.outline_size = 10
+		lbl.modulate = Color(1.0, 0.93, 0.64)
+		lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		lbl.no_depth_test = true
+		house.add_child(lbl)
+	return house
+
+
+func _add_storybook_table(parent: Node3D, node_name: String, pos: Vector3, top_size: Vector3, mat_wood: Material, add_stools: bool = true) -> void:
+	"""Build a crafted wooden table with overhanging tabletop, 4 legs, and optional stools."""
+	var tbl := StaticBody3D.new()
+	tbl.name = node_name
+	tbl.position = pos
+	parent.add_child(tbl)
+	var th := top_size.y
+	# Solid tabletop + collider
+	_add_box_static(tbl, "Top", Vector3(top_size.x, 0.14, top_size.z), Vector3(0.0, th - 0.07, 0.0), mat_wood, Vector3.ZERO, false)
+	for lx in [-top_size.x * 0.42, top_size.x * 0.42]:
+		for lz in [-top_size.z * 0.38, top_size.z * 0.38]:
+			_add_box_static(tbl, "Leg_%d_%d" % [int(lx * 10), int(lz * 10)], Vector3(0.14, th - 0.12, 0.14), Vector3(lx, (th - 0.12) * 0.5, lz), mat_wood, Vector3.ZERO, false)
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(top_size.x, th, top_size.z)
+	cs.shape = bs
+	cs.position = Vector3(0.0, th * 0.5, 0.0)
+	tbl.add_child(cs)
+	if add_stools:
+		for sx in [-top_size.x * 0.28, top_size.x * 0.28]:
+			for sz in [-top_size.z * 0.72, top_size.z * 0.72]:
+				_add_box_static(tbl, "Stool_%d_%d" % [int(sx * 10), int(sz * 10)], Vector3(0.42, 0.42, 0.42), Vector3(sx, 0.21, sz), mat_wood, Vector3.ZERO, false)
+
+
+func _add_framed_rug(parent: Node3D, node_name: String, pos: Vector3, size: Vector2, outer_col: Color, trim_col: Color, inner_col: Color) -> void:
+	var rug := Node3D.new()
+	rug.name = node_name
+	rug.position = pos
+	parent.add_child(rug)
+	for layer in [
+		["Outer", size, 0.012, outer_col],
+		["Trim", Vector2(size.x - 0.36, size.y - 0.36), 0.018, trim_col],
+		["Inner", Vector2(size.x - 0.62, size.y - 0.62), 0.024, inner_col],
+	]:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = layer[3]
+		m.roughness = 0.96
+		_add_box_static(rug, layer[0], Vector3(layer[1].x, 0.012, layer[1].y), Vector3(0.0, layer[2], 0.0), m, Vector3.ZERO, false)
+
+
+func _add_bunting_garland(parent: Node3D, node_name: String, start_p: Vector3, end_p: Vector3, flag_count: int = 7) -> void:
+	"""String festive Orthland delver pennants fluttering gently in the Abyss breeze!"""
+	var garland := Node3D.new()
+	garland.name = node_name
+	parent.add_child(garland)
+	var span := end_p - start_p
+	var length := span.length()
+	var mid := (start_p + end_p) * 0.5
+	var rope_mat := StandardMaterial3D.new()
+	rope_mat.albedo_color = Color(0.28, 0.20, 0.14)
+	var rope := MeshInstance3D.new()
+	var rm := BoxMesh.new()
+	rm.size = Vector3(0.05, 0.05, length)
+	rm.material = rope_mat
+	rope.mesh = rm
+	rope.position = mid
+	rope.look_at_from_position(mid, end_p, Vector3.UP)
+	garland.add_child(rope)
+
+	var flag_colors := [Color(0.88, 0.28, 0.24), Color(0.96, 0.78, 0.26), Color(0.24, 0.74, 0.76), Color(0.95, 0.90, 0.76)]
+	var sway_shader: Shader = load("res://assets/shaders/wind_sway.gdshader")
+	for i in range(flag_count):
+		var t := float(i + 1) / float(flag_count + 1)
+		var sag := sin(t * PI) * 0.42
+		var fpos := start_p.lerp(end_p, t) + Vector3(0.0, -sag - 0.18, 0.0)
+		var fmi := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.42, 0.46)
+		var smat := ShaderMaterial.new()
+		smat.shader = sway_shader
+		smat.set_shader_parameter("albedo_color", flag_colors[i % flag_colors.size()])
+		smat.set_shader_parameter("sway_speed", 2.3 + float(i % 3) * 0.35)
+		smat.set_shader_parameter("sway_strength", 0.07)
+		smat.set_shader_parameter("phase_offset", float(i) * 0.9)
+		qm.material = smat
+		fmi.mesh = qm
+		fmi.position = fpos
+		fmi.rotation.y = atan2(span.x, span.z) + PI * 0.5
+		garland.add_child(fmi)
 
 
 func _make_sprite3d(tex_path: String, hframes: int = 1, vframes: int = 1, px_size: float = PIXEL_SIZE, offset_y: float = FOOT_OFFSET_Y, shaded: bool = true) -> Sprite3D:
@@ -284,16 +477,19 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 		var sz := cos(ang) * skirt_r
 		var skirt_w := (TAU * skirt_r / float(segs)) * 1.45
 		_add_box_static(chasm, "OuterPlateau_%d" % i, Vector3(skirt_w, 1.4, 24.0), Vector3(sx, -0.35 - float(i % 3) * 0.015, sz), mat_rim_earth, Vector3(0.0, rad_to_deg(ang), 0.0), false)
-		# Distant silhouetted rocky ridges along the far Abyss rim for monumental Made-in-Abyss scale
-		if cos_a < -0.15 and (i % 2 == 0):
-			var ridge_r := radius + 4.8
-			var ridge_h := 3.2 + float((i * 7) % 4) * 1.2
-			_add_box_static(chasm, "FarRidge_%d" % i, Vector3(skirt_w * 0.72, ridge_h, 4.5), Vector3(sin(ang) * ridge_r, ridge_h * 0.5 - 0.3, cos(ang) * ridge_r), mat_upper, Vector3(0.0, rad_to_deg(ang), 0.0), false)
-			var ftree := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.036, 60.0, false)
-			ftree.position = Vector3(sin(ang) * (radius + 2.6), 0.25, cos(ang) * (radius + 2.6))
-			ftree.flip_h = (i % 4 == 0)
-			ftree.modulate = Color(0.76, 0.84, 0.90)
+		# Distant silhouetted cliffside pine clusters along the far Abyss rim for organic Made-in-Abyss scale
+		if cos_a < -0.10:
+			var ftree := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.044, 60.0, false)
+			ftree.position = Vector3(sin(ang) * (radius + 2.8), 0.25, cos(ang) * (radius + 2.8))
+			ftree.flip_h = (i % 2 == 0)
+			ftree.modulate = Color(0.62, 0.72, 0.80)
 			chasm.add_child(ftree)
+			if i % 2 == 0:
+				var ftree2 := _make_sprite3d("res://assets/sprites/props/pine_tree.png", 1, 1, 0.056, 60.0, false)
+				ftree2.position = Vector3(sin(ang) * (radius + 6.2), 0.25, cos(ang) * (radius + 6.2))
+				ftree2.flip_h = (i % 4 == 0)
+				ftree2.modulate = Color(0.50, 0.60, 0.70)
+				chasm.add_child(ftree2)
 
 	# 18-segment circular sunken cliff rings descending into the Abyss
 	for tier in range(3):
@@ -650,7 +846,7 @@ func _add_sealed_gate(parent: Node3D, node_name: String, pos: Vector3, size: Vec
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.emission_enabled = true
 	mat.emission = Color(col.r, col.g, col.b)
-	mat.emission_energy_multiplier = 1.6
+	mat.emission_energy_multiplier = 0.85
 	bm.material = mat
 	mi.mesh = bm
 	gate.add_child(mi)
@@ -1387,8 +1583,7 @@ func _build_town_zone() -> void:
 	var mat_cobble := _make_pixel_mat("res://assets/textures/cobble_town.png", Vector3(0.32, 0.32, 0.32), true, 0.90, 0.95)
 	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
 	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.32, 0.32, 0.32), true, 0.92, 1.05)
-	var mat_house := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
-	mat_house.albedo_color = Color(1.0, 0.92, 0.80)
+	var mat_house := _make_pixel_mat("res://assets/textures/half_timber_wall.png", Vector3(0.36, 0.36, 0.36), true, 0.88, 0.85)
 	var mat_roof := _make_pixel_mat("res://assets/textures/roof_tile.png", Vector3(0.36, 0.36, 0.36), true, 0.85, 0.95)
 	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.38, 0.38, 0.38), true, 0.88, 0.85)
 
@@ -1454,18 +1649,38 @@ func _build_town_zone() -> void:
 		var sh := 0.2 * (s + 1)
 		_add_box_static(geo, "ElderStair_%d" % s, Vector3(0.48, sh, 3.8), Vector3(-8.4 - s * 0.48, sh * 0.5, 0.5), mat_stone, Vector3.ZERO, false)
 
-	# Town Buildings (Houses, Shops, Guild Hall, Elder Research Hall)
-	for hdef in [
-		["ElderHall", Vector3(-16.2, 2.6, -4.2), Vector3(5.0, 3.2, 4.0)],
-		["GuildHall", Vector3(-9.2, 1.7, -7.2), Vector3(5.4, 3.4, 3.8)],
-		["BlacksmithHouse", Vector3(13.2, 1.5, -6.2), Vector3(4.8, 3.0, 4.0)],
-		["ApothecaryHouse", Vector3(13.2, 1.5, 6.2), Vector3(4.8, 3.0, 4.0)],
-		["HeroCottage", Vector3(-10.5, 1.4, 11.8), Vector3(4.4, 2.8, 3.8)],
-		["FriendsCottage", Vector3(10.5, 1.4, 12.2), Vector3(4.4, 2.8, 3.8)],
-		["TownInn", Vector3(-15.5, 1.6, 8.2), Vector3(4.8, 3.2, 3.8)],
-	]:
-		_add_box_static(geo, hdef[0], hdef[2], hdef[1], mat_house)
-		_add_box_static(geo, hdef[0] + "_Roof", Vector3(hdef[2].x + 0.7, 0.65, hdef[2].z + 0.7), hdef[1] + Vector3(0, hdef[2].y * 0.5 + 0.28, 0), mat_roof, Vector3.ZERO, false)
+	# Modular Gabled Storybook Orthland Buildings (PrismMesh pitched roofs, half-timbered plaster, glowing windows, chimneys & plaques!)
+	_add_storybook_building(geo, "MorningStarOrphanage", Vector3(-15.4, 1.0, -4.0), Vector3(6.2, 3.2, 4.2), mat_wall, mat_house, mat_roof, mat_wood, "◆ 晨星孤儿院（推门进入）", true, true)
+	_add_storybook_building(geo, "GuildHall", Vector3(-8.4, 0.0, -7.8), Vector3(5.6, 3.3, 4.0), mat_wall, mat_house, mat_roof, mat_wood, "◆ 探窟工会", true, true)
+	_add_storybook_building(geo, "DelverTavern", Vector3(8.4, 0.0, -7.8), Vector3(5.6, 3.3, 4.0), mat_wall, mat_house, mat_roof, mat_wood, "◆ 探窟酒馆（推门进入）", true, true)
+	_add_storybook_building(geo, "BlacksmithHouse", Vector3(14.4, 0.0, -4.4), Vector3(5.0, 2.9, 3.8), mat_wall, mat_house, mat_roof, mat_wood, "◆ 铁匠装备铺", true, true)
+	_add_storybook_building(geo, "ApothecaryHouse", Vector3(13.8, 0.0, 5.2), Vector3(5.0, 2.9, 4.0), mat_wall, mat_house, mat_roof, mat_wood, "◆ 药师补给铺", true, true)
+	_add_storybook_building(geo, "DelverCottage", Vector3(9.8, 0.0, 12.2), Vector3(5.0, 2.8, 3.8), mat_wall, mat_house, mat_roof, mat_wood, "", false, true)
+	_add_storybook_building(geo, "CliffsideBakery", Vector3(-9.8, 0.0, 12.2), Vector3(4.8, 2.7, 3.8), mat_wall, mat_house, mat_roof, mat_wood, "", false, true)
+	_add_storybook_building(geo, "TownInn", Vector3(-15.5, 0.0, 8.2), Vector3(5.0, 3.1, 3.8), mat_wall, mat_house, mat_roof, mat_wood, "", true, true)
+
+	# Break up the central plaza into a cozy European cliffside square: Stone Fountain Island, Market Stalls, Cliffside Windmill & Fluttering Bunting Garlands!
+	_add_box_static(geo, "PlazaGardenCurbL", Vector3(3.4, 0.34, 2.2), Vector3(-4.2, 0.17, 5.8), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "PlazaGardenSoilL", Vector3(2.9, 0.38, 1.7), Vector3(-4.2, 0.19, 5.8), mat_grass, Vector3.ZERO, false)
+	_add_box_static(geo, "PlazaGardenCurbR", Vector3(3.4, 0.34, 2.2), Vector3(5.2, 0.17, 5.8), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "PlazaGardenSoilR", Vector3(2.9, 0.38, 1.7), Vector3(5.2, 0.19, 5.8), mat_grass, Vector3.ZERO, false)
+	# Cozy wooden benches flanking the central town campfire square
+	_add_box_static(geo, "PlazaBenchL", Vector3(0.75, 0.44, 2.2), Vector3(-2.6, 0.22, 1.6), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "PlazaBenchR", Vector3(0.75, 0.44, 2.2), Vector3(3.1, 0.22, 1.6), mat_wood, Vector3.ZERO, true)
+	# Cozy wooden market awning stall on south-west edge of plaza
+	_add_box_static(geo, "MarketStallBase", Vector3(3.2, 0.9, 1.3), Vector3(-4.2, 0.45, 9.6), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "MarketStallRoof", Vector3(3.6, 0.16, 1.8), Vector3(-4.2, 2.35, 9.6), mat_roof, Vector3(14.0, 0.0, 0.0), false)
+	for spx in [-5.6, -2.8]:
+		_add_box_static(geo, "StallPost_%d" % int(spx * 10), Vector3(0.16, 2.3, 0.16), Vector3(spx, 1.15, 9.6), mat_wood, Vector3.ZERO, false)
+	# Orthland iconic giant cliffside windmill silhouetted beside the Abyss!
+	var town_windmill := _make_sprite3d("res://assets/sprites/props/windmill_prop.png", 1, 1, 0.042, 68.0, true)
+	town_windmill.position = Vector3(13.2, 0.02, -11.6)
+	geo.add_child(town_windmill)
+	# Festive Orthland bunting pennant garlands strung overhead across the town lanes!
+	_add_bunting_garland(geo, "BuntingNorth", Vector3(-5.8, 3.6, -5.6), Vector3(5.8, 3.6, -5.6), 9)
+	_add_bunting_garland(geo, "BuntingCenter", Vector3(-11.8, 4.1, -1.6), Vector3(11.4, 3.3, -2.2), 10)
+	_add_bunting_garland(geo, "BuntingSouth", Vector3(-7.4, 3.2, 10.4), Vector3(7.0, 3.4, 10.2), 8)
+	_add_bunting_garland(geo, "BuntingEastGate", Vector3(14.2, 3.2, -2.2), Vector3(18.6, 3.5, -1.8), 5)
 
 	# East Forest Gate Arch
 	_add_box_static(geo, "EastGatePostN", Vector3(0.5, 3.4, 0.5), Vector3(18.6, 1.7, -1.8), mat_wood)
@@ -1474,10 +1689,10 @@ func _build_town_zone() -> void:
 
 	# Forge Anvil prop & warm furnace light
 	var forge_sp := _make_sprite3d("res://assets/sprites/props/forge_anvil.png", 1, 1, PIXEL_SIZE, 26.0, false)
-	forge_sp.position = Vector3(10.0, 0.02, -5.8)
+	forge_sp.position = Vector3(11.4, 0.02, -3.2)
 	geo.add_child(forge_sp)
 	var forge_l := OmniLight3D.new()
-	forge_l.position = Vector3(10.0, 1.1, -5.4)
+	forge_l.position = Vector3(11.4, 1.1, -2.8)
 	forge_l.light_color = Color(1.0, 0.52, 0.18)
 	forge_l.light_energy = 2.6
 	forge_l.omni_range = 7.5
@@ -1518,7 +1733,7 @@ func _build_town_zone() -> void:
 		[Vector3(-6.5, 0.02, -7.2), 0.92, false],
 		[Vector3(-5.8, 0.04, -14.2), 0.88, true],
 		[Vector3(17.4, 0.02, -2.8), 1.05, false],
-		[Vector3(-14.8, 1.02, -2.5), 0.90, true],
+		[Vector3(-18.2, 1.02, -1.2), 0.90, true],
 	]:
 		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_crates.png", cdef[0], 0.024, 28.0, cdef[1], cdef[2], true, Color.WHITE, false)
 	# Stone lanterns / cairns framing North Overlook Avenue & Elder Terrace stairs
@@ -1565,25 +1780,25 @@ func _build_town_zone() -> void:
 	var spawns := Node3D.new()
 	spawns.name = "Spawns"
 	root.add_child(spawns)
-	_add_spawn(spawns, "home_start", Vector3(-6.2, 0.1, 11.4))
-	_add_spawn(spawns, "town_hearth", Vector3(0.6, 0.1, 3.6))
+	_add_spawn(spawns, "home_start", Vector3(-14.6, 1.1, 0.2))
+	_add_spawn(spawns, "from_orphanage", Vector3(-15.4, 1.1, 0.2))
+	_add_spawn(spawns, "from_tavern", Vector3(8.4, 0.1, -3.9))
+	_add_spawn(spawns, "town_hearth", Vector3(0.6, 0.1, 3.4))
 	_add_spawn(spawns, "from_forest", Vector3(16.4, 0.1, 0.5))
-	_add_spawn(spawns, "campfire_respawn", Vector3(0.6, 0.1, 3.6))
+	_add_spawn(spawns, "campfire_respawn", Vector3(0.6, 0.1, 3.4))
 
-	# Interactables
+	# Interactables (Edwin, Mila & Sleeping Noa live inside MorningStarOrphanage; Bark lives inside DelverTavern!)
 	var inter := Node3D.new()
 	inter.name = "Interactables"
 	root.add_child(inter)
-	_make_campfire(inter, "TownCampfire", Vector3(0.0, 0.02, 1.6), "town_campfire")
-	_make_npc(inter, "NpcBark", "npc_bark", "res://assets/sprites/characters/npc_bark.png", Vector3(-3.6, 0.02, 1.8))
-	_make_npc(inter, "ElderTown", "npc_elder_town", "res://assets/sprites/characters/elder_idle.png", Vector3(-13.2, 1.02, -0.5))
-	_make_npc(inter, "EiraSleeping", "npc_eira_sleeping", "res://assets/sprites/props/eira_sleeping.png", Vector3(-12.6, 1.02, 1.8), 1, 1, 1.0, 1.0, 24.0)
-	_make_npc(inter, "FriendBTown", "npc_friend_b_town", "res://assets/sprites/characters/friend_b_idle.png", Vector3(-15.0, 1.02, 1.6))
+	_make_campfire(inter, "TownCampfire", Vector3(0.2, 0.02, 1.6), "town_campfire")
+	_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", Vector3(-4.2, 0.40, 5.8), 0.024, 21.0, 1.05, false, true, Color.WHITE, false)
+	_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", Vector3(5.2, 0.40, 5.8), 0.024, 21.0, 1.05, true, true, Color.WHITE, false)
 
-	_make_npc(inter, "ApothecaryNpc", "npc_apothecary", "res://assets/sprites/characters/npc_apothecary.png", Vector3(8.5, 0.02, 5.2))
-	_make_npc(inter, "BlacksmithNpc", "npc_blacksmith", "res://assets/sprites/characters/npc_blacksmith.png", Vector3(8.2, 0.02, -4.6))
+	_make_npc(inter, "ApothecaryNpc", "npc_apothecary", "res://assets/sprites/characters/npc_apothecary.png", Vector3(9.8, 0.02, 5.4))
+	_make_npc(inter, "BlacksmithNpc", "npc_blacksmith", "res://assets/sprites/characters/npc_blacksmith.png", Vector3(12.2, 0.02, -1.6))
 	_make_npc(inter, "GuildReceptionist", "npc_guild", "res://assets/sprites/characters/npc_guild.png", Vector3(-6.2, 0.02, -4.4))
-	_make_npc(inter, "BountyBoard", "town_bounty_board", "res://assets/sprites/props/bounty_board.png", Vector3(-3.2, 0.02, -5.2), 1, 1)
+	_make_npc(inter, "BountyBoard", "town_bounty_board", "res://assets/sprites/props/bounty_board.png", Vector3(-3.0, 0.02, -5.2), 1, 1)
 	_make_npc(inter, "FriendA", "npc_friend_a", "res://assets/sprites/characters/friend_a_idle.png", Vector3(15.2, 0.02, -1.6))
 
 	# Townsfolk NPCs bringing the grand town to life
@@ -1611,11 +1826,13 @@ func _build_town_zone() -> void:
 	sd.lines = PackedStringArray(["→ 东出镇门：前往镇外广阔森林、森林神庙与大深渊绝壁崖口", "↑ 镇北悬崖：大深渊全景观景台"])
 	sign.set("dialogue", sd)
 
-	# Portals (East Gate -> Forest South Entry)
+	# Portals (East Gate -> Forest, Orphanage Door -> Orphanage Interior, Tavern Door -> Tavern Interior!)
 	var portals := Node3D.new()
 	portals.name = "Portals"
 	root.add_child(portals)
 	_add_portal(portals, "EastGatePortal", Vector3(19.6, 0.6, 0.5), Vector3(1.4, 2.0, 4.4), "forest", "south_exit", "", Color(1.0, 0.88, 0.55), "→ 前往镇外广阔森林")
+	_add_portal(portals, "OrphanageDoorPortal", Vector3(-15.4, 1.7, -1.4), Vector3(2.2, 2.0, 1.0), "orphanage", "from_town", "", Color(1.0, 0.90, 0.58), "↑ 进入晨星孤儿院")
+	_add_portal(portals, "TavernDoorPortal", Vector3(8.4, 0.7, -5.5), Vector3(2.2, 2.0, 1.0), "tavern", "from_town", "", Color(1.0, 0.82, 0.45), "↑ 进入探窟酒馆")
 
 	var enemies := Node3D.new()
 	enemies.name = "Enemies"
@@ -1624,8 +1841,286 @@ func _build_town_zone() -> void:
 	puzzles.name = "Puzzles"
 	root.add_child(puzzles)
 
-	_add_player_and_follower(root, Vector3(-6.2, 0.1, 11.4), Vector2(-17.5, -13.0), Vector2(17.5, 14.0))
+	_add_player_and_follower(root, Vector3(-14.6, 1.1, 0.2), Vector2(-17.5, -13.0), Vector2(17.5, 14.0))
 	_save_scene(root, "res://scenes/overworld/AbyssEdgeTown.tscn")
+
+
+# ---------------------------------------------------------------------------
+# Indoor Zone A: 晨星孤儿院 · 室内 (Morning Star Orphanage Interior, 16m x 12m!)
+# ---------------------------------------------------------------------------
+
+func _build_orphanage_interior_zone() -> void:
+	var root := Node3D.new()
+	root.name = "OrphanageInterior"
+	root.set_script(load("res://scripts/overworld/OverworldZone.gd"))
+	root.set("zone_id", "orphanage")
+	root.set("display_name", "环渊之城 · 晨星孤儿院（室内）")
+	root.set("battle_theme", "forest")
+
+	root.add_child(_make_world_env(Color(0.08, 0.06, 0.10), Color(0.16, 0.12, 0.14), Color(0.58, 0.48, 0.38), 0.78, Color(0.14, 0.10, 0.12), 0.002))
+
+	var warm_key := DirectionalLight3D.new()
+	warm_key.name = "InteriorSun"
+	warm_key.rotation_degrees = Vector3(-48, -22, 0)
+	warm_key.light_color = Color(1.0, 0.88, 0.68)
+	warm_key.light_energy = 0.75
+	_configure_dir_light_shadows(warm_key, 26.0)
+	root.add_child(warm_key)
+
+	var geo := Node3D.new()
+	geo.name = "OrphanageRoom"
+	root.add_child(geo)
+
+	var mat_floor := _make_pixel_mat("res://assets/textures/interior_wood_floor.png", Vector3(0.38, 0.38, 0.38), true, 0.82, 0.75)
+	var mat_wall := _make_pixel_mat("res://assets/textures/interior_wood_wall.png", Vector3(0.24, 0.26, 0.24), true, 0.88, 0.80)
+	mat_wall.uv1_offset = Vector3(0.0, 0.04, 0.0)
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.42, 0.42, 0.42), true, 0.86, 0.75)
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.36, 0.36, 0.36), true, 0.90, 0.85)
+	var mat_win := _make_emissive_window_mat(Color(1.0, 0.90, 0.62), 0.92)
+
+	# Cozy Warm Honey-Oak Floor & 3 Walls (south open for HD-2D camera view!)
+	_add_box_static(geo, "Floor", Vector3(16.0, 0.4, 12.0), Vector3(0.0, -0.2, 0.0), mat_floor)
+	_add_box_static(geo, "BackWallN", Vector3(16.4, 3.6, 0.6), Vector3(0.0, 1.8, -5.8), mat_wall)
+	_add_box_static(geo, "SideWallW", Vector3(0.6, 3.6, 12.0), Vector3(-7.8, 1.8, 0.0), mat_wall)
+	_add_box_static(geo, "SideWallE", Vector3(0.6, 3.6, 12.0), Vector3(7.8, 1.8, 0.0), mat_wall)
+	# Invisible south wall leaving center doorway open
+	for sbound in [
+		["BoundS_L", Vector3(6.8, 3.6, 0.6), Vector3(-4.5, 1.8, 5.7)],
+		["BoundS_R", Vector3(6.8, 3.6, 0.6), Vector3(4.5, 1.8, 5.7)],
+		["BoundS_Door", Vector3(2.8, 3.6, 0.5), Vector3(0.0, 1.8, 6.2)],
+	]:
+		var wb := StaticBody3D.new()
+		wb.name = sbound[0]
+		wb.position = sbound[2]
+		var wcs := CollisionShape3D.new()
+		var wsh := BoxShape3D.new()
+		wsh.size = sbound[1]
+		wcs.shape = wsh
+		wb.add_child(wcs)
+		geo.add_child(wb)
+
+	# Cozy woven 3-tier framed tapestry rug + south exit doormat threshold
+	_add_framed_rug(geo, "CenterCarpet", Vector3(-0.3, 0.0, 0.8), Vector2(5.2, 3.4), Color(0.32, 0.14, 0.14), Color(0.76, 0.58, 0.28), Color(0.50, 0.18, 0.18))
+	_add_framed_rug(geo, "ExitDoormat", Vector3(0.0, 0.0, 5.1), Vector2(2.6, 1.0), Color(0.28, 0.20, 0.13), Color(0.62, 0.46, 0.26), Color(0.42, 0.30, 0.18))
+
+	# 2 Sunlit Mullioned Casement Windows + Giant 7-Layer Abyss Classroom Chalkboard!
+	for wx in [-4.6, 4.6]:
+		_add_box_static(geo, "WinFrame_%d" % int(wx), Vector3(2.2, 1.7, 0.14), Vector3(wx, 2.25, -5.45), mat_wood, Vector3.ZERO, false)
+		_add_box_static(geo, "WinGlow_%d" % int(wx), Vector3(1.9, 1.4, 0.16), Vector3(wx, 2.25, -5.42), mat_win, Vector3.ZERO, false)
+		# Crisp cross mullions + sill
+		_add_box_static(geo, "WinMullV_%d" % int(wx), Vector3(0.10, 1.46, 0.20), Vector3(wx, 2.25, -5.38), mat_wood, Vector3.ZERO, false)
+		_add_box_static(geo, "WinMullH_%d" % int(wx), Vector3(1.96, 0.10, 0.20), Vector3(wx, 2.25, -5.38), mat_wood, Vector3.ZERO, false)
+		_add_box_static(geo, "WinSill_%d" % int(wx), Vector3(2.4, 0.14, 0.30), Vector3(wx, 1.38, -5.35), mat_wood, Vector3.ZERO, false)
+	var board_mat := StandardMaterial3D.new()
+	board_mat.albedo_color = Color(0.11, 0.22, 0.16)
+	board_mat.roughness = 0.92
+	_add_box_static(geo, "ChalkboardFrame", Vector3(3.6, 1.7, 0.14), Vector3(0.0, 2.25, -5.45), mat_wood, Vector3.ZERO, false)
+	_add_box_static(geo, "ChalkboardSlate", Vector3(3.3, 1.4, 0.16), Vector3(0.0, 2.25, -5.42), board_mat, Vector3.ZERO, false)
+	var blbl := Label3D.new()
+	blbl.text = "星渊七层守则\n一层:眩晕 · 二层:反胃 · 四层:渗血"
+	blbl.position = Vector3(0.0, 2.28, -5.28)
+	blbl.font_size = 26
+	blbl.outline_size = 5
+	blbl.modulate = Color(0.96, 0.95, 0.84)
+	geo.add_child(blbl)
+
+	# West Side: Lino's Cozy Bed (with headboard, footboard & warm folded quilt) + Edwin's Study Desk + Bookshelf!
+	var blanket_mat := StandardMaterial3D.new()
+	blanket_mat.albedo_color = Color(0.68, 0.24, 0.22)
+	blanket_mat.roughness = 0.94
+	var sheet_mat := StandardMaterial3D.new()
+	sheet_mat.albedo_color = Color(0.94, 0.90, 0.80)
+	sheet_mat.roughness = 0.92
+	_add_box_static(geo, "LinoBedFrame", Vector3(2.2, 0.48, 3.2), Vector3(-5.8, 0.24, -2.6), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "LinoHeadboard", Vector3(2.3, 1.15, 0.18), Vector3(-5.8, 0.62, -4.15), mat_wood, Vector3.ZERO, false)
+	_add_box_static(geo, "LinoFootboard", Vector3(2.3, 0.72, 0.16), Vector3(-5.8, 0.38, -1.02), mat_wood, Vector3.ZERO, false)
+	_add_box_static(geo, "LinoSheet", Vector3(2.02, 0.14, 2.9), Vector3(-5.8, 0.54, -2.6), sheet_mat, Vector3.ZERO, false)
+	_add_box_static(geo, "LinoBlanket", Vector3(2.06, 0.16, 2.05), Vector3(-5.8, 0.60, -2.1), blanket_mat, Vector3.ZERO, false)
+	_add_box_static(geo, "LinoPillow", Vector3(1.42, 0.22, 0.62), Vector3(-5.8, 0.68, -3.65), sheet_mat, Vector3.ZERO, false)
+	_add_storybook_table(geo, "EdwinDesk", Vector3(0.0, 0.0, -3.6), Vector3(2.8, 0.84, 1.25), mat_wood, false)
+	_add_box_static(geo, "DeskParchment", Vector3(0.85, 0.03, 0.55), Vector3(-0.4, 0.86, -3.6), sheet_mat, Vector3(0.0, 8.0, 0.0), false)
+	_add_box_static(geo, "BookshelfW", Vector3(0.8, 2.4, 2.8), Vector3(-7.0, 1.2, 1.8), mat_wood, Vector3.ZERO, true)
+
+	# East Side: Curtained Secret Recharging Workshop Alcove (where Sleeping Noa rests!)
+	_add_box_static(geo, "WorkshopDivider", Vector3(0.24, 2.2, 3.8), Vector3(2.8, 1.1, -3.2), mat_wood, Vector3.ZERO, true)
+	_add_storybook_table(geo, "WorkshopTable", Vector3(5.4, 0.0, -4.4), Vector3(2.4, 0.82, 1.15), mat_wood, false)
+	_add_prop_sprite(geo, "res://assets/sprites/props/prop_crates.png", Vector3(6.4, 0.02, 2.6), 0.024, 28.0, 1.0, false, true, Color.WHITE, false)
+	_add_prop_sprite(geo, "res://assets/sprites/props/prop_crates.png", Vector3(-6.2, 0.02, 4.2), 0.024, 28.0, 0.92, true, true, Color.WHITE, false)
+
+	# Warm hanging interior lamps
+	for lpos in [Vector3(-4.2, 2.8, -1.5), Vector3(0.0, 3.0, -1.8), Vector3(5.0, 2.6, -1.8)]:
+		var il := OmniLight3D.new()
+		il.position = lpos
+		il.light_color = Color(1.0, 0.82, 0.50)
+		il.light_energy = 1.9
+		il.omni_range = 9.5
+		geo.add_child(il)
+
+	# Spawns
+	var spawns := Node3D.new()
+	spawns.name = "Spawns"
+	root.add_child(spawns)
+	_add_spawn(spawns, "lino_bed", Vector3(-3.6, 0.1, -1.8))
+	_add_spawn(spawns, "from_town", Vector3(0.0, 0.1, 3.8))
+	_add_spawn(spawns, "campfire_respawn", Vector3(0.0, 0.1, 2.2))
+
+	# Interactables (Edwin by desk, Mila by map corner, Sleeping Noa in secret workshop!)
+	var inter := Node3D.new()
+	inter.name = "Interactables"
+	root.add_child(inter)
+	_make_npc(inter, "ElderTown", "npc_elder_town", "res://assets/sprites/characters/elder_idle.png", Vector3(0.0, 0.02, -2.2))
+	_make_npc(inter, "EiraSleeping", "npc_eira_sleeping", "res://assets/sprites/props/eira_sleeping.png", Vector3(5.2, 0.02, -2.2), 1, 1, 1.0, 1.05, 24.0)
+	_make_npc(inter, "FriendBTown", "npc_friend_b_town", "res://assets/sprites/characters/friend_b_idle.png", Vector3(-4.2, 0.02, 1.8))
+
+	# South Exit Door back out into Orthland Town!
+	var portals := Node3D.new()
+	portals.name = "Portals"
+	root.add_child(portals)
+	_add_portal(portals, "OrphanageExitPortal", Vector3(0.0, 0.6, 5.2), Vector3(2.6, 2.0, 1.0), "town", "from_orphanage", "", Color(1.0, 0.90, 0.56), "↓ 走出晨星孤儿院（环渊之城）")
+
+	var enemies := Node3D.new()
+	enemies.name = "Enemies"
+	root.add_child(enemies)
+	var puzzles := Node3D.new()
+	puzzles.name = "Puzzles"
+	root.add_child(puzzles)
+
+	_add_player_and_follower(root, Vector3(-3.6, 0.1, -1.8), Vector2(-4.5, -2.5), Vector2(4.5, 3.5))
+	_save_scene(root, "res://scenes/overworld/OrphanageInterior.tscn")
+
+
+# ---------------------------------------------------------------------------
+# Indoor Zone B: 探窟酒馆 · 室内 (Delver's Tavern Interior — Black Whistle Bark!)
+# ---------------------------------------------------------------------------
+
+func _build_tavern_interior_zone() -> void:
+	var root := Node3D.new()
+	root.name = "DelverTavernInterior"
+	root.set_script(load("res://scripts/overworld/OverworldZone.gd"))
+	root.set("zone_id", "tavern")
+	root.set("display_name", "环渊之城 · 探窟酒馆（室内）")
+	root.set("battle_theme", "forest")
+
+	root.add_child(_make_world_env(Color(0.07, 0.05, 0.08), Color(0.18, 0.11, 0.09), Color(0.55, 0.40, 0.30), 0.72, Color(0.14, 0.09, 0.08), 0.0025))
+
+	var hearth_dir := DirectionalLight3D.new()
+	hearth_dir.name = "TavernKey"
+	hearth_dir.rotation_degrees = Vector3(-45, 28, 0)
+	hearth_dir.light_color = Color(1.0, 0.80, 0.56)
+	hearth_dir.light_energy = 0.62
+	_configure_dir_light_shadows(hearth_dir, 24.0)
+	root.add_child(hearth_dir)
+
+	var geo := Node3D.new()
+	geo.name = "TavernRoom"
+	root.add_child(geo)
+
+	var mat_floor := _make_pixel_mat("res://assets/textures/interior_wood_floor.png", Vector3(0.38, 0.38, 0.38), true, 0.82, 0.75)
+	var mat_wall := _make_pixel_mat("res://assets/textures/interior_wood_wall.png", Vector3(0.24, 0.26, 0.24), true, 0.88, 0.80)
+	mat_wall.uv1_offset = Vector3(0.0, 0.04, 0.0)
+	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.42, 0.42, 0.42), true, 0.86, 0.75)
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
+
+	_add_box_static(geo, "Floor", Vector3(16.0, 0.4, 12.0), Vector3(0.0, -0.2, 0.0), mat_floor)
+	_add_box_static(geo, "BackWallN", Vector3(16.4, 3.6, 0.6), Vector3(0.0, 1.8, -5.8), mat_wall)
+	_add_box_static(geo, "SideWallW", Vector3(0.6, 3.6, 12.0), Vector3(-7.8, 1.8, 0.0), mat_wall)
+	_add_box_static(geo, "SideWallE", Vector3(0.6, 3.6, 12.0), Vector3(7.8, 1.8, 0.0), mat_wall)
+	for sbound in [
+		["BoundS_L", Vector3(6.8, 3.6, 0.6), Vector3(-4.5, 1.8, 5.7)],
+		["BoundS_R", Vector3(6.8, 3.6, 0.6), Vector3(4.5, 1.8, 5.7)],
+		["BoundS_Door", Vector3(2.8, 3.6, 0.5), Vector3(0.0, 1.8, 6.2)],
+	]:
+		var wb := StaticBody3D.new()
+		wb.name = sbound[0]
+		wb.position = sbound[2]
+		var wcs := CollisionShape3D.new()
+		var wsh := BoxShape3D.new()
+		wsh.size = sbound[1]
+		wcs.shape = wsh
+		wb.add_child(wcs)
+		geo.add_child(wb)
+
+	# Framed tavern hearth rug & south exit doormat
+	_add_framed_rug(geo, "HearthRug", Vector3(-3.8, 0.0, -2.4), Vector2(3.8, 2.4), Color(0.28, 0.16, 0.12), Color(0.70, 0.52, 0.24), Color(0.46, 0.22, 0.16))
+	_add_framed_rug(geo, "ExitDoormat", Vector3(0.0, 0.0, 5.1), Vector2(2.6, 1.0), Color(0.26, 0.18, 0.12), Color(0.60, 0.44, 0.24), Color(0.38, 0.26, 0.16))
+
+	# Roaring Stone Fireplace on North-West Wall (with dark soot hearth alcove & oak mantelpiece)!
+	_add_box_static(geo, "FireplaceMantel", Vector3(3.2, 3.5, 1.2), Vector3(-4.4, 1.75, -5.1), mat_stone, Vector3.ZERO, true)
+	var soot_mat := StandardMaterial3D.new()
+	soot_mat.albedo_color = Color(0.09, 0.07, 0.07)
+	soot_mat.roughness = 0.98
+	_add_box_static(geo, "FireplaceHearth", Vector3(1.55, 1.25, 0.25), Vector3(-4.4, 0.62, -4.45), soot_mat, Vector3.ZERO, false)
+	_add_box_static(geo, "FireplaceShelf", Vector3(3.55, 0.20, 1.48), Vector3(-4.4, 1.52, -4.98), mat_wood, Vector3.ZERO, false)
+	var fire_sp := _make_sprite3d("res://assets/sprites/props/campfire_sheet.png", 4, 1, 0.028, 26.0, false)
+	fire_sp.position = Vector3(-4.4, 0.05, -4.25)
+	geo.add_child(fire_sp)
+	var fire_emb := _make_ember_particles(Color(1.0, 0.72, 0.28, 0.92), Color(1.0, 0.52, 0.14), 14)
+	fire_emb.position = Vector3(-4.4, 0.65, -4.25)
+	geo.add_child(fire_emb)
+	var fire_l := OmniLight3D.new()
+	fire_l.position = Vector3(-4.4, 1.4, -3.6)
+	fire_l.light_color = Color(1.0, 0.64, 0.26)
+	fire_l.light_energy = 3.2
+	fire_l.omni_range = 11.0
+	fire_l.set_script(load("res://scripts/overworld/FlickerLight.gd"))
+	fire_l.set("base_energy", 3.2)
+	fire_l.set("flicker_amplitude", 0.45)
+	geo.add_child(fire_l)
+
+	# Low Crafted Oak Tavern Bar Counter (0.76m so Barkeep is clearly visible!) + Bar Stools + Framed Tables & Barrels
+	_add_box_static(geo, "BarCounterBase", Vector3(6.0, 0.66, 0.95), Vector3(3.4, 0.33, -3.2), mat_wood, Vector3.ZERO, true)
+	_add_box_static(geo, "BarCounterTop", Vector3(6.4, 0.14, 1.28), Vector3(3.4, 0.72, -3.2), mat_wood, Vector3.ZERO, false)
+	for bsx in [1.4, 3.0, 4.6]:
+		_add_box_static(geo, "BarStool_%d" % int(bsx * 10), Vector3(0.45, 0.45, 0.45), Vector3(bsx, 0.225, -2.1), mat_wood, Vector3.ZERO, true)
+	_add_storybook_table(geo, "TavernTableL", Vector3(-4.2, 0.0, 1.2), Vector3(2.4, 0.78, 1.45), mat_wood, true)
+	_add_storybook_table(geo, "TavernTableR", Vector3(4.2, 0.0, 1.6), Vector3(2.4, 0.78, 1.45), mat_wood, true)
+	_add_prop_sprite(geo, "res://assets/sprites/props/prop_crates.png", Vector3(6.2, 0.02, -4.5), 0.026, 28.0, 1.15, false, true, Color.WHITE, false)
+	_add_prop_sprite(geo, "res://assets/sprites/props/prop_crates.png", Vector3(-6.4, 0.02, -3.5), 0.025, 28.0, 1.05, true, true, Color.WHITE, false)
+	_add_prop_sprite(geo, "res://assets/sprites/props/prop_crates.png", Vector3(6.2, 0.02, 3.8), 0.024, 28.0, 0.96, false, true, Color.WHITE, false)
+
+	var bar_l := OmniLight3D.new()
+	bar_l.position = Vector3(3.4, 2.8, -1.8)
+	bar_l.light_color = Color(1.0, 0.82, 0.48)
+	bar_l.light_energy = 2.0
+	bar_l.omni_range = 10.0
+	geo.add_child(bar_l)
+
+	# Spawns
+	var spawns := Node3D.new()
+	spawns.name = "Spawns"
+	root.add_child(spawns)
+	_add_spawn(spawns, "from_town", Vector3(0.0, 0.1, 3.8))
+	_add_spawn(spawns, "campfire_respawn", Vector3(0.0, 0.1, 2.2))
+
+	# Interactables: Black Whistle Uncle Bark by the roaring fireplace + Tavern Keeper clearly visible behind bar!
+	var inter := Node3D.new()
+	inter.name = "Interactables"
+	root.add_child(inter)
+	_make_npc(inter, "NpcBark", "npc_bark", "res://assets/sprites/characters/npc_bark.png", Vector3(-2.6, 0.02, -1.8))
+	var keep := _make_npc(inter, "TavernBarkeep", "tavern_barkeep", "res://assets/sprites/characters/npc_villager.png", Vector3(3.4, 0.02, -4.05))
+	var kdlg := DialogueData.new()
+	kdlg.speaker_name = "探窟酒馆老板"
+	kdlg.lines = PackedStringArray([
+		"欢迎光临环渊之城最热闹的「探窟酒馆」！刚从深界四层回来的黑笛巴克大叔就在壁炉旁边等你呢。",
+		"听说他带回了传说白笛「星陨卿 · 塞蕾娜」的遗物和封书，快去跟他聊聊吧！"
+	])
+	keep.set("dialogue", kdlg)
+
+	# South Exit Door back out into Orthland Town!
+	var portals := Node3D.new()
+	portals.name = "Portals"
+	root.add_child(portals)
+	_add_portal(portals, "TavernExitPortal", Vector3(0.0, 0.6, 5.2), Vector3(2.6, 2.0, 1.0), "town", "from_tavern", "", Color(1.0, 0.86, 0.50), "↓ 走出探窟酒馆（环渊之城）")
+
+	var enemies := Node3D.new()
+	enemies.name = "Enemies"
+	root.add_child(enemies)
+	var puzzles := Node3D.new()
+	puzzles.name = "Puzzles"
+	root.add_child(puzzles)
+
+	_add_player_and_follower(root, Vector3(0.0, 0.1, 3.8), Vector2(-4.5, -2.5), Vector2(4.5, 3.5))
+	_save_scene(root, "res://scenes/overworld/DelverTavernInterior.tscn")
 
 
 # ---------------------------------------------------------------------------
@@ -1945,11 +2440,7 @@ func _build_abyss_layer1_zone() -> void:
 	var mat_grass := _make_pixel_mat("res://assets/textures/sunlit_grass.png", Vector3(0.32, 0.32, 0.32), true, 0.92, 0.65)
 	var mat_cliff := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.22, 0.22, 0.22), true, 0.92, 0.95)
 	var mat_cliff_far := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.20, 0.20, 0.20), true, 0.94, 0.8, false)
-	var mat_water := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.34, 0.34, 0.34), true, 0.26, 0.45)
-	mat_water.metallic = 0.12
-	mat_water.emission_enabled = true
-	mat_water.emission = Color(0.16, 0.56, 0.68)
-	mat_water.emission_energy_multiplier = 0.24
+	var mat_water := _make_water_shader_mat(Color(1.0, 1.0, 1.0, 1.0), Color(0.16, 0.56, 0.68), 0.24, Vector2(0.14, 0.03))
 	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
 	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.30, 0.30, 0.30), true, 0.92, 1.05)
 	var mat_pillar := _make_pixel_mat("res://assets/textures/stone_pillar.png", Vector3(1.0, 1.0, 1.0), false)
@@ -2006,8 +2497,12 @@ func _build_abyss_layer1_zone() -> void:
 		geo.add_child(beam)
 
 	# West Sunlit Cliff Waterfall & Sparkling Turquoise Canyon Stream!
+	var mat_waterfall_vert := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.32, 0.32, 0.32), true, 0.24, 0.40)
+	mat_waterfall_vert.emission_enabled = true
+	mat_waterfall_vert.emission = Color(0.18, 0.58, 0.72)
+	mat_waterfall_vert.emission_energy_multiplier = 0.28
 	_add_box_static(geo, "WaterfallCliffW", Vector3(6.5, 14.0, 11.0), Vector3(-26.0, 6.8, 6.5), mat_cliff, Vector3.ZERO, false)
-	_add_box_static(geo, "WaterfallSheet", Vector3(0.45, 13.0, 5.0), Vector3(-22.6, 6.4, 6.5), mat_water, Vector3.ZERO, false)
+	_add_box_static(geo, "WaterfallSheet", Vector3(0.45, 13.0, 5.0), Vector3(-22.6, 6.4, 6.5), mat_waterfall_vert, Vector3.ZERO, false)
 	var splash := _make_ember_particles(Color(0.84, 0.98, 1.0, 0.85), Color(0.45, 0.92, 1.0), 28, Vector3(1.8, 0.6, 3.0))
 	splash.position = Vector3(-21.5, 0.5, 6.5)
 	geo.add_child(splash)
@@ -2425,7 +2920,7 @@ func _build_abyss_layer1_zone() -> void:
 	cl.visible = false
 	crys.add_child(cl)
 
-	_add_sealed_gate(puzzles, "BossBarrierGate", Vector3(0.0, 1.3, -6.2), Vector3(4.2, 2.6, 0.6), PackedStringArray(["abyss1_plate_lit", "abyss1_crystal_lit"]), Color(0.32, 0.96, 0.82, 0.72))
+	_add_sealed_gate(puzzles, "BossBarrierGate", Vector3(0.0, 1.3, -6.2), Vector3(4.2, 2.6, 0.6), PackedStringArray(["abyss1_plate_lit", "abyss1_crystal_lit"]), Color(0.24, 0.86, 0.80, 0.48))
 
 	var portals := Node3D.new()
 	portals.name = "Portals"
@@ -2500,13 +2995,8 @@ func _build_abyss_layer2_zone() -> void:
 	# Main bioluminescent moss forest floor (ends at z = -19.5 for Layer 3 Great Fault cliff!)
 	_add_box_static(geo, "InvertedForestFloor", Vector3(54.0, 0.5, 42.0), Vector3(0.0, -0.25, 1.5), mat_moss)
 
-	# Glowing rippled violet-indigo liquid mist ravine bisecting z = +2.0 (crossed cleanly via Central Root Bridge!)
-	var mat_mist_ravine := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.34, 0.34, 0.34), true, 0.24, 0.55)
-	mat_mist_ravine.albedo_color = Color(0.44, 0.22, 0.76)
-	mat_mist_ravine.metallic = 0.14
-	mat_mist_ravine.emission_enabled = true
-	mat_mist_ravine.emission = Color(0.32, 0.14, 0.62)
-	mat_mist_ravine.emission_energy_multiplier = 0.58
+	# Glowing rippled animated violet-indigo liquid mist ravine bisecting z = +2.0 (crossed cleanly via Central Root Bridge!)
+	var mat_mist_ravine := _make_water_shader_mat(Color(0.46, 0.22, 0.80, 1.0), Color(0.34, 0.14, 0.64), 0.58, Vector2(0.07, -0.02))
 	_add_box_static(geo, "MiasmaRavineVisual", Vector3(48.0, 0.02, 4.2), Vector3(0.0, 0.006, 2.0), mat_mist_ravine, Vector3.ZERO, false)
 	for rbank in [
 		["BoundRavineW", Vector3(17.5, 2.5, 3.8), Vector3(-12.5, 1.25, 2.0)],

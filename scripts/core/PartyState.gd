@@ -103,8 +103,8 @@ class PartyMember extends RefCounted:
 var members: Array[PartyMember] = []
 var gold: int = 20
 var quest_stage: int = 0
-var current_zone_id: String = "town"
-var current_spawn_id: String = "home_start"
+var current_zone_id: String = "orphanage"
+var current_spawn_id: String = "lino_bed"
 
 var inventory: Dictionary = {}
 var defeated_enemy_ids: Dictionary = {}
@@ -166,8 +166,8 @@ func initialize_from_hero(data: CombatantData) -> void:
 	members.append(m)
 	gold = 20
 	quest_stage = 0
-	current_zone_id = "town"
-	current_spawn_id = "home_start"
+	current_zone_id = "orphanage"
+	current_spawn_id = "lino_bed"
 	inventory.clear()
 	defeated_enemy_ids.clear()
 	opened_chest_ids.clear()
@@ -460,8 +460,8 @@ func get_quest_objective_text() -> String:
 	match quest_stage:
 		0:
 			if not get_flag("talked_elder_start"):
-				return "【环渊之城】前往西侧高台找班长艾德文报到（也可先找篝火旁的黑笛巴克大叔）"
-			return "【环渊之城】东门旁的好友托比气喘吁吁地跑回来了，快去问问出了什么事！"
+				return "【晨星孤儿院】在室内找班长艾德文报到（也可出门逛环渊之城、去探窟酒馆找黑笛巴克大叔）"
+			return "【环渊之城】走出孤儿院，东门旁的好友托比气喘吁吁地跑回来了，快去问问！"
 		1:
 			return "【紧急营救】从东门进入镇外广阔森林，与托比一起赶往东侧「森林神庙高台」营救米拉！"
 		2:

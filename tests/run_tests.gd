@@ -308,6 +308,8 @@ func _test_data_resources_and_scenes() -> void:
 	var scene_paths := [
 		"res://scenes/main/GameRoot.tscn",
 		"res://scenes/overworld/AbyssEdgeTown.tscn",
+		"res://scenes/overworld/OrphanageInterior.tscn",
+		"res://scenes/overworld/DelverTavernInterior.tscn",
 		"res://scenes/overworld/RuinsCampOverworld.tscn",
 		"res://scenes/overworld/AbyssLayer1.tscn",
 		"res://scenes/overworld/AbyssLayer2.tscn",

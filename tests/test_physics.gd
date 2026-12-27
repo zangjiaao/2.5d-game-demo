@@ -20,6 +20,7 @@ func _ready() -> void:
 func _run() -> void:
 	print("=== Running Dual-Layer Abyss Open-World Jolt Physics Tests ===")
 	await _test_town_overlook_vista_and_elder_ramp()
+	await _test_interiors_walking_and_exit_bounds()
 	await _test_forest_shrine_ramp_and_abyss_rim_vista()
 	await _test_abyss_layer1_sunlit_canyon_and_puzzles()
 	await _test_abyss_layer2_inverted_forest_and_beacons()
@@ -80,6 +81,30 @@ func _test_town_overlook_vista_and_elder_ramp() -> void:
 
 	town.queue_free()
 	await get_tree().process_frame
+
+
+func _test_interiors_walking_and_exit_bounds() -> void:
+	print("-- Enterable Interiors: OrphanageInterior & DelverTavernInterior walking & bounds --")
+	for cfg in [
+		["res://scenes/overworld/OrphanageInterior.tscn", "lino_bed", "OrphanageInterior"],
+		["res://scenes/overworld/DelverTavernInterior.tscn", "from_town", "DelverTavernInterior"],
+	]:
+		var z: OverworldZone = (load(cfg[0]) as PackedScene).instantiate() as OverworldZone
+		add_child(z)
+		await get_tree().physics_frame
+		var party := PartyState.new()
+		party.initialize_from_hero(load("res://data/combatants/hero.tres"))
+		z.place_party_at_spawn(cfg[1], party)
+		z.sync_world_from_party(party)
+		var p := z.player
+		p.control_enabled = false
+		for _i in range(45):
+			p.velocity = Vector3(0.0, 0.0, p.move_speed)
+			p.move_and_slide()
+			await get_tree().physics_frame
+		_assert(p.global_position.y >= -0.08 and p.global_position.z < 6.1, "%s keeps player grounded & bounded (pos=%s)" % [cfg[2], str(p.global_position)])
+		z.queue_free()
+		await get_tree().process_frame
 
 
 func _test_forest_shrine_ramp_and_abyss_rim_vista() -> void:

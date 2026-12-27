@@ -4,6 +4,8 @@ extends Node
 enum State { TITLE, EXPLORING, DIALOGUE, PAUSED, SHOP, TRANSITION, BATTLE, GAME_OVER }
 
 const ZONE_SCENES := {
+	"orphanage": "res://scenes/overworld/OrphanageInterior.tscn",
+	"tavern": "res://scenes/overworld/DelverTavernInterior.tscn",
 	"town": "res://scenes/overworld/AbyssEdgeTown.tscn",
 	"forest": "res://scenes/overworld/RuinsCampOverworld.tscn",
 	"abyss_1": "res://scenes/overworld/AbyssLayer1.tscn",
@@ -103,7 +105,7 @@ func _ready() -> void:
 
 func _play_zone_bgm(zone_id: String) -> void:
 	match zone_id:
-		"town":
+		"town", "orphanage", "tavern":
 			AudioManager.play_bgm("town", -10.5)
 		"forest":
 			AudioManager.play_bgm("forest", -10.5)
@@ -675,13 +677,13 @@ func _on_battle_finished(result: Dictionary) -> void:
 		if party.is_enemy_defeated("enemy_slime_01"):
 			party.set_flag("has_luminous_core", true)
 		party.full_restore()
-		_mount_zone("town", "town_hearth")
+		_mount_zone("orphanage", "from_town")
 		SaveManager.save_game(party)
 		await transition.fade_from_black(0.30)
 		_start_dialogue("神秘机械少年 · 诺亚", PackedStringArray([
 			"千钧一发之际，一名戴着青铜双耳冠盔的机械少年自高空疾落，一记耀眼的【星骸火葬炮】轰退了恐怖的绯红裂颚兽！",
-			"你们把耗尽能量昏迷的少年偷偷带回了环渊之城，米拉也平安脱险了。",
-			"班长艾德文低声说道：『看在他救了米拉的份上先替你们保密。想唤醒他，去向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧——对了，黑笛巴克大叔正在广场篝火旁找你！』"
+			"你们把耗尽能量昏迷的少年偷偷搬回了晨星孤儿院东侧的秘密工坊，米拉也平安脱险了。",
+			"班长艾德文低声说道：『看在他救了米拉的份上先替你们保密。想唤醒他，去向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧——对了，黑笛巴克大叔正在镇南探窟酒馆里找你！』"
 		]), "eira_rescue", "noa")
 		return
 

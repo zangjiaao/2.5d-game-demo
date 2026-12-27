@@ -1,0 +1,868 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/overworld/OverworldZone.gd" id="1_3ogch"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior_wood_floor.png" id="2_j68ym"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior_wood_floor_normal.png" id="3_ophud"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior_wood_wall.png" id="4_4v42p"]
+[ext_resource type="Texture2D" path="res://assets/textures/interior_wood_wall_normal.png" id="5_qmh4f"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_wall.png" id="6_w6mu4"]
+[ext_resource type="Texture2D" path="res://assets/textures/stone_wall_normal.png" id="7_7mxu6"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_planks.png" id="8_utxno"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_planks_normal.png" id="9_qb062"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/campfire_sheet.png" id="10_lak18"]
+[ext_resource type="Script" path="res://scripts/overworld/FlickerLight.gd" id="11_f7epj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/prop_crates.png" id="12_x4cy7"]
+[ext_resource type="Script" path="res://scripts/overworld/Interactable.gd" id="13_7uvhf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_bark.png" id="14_4m540"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/icon_interact.png" id="15_0x7ue"]
+[ext_resource type="Script" path="res://scripts/core/resources/DialogueData.gd" id="16_2hb2l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_villager.png" id="17_fi5qn"]
+[ext_resource type="Script" path="res://scripts/overworld/ZonePortal.gd" id="18_7tahi"]
+[ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="19_rs741"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hero_walk.png" id="20_bkvqm"]
+[ext_resource type="Script" path="res://scripts/overworld/CompanionFollower.gd" id="21_s62wg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/eira_walk.png" id="22_l1st1"]
+[ext_resource type="Script" path="res://scripts/overworld/FollowCamera.gd" id="23_1mep1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ca7if"]
+sky_top_color = Color(0.07, 0.05, 0.08, 1)
+sky_horizon_color = Color(0.18, 0.11, 0.09, 1)
+ground_bottom_color = Color(0.049, 0.035, 0.055999998, 0.7)
+ground_horizon_color = Color(0.14400001, 0.088, 0.072000004, 0.8)
+
+[sub_resource type="Sky" id="Sky_gvqq4"]
+sky_material = SubResource("ProceduralSkyMaterial_ca7if")
+
+[sub_resource type="Environment" id="Environment_m84lk"]
+background_mode = 2
+sky = SubResource("Sky_gvqq4")
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.4, 0.3, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.16
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_light_color = Color(0.14, 0.09, 0.08, 1)
+fog_density = 0.0025
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d60p6"]
+albedo_texture = ExtResource("2_j68ym")
+roughness = 0.82
+normal_enabled = true
+normal_scale = 0.75
+normal_texture = ExtResource("3_ophud")
+uv1_scale = Vector3(0.38, 0.38, 0.38)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_1comx"]
+material = SubResource("StandardMaterial3D_d60p6")
+size = Vector3(16, 0.4, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6oly"]
+size = Vector3(16, 0.4, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_32vvt"]
+albedo_texture = ExtResource("4_4v42p")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("5_qmh4f")
+uv1_scale = Vector3(0.24, 0.26, 0.24)
+uv1_offset = Vector3(0, 0.04, 0)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_187qu"]
+material = SubResource("StandardMaterial3D_32vvt")
+size = Vector3(16.4, 3.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gxdvo"]
+size = Vector3(16.4, 3.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5kh85"]
+material = SubResource("StandardMaterial3D_32vvt")
+size = Vector3(0.6, 3.6, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uikqe"]
+size = Vector3(0.6, 3.6, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wxt7s"]
+material = SubResource("StandardMaterial3D_32vvt")
+size = Vector3(0.6, 3.6, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o70lk"]
+size = Vector3(0.6, 3.6, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dyobw"]
+size = Vector3(6.8, 3.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48423"]
+size = Vector3(6.8, 3.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xlnx7"]
+size = Vector3(2.8, 3.6, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0p4kr"]
+albedo_color = Color(0.28, 0.16, 0.12, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_mqlmv"]
+material = SubResource("StandardMaterial3D_0p4kr")
+size = Vector3(3.8, 0.012, 2.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ayb8f"]
+albedo_color = Color(0.7, 0.52, 0.24, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_l8v8l"]
+material = SubResource("StandardMaterial3D_ayb8f")
+size = Vector3(3.44, 0.012, 2.0400002)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ubm6m"]
+albedo_color = Color(0.46, 0.22, 0.16, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_mfcok"]
+material = SubResource("StandardMaterial3D_ubm6m")
+size = Vector3(3.18, 0.012, 1.7800001)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61bo8"]
+albedo_color = Color(0.26, 0.18, 0.12, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_2gm12"]
+material = SubResource("StandardMaterial3D_61bo8")
+size = Vector3(2.6, 0.012, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6afrp"]
+albedo_color = Color(0.6, 0.44, 0.24, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_6a6ws"]
+material = SubResource("StandardMaterial3D_6afrp")
+size = Vector3(2.24, 0.012, 0.64)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62lxr"]
+albedo_color = Color(0.38, 0.26, 0.16, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="BoxMesh_ss3ql"]
+material = SubResource("StandardMaterial3D_62lxr")
+size = Vector3(1.9799999, 0.012, 0.38)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5d3ay"]
+albedo_texture = ExtResource("6_w6mu4")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.95
+normal_texture = ExtResource("7_7mxu6")
+uv1_scale = Vector3(0.34, 0.34, 0.34)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_j6868"]
+material = SubResource("StandardMaterial3D_5d3ay")
+size = Vector3(3.2, 3.5, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gg5w5"]
+size = Vector3(3.2, 3.5, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ragcc"]
+albedo_color = Color(0.09, 0.07, 0.07, 1)
+roughness = 0.98
+
+[sub_resource type="BoxMesh" id="BoxMesh_8x6j5"]
+material = SubResource("StandardMaterial3D_ragcc")
+size = Vector3(1.55, 1.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p2vpn"]
+albedo_texture = ExtResource("8_utxno")
+roughness = 0.86
+normal_enabled = true
+normal_scale = 0.75
+normal_texture = ExtResource("9_qb062")
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_04hx1"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(3.55, 0.2, 1.48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1g8cr"]
+direction = Vector3(0, 1, 0)
+spread = 22.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.9
+gravity = Vector3(0, 0.25, 0)
+scale_min = 0.6
+scale_max = 1.3
+color = Color(1, 0.72, 0.28, 0.92)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u6fkc"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.28, 0.92)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_osqhp"]
+material = SubResource("StandardMaterial3D_u6fkc")
+size = Vector2(0.11, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cv5ns"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(6, 0.66, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n8eli"]
+size = Vector3(6, 0.66, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stf1f"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(6.4, 0.14, 1.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_atjyp"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1galh"]
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1b0i5"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klo6m"]
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gkfja"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x4ra7"]
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjwv4"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(2.4, 0.14, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kte6g"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ji8wi"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jbjq0"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ahau3"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l00ly"]
+size = Vector3(2.4, 0.78, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8xcdd"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kh6ac"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p1l4x"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cfkac"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57hmq"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(2.4, 0.14, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6d1g4"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sybjv"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rds4u"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_337yq"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.14, 0.65999997, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_01ulu"]
+size = Vector3(2.4, 0.78, 1.45)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wtj6s"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h32g8"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4iqbm"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_huoyh"]
+material = SubResource("StandardMaterial3D_p2vpn")
+size = Vector3(0.42, 0.42, 0.42)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p0ohq"]
+radius = 1.65
+
+[sub_resource type="Resource" id="Resource_ya262"]
+script = ExtResource("16_2hb2l")
+speaker_name = "探窟酒馆老板"
+lines = PackedStringArray("欢迎光临环渊之城最热闹的「探窟酒馆」！刚从深界四层回来的黑笛巴克大叔就在壁炉旁边等你呢。", "听说他带回了传说白笛「星陨卿 · 塞蕾娜」的遗物和封书，快去跟他聊聊吧！")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dupph"]
+radius = 1.65
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2217v"]
+size = Vector3(2.6, 2, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6uy0s"]
+radius = 0.34
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5f15n"]
+radius = 1.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_nngwb"]
+dof_blur_far_distance = 32.0
+dof_blur_far_transition = 14.0
+dof_blur_amount = 0.05
+
+[node name="DelverTavernInterior" type="Node3D" unique_id=464647959]
+script = ExtResource("1_3ogch")
+zone_id = "tavern"
+display_name = "环渊之城 · 探窟酒馆（室内）"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=304501271]
+environment = SubResource("Environment_m84lk")
+
+[node name="TavernKey" type="DirectionalLight3D" parent="." unique_id=1153195202]
+transform = Transform3D(0.88294756, -0.33196652, 0.33196652, 0, 0.70710677, 0.70710677, -0.46947157, -0.6243382, 0.6243382, 0, 0, 0)
+light_color = Color(1, 0.8, 0.56, 1)
+light_energy = 0.62
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_fade_start = 0.82
+directional_shadow_max_distance = 24.0
+
+[node name="TavernRoom" type="Node3D" parent="." unique_id=1107678827]
+
+[node name="Floor" type="StaticBody3D" parent="TavernRoom" unique_id=572036490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/Floor" unique_id=927270182]
+mesh = SubResource("BoxMesh_1comx")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/Floor" unique_id=11386498]
+shape = SubResource("BoxShape3D_e6oly")
+
+[node name="BackWallN" type="StaticBody3D" parent="TavernRoom" unique_id=50528831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -5.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/BackWallN" unique_id=974723682]
+mesh = SubResource("BoxMesh_187qu")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/BackWallN" unique_id=1000561774]
+shape = SubResource("BoxShape3D_gxdvo")
+
+[node name="SideWallW" type="StaticBody3D" parent="TavernRoom" unique_id=1907754048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/SideWallW" unique_id=1123738913]
+mesh = SubResource("BoxMesh_5kh85")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/SideWallW" unique_id=453663109]
+shape = SubResource("BoxShape3D_uikqe")
+
+[node name="SideWallE" type="StaticBody3D" parent="TavernRoom" unique_id=2035616543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/SideWallE" unique_id=1971198803]
+mesh = SubResource("BoxMesh_wxt7s")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/SideWallE" unique_id=544887896]
+shape = SubResource("BoxShape3D_o70lk")
+
+[node name="BoundS_L" type="StaticBody3D" parent="TavernRoom" unique_id=1188732246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.8, 5.7)
+
+[node name="@CollisionShape3D@184" type="CollisionShape3D" parent="TavernRoom/BoundS_L" unique_id=1852025958]
+shape = SubResource("BoxShape3D_dyobw")
+
+[node name="BoundS_R" type="StaticBody3D" parent="TavernRoom" unique_id=1288435374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.8, 5.7)
+
+[node name="@CollisionShape3D@185" type="CollisionShape3D" parent="TavernRoom/BoundS_R" unique_id=803470708]
+shape = SubResource("BoxShape3D_48423")
+
+[node name="BoundS_Door" type="StaticBody3D" parent="TavernRoom" unique_id=1046431138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 6.2)
+
+[node name="@CollisionShape3D@186" type="CollisionShape3D" parent="TavernRoom/BoundS_Door" unique_id=2008577735]
+shape = SubResource("BoxShape3D_xlnx7")
+
+[node name="HearthRug" type="Node3D" parent="TavernRoom" unique_id=819971868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -2.4)
+
+[node name="Outer" type="Node3D" parent="TavernRoom/HearthRug" unique_id=1179687090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/HearthRug/Outer" unique_id=165156145]
+mesh = SubResource("BoxMesh_mqlmv")
+
+[node name="Trim" type="Node3D" parent="TavernRoom/HearthRug" unique_id=916353168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/HearthRug/Trim" unique_id=2062956436]
+mesh = SubResource("BoxMesh_l8v8l")
+
+[node name="Inner" type="Node3D" parent="TavernRoom/HearthRug" unique_id=153756724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/HearthRug/Inner" unique_id=935173469]
+mesh = SubResource("BoxMesh_mfcok")
+
+[node name="ExitDoormat" type="Node3D" parent="TavernRoom" unique_id=1838365856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.1)
+
+[node name="Outer" type="Node3D" parent="TavernRoom/ExitDoormat" unique_id=936593906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/ExitDoormat/Outer" unique_id=113038741]
+mesh = SubResource("BoxMesh_2gm12")
+
+[node name="Trim" type="Node3D" parent="TavernRoom/ExitDoormat" unique_id=1280985804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/ExitDoormat/Trim" unique_id=420606469]
+mesh = SubResource("BoxMesh_6a6ws")
+
+[node name="Inner" type="Node3D" parent="TavernRoom/ExitDoormat" unique_id=1572775774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/ExitDoormat/Inner" unique_id=1327440595]
+mesh = SubResource("BoxMesh_ss3ql")
+
+[node name="FireplaceMantel" type="StaticBody3D" parent="TavernRoom" unique_id=1734223929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.75, -5.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/FireplaceMantel" unique_id=1405638390]
+mesh = SubResource("BoxMesh_j6868")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/FireplaceMantel" unique_id=1733302566]
+shape = SubResource("BoxShape3D_gg5w5")
+
+[node name="FireplaceHearth" type="Node3D" parent="TavernRoom" unique_id=1394218748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.62, -4.45)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/FireplaceHearth" unique_id=1276704070]
+mesh = SubResource("BoxMesh_8x6j5")
+
+[node name="FireplaceShelf" type="Node3D" parent="TavernRoom" unique_id=1302737955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.52, -4.98)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/FireplaceShelf" unique_id=1299291612]
+mesh = SubResource("BoxMesh_04hx1")
+
+[node name="@Sprite3D@187" type="Sprite3D" parent="TavernRoom" unique_id=529430131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.05, -4.25)
+cast_shadow = 0
+offset = Vector2(0, 26)
+pixel_size = 0.028
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_lak18")
+hframes = 4
+
+[node name="EmberParticles" type="GPUParticles3D" parent="TavernRoom" unique_id=1959262512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.65, -4.25)
+amount = 14
+lifetime = 2.2
+process_material = SubResource("ParticleProcessMaterial_1g8cr")
+draw_pass_1 = SubResource("QuadMesh_osqhp")
+
+[node name="@OmniLight3D@188" type="OmniLight3D" parent="TavernRoom" unique_id=836131441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.4, -3.6)
+light_color = Color(1, 0.64, 0.26, 1)
+light_energy = 3.2
+omni_range = 11.0
+script = ExtResource("11_f7epj")
+flicker_amplitude = 0.45
+
+[node name="BarCounterBase" type="StaticBody3D" parent="TavernRoom" unique_id=834303525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.33, -3.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/BarCounterBase" unique_id=154328701]
+mesh = SubResource("BoxMesh_cv5ns")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/BarCounterBase" unique_id=1322999589]
+shape = SubResource("BoxShape3D_n8eli")
+
+[node name="BarCounterTop" type="Node3D" parent="TavernRoom" unique_id=1253848660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.72, -3.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/BarCounterTop" unique_id=1018905478]
+mesh = SubResource("BoxMesh_stf1f")
+
+[node name="BarStool_14" type="StaticBody3D" parent="TavernRoom" unique_id=1135955472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.225, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/BarStool_14" unique_id=998726318]
+mesh = SubResource("BoxMesh_atjyp")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/BarStool_14" unique_id=1497981381]
+shape = SubResource("BoxShape3D_1galh")
+
+[node name="BarStool_30" type="StaticBody3D" parent="TavernRoom" unique_id=360416869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.225, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/BarStool_30" unique_id=1440040708]
+mesh = SubResource("BoxMesh_1b0i5")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/BarStool_30" unique_id=497322400]
+shape = SubResource("BoxShape3D_klo6m")
+
+[node name="BarStool_46" type="StaticBody3D" parent="TavernRoom" unique_id=1467632976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.225, -2.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/BarStool_46" unique_id=1942342403]
+mesh = SubResource("BoxMesh_gkfja")
+
+[node name="Collision" type="CollisionShape3D" parent="TavernRoom/BarStool_46" unique_id=2052568567]
+shape = SubResource("BoxShape3D_x4ra7")
+
+[node name="TavernTableL" type="StaticBody3D" parent="TavernRoom" unique_id=662606951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 1.2)
+
+[node name="Top" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1458034562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Top" unique_id=714732543]
+mesh = SubResource("BoxMesh_jjwv4")
+
+[node name="Leg_-10_-5" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1367037502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.008, 0.32999998, -0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Leg_-10_-5" unique_id=506697412]
+mesh = SubResource("BoxMesh_kte6g")
+
+[node name="Leg_-10_5" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1158570364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.008, 0.32999998, 0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Leg_-10_5" unique_id=19432308]
+mesh = SubResource("BoxMesh_ji8wi")
+
+[node name="Leg_10_-5" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1451264933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.008, 0.32999998, -0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Leg_10_-5" unique_id=948382026]
+mesh = SubResource("BoxMesh_jbjq0")
+
+[node name="Leg_10_5" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=434126021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.008, 0.32999998, 0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Leg_10_5" unique_id=941374369]
+mesh = SubResource("BoxMesh_ahau3")
+
+[node name="@CollisionShape3D@189" type="CollisionShape3D" parent="TavernRoom/TavernTableL" unique_id=1393729919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("BoxShape3D_l00ly")
+
+[node name="Stool_-6_-10" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1160899950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67200005, 0.21, -1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Stool_-6_-10" unique_id=1563748024]
+mesh = SubResource("BoxMesh_8xcdd")
+
+[node name="Stool_-6_10" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1616222876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67200005, 0.21, 1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Stool_-6_10" unique_id=694003582]
+mesh = SubResource("BoxMesh_kh6ac")
+
+[node name="Stool_6_-10" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=912444053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67200005, 0.21, -1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Stool_6_-10" unique_id=1300571768]
+mesh = SubResource("BoxMesh_p1l4x")
+
+[node name="Stool_6_10" type="Node3D" parent="TavernRoom/TavernTableL" unique_id=1955731333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67200005, 0.21, 1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableL/Stool_6_10" unique_id=1450633032]
+mesh = SubResource("BoxMesh_cfkac")
+
+[node name="TavernTableR" type="StaticBody3D" parent="TavernRoom" unique_id=195100138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 1.6)
+
+[node name="Top" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=168031519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Top" unique_id=126072055]
+mesh = SubResource("BoxMesh_57hmq")
+
+[node name="Leg_-10_-5" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=1070726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.008, 0.32999998, -0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Leg_-10_-5" unique_id=1093969341]
+mesh = SubResource("BoxMesh_6d1g4")
+
+[node name="Leg_-10_5" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=1540819394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.008, 0.32999998, 0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Leg_-10_5" unique_id=1385805657]
+mesh = SubResource("BoxMesh_sybjv")
+
+[node name="Leg_10_-5" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=1293493719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.008, 0.32999998, -0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Leg_10_-5" unique_id=1979562777]
+mesh = SubResource("BoxMesh_rds4u")
+
+[node name="Leg_10_5" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=1096325491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.008, 0.32999998, 0.551)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Leg_10_5" unique_id=460422894]
+mesh = SubResource("BoxMesh_337yq")
+
+[node name="@CollisionShape3D@190" type="CollisionShape3D" parent="TavernRoom/TavernTableR" unique_id=1389338756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("BoxShape3D_01ulu")
+
+[node name="Stool_-6_-10" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=498920818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67200005, 0.21, -1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Stool_-6_-10" unique_id=1281741681]
+mesh = SubResource("BoxMesh_wtj6s")
+
+[node name="Stool_-6_10" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=1991242145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67200005, 0.21, 1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Stool_-6_10" unique_id=143642302]
+mesh = SubResource("BoxMesh_h32g8")
+
+[node name="Stool_6_-10" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=63223815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67200005, 0.21, -1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Stool_6_-10" unique_id=1596179115]
+mesh = SubResource("BoxMesh_4iqbm")
+
+[node name="Stool_6_10" type="Node3D" parent="TavernRoom/TavernTableR" unique_id=1486857338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67200005, 0.21, 1.044)
+
+[node name="Mesh" type="MeshInstance3D" parent="TavernRoom/TavernTableR/Stool_6_10" unique_id=7663613]
+mesh = SubResource("BoxMesh_huoyh")
+
+[node name="@Sprite3D@191" type="Sprite3D" parent="TavernRoom" unique_id=1949590626]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 6.2, 0.02, -4.5)
+cast_shadow = 0
+offset = Vector2(0, 28)
+pixel_size = 0.026
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_x4cy7")
+
+[node name="@Sprite3D@192" type="Sprite3D" parent="TavernRoom" unique_id=658506419]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -6.4, 0.02, -3.5)
+cast_shadow = 0
+offset = Vector2(0, 28)
+flip_h = true
+pixel_size = 0.025
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_x4cy7")
+
+[node name="@Sprite3D@193" type="Sprite3D" parent="TavernRoom" unique_id=827128605]
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 6.2, 0.02, 3.8)
+cast_shadow = 0
+offset = Vector2(0, 28)
+pixel_size = 0.024
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_x4cy7")
+
+[node name="@OmniLight3D@194" type="OmniLight3D" parent="TavernRoom" unique_id=406078498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.8, -1.8)
+light_color = Color(1, 0.82, 0.48, 1)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="Spawns" type="Node3D" parent="." unique_id=152576009]
+
+[node name="from_town" type="Marker3D" parent="Spawns" unique_id=2075200509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3.8)
+
+[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=1819645652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.2)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1731877488]
+
+[node name="NpcBark" type="Node3D" parent="Interactables" unique_id=268827473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.02, -1.8)
+script = ExtResource("13_7uvhf")
+interact_id = "npc_bark"
+anim_fps = 5.5
+animate_sprite = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/NpcBark" unique_id=1483587009]
+offset = Vector2(0, 26)
+pixel_size = 0.025
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_4m540")
+hframes = 8
+
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/NpcBark" unique_id=297144289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+visible = false
+cast_shadow = 0
+pixel_size = 0.02
+billboard = 1
+no_depth_test = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_0x7ue")
+
+[node name="TriggerArea" type="Area3D" parent="Interactables/NpcBark" unique_id=955835335]
+collision_layer = 2
+collision_mask = 0
+
+[node name="@CollisionShape3D@195" type="CollisionShape3D" parent="Interactables/NpcBark/TriggerArea" unique_id=91372442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("SphereShape3D_p0ohq")
+
+[node name="TavernBarkeep" type="Node3D" parent="Interactables" unique_id=503570309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.02, -4.05)
+script = ExtResource("13_7uvhf")
+interact_id = "tavern_barkeep"
+dialogue = SubResource("Resource_ya262")
+anim_fps = 5.5
+animate_sprite = true
+
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/TavernBarkeep" unique_id=53606416]
+offset = Vector2(0, 26)
+pixel_size = 0.025
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_fi5qn")
+hframes = 8
+
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/TavernBarkeep" unique_id=295806733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+visible = false
+cast_shadow = 0
+pixel_size = 0.02
+billboard = 1
+no_depth_test = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_0x7ue")
+
+[node name="TriggerArea" type="Area3D" parent="Interactables/TavernBarkeep" unique_id=759653480]
+collision_layer = 2
+collision_mask = 0
+
+[node name="@CollisionShape3D@196" type="CollisionShape3D" parent="Interactables/TavernBarkeep/TriggerArea" unique_id=610073443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("SphereShape3D_dupph")
+
+[node name="Portals" type="Node3D" parent="." unique_id=1883590271]
+
+[node name="TavernExitPortal" type="Area3D" parent="Portals" unique_id=1912038548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 5.2)
+script = ExtResource("18_7tahi")
+target_zone_id = "town"
+target_spawn_id = "from_tavern"
+
+[node name="@CollisionShape3D@197" type="CollisionShape3D" parent="Portals/TavernExitPortal" unique_id=603524477]
+shape = SubResource("BoxShape3D_2217v")
+
+[node name="PortalLabel" type="Label3D" parent="Portals/TavernExitPortal" unique_id=181943152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.86, 0.5, 1)
+text = "↓ 走出探窟酒馆（环渊之城）"
+font_size = 28
+outline_size = 8
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1151475671]
+
+[node name="Puzzles" type="Node3D" parent="." unique_id=1030998423]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1290997479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3.8)
+floor_max_angle = 0.83775806
+script = ExtResource("19_rs741")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=998353210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_6uy0s")
+
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=1566240063]
+offset = Vector2(0, 26)
+pixel_size = 0.025
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("20_bkvqm")
+hframes = 8
+vframes = 4
+
+[node name="InteractArea" type="Area3D" parent="Player" unique_id=750656730]
+collision_layer = 0
+collision_mask = 2
+
+[node name="@CollisionShape3D@198" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1130024479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_5f15n")
+
+[node name="CompanionFollower" type="Node3D" parent="." unique_id=1266248338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.1, 4.6)
+visible = false
+script = ExtResource("21_s62wg")
+
+[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=1778516044]
+offset = Vector2(0, 26)
+pixel_size = 0.025
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("22_l1st1")
+hframes = 8
+vframes = 4
+
+[node name="OverworldCamera" type="Camera3D" parent="." unique_id=2033103498]
+attributes = SubResource("CameraAttributesPractical_nngwb")
+current = true
+fov = 35.0
+script = ExtResource("23_1mep1")
+target_path = NodePath("../Player")
+min_bounds = Vector2(-4.5, -2.5)
+max_bounds = Vector2(4.5, 3.5)
