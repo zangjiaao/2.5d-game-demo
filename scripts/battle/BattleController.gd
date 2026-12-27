@@ -105,11 +105,8 @@ func _swap_battle_ground_textures(backdrop_tex: String, stage_tex: String) -> vo
 			if ResourceLoader.exists(norm_path):
 				mat.normal_enabled = true
 				mat.normal_texture = load(norm_path)
-				mat.normal_scale = 0.90
-			var rough_path: String = pair[1].replace(".png", "_roughness.png")
-			if ResourceLoader.exists(rough_path):
-				mat.roughness_texture = load(rough_path)
-				mat.roughness = 1.0
+				mat.normal_scale = 0.80
+			mat.roughness = 0.88
 			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 			mat.uv1_triplanar = true
 			mat.uv1_scale = Vector3(0.34, 0.34, 0.34)

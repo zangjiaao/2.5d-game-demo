@@ -3,14 +3,14 @@
 [ext_resource type="Script" path="res://scripts/ui/TitleOverlay.gd" id="1_t04s3"]
 [ext_resource type="Texture2D" path="res://assets/art/keyart/cover_keyart.jpg" id="2_nar7r"]
 
-[node name="TitleOverlay" type="Control" unique_id=479467353]
+[node name="TitleOverlay" type="Control" unique_id=536758624]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_t04s3")
 
-[node name="CoverRect" type="TextureRect" parent="." unique_id=1314542788]
+[node name="CoverRect" type="TextureRect" parent="." unique_id=2116970720]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -18,14 +18,14 @@ texture = ExtResource("2_nar7r")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="TopShade" type="ColorRect" parent="." unique_id=250726169]
+[node name="TopShade" type="ColorRect" parent="." unique_id=647401254]
 layout_mode = 0
 anchor_right = 1.0
 offset_bottom = 170.0
 mouse_filter = 2
 color = Color(0.03, 0.06, 0.12, 0.56)
 
-[node name="BottomShade" type="ColorRect" parent="." unique_id=1811373561]
+[node name="BottomShade" type="ColorRect" parent="." unique_id=1171332680]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -34,14 +34,14 @@ offset_top = -175.0
 mouse_filter = 2
 color = Color(0.03, 0.05, 0.1, 0.62)
 
-[node name="TitleBox" type="VBoxContainer" parent="." unique_id=563320032]
+[node name="TitleBox" type="VBoxContainer" parent="." unique_id=1358048164]
 layout_mode = 0
 anchor_right = 1.0
 offset_top = 34.0
 offset_bottom = 158.0
 theme_override_constants/separation = 6
 
-[node name="@Label@2" type="Label" parent="TitleBox" unique_id=903741050]
+[node name="@Label@2" type="Label" parent="TitleBox" unique_id=2141194280]
 layout_mode = 2
 theme_override_font_sizes/font_size = 52
 theme_override_colors/font_color = Color(1, 0.92, 0.62, 1)
@@ -50,7 +50,7 @@ theme_override_constants/outline_size = 10
 text = "深 渊 的 呼 唤"
 horizontal_alignment = 1
 
-[node name="@Label@3" type="Label" parent="TitleBox" unique_id=1986603965]
+[node name="@Label@3" type="Label" parent="TitleBox" unique_id=1460906273]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
@@ -59,7 +59,7 @@ theme_override_constants/outline_size = 6
 text = "CALL OF THE ABYSS  ·  HD-2D 奇幻解谜探窟 RPG（第一章 · 双层异世界篇）"
 horizontal_alignment = 1
 
-[node name="MenuBox" type="HBoxContainer" parent="." unique_id=1325855567]
+[node name="MenuBox" type="HBoxContainer" parent="." unique_id=1207383005]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -70,13 +70,13 @@ offset_right = -340.0
 offset_bottom = -52.0
 theme_override_constants/separation = 24
 
-[node name="StartBtn" type="Button" parent="MenuBox" unique_id=877232385]
+[node name="StartBtn" type="Button" parent="MenuBox" unique_id=78510402]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 text = "✦  开始全新探窟冒险"
 
-[node name="ContinueBtn" type="Button" parent="MenuBox" unique_id=1668412896]
+[node name="ContinueBtn" type="Button" parent="MenuBox" unique_id=1955653897]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
