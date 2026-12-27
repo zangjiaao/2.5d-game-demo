@@ -1,0 +1,100 @@
+{
+  "id": "npc_watcher_will",
+  "routes": [
+    {
+      "when": { "not_flag": "met_watcher_will" },
+      "node": "first_meeting"
+    }
+  ],
+  "default_node": "hub_menu",
+  "nodes": {
+    "first_meeting": {
+      "speaker": "守渊卿 · 维尔",
+      "portrait": "will",
+      "emote": "!",
+      "emote_target": "npc_watcher_will",
+      "actions": [
+        { "type": "set_flag", "flag": "met_watcher_will", "value": true },
+        { "type": "grant_item", "item_id": "mega_potion", "count": 1 },
+        { "type": "unlock_note", "note_id": "note_sealed_letter" },
+        { "type": "unlock_note", "note_id": "note_nalu_trace" },
+        { "type": "start_quest", "quest_id": "sq_canopy_hearth" }
+      ],
+      "lines": [
+        "哟？居然有这么年轻的赤笛小鬼能活着下到 1350 米以下的「逆风迷林」……",
+        "……等等。你胸前那股星辉气息，还有你身旁那具连白笛都只在绝界深层听过传闻的「特级机械遗物」……你们是奔着那封所谓『在奈落之底等待着』的封书来的吧？"
+      ],
+      "next": "truth_reveal"
+    },
+    "truth_reveal": {
+      "speaker": "守渊卿 · 维尔",
+      "portrait": "will",
+      "emote": "...",
+      "emote_target": "npc_watcher_will",
+      "lines": [
+        "听好了，小鬼——那张纸条的笔迹根本不是塞蕾娜亲手写的，而且纸张本身坚不可摧。深渊最底层确实有什么东西在呼唤你们，但绝不像童话那样温柔。",
+        "不过……若你们连这一层的「拟声泣尸鸟」与三座遗物灯塔都跨不过去，也就没资格去见真相了。这瓶【秘境大药水 ×1】拿着，活着回来找我。"
+      ],
+      "next": "hub_menu"
+    },
+    "hub_menu": {
+      "speaker": "守渊卿 · 维尔",
+      "portrait": "will",
+      "lines": [
+        "穹枝堡垒的炉火随时为敢踏进逆之森的疯子留着。找我有什么事？"
+      ],
+      "choices": [
+        {
+          "label": "「我想采购监视基地的探窟补给药水。」",
+          "actions": [
+            { "type": "open_shop" }
+          ]
+        },
+        {
+          "label": "「关于二层边缘那包奇怪的止血草药和垂耳黑影……」",
+          "next": "ask_nalu"
+        },
+        {
+          "label": "「请教深界二层『上升负荷』与三层大断层的生存守则！」",
+          "next": "ask_curse",
+          "actions": [
+            { "type": "complete_quest", "quest_id": "sq_canopy_hearth", "branch": "牢记守渊卿传授的深层求生铁律" }
+          ]
+        },
+        {
+          "label": "「没事，我们这就去点亮遗物灯塔！」",
+          "next": "dismiss"
+        }
+      ]
+    },
+    "ask_nalu": {
+      "speaker": "守渊卿 · 维尔",
+      "portrait": "will",
+      "emote": "?",
+      "emote_target": "npc_watcher_will",
+      "lines": [
+        "呵，你眼神倒挺尖。那大概是住在深界四层「琥珀巨杯」里的某个奇怪生骸偶然溜上来采药留下的吧。",
+        "听说那家伙毛茸茸的，却能用肉眼直接看见不可见的『星渊力场』——要是你们真能活着下到四层，也许会承她的情。"
+      ],
+      "next": "hub_menu"
+    },
+    "ask_curse": {
+      "speaker": "守渊卿 · 维尔",
+      "portrait": "will",
+      "emote": "star",
+      "emote_target": "player",
+      "lines": [
+        "记住三条铁律：一、在深界二层切忌贸然向高处攀爬，反胃和脱力足以在林海里要你的命；二、听到像同伴求救的声音先拔武器，那八成是拟声泣尸鸟；",
+        "三、往更深处走——四层会渗血，五层会剥夺感官，六层便再无归途。怕的话，趁现在回头还来得及。"
+      ],
+      "next": "hub_menu"
+    },
+    "dismiss": {
+      "speaker": "守渊卿 · 维尔",
+      "portrait": "will",
+      "lines": [
+        "去吧。别死在我看不见的树影里。"
+      ]
+    }
+  }
+}

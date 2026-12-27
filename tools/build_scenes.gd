@@ -948,6 +948,22 @@ func _build_dialogue_box() -> void:
 	prompt.add_theme_font_size_override("font_size", 14)
 	prompt.add_theme_color_override("font_color", Color(0.82, 0.78, 0.62))
 	vbox.add_child(prompt)
+
+	var cpanel := PanelContainer.new()
+	cpanel.name = "ChoicesPanel"
+	cpanel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	cpanel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	cpanel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	cpanel.offset_left = -590
+	cpanel.offset_right = -72
+	cpanel.offset_top = -246
+	cpanel.offset_bottom = -206
+	cpanel.visible = false
+	root.add_child(cpanel)
+	var cbox := VBoxContainer.new()
+	cbox.name = "ChoicesBox"
+	cbox.add_theme_constant_override("separation", 8)
+	cpanel.add_child(cbox)
 	_save_scene(root, "res://scenes/ui/DialogueBox.tscn")
 
 
@@ -960,35 +976,68 @@ func _build_pause_menu() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "CenterPanel"
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.offset_left = -360
-	panel.offset_right = 360
-	panel.offset_top = -245
-	panel.offset_bottom = 245
+	panel.offset_left = -390
+	panel.offset_right = 390
+	panel.offset_top = -275
+	panel.offset_bottom = 275
 	root.add_child(panel)
 	var v := VBoxContainer.new()
 	v.name = "VBox"
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	var title := Label.new()
-	title.text = "◆ 探窟小队菜单"
+	title.text = "◆ 探窟小队菜单与任务手记"
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color(0.98, 0.86, 0.48))
 	v.add_child(title)
+
+	var tabs := HBoxContainer.new()
+	tabs.name = "TabsRow"
+	tabs.add_theme_constant_override("separation", 12)
+	v.add_child(tabs)
+	var tp_btn := Button.new()
+	tp_btn.name = "TabPartyBtn"
+	tp_btn.text = "◆ 小队与背包"
+	tp_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_child(tp_btn)
+	var tq_btn := Button.new()
+	tq_btn.name = "TabQuestBtn"
+	tq_btn.text = "✦ 任务日志与探窟手记"
+	tq_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.add_child(tq_btn)
+
+	var party_view := VBoxContainer.new()
+	party_view.name = "PartyView"
+	party_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	party_view.add_theme_constant_override("separation", 8)
+	v.add_child(party_view)
 	var stats := Label.new()
 	stats.name = "StatsLabel"
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stats.add_theme_font_size_override("font_size", 15)
-	v.add_child(stats)
+	party_view.add_child(stats)
 	var inv_title := Label.new()
 	inv_title.text = "— 随身背包 —"
 	inv_title.add_theme_font_size_override("font_size", 15)
 	inv_title.add_theme_color_override("font_color", Color(0.85, 0.82, 0.68))
-	v.add_child(inv_title)
+	party_view.add_child(inv_title)
 	var items := VBoxContainer.new()
 	items.name = "ItemsList"
 	items.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	items.add_theme_constant_override("separation", 6)
-	v.add_child(items)
+	party_view.add_child(items)
+
+	var quest_view := ScrollContainer.new()
+	quest_view.name = "QuestView"
+	quest_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	quest_view.visible = false
+	v.add_child(quest_view)
+	var qlist := VBoxContainer.new()
+	qlist.name = "QuestList"
+	qlist.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	qlist.add_theme_constant_override("separation", 8)
+	quest_view.add_child(qlist)
+
 	var fb := Label.new()
 	fb.name = "FeedbackLabel"
 	fb.add_theme_font_size_override("font_size", 14)

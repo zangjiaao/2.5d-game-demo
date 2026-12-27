@@ -73,4 +73,9 @@ func update_from_party(party: PartyState, zone_title: String = "") -> void:
 	if zone_label != null and not zone_title.is_empty():
 		zone_label.text = "◆ " + zone_title
 	if quest_label != null:
-		quest_label.text = party.get_quest_objective_text()
+		var qtxt := party.get_quest_objective_text()
+		if party.quests != null:
+			var side_cnt := party.quests.get_active_side_quest_count()
+			if side_cnt > 0:
+				qtxt += "\n[进行中支线: %d 项 · 按 Esc 查看任务日志]" % side_cnt
+		quest_label.text = qtxt

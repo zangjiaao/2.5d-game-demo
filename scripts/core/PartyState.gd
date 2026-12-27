@@ -113,6 +113,7 @@ var world_flags: Dictionary = {}
 var owned_equipment: Dictionary = {}
 var bounty_kills: Dictionary = {}
 var claimed_bounties: Dictionary = {}
+var quests: QuestManager = QuestManager.new()
 
 # Backward-compatible Hero accessors (members[0])
 var hero_data: CombatantData:
@@ -174,6 +175,7 @@ func initialize_from_hero(data: CombatantData) -> void:
 	owned_equipment.clear()
 	bounty_kills.clear()
 	claimed_bounties.clear()
+	quests.reset_for_new_game()
 	stats_changed.emit()
 	inventory_changed.emit()
 	quest_changed.emit()
@@ -349,6 +351,7 @@ func claim_bounty(bounty_id: String, item_catalog: Dictionary) -> Dictionary:
 func set_quest_stage(stage: int) -> void:
 	if stage > quest_stage:
 		quest_stage = stage
+		quests.sync_from_legacy_stage(quest_stage)
 		quest_changed.emit()
 
 
@@ -501,7 +504,7 @@ func to_save_dict() -> Dictionary:
 	for k in inventory.keys():
 		inv_dict[k] = int(inventory[k]["count"])
 	return {
-		"version": 2,
+		"version": 3,
 		"gold": gold,
 		"quest_stage": quest_stage,
 		"current_zone_id": current_zone_id,
@@ -514,6 +517,7 @@ func to_save_dict() -> Dictionary:
 		"owned_equipment": owned_equipment.keys(),
 		"bounty_kills": bounty_kills.duplicate(),
 		"claimed_bounties": claimed_bounties.keys(),
+		"quests": quests.to_save_dict(),
 	}
 
 
@@ -561,6 +565,12 @@ func from_save_dict(d: Dictionary, combatant_catalog: Dictionary, item_catalog: 
 	claimed_bounties.clear()
 	for bid in d.get("claimed_bounties", []):
 		claimed_bounties[String(bid)] = true
+
+	if d.has("quests") and d["quests"] is Dictionary:
+		quests.from_save_dict(d["quests"])
+	else:
+		quests.reset_for_new_game()
+		quests.sync_from_legacy_stage(quest_stage)
 
 	stats_changed.emit()
 	inventory_changed.emit()

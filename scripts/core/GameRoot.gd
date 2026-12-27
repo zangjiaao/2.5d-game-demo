@@ -59,9 +59,13 @@ func _ready() -> void:
 
 	party.stats_changed.connect(_refresh_hud)
 	party.quest_changed.connect(_refresh_hud)
+	if party.quests != null:
+		party.quests.quests_changed.connect(_refresh_hud)
 
 	if dialogue_box != null:
 		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
+		dialogue_box.script_actions_triggered.connect(_on_script_actions)
+		dialogue_box.emote_requested.connect(_on_emote_requested)
 	if pause_menu != null:
 		pause_menu.resume_requested.connect(func() -> void: _set_state(State.EXPLORING))
 		pause_menu.load_save_requested.connect(_on_load_save_requested)
@@ -222,6 +226,10 @@ func _on_interactable_activated(target: Node) -> void:
 		return
 	var inter := target as OverworldInteractable
 	AudioManager.play_sfx("ui_confirm", -8.0)
+
+	# Data-driven JSON branching dialogue scripts take priority whenever res://data/scripts/<interact_id>.json exists!
+	if not inter.interact_id.is_empty() and _try_run_dialogue_script(inter.interact_id):
+		return
 
 	# Story & special interactables by interact_id
 	match inter.interact_id:
@@ -543,6 +551,54 @@ func _handle_gondola_lift_descent() -> void:
 func _start_dialogue(speaker: String, lines: PackedStringArray, cg_id: String = "", portrait_id: String = "") -> void:
 	_set_state(State.DIALOGUE)
 	dialogue_box.start_dialogue(speaker, lines, cg_id, portrait_id)
+
+
+func _try_run_dialogue_script(script_id: String, forced_entry_node: String = "") -> bool:
+	if dialogue_box == null or not DialogueScriptRunner.has_script(script_id):
+		return false
+	var runner := DialogueScriptRunner.new()
+	if not runner.begin(script_id, party, _item_catalog(), forced_entry_node):
+		return false
+	_set_state(State.DIALOGUE)
+	dialogue_box.start_script(runner)
+	return true
+
+
+func _on_emote_requested(emote_key: String, target_id: String) -> void:
+	if current_zone != null:
+		current_zone.spawn_emotion_bubble(target_id, emote_key)
+
+
+func _on_script_actions(actions: Array) -> void:
+	for act in actions:
+		if not (act is Dictionary):
+			continue
+		var kind := String(act.get("type", ""))
+		match kind:
+			"play_sfx":
+				AudioManager.play_sfx(String(act.get("sfx", "ui_confirm")), -7.0)
+			"emote":
+				_on_emote_requested(String(act.get("emote", "!")), String(act.get("target", "player")))
+			"save_game":
+				SaveManager.save_game(party)
+			"sync_world":
+				if current_zone != null:
+					current_zone.sync_world_from_party(party, true)
+			"open_shop":
+				_post_dialogue_callback = func() -> void:
+					_set_state(State.SHOP)
+					shop_overlay.open_shop(party)
+			"open_blacksmith":
+				_post_dialogue_callback = func() -> void:
+					if blacksmith_overlay != null:
+						_set_state(State.SHOP)
+						blacksmith_overlay.open_forge(party)
+			"open_guild":
+				_post_dialogue_callback = func() -> void:
+					if guild_overlay != null:
+						_set_state(State.SHOP)
+						guild_overlay.open_board(party)
+	_refresh_hud()
 
 
 func _on_dialogue_finished() -> void:

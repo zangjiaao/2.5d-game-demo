@@ -1,0 +1,90 @@
+{
+  "id": "villager_market",
+  "routes": [
+    {
+      "when": { "quest_active": "sq_rusty_bell", "not_flag": "bell_story_learned" },
+      "node": "bell_clue"
+    },
+    {
+      "when": { "quest_locked": "sq_whispering_egg" },
+      "node": "egg_dilemma"
+    }
+  ],
+  "default_node": "casual_chat",
+  "nodes": {
+    "bell_clue": {
+      "speaker": "集市商旅",
+      "emote": "!",
+      "emote_target": "villager_market",
+      "actions": [
+        { "type": "set_flag", "flag": "bell_story_learned", "value": true }
+      ],
+      "lines": [
+        "哦？你说北崖护栏边捡到的【生锈铜铃】？我认得那枚铃铛！",
+        "那是晨星孤儿院最小的一位持铃生孩子心爱的护身符——他每次去观景台克服恐高都会紧紧攥着它。快回去告诉观景台的镇民，把铃铛还给那孩子吧！"
+      ]
+    },
+    "egg_dilemma": {
+      "speaker": "集市商旅",
+      "emote": "?",
+      "emote_target": "villager_market",
+      "lines": [
+        "嘘……小声点。前两天有赤笛孩子在浅渊瀑布边的草丛里捡到一枚会发出青蓝微光的【星光奇蛋】，悄悄托我帮着拿主意。",
+        "如果上缴探窟公会研究所，立刻能换 45 枚金币；但如果放回瀑布边的浅滩，里面那个小生命也许能平安破壳……换作是你，会怎么选？"
+      ],
+      "choices": [
+        {
+          "label": "「放归深渊瀑布吧——深渊里的生命不该被关进铁笼。」",
+          "next": "egg_release",
+          "actions": [
+            { "type": "start_quest", "quest_id": "sq_whispering_egg" },
+            { "type": "set_flag", "flag": "egg_released", "value": true },
+            { "type": "complete_quest", "quest_id": "sq_whispering_egg", "branch": "选择仁慈放归，守护了深渊新生命" },
+            { "type": "grant_item", "item_id": "mega_potion", "count": 1 }
+          ]
+        },
+        {
+          "label": "「按探窟规矩上缴公会研究，用赏金买好装备保命更重要。」",
+          "next": "egg_sell",
+          "actions": [
+            { "type": "start_quest", "quest_id": "sq_whispering_egg" },
+            { "type": "set_flag", "flag": "egg_sold", "value": true },
+            { "type": "complete_quest", "quest_id": "sq_whispering_egg", "branch": "按规矩上缴公会，换取 45G 探窟经费" },
+            { "type": "grant_gold", "amount": 45 }
+          ]
+        },
+        {
+          "label": "「先不急着决定，我逛逛城镇再说。」",
+          "next": "casual_chat"
+        }
+      ]
+    },
+    "egg_release": {
+      "speaker": "集市商旅",
+      "emote": "heart",
+      "emote_target": "villager_market",
+      "sfx": "heal",
+      "lines": [
+        "哈哈，真是个温柔的探窟家啊！我这就托人把星光奇蛋送回浅渊瀑布的暖巢里。",
+        "这瓶我珍藏的【秘境大药水 ×1】送你防身，说不定以后在深渊深处，这份善意会以意想不到的方式回报你！"
+      ]
+    },
+    "egg_sell": {
+      "speaker": "集市商旅",
+      "emote": "...",
+      "emote_target": "villager_market",
+      "sfx": "victory",
+      "lines": [
+        "确实，深渊从不同情天真的人——活着回来才是最要紧的铁律。",
+        "公会研究员看到那枚奇蛋高兴坏了，分给你 45 金币作为酬劳，赶紧去铁匠铺强化装备吧！"
+      ]
+    },
+    "casual_chat": {
+      "speaker": "集市商旅",
+      "lines": [
+        "环渊之城越来越热闹了！北边是探窟工会悬赏板和铁匠铺，南边药师店补给很全，西边高台是老学者的研究所。",
+        "按 [Esc] 可以随时切到「任务日志与探窟手记」查看主线、支线和已经收集到的深渊见闻哦！"
+      ]
+    }
+  }
+}

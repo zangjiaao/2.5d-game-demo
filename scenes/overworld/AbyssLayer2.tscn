@@ -924,16 +924,16 @@ dof_blur_far_distance = 32.0
 dof_blur_far_transition = 14.0
 dof_blur_amount = 0.05
 
-[node name="AbyssLayer2" type="Node3D" unique_id=393074602]
+[node name="AbyssLayer2" type="Node3D" unique_id=1589010426]
 script = ExtResource("1_thi8r")
 zone_id = "abyss_2"
 display_name = "深界二层 · 诱惑之森 / 逆之森 (1350~2600m)"
 battle_theme = "abyss_inverted"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1059447651]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1722609688]
 environment = SubResource("Environment_2g3ir")
 
-[node name="InvertedForestLight" type="DirectionalLight3D" parent="." unique_id=1760280647]
+[node name="InvertedForestLight" type="DirectionalLight3D" parent="." unique_id=2129578514]
 transform = Transform3D(0.9135454, -0.30226424, 0.2721599, 0, 0.66913056, 0.74314487, -0.40673664, -0.6788966, 0.61128116, 0, 0, 0)
 light_color = Color(0.76, 0.58, 1, 1)
 light_energy = 0.72
@@ -942,144 +942,144 @@ directional_shadow_mode = 1
 directional_shadow_fade_start = 0.82
 directional_shadow_max_distance = 48.0
 
-[node name="InvertedForestWorld" type="Node3D" parent="." unique_id=1613605987]
+[node name="InvertedForestWorld" type="Node3D" parent="." unique_id=1724524392]
 
-[node name="InvertedForestFloor" type="StaticBody3D" parent="InvertedForestWorld" unique_id=2133181439]
+[node name="InvertedForestFloor" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1860482241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 1.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedForestFloor" unique_id=315778304]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedForestFloor" unique_id=888111204]
 mesh = SubResource("BoxMesh_nqyg7")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/InvertedForestFloor" unique_id=1714001790]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/InvertedForestFloor" unique_id=542270437]
 shape = SubResource("BoxShape3D_yvjar")
 
-[node name="MiasmaRavineVisual" type="Node3D" parent="InvertedForestWorld" unique_id=316538402]
+[node name="MiasmaRavineVisual" type="Node3D" parent="InvertedForestWorld" unique_id=992231155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/MiasmaRavineVisual" unique_id=468116406]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/MiasmaRavineVisual" unique_id=536744802]
 mesh = SubResource("BoxMesh_7po81")
 
-[node name="BoundRavineW" type="StaticBody3D" parent="InvertedForestWorld" unique_id=496267137]
+[node name="BoundRavineW" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1279845309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1.25, 2)
 
-[node name="@CollisionShape3D@305" type="CollisionShape3D" parent="InvertedForestWorld/BoundRavineW" unique_id=1559140572]
+[node name="@CollisionShape3D@309" type="CollisionShape3D" parent="InvertedForestWorld/BoundRavineW" unique_id=698388357]
 shape = SubResource("BoxShape3D_gflwc")
 
-[node name="BoundRavineE" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1752590282]
+[node name="BoundRavineE" type="StaticBody3D" parent="InvertedForestWorld" unique_id=132629160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.25, 2)
 
-[node name="@CollisionShape3D@306" type="CollisionShape3D" parent="InvertedForestWorld/BoundRavineE" unique_id=1386466922]
+[node name="@CollisionShape3D@310" type="CollisionShape3D" parent="InvertedForestWorld/BoundRavineE" unique_id=2032544436]
 shape = SubResource("BoxShape3D_pkv7n")
 
-[node name="RootBridgeDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=459144786]
+[node name="RootBridgeDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=2029372965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/RootBridgeDeck" unique_id=1240910468]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/RootBridgeDeck" unique_id=1494630306]
 mesh = SubResource("BoxMesh_ioeuh")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/RootBridgeDeck" unique_id=978517682]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/RootBridgeDeck" unique_id=1911060448]
 shape = SubResource("BoxShape3D_haxix")
 
-[node name="RootBridgeRailL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1705741653]
+[node name="RootBridgeRailL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=95951487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 0.35, 2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/RootBridgeRailL" unique_id=193614119]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/RootBridgeRailL" unique_id=166333592]
 mesh = SubResource("BoxMesh_bdhhg")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/RootBridgeRailL" unique_id=89585113]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/RootBridgeRailL" unique_id=1603017385]
 shape = SubResource("BoxShape3D_eg1ug")
 
-[node name="RootBridgeRailR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1587911243]
+[node name="RootBridgeRailR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1407751621]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 0.35, 2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/RootBridgeRailR" unique_id=866307541]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/RootBridgeRailR" unique_id=453848431]
 mesh = SubResource("BoxMesh_606wu")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/RootBridgeRailR" unique_id=1529610225]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/RootBridgeRailR" unique_id=351990366]
 shape = SubResource("BoxShape3D_a5ymb")
 
-[node name="SeekerCampDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1077592933]
+[node name="SeekerCampDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=837200322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, -0.09, 11.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerCampDeck" unique_id=1378841056]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerCampDeck" unique_id=1538149643]
 mesh = SubResource("BoxMesh_a141u")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/SeekerCampDeck" unique_id=819003293]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/SeekerCampDeck" unique_id=1471294314]
 shape = SubResource("BoxShape3D_t2m2q")
 
-[node name="SeekerTrunkBack" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1342412437]
+[node name="SeekerTrunkBack" type="StaticBody3D" parent="InvertedForestWorld" unique_id=516850573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 3.25, 6.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerTrunkBack" unique_id=1818722211]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerTrunkBack" unique_id=1528449612]
 mesh = SubResource("BoxMesh_qoa8n")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/SeekerTrunkBack" unique_id=1641770637]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/SeekerTrunkBack" unique_id=148327579]
 shape = SubResource("BoxShape3D_q6s21")
 
-[node name="SeekerTrunkWest" type="StaticBody3D" parent="InvertedForestWorld" unique_id=111431396]
+[node name="SeekerTrunkWest" type="StaticBody3D" parent="InvertedForestWorld" unique_id=2002498071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6, 3.25, 11.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerTrunkWest" unique_id=902664224]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerTrunkWest" unique_id=442447182]
 mesh = SubResource("BoxMesh_fj6wm")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/SeekerTrunkWest" unique_id=655164169]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/SeekerTrunkWest" unique_id=390296373]
 shape = SubResource("BoxShape3D_d5kvb")
 
-[node name="SeekerCanopyRoof" type="Node3D" parent="InvertedForestWorld" unique_id=1171323938]
+[node name="SeekerCanopyRoof" type="Node3D" parent="InvertedForestWorld" unique_id=1126297411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.4, 7, 11)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerCanopyRoof" unique_id=1509038085]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/SeekerCanopyRoof" unique_id=2011923574]
 mesh = SubResource("BoxMesh_23e5q")
 
-[node name="@OmniLight3D@307" type="OmniLight3D" parent="InvertedForestWorld" unique_id=846703684]
+[node name="@OmniLight3D@311" type="OmniLight3D" parent="InvertedForestWorld" unique_id=1274160930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 2.2, 8.2)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 2.6
 omni_range = 9.0
 
-[node name="@OmniLight3D@308" type="OmniLight3D" parent="InvertedForestWorld" unique_id=1111300402]
+[node name="@OmniLight3D@312" type="OmniLight3D" parent="InvertedForestWorld" unique_id=488451170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 2.2, 8.2)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 2.6
 omni_range = 9.0
 
-[node name="@OmniLight3D@309" type="OmniLight3D" parent="InvertedForestWorld" unique_id=286891926]
+[node name="@OmniLight3D@313" type="OmniLight3D" parent="InvertedForestWorld" unique_id=1578764759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 2.2, 14.2)
 light_color = Color(1, 0.72, 0.34, 1)
 light_energy = 2.6
 omni_range = 9.0
 
-[node name="ArrivalLiftDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1982647816]
+[node name="ArrivalLiftDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1726419797]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 17.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/ArrivalLiftDeck" unique_id=1610760983]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/ArrivalLiftDeck" unique_id=113198963]
 mesh = SubResource("BoxMesh_o1ex6")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/ArrivalLiftDeck" unique_id=14109239]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/ArrivalLiftDeck" unique_id=1489915081]
 shape = SubResource("BoxShape3D_8mc0s")
 
-[node name="InvertedTree_0" type="Node3D" parent="InvertedForestWorld" unique_id=444093749]
+[node name="InvertedTree_0" type="Node3D" parent="InvertedForestWorld" unique_id=488328609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, -1.8)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=2097887265]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=748591762]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_0/TrunkMain" unique_id=1367811070]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_0/TrunkMain" unique_id=558623744]
 mesh = SubResource("BoxMesh_jcamg")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1029083446]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1034726043]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_0/InvertedBranchL" unique_id=79799815]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_0/InvertedBranchL" unique_id=1773673028]
 mesh = SubResource("BoxMesh_d01wt")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1622796707]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1878209306]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_0/InvertedBranchR" unique_id=1102556183]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_0/InvertedBranchR" unique_id=281802857]
 mesh = SubResource("BoxMesh_w35jw")
 
-[node name="@Sprite3D@310" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=371624180]
+[node name="@Sprite3D@314" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1410144464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1089,7 +1089,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@311" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1679760565]
+[node name="@Sprite3D@315" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1441246016]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1099,7 +1099,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@312" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=870201872]
+[node name="@Sprite3D@316" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_0" unique_id=1254298870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1110,28 +1110,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_1" type="Node3D" parent="InvertedForestWorld" unique_id=1789218868]
+[node name="InvertedTree_1" type="Node3D" parent="InvertedForestWorld" unique_id=1953780473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -1.8)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=499280173]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=1156859351]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_1/TrunkMain" unique_id=471978157]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_1/TrunkMain" unique_id=1300587078]
 mesh = SubResource("BoxMesh_2mdvl")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=902014701]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=1891423425]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_1/InvertedBranchL" unique_id=160661383]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_1/InvertedBranchL" unique_id=329687908]
 mesh = SubResource("BoxMesh_1ch3i")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=977067246]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=1184400015]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_1/InvertedBranchR" unique_id=364906740]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_1/InvertedBranchR" unique_id=2049433]
 mesh = SubResource("BoxMesh_ncyqy")
 
-[node name="@Sprite3D@313" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=1909827522]
+[node name="@Sprite3D@317" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=410627147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1141,7 +1141,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@314" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=1409061550]
+[node name="@Sprite3D@318" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=773587277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1151,7 +1151,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@315" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=1674002774]
+[node name="@Sprite3D@319" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_1" unique_id=2049102611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1162,28 +1162,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_2" type="Node3D" parent="InvertedForestWorld" unique_id=1364509670]
+[node name="InvertedTree_2" type="Node3D" parent="InvertedForestWorld" unique_id=705706224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, -6.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1979135367]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1339311648]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_2/TrunkMain" unique_id=1715667631]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_2/TrunkMain" unique_id=1650035915]
 mesh = SubResource("BoxMesh_ujh5v")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1196276770]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=728038952]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_2/InvertedBranchL" unique_id=226538330]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_2/InvertedBranchL" unique_id=2076817998]
 mesh = SubResource("BoxMesh_y6nur")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=315988336]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1189769351]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_2/InvertedBranchR" unique_id=665096539]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_2/InvertedBranchR" unique_id=443081083]
 mesh = SubResource("BoxMesh_108ow")
 
-[node name="@Sprite3D@316" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1052644240]
+[node name="@Sprite3D@320" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=958954209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1193,7 +1193,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@317" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1019752224]
+[node name="@Sprite3D@321" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=1863026549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1203,7 +1203,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@318" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=456249346]
+[node name="@Sprite3D@322" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_2" unique_id=816886388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1214,28 +1214,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_3" type="Node3D" parent="InvertedForestWorld" unique_id=279790895]
+[node name="InvertedTree_3" type="Node3D" parent="InvertedForestWorld" unique_id=257681109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -6.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=1015006223]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=1226359283]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_3/TrunkMain" unique_id=810036616]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_3/TrunkMain" unique_id=658423237]
 mesh = SubResource("BoxMesh_rqfyr")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=797851980]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=816828724]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_3/InvertedBranchL" unique_id=503837572]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_3/InvertedBranchL" unique_id=1184517835]
 mesh = SubResource("BoxMesh_c2ebx")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=1272476303]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=1577331361]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_3/InvertedBranchR" unique_id=359765505]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_3/InvertedBranchR" unique_id=651520203]
 mesh = SubResource("BoxMesh_6hg6r")
 
-[node name="@Sprite3D@319" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=2114149129]
+[node name="@Sprite3D@323" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=749182872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1245,7 +1245,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@320" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=468915457]
+[node name="@Sprite3D@324" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=866113618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1255,7 +1255,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@321" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=1862771498]
+[node name="@Sprite3D@325" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_3" unique_id=103148974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1266,28 +1266,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_4" type="Node3D" parent="InvertedForestWorld" unique_id=1759586850]
+[node name="InvertedTree_4" type="Node3D" parent="InvertedForestWorld" unique_id=649096147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0, -12.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1032631018]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=437239822]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_4/TrunkMain" unique_id=1453124264]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_4/TrunkMain" unique_id=943900057]
 mesh = SubResource("BoxMesh_k3dx5")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1380066781]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1155722607]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_4/InvertedBranchL" unique_id=268432902]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_4/InvertedBranchL" unique_id=769580143]
 mesh = SubResource("BoxMesh_i6syo")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1785273981]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=758205589]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_4/InvertedBranchR" unique_id=1891762171]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_4/InvertedBranchR" unique_id=1832155693]
 mesh = SubResource("BoxMesh_nj1j7")
 
-[node name="@Sprite3D@322" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=2061044040]
+[node name="@Sprite3D@326" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=39987727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1297,7 +1297,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@323" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1774146440]
+[node name="@Sprite3D@327" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1160006669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1307,7 +1307,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@324" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=1967144809]
+[node name="@Sprite3D@328" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_4" unique_id=710765693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1318,28 +1318,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_5" type="Node3D" parent="InvertedForestWorld" unique_id=1800600197]
+[node name="InvertedTree_5" type="Node3D" parent="InvertedForestWorld" unique_id=1278131583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, -12.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1447227411]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1878297916]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_5/TrunkMain" unique_id=74923700]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_5/TrunkMain" unique_id=611802016]
 mesh = SubResource("BoxMesh_setuj")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=833461953]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1154004091]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_5/InvertedBranchL" unique_id=833483379]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_5/InvertedBranchL" unique_id=985118574]
 mesh = SubResource("BoxMesh_hbvnn")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=969075308]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1793102052]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_5/InvertedBranchR" unique_id=753376890]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_5/InvertedBranchR" unique_id=1851092482]
 mesh = SubResource("BoxMesh_y178m")
 
-[node name="@Sprite3D@325" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=77991860]
+[node name="@Sprite3D@329" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1868134890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1349,7 +1349,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@326" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1079088891]
+[node name="@Sprite3D@330" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=826253377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1359,7 +1359,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@327" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=646603882]
+[node name="@Sprite3D@331" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_5" unique_id=1787421799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1370,28 +1370,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_6" type="Node3D" parent="InvertedForestWorld" unique_id=1584982049]
+[node name="InvertedTree_6" type="Node3D" parent="InvertedForestWorld" unique_id=1870577741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 8.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1822736675]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1866492873]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_6/TrunkMain" unique_id=1510423797]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_6/TrunkMain" unique_id=1877808981]
 mesh = SubResource("BoxMesh_vtgdp")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=754484529]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=242359312]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_6/InvertedBranchL" unique_id=293781180]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_6/InvertedBranchL" unique_id=693136260]
 mesh = SubResource("BoxMesh_ru7uj")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=476489271]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1143104518]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_6/InvertedBranchR" unique_id=583777560]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_6/InvertedBranchR" unique_id=1017933849]
 mesh = SubResource("BoxMesh_retyt")
 
-[node name="@Sprite3D@328" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1577517055]
+[node name="@Sprite3D@332" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1011004090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1401,7 +1401,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@329" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=759716188]
+[node name="@Sprite3D@333" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1944691186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1411,7 +1411,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@330" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1623729742]
+[node name="@Sprite3D@334" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_6" unique_id=1465733380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1422,28 +1422,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_7" type="Node3D" parent="InvertedForestWorld" unique_id=1237172851]
+[node name="InvertedTree_7" type="Node3D" parent="InvertedForestWorld" unique_id=2117549839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, 5.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=1653127548]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=722803020]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_7/TrunkMain" unique_id=2132622868]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_7/TrunkMain" unique_id=1843458491]
 mesh = SubResource("BoxMesh_oog03")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=266710897]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=1802499418]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_7/InvertedBranchL" unique_id=999851951]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_7/InvertedBranchL" unique_id=1647211116]
 mesh = SubResource("BoxMesh_es1hc")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=2132253780]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=354446079]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_7/InvertedBranchR" unique_id=577591019]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_7/InvertedBranchR" unique_id=1614062114]
 mesh = SubResource("BoxMesh_bpyim")
 
-[node name="@Sprite3D@331" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=1522763607]
+[node name="@Sprite3D@335" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=399149651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1453,7 +1453,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@332" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=68792235]
+[node name="@Sprite3D@336" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=1681815308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1463,7 +1463,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@333" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=1473384633]
+[node name="@Sprite3D@337" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_7" unique_id=1627712090]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1474,28 +1474,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_8" type="Node3D" parent="InvertedForestWorld" unique_id=2010348116]
+[node name="InvertedTree_8" type="Node3D" parent="InvertedForestWorld" unique_id=7525453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -13.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=758361318]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=479374119]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_8/TrunkMain" unique_id=579334926]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_8/TrunkMain" unique_id=1766417452]
 mesh = SubResource("BoxMesh_b7div")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=914117901]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=475883249]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_8/InvertedBranchL" unique_id=790564231]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_8/InvertedBranchL" unique_id=1335790036]
 mesh = SubResource("BoxMesh_78n7g")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1117585729]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=21710123]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_8/InvertedBranchR" unique_id=328464965]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_8/InvertedBranchR" unique_id=1892759857]
 mesh = SubResource("BoxMesh_5kuaa")
 
-[node name="@Sprite3D@334" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1750100649]
+[node name="@Sprite3D@338" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1475735593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1505,7 +1505,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@335" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1044237849]
+[node name="@Sprite3D@339" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1907782839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1515,7 +1515,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@336" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1349920274]
+[node name="@Sprite3D@340" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_8" unique_id=1154760249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1526,28 +1526,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="InvertedTree_9" type="Node3D" parent="InvertedForestWorld" unique_id=980475504]
+[node name="InvertedTree_9" type="Node3D" parent="InvertedForestWorld" unique_id=707095749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -13.5)
 
-[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=201735484]
+[node name="TrunkMain" type="Node3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1700229501]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 7.6, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_9/TrunkMain" unique_id=598675716]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_9/TrunkMain" unique_id=933742530]
 mesh = SubResource("BoxMesh_3dll4")
 
-[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=111484136]
+[node name="InvertedBranchL" type="Node3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1472340526]
 transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, -1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_9/InvertedBranchL" unique_id=1639502315]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_9/InvertedBranchL" unique_id=924250914]
 mesh = SubResource("BoxMesh_o8f4q")
 
-[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=39944767]
+[node name="InvertedBranchR" type="Node3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1684954187]
 transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, 1.3, 4.1, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_9/InvertedBranchR" unique_id=563926147]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/InvertedTree_9/InvertedBranchR" unique_id=1582613019]
 mesh = SubResource("BoxMesh_cm1mp")
 
-[node name="@Sprite3D@337" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1346230109]
+[node name="@Sprite3D@341" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1078033419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0.25)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1557,7 +1557,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@338" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=139512454]
+[node name="@Sprite3D@342" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=321585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1567,7 +1567,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="@Sprite3D@339" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1227533390]
+[node name="@Sprite3D@343" type="Sprite3D" parent="InvertedForestWorld/InvertedTree_9" unique_id=1273324484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.8, -0.15)
 cast_shadow = 0
 offset = Vector2(0, -48)
@@ -1578,125 +1578,125 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("10_kefgr")
 
-[node name="EmberParticles" type="GPUParticles3D" parent="InvertedForestWorld" unique_id=571579769]
+[node name="EmberParticles" type="GPUParticles3D" parent="InvertedForestWorld" unique_id=100775246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
 amount = 44
 lifetime = 4.2
 process_material = SubResource("ParticleProcessMaterial_g0nsi")
 draw_pass_1 = SubResource("QuadMesh_jfis4")
 
-[node name="@OmniLight3D@372" type="OmniLight3D" parent="InvertedForestWorld" unique_id=260947410]
+[node name="@OmniLight3D@376" type="OmniLight3D" parent="InvertedForestWorld" unique_id=120537143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.8, -3.5)
 light_color = Color(0.45, 0.94, 0.92, 1)
 light_energy = 2.4
 omni_range = 10.5
 
-[node name="@OmniLight3D@373" type="OmniLight3D" parent="InvertedForestWorld" unique_id=59234583]
+[node name="@OmniLight3D@377" type="OmniLight3D" parent="InvertedForestWorld" unique_id=209274944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.8, -3.5)
 light_color = Color(0.72, 0.44, 1, 1)
 light_energy = 2.4
 omni_range = 10.5
 
-[node name="@OmniLight3D@374" type="OmniLight3D" parent="InvertedForestWorld" unique_id=1701527069]
+[node name="@OmniLight3D@378" type="OmniLight3D" parent="InvertedForestWorld" unique_id=133491666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 2)
 light_color = Color(0.72, 0.44, 1, 1)
 light_energy = 2.4
 omni_range = 10.5
 
-[node name="BossClearingStone" type="Node3D" parent="InvertedForestWorld" unique_id=1066460547]
+[node name="BossClearingStone" type="Node3D" parent="InvertedForestWorld" unique_id=1477553734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -11.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/BossClearingStone" unique_id=991625683]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/BossClearingStone" unique_id=1991883889]
 mesh = SubResource("BoxMesh_h6byk")
 
-[node name="MiasmaArchL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1066804435]
+[node name="MiasmaArchL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1769927607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.6, -7.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/MiasmaArchL" unique_id=681811748]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/MiasmaArchL" unique_id=499228807]
 mesh = SubResource("BoxMesh_y0n2c")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/MiasmaArchL" unique_id=98190672]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/MiasmaArchL" unique_id=1118197470]
 shape = SubResource("BoxShape3D_4jylq")
 
-[node name="MiasmaArchR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=501088845]
+[node name="MiasmaArchR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=2099974522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.6, -7.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/MiasmaArchR" unique_id=1373187541]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/MiasmaArchR" unique_id=1106274183]
 mesh = SubResource("BoxMesh_u00d0")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/MiasmaArchR" unique_id=623113660]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/MiasmaArchR" unique_id=1878952093]
 shape = SubResource("BoxShape3D_1xtyl")
 
-[node name="GreatFaultDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=7188534]
+[node name="GreatFaultDeck" type="StaticBody3D" parent="InvertedForestWorld" unique_id=30029736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -17.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/GreatFaultDeck" unique_id=1436338055]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/GreatFaultDeck" unique_id=765988094]
 mesh = SubResource("BoxMesh_pmcwn")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/GreatFaultDeck" unique_id=2073403180]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/GreatFaultDeck" unique_id=1036469749]
 shape = SubResource("BoxShape3D_03vbc")
 
-[node name="FaultRailN" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1927458036]
+[node name="FaultRailN" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1467566759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -19.7)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/FaultRailN" unique_id=1082166537]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/FaultRailN" unique_id=859785804]
 mesh = SubResource("BoxMesh_iwy40")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/FaultRailN" unique_id=1707536479]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/FaultRailN" unique_id=442920780]
 shape = SubResource("BoxShape3D_1m8vq")
 
-[node name="FaultRailL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1561830618]
+[node name="FaultRailL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1511496589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.28, -17.44)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/FaultRailL" unique_id=1340202921]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/FaultRailL" unique_id=684134134]
 mesh = SubResource("BoxMesh_m3lm8")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/FaultRailL" unique_id=286905190]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/FaultRailL" unique_id=2102011994]
 shape = SubResource("BoxShape3D_wpkru")
 
-[node name="FaultRailR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1158650343]
+[node name="FaultRailR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1627015241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.28, -17.44)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/FaultRailR" unique_id=1016595899]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/FaultRailR" unique_id=741437080]
 mesh = SubResource("BoxMesh_jktb3")
 
-[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/FaultRailR" unique_id=863917224]
+[node name="Collision" type="CollisionShape3D" parent="InvertedForestWorld/FaultRailR" unique_id=1561854320]
 shape = SubResource("BoxShape3D_fgksh")
 
-[node name="Layer3GreatFaultChasm" type="Node3D" parent="InvertedForestWorld" unique_id=598448761]
+[node name="Layer3GreatFaultChasm" type="Node3D" parent="InvertedForestWorld" unique_id=57834724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, -42)
 
-[node name="OuterPlateau_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1920469131]
+[node name="OuterPlateau_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=181535106]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 28.180466, -0.35, 16.27)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_3" unique_id=1119546374]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_3" unique_id=321524183]
 mesh = SubResource("BoxMesh_om5bv")
 
-[node name="OuterPlateau_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1568918608]
+[node name="OuterPlateau_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1525483712]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 32.006252, -0.365, 5.6435657)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_4" unique_id=1373911823]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_4" unique_id=574346971]
 mesh = SubResource("BoxMesh_uwno7")
 
-[node name="OuterPlateau_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1478808825]
+[node name="OuterPlateau_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=302136043]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 32.045643, -0.38, -5.6505117)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_5" unique_id=200087601]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_5" unique_id=1569984956]
 mesh = SubResource("BoxMesh_tjhlm")
 
-[node name="OuterPlateau_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1411856698]
+[node name="OuterPlateau_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=135248534]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 28.145826, -0.35, -16.25)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_6" unique_id=1193373304]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_6" unique_id=559206256]
 mesh = SubResource("BoxMesh_qvwyh")
 
-[node name="FarRidge_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1276451712]
+[node name="FarRidge_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=334646108]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 22.343456, 2.5, -12.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_6" unique_id=1451579325]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_6" unique_id=876792970]
 mesh = SubResource("BoxMesh_wj8ca")
 
-[node name="@Sprite3D@375" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1385339973]
+[node name="@Sprite3D@379" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=204855696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4382, 0.25, -11.8)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -1706,25 +1706,25 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("15_rqlxs")
 
-[node name="OuterPlateau_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1794755789]
+[node name="OuterPlateau_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1407973863]
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 20.91631, -0.365, -24.927086)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_7" unique_id=2118777540]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_7" unique_id=1519760517]
 mesh = SubResource("BoxMesh_qgntc")
 
-[node name="OuterPlateau_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=520949917]
+[node name="OuterPlateau_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=30711844]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 11.115655, -0.38, -30.54001)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_8" unique_id=1997982092]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_8" unique_id=292929184]
 mesh = SubResource("BoxMesh_esc8n")
 
-[node name="FarRidge_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=135981596]
+[node name="FarRidge_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=347648936]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 8.82412, 1.3, -24.24407)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_8" unique_id=2042351005]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_8" unique_id=1782584472]
 mesh = SubResource("BoxMesh_dltw2")
 
-[node name="@Sprite3D@376" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1609930621]
+[node name="@Sprite3D@380" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1351732019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.071675, 0.25, -22.176746)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -1735,25 +1735,25 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("15_rqlxs")
 
-[node name="OuterPlateau_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1544937315]
+[node name="OuterPlateau_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=390224585]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.9850008e-15, -0.35, -32.54)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_9" unique_id=1841252445]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_9" unique_id=445324181]
 mesh = SubResource("BoxMesh_0uac5")
 
-[node name="OuterPlateau_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1995453578]
+[node name="OuterPlateau_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=140413729]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -11.115655, -0.365, -30.54001)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_10" unique_id=2046070967]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_10" unique_id=311442275]
 mesh = SubResource("BoxMesh_c6e6m")
 
-[node name="FarRidge_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=933521690]
+[node name="FarRidge_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=547638363]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -8.82412, 2.5, -24.24407)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_10" unique_id=1325080494]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_10" unique_id=764435910]
 mesh = SubResource("BoxMesh_jhqm1")
 
-[node name="@Sprite3D@377" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=799997753]
+[node name="@Sprite3D@381" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1395674824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.071675, 0.25, -22.176746)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -1763,25 +1763,25 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("15_rqlxs")
 
-[node name="OuterPlateau_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=460571880]
+[node name="OuterPlateau_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1154335628]
 transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -20.91631, -0.38, -24.927086)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_11" unique_id=57250576]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_11" unique_id=558608672]
 mesh = SubResource("BoxMesh_e7w8f")
 
-[node name="OuterPlateau_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1017890806]
+[node name="OuterPlateau_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=910423995]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -28.145826, -0.35, -16.25)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_12" unique_id=260527024]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_12" unique_id=1674576652]
 mesh = SubResource("BoxMesh_f1hrg")
 
-[node name="FarRidge_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=665216225]
+[node name="FarRidge_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1304825483]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -22.343456, 1.3, -12.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_12" unique_id=123358616]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/FarRidge_12" unique_id=1908736821]
 mesh = SubResource("BoxMesh_kttfd")
 
-[node name="@Sprite3D@378" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1551735807]
+[node name="@Sprite3D@382" type="Sprite3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=976670720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.4382, 0.25, -11.8)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -1792,436 +1792,436 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("15_rqlxs")
 
-[node name="OuterPlateau_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2114344614]
+[node name="OuterPlateau_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1881727511]
 transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -32.045643, -0.365, -5.6505117)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_13" unique_id=2060821136]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_13" unique_id=157094652]
 mesh = SubResource("BoxMesh_rs6qn")
 
-[node name="OuterPlateau_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=178402778]
+[node name="OuterPlateau_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1657484828]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -32.006252, -0.38, 5.6435657)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_14" unique_id=656835330]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_14" unique_id=1926476957]
 mesh = SubResource("BoxMesh_nemcv")
 
-[node name="OuterPlateau_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=968914959]
+[node name="OuterPlateau_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=306537037]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -28.180466, -0.35, 16.27)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_15" unique_id=1864914053]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/OuterPlateau_15" unique_id=765415834]
 mesh = SubResource("BoxMesh_heqns")
 
-[node name="ChasmWall_0_0" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=266995465]
+[node name="ChasmWall_0_0" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1181549394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.233333, 21)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_0" unique_id=131473498]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_0" unique_id=283174794]
 mesh = SubResource("BoxMesh_buxdk")
 
-[node name="ChasmWall_0_1" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=219065457]
+[node name="ChasmWall_0_1" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1249244179]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 7.196104, -6.2433333, 19.771133)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_1" unique_id=1766342049]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_1" unique_id=718503450]
 mesh = SubResource("BoxMesh_4502h")
 
-[node name="ChasmWall_0_2" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=835679670]
+[node name="ChasmWall_0_2" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=181608544]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 13.49854, -6.233333, 16.086933)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_2" unique_id=1268507958]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_2" unique_id=683211619]
 mesh = SubResource("BoxMesh_xvswa")
 
-[node name="ChasmWall_0_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=749735763]
+[node name="ChasmWall_0_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=64564172]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 18.221174, -6.2433333, 10.52)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_3" unique_id=2089152063]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_3" unique_id=658699243]
 mesh = SubResource("BoxMesh_q5wn0")
 
-[node name="ChasmWall_0_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1626063727]
+[node name="ChasmWall_0_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1269221428]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 20.680964, -6.233333, 3.6466117)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_4" unique_id=674500351]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_4" unique_id=1720978536]
 mesh = SubResource("BoxMesh_d0u16")
 
-[node name="ChasmWall_0_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1640883324]
+[node name="ChasmWall_0_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1916235577]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 20.720356, -6.2433333, -3.6535575)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_5" unique_id=347583389]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_5" unique_id=1935088591]
 mesh = SubResource("BoxMesh_yrxyf")
 
-[node name="ChasmWall_0_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=518646736]
+[node name="ChasmWall_0_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=998541713]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 18.186533, -6.233333, -10.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_6" unique_id=1096238867]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_6" unique_id=29019094]
 mesh = SubResource("BoxMesh_ncnpv")
 
-[node name="ChasmWall_0_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1536855615]
+[node name="ChasmWall_0_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=718827821]
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 13.524251, -6.2433333, -16.117575)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_7" unique_id=1848120937]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_7" unique_id=1474430191]
 mesh = SubResource("BoxMesh_fxoim")
 
-[node name="ChasmWall_0_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=403726436]
+[node name="ChasmWall_0_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=907898991]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 7.182423, -6.233333, -19.733545)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_8" unique_id=1375964978]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_8" unique_id=2139380553]
 mesh = SubResource("BoxMesh_hiwqt")
 
-[node name="ChasmWall_0_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=353035485]
+[node name="ChasmWall_0_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2075332149]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.5766569e-15, -6.2433333, -21.04)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_9" unique_id=559804805]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_9" unique_id=428502979]
 mesh = SubResource("BoxMesh_oj33r")
 
-[node name="ChasmWall_0_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=179624018]
+[node name="ChasmWall_0_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=702970578]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -7.182423, -6.233333, -19.733545)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_10" unique_id=1157766036]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_10" unique_id=958438537]
 mesh = SubResource("BoxMesh_12fl7")
 
-[node name="ChasmWall_0_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1490000558]
+[node name="ChasmWall_0_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=347108497]
 transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -13.524251, -6.2433333, -16.117575)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_11" unique_id=1890406415]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_11" unique_id=586681386]
 mesh = SubResource("BoxMesh_vwjg5")
 
-[node name="ChasmWall_0_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1474430559]
+[node name="ChasmWall_0_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1207333169]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -18.186533, -6.233333, -10.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_12" unique_id=1887661911]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_12" unique_id=1596632972]
 mesh = SubResource("BoxMesh_r5308")
 
-[node name="ChasmWall_0_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1354381176]
+[node name="ChasmWall_0_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=214180262]
 transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -20.720356, -6.2433333, -3.6535575)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_13" unique_id=1907503437]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_13" unique_id=148231819]
 mesh = SubResource("BoxMesh_fqjvu")
 
-[node name="ChasmWall_0_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1032874901]
+[node name="ChasmWall_0_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=332859057]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -20.680964, -6.233333, 3.6466117)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_14" unique_id=948684308]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_14" unique_id=1016470543]
 mesh = SubResource("BoxMesh_vjqaf")
 
-[node name="ChasmWall_0_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1300589023]
+[node name="ChasmWall_0_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=15511328]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -18.221174, -6.2433333, 10.52)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_15" unique_id=1454273795]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_15" unique_id=1037857978]
 mesh = SubResource("BoxMesh_p8q2e")
 
-[node name="ChasmWall_0_16" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1378858027]
+[node name="ChasmWall_0_16" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=496850813]
 transform = Transform3D(0.7660443, 0, -0.64278775, 0, 1, 0, 0.64278775, 0, 0.7660443, -13.49854, -6.233333, 16.086933)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_16" unique_id=1345627039]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_16" unique_id=79468565]
 mesh = SubResource("BoxMesh_iouey")
 
-[node name="ChasmWall_0_17" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1422891246]
+[node name="ChasmWall_0_17" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=863444134]
 transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -7.196104, -6.2433333, 19.771133)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_17" unique_id=1297790258]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_0_17" unique_id=1808827750]
 mesh = SubResource("BoxMesh_huwj5")
 
-[node name="ChasmWall_1_0" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=69596095]
+[node name="ChasmWall_1_0" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=233575343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16.9, 19.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_0" unique_id=492877436]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_0" unique_id=498934231]
 mesh = SubResource("BoxMesh_8crs3")
 
-[node name="ChasmWall_1_1" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1931369753]
+[node name="ChasmWall_1_1" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1011978154]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 6.5462656, -16.91, 17.985716)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_1" unique_id=985292153]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_1" unique_id=1530632323]
 mesh = SubResource("BoxMesh_28oji")
 
-[node name="ChasmWall_1_2" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=67764506]
+[node name="ChasmWall_1_2" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1012828449]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 12.277244, -16.9, 14.631449)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_2" unique_id=1300659230]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_2" unique_id=1771890811]
 mesh = SubResource("BoxMesh_ygd30")
 
-[node name="ChasmWall_1_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=476285093]
+[node name="ChasmWall_1_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1526560902]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 16.575726, -16.91, 9.57)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_3" unique_id=2070511290]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_3" unique_id=1186362635]
 mesh = SubResource("BoxMesh_4d6sr")
 
-[node name="ChasmWall_1_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1148423064]
+[node name="ChasmWall_1_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1252862741]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 18.809828, -16.9, 3.3166802)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_4" unique_id=1981505700]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_4" unique_id=628922356]
 mesh = SubResource("BoxMesh_cwps1")
 
-[node name="ChasmWall_1_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1539984501]
+[node name="ChasmWall_1_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1308267786]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 18.84922, -16.91, -3.323626)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_5" unique_id=424481644]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_5" unique_id=1656913201]
 mesh = SubResource("BoxMesh_xocl8")
 
-[node name="ChasmWall_1_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1619715762]
+[node name="ChasmWall_1_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1823359272]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 16.541084, -16.9, -9.55)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_6" unique_id=1783869055]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_6" unique_id=1403503680]
 mesh = SubResource("BoxMesh_t27s2")
 
-[node name="ChasmWall_1_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1004406582]
+[node name="ChasmWall_1_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=347044615]
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 12.302955, -16.91, -14.66209)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_7" unique_id=1298137757]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_7" unique_id=1475445030]
 mesh = SubResource("BoxMesh_nmbsi")
 
-[node name="ChasmWall_1_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1403959681]
+[node name="ChasmWall_1_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1537457616]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 6.5325847, -16.9, -17.94813)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_8" unique_id=757172666]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_8" unique_id=1360361197]
 mesh = SubResource("BoxMesh_6oi1p")
 
-[node name="ChasmWall_1_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=207724539]
+[node name="ChasmWall_1_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1657229902]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.343974e-15, -16.91, -19.14)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_9" unique_id=632213202]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_9" unique_id=1637115006]
 mesh = SubResource("BoxMesh_cjam5")
 
-[node name="ChasmWall_1_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1653275071]
+[node name="ChasmWall_1_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1443171522]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -6.5325847, -16.9, -17.94813)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_10" unique_id=882376016]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_10" unique_id=783427915]
 mesh = SubResource("BoxMesh_05s5i")
 
-[node name="ChasmWall_1_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=278002912]
+[node name="ChasmWall_1_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=939547450]
 transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -12.302955, -16.91, -14.66209)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_11" unique_id=1665781408]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_11" unique_id=1219937194]
 mesh = SubResource("BoxMesh_sg8v8")
 
-[node name="ChasmWall_1_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1298281984]
+[node name="ChasmWall_1_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1463885844]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -16.541084, -16.9, -9.55)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_12" unique_id=224647773]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_12" unique_id=308080366]
 mesh = SubResource("BoxMesh_pq74l")
 
-[node name="ChasmWall_1_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=888943617]
+[node name="ChasmWall_1_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1116783090]
 transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -18.84922, -16.91, -3.323626)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_13" unique_id=50428039]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_13" unique_id=393699514]
 mesh = SubResource("BoxMesh_lwv1m")
 
-[node name="ChasmWall_1_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=476226616]
+[node name="ChasmWall_1_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2099684890]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -18.809828, -16.9, 3.3166802)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_14" unique_id=188906728]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_14" unique_id=1398165481]
 mesh = SubResource("BoxMesh_mr5j4")
 
-[node name="ChasmWall_1_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1284459782]
+[node name="ChasmWall_1_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1938820891]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -16.575726, -16.91, 9.57)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_15" unique_id=2027137300]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_15" unique_id=1337627868]
 mesh = SubResource("BoxMesh_8f4ky")
 
-[node name="ChasmWall_1_16" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1162486071]
+[node name="ChasmWall_1_16" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1311044663]
 transform = Transform3D(0.7660443, 0, -0.64278775, 0, 1, 0, 0.64278775, 0, 0.7660443, -12.277244, -16.9, 14.631449)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_16" unique_id=80905520]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_16" unique_id=1491816697]
 mesh = SubResource("BoxMesh_wxxcx")
 
-[node name="ChasmWall_1_17" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1926448262]
+[node name="ChasmWall_1_17" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=488245325]
 transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -6.5462656, -16.91, 17.985716)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_17" unique_id=1962744676]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_1_17" unique_id=712599638]
 mesh = SubResource("BoxMesh_wjur6")
 
-[node name="ChasmWall_2_0" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=824077892]
+[node name="ChasmWall_2_0" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=124434942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -27.566668, 17.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_0" unique_id=68615816]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_0" unique_id=1847964516]
 mesh = SubResource("BoxMesh_htu0p")
 
-[node name="ChasmWall_2_1" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=497581648]
+[node name="ChasmWall_2_1" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1909124957]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 5.896427, -27.576666, 16.2003)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_1" unique_id=310046850]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_1" unique_id=528785434]
 mesh = SubResource("BoxMesh_tmyg0")
 
-[node name="ChasmWall_2_2" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1174191493]
+[node name="ChasmWall_2_2" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=733265891]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 11.055947, -27.566668, 13.175964)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_2" unique_id=1569107029]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_2" unique_id=1470706934]
 mesh = SubResource("BoxMesh_w7hj6")
 
-[node name="ChasmWall_2_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=785191250]
+[node name="ChasmWall_2_3" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=992000959]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 14.930278, -27.576666, 8.62)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_3" unique_id=1627870098]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_3" unique_id=254041114]
 mesh = SubResource("BoxMesh_xpg2g")
 
-[node name="ChasmWall_2_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=702425059]
+[node name="ChasmWall_2_4" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2046167045]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 16.938694, -27.566668, 2.9867487)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_4" unique_id=112682592]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_4" unique_id=1851630938]
 mesh = SubResource("BoxMesh_q2vyh")
 
-[node name="ChasmWall_2_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=412983950]
+[node name="ChasmWall_2_5" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=559096710]
 transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 16.978086, -27.576666, -2.9936945)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_5" unique_id=1224765516]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_5" unique_id=665135673]
 mesh = SubResource("BoxMesh_1svlj")
 
-[node name="ChasmWall_2_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=388039318]
+[node name="ChasmWall_2_6" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=687797167]
 transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, 14.895637, -27.566668, -8.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_6" unique_id=1898479012]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_6" unique_id=510526455]
 mesh = SubResource("BoxMesh_xoprx")
 
-[node name="ChasmWall_2_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=418203514]
+[node name="ChasmWall_2_7" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1431712845]
 transform = Transform3D(-0.76604444, 0, 0.64278764, 0, 1, 0, -0.64278764, 0, -0.76604444, 11.081658, -27.576666, -13.206606)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_7" unique_id=1124297996]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_7" unique_id=1920687770]
 mesh = SubResource("BoxMesh_71guu")
 
-[node name="ChasmWall_2_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1816776613]
+[node name="ChasmWall_2_8" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1480264639]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, 5.8827467, -27.566668, -16.162714)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_8" unique_id=245203761]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_8" unique_id=1375191698]
 mesh = SubResource("BoxMesh_kvdcx")
 
-[node name="ChasmWall_2_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1277748970]
+[node name="ChasmWall_2_9" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1020287524]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.111291e-15, -27.576666, -17.24)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_9" unique_id=1078617465]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_9" unique_id=1568421700]
 mesh = SubResource("BoxMesh_1mjes")
 
-[node name="ChasmWall_2_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=584559657]
+[node name="ChasmWall_2_10" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1803800333]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -5.8827467, -27.566668, -16.162714)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_10" unique_id=1180254483]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_10" unique_id=1704899917]
 mesh = SubResource("BoxMesh_nq7as")
 
-[node name="ChasmWall_2_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1815636718]
+[node name="ChasmWall_2_11" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1627176166]
 transform = Transform3D(-0.7660445, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, -0.7660445, -11.081658, -27.576666, -13.206606)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_11" unique_id=1917708034]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_11" unique_id=810126138]
 mesh = SubResource("BoxMesh_dihpk")
 
-[node name="ChasmWall_2_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=48981662]
+[node name="ChasmWall_2_12" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1908890906]
 transform = Transform3D(-0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, -0.4999999, -14.895637, -27.566668, -8.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_12" unique_id=544413883]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_12" unique_id=930177400]
 mesh = SubResource("BoxMesh_xk3jq")
 
-[node name="ChasmWall_2_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1837133648]
+[node name="ChasmWall_2_13" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1541209608]
 transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, -16.978086, -27.576666, -2.9936945)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_13" unique_id=549766289]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_13" unique_id=859350630]
 mesh = SubResource("BoxMesh_et6ip")
 
-[node name="ChasmWall_2_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1027168681]
+[node name="ChasmWall_2_14" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1708558834]
 transform = Transform3D(0.17364815, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364815, -16.938694, -27.566668, 2.9867487)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_14" unique_id=2062504698]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_14" unique_id=1674261338]
 mesh = SubResource("BoxMesh_rpn3b")
 
-[node name="ChasmWall_2_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1799444827]
+[node name="ChasmWall_2_15" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=847176040]
 transform = Transform3D(0.4999999, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.4999999, -14.930278, -27.576666, 8.62)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_15" unique_id=292707182]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_15" unique_id=540906879]
 mesh = SubResource("BoxMesh_es6ro")
 
-[node name="ChasmWall_2_16" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2108066548]
+[node name="ChasmWall_2_16" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1957470573]
 transform = Transform3D(0.7660443, 0, -0.64278775, 0, 1, 0, 0.64278775, 0, 0.7660443, -11.055947, -27.566668, 13.175964)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_16" unique_id=1445421539]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_16" unique_id=1901252054]
 mesh = SubResource("BoxMesh_ktsvc")
 
-[node name="ChasmWall_2_17" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=30032357]
+[node name="ChasmWall_2_17" type="Node3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1730195538]
 transform = Transform3D(0.93969256, 0, -0.34202036, 0, 1, 0, 0.34202036, 0, 0.93969256, -5.896427, -27.576666, 16.2003)
 
-[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_17" unique_id=1706419801]
+[node name="Mesh" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm/ChasmWall_2_17" unique_id=1684743847]
 mesh = SubResource("BoxMesh_yke5q")
 
-[node name="AbyssMist_0" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1919593216]
+[node name="AbyssMist_0" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=604022943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.5, 0)
 mesh = SubResource("CylinderMesh_bfvrt")
 
-[node name="AbyssMist_1" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=945366528]
+[node name="AbyssMist_1" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=821379626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.5, 0)
 mesh = SubResource("CylinderMesh_2hftl")
 
-[node name="AbyssMist_2" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=405713729]
+[node name="AbyssMist_2" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=358924702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22.5, 0)
 mesh = SubResource("CylinderMesh_ely85")
 
-[node name="@MeshInstance3D@379" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1012840992]
+[node name="@MeshInstance3D@383" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=186122383]
 transform = Transform3D(0.9702957, 0.2419219, 0, -0.23747711, 0.95246863, -0.190809, -0.046160877, 0.18514116, 0.98162717, -6.2, 2, 1.5)
 mesh = SubResource("CylinderMesh_6bq7m")
 
-[node name="@MeshInstance3D@380" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=885301386]
+[node name="@MeshInstance3D@384" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2063893334]
 transform = Transform3D(0.9848077, 0.17364818, 0, -0.17151028, 0.97268313, -0.15643448, -0.027164562, 0.15405788, 0.98768836, 1.8, 1.5, -2.5)
 mesh = SubResource("CylinderMesh_00me4")
 
-[node name="@MeshInstance3D@381" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2020664331]
+[node name="@MeshInstance3D@385" type="MeshInstance3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=2106096957]
 transform = Transform3D(0.9612617, 0.27563736, 0, -0.26857278, 0.9366246, -0.22495104, -0.062004913, 0.21623681, 0.97437006, 8.5, 2, 3.2)
 mesh = SubResource("CylinderMesh_n25mk")
 
-[node name="@OmniLight3D@382" type="OmniLight3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=547322487]
+[node name="@OmniLight3D@386" type="OmniLight3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=225418240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 11.55)
 light_color = Color(0.28, 0.94, 0.86, 1)
 light_energy = 5.5
 omni_range = 34.0
 
-[node name="EmberParticles" type="GPUParticles3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1498789362]
+[node name="EmberParticles" type="GPUParticles3D" parent="InvertedForestWorld/Layer3GreatFaultChasm" unique_id=1206840650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 5.25)
 amount = 36
 lifetime = 3.6
 process_material = SubResource("ParticleProcessMaterial_0a1il")
 draw_pass_1 = SubResource("QuadMesh_5wmko")
 
-[node name="BoundN_L" type="StaticBody3D" parent="InvertedForestWorld" unique_id=781346960]
+[node name="BoundN_L" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1843024661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 2, -15.6)
 
-[node name="@CollisionShape3D@383" type="CollisionShape3D" parent="InvertedForestWorld/BoundN_L" unique_id=1694053549]
+[node name="@CollisionShape3D@387" type="CollisionShape3D" parent="InvertedForestWorld/BoundN_L" unique_id=1339691766]
 shape = SubResource("BoxShape3D_mv3ip")
 
-[node name="BoundN_R" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1209319648]
+[node name="BoundN_R" type="StaticBody3D" parent="InvertedForestWorld" unique_id=266613439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 2, -15.6)
 
-[node name="@CollisionShape3D@384" type="CollisionShape3D" parent="InvertedForestWorld/BoundN_R" unique_id=1284086551]
+[node name="@CollisionShape3D@388" type="CollisionShape3D" parent="InvertedForestWorld/BoundN_R" unique_id=815455866]
 shape = SubResource("BoxShape3D_qq2wh")
 
-[node name="BoundFaultN" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1260075786]
+[node name="BoundFaultN" type="StaticBody3D" parent="InvertedForestWorld" unique_id=605505177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -19.7)
 
-[node name="@CollisionShape3D@385" type="CollisionShape3D" parent="InvertedForestWorld/BoundFaultN" unique_id=46680951]
+[node name="@CollisionShape3D@389" type="CollisionShape3D" parent="InvertedForestWorld/BoundFaultN" unique_id=1101722589]
 shape = SubResource("BoxShape3D_jj8gn")
 
-[node name="BoundFaultL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1069783283]
+[node name="BoundFaultL" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1750928658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 2, -17.6)
 
-[node name="@CollisionShape3D@386" type="CollisionShape3D" parent="InvertedForestWorld/BoundFaultL" unique_id=88770628]
+[node name="@CollisionShape3D@390" type="CollisionShape3D" parent="InvertedForestWorld/BoundFaultL" unique_id=792400442]
 shape = SubResource("BoxShape3D_dgre4")
 
-[node name="BoundFaultR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=686109364]
+[node name="BoundFaultR" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1646191587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2, -17.6)
 
-[node name="@CollisionShape3D@387" type="CollisionShape3D" parent="InvertedForestWorld/BoundFaultR" unique_id=1236811720]
+[node name="@CollisionShape3D@391" type="CollisionShape3D" parent="InvertedForestWorld/BoundFaultR" unique_id=1294236792]
 shape = SubResource("BoxShape3D_l3le7")
 
-[node name="BoundS" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1471794473]
+[node name="BoundS" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1686294851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 20.2)
 
-[node name="@CollisionShape3D@388" type="CollisionShape3D" parent="InvertedForestWorld/BoundS" unique_id=605413276]
+[node name="@CollisionShape3D@392" type="CollisionShape3D" parent="InvertedForestWorld/BoundS" unique_id=2112918125]
 shape = SubResource("BoxShape3D_ciwm2")
 
-[node name="BoundW" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1933333904]
+[node name="BoundW" type="StaticBody3D" parent="InvertedForestWorld" unique_id=1377071579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, 2, 0)
 
-[node name="@CollisionShape3D@389" type="CollisionShape3D" parent="InvertedForestWorld/BoundW" unique_id=1860744850]
+[node name="@CollisionShape3D@393" type="CollisionShape3D" parent="InvertedForestWorld/BoundW" unique_id=1246265704]
 shape = SubResource("BoxShape3D_4gc30")
 
-[node name="BoundE" type="StaticBody3D" parent="InvertedForestWorld" unique_id=98167535]
+[node name="BoundE" type="StaticBody3D" parent="InvertedForestWorld" unique_id=389388089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 2, 0)
 
-[node name="@CollisionShape3D@390" type="CollisionShape3D" parent="InvertedForestWorld/BoundE" unique_id=1132593875]
+[node name="@CollisionShape3D@394" type="CollisionShape3D" parent="InvertedForestWorld/BoundE" unique_id=141210962]
 shape = SubResource("BoxShape3D_jsbwo")
 
-[node name="InvertedFlora" type="Node3D" parent="." unique_id=555370813]
+[node name="InvertedFlora" type="Node3D" parent="." unique_id=1389408812]
 
-[node name="@Sprite3D@340" type="Sprite3D" parent="InvertedFlora" unique_id=439548629]
+[node name="@Sprite3D@344" type="Sprite3D" parent="InvertedFlora" unique_id=1422228928]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -5.2, 0.02, -3.2)
 offset = Vector2(0, 52)
 modulate = Color(1, 0.96, 1.04, 1)
@@ -2231,7 +2231,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@341" type="Sprite3D" parent="InvertedFlora" unique_id=335349005]
+[node name="@Sprite3D@345" type="Sprite3D" parent="InvertedFlora" unique_id=2022314652]
 transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, -6.4, 0.02, -2.5)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2242,7 +2242,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@342" type="Sprite3D" parent="InvertedFlora" unique_id=460559960]
+[node name="@Sprite3D@346" type="Sprite3D" parent="InvertedFlora" unique_id=1751816095]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 5.2, 0.02, -3.2)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2253,7 +2253,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@343" type="Sprite3D" parent="InvertedFlora" unique_id=792021641]
+[node name="@Sprite3D@347" type="Sprite3D" parent="InvertedFlora" unique_id=463676210]
 transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 6.5, 0.02, -2.4)
 offset = Vector2(0, 52)
 modulate = Color(0.84, 1, 1.02, 1)
@@ -2263,7 +2263,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@344" type="Sprite3D" parent="InvertedFlora" unique_id=910751404]
+[node name="@Sprite3D@348" type="Sprite3D" parent="InvertedFlora" unique_id=739556515]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, -5.8, 0.02, 5.8)
 offset = Vector2(0, 52)
 modulate = Color(1, 0.95, 1.05, 1)
@@ -2273,7 +2273,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@345" type="Sprite3D" parent="InvertedFlora" unique_id=107831303]
+[node name="@Sprite3D@349" type="Sprite3D" parent="InvertedFlora" unique_id=1741212167]
 transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 5.8, 0.02, 5.8)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2284,7 +2284,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@346" type="Sprite3D" parent="InvertedFlora" unique_id=1721268180]
+[node name="@Sprite3D@350" type="Sprite3D" parent="InvertedFlora" unique_id=1034132743]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 11.5, 0.02, -5.2)
 offset = Vector2(0, 52)
 modulate = Color(1.02, 0.92, 1.06, 1)
@@ -2294,7 +2294,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@347" type="Sprite3D" parent="InvertedFlora" unique_id=718313378]
+[node name="@Sprite3D@351" type="Sprite3D" parent="InvertedFlora" unique_id=2075439875]
 transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, 12.8, 0.02, -4.4)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2305,7 +2305,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@348" type="Sprite3D" parent="InvertedFlora" unique_id=1326772441]
+[node name="@Sprite3D@352" type="Sprite3D" parent="InvertedFlora" unique_id=886735241]
 transform = Transform3D(1.24, 0, 0, 0, 1.24, 0, 0, 0, 1.24, 17.5, 0.02, -1.8)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2316,7 +2316,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@349" type="Sprite3D" parent="InvertedFlora" unique_id=678508982]
+[node name="@Sprite3D@353" type="Sprite3D" parent="InvertedFlora" unique_id=1113063790]
 transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 15.2, 0.02, -8.5)
 offset = Vector2(0, 52)
 modulate = Color(0.88, 0.98, 1.04, 1)
@@ -2326,7 +2326,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@350" type="Sprite3D" parent="InvertedFlora" unique_id=2767160]
+[node name="@Sprite3D@354" type="Sprite3D" parent="InvertedFlora" unique_id=1437897843]
 transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, 9.5, 0.02, 7.2)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2337,7 +2337,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@351" type="Sprite3D" parent="InvertedFlora" unique_id=632759244]
+[node name="@Sprite3D@355" type="Sprite3D" parent="InvertedFlora" unique_id=2021002360]
 transform = Transform3D(1.16, 0, 0, 0, 1.16, 0, 0, 0, 1.16, -12.5, 0.02, -4.5)
 offset = Vector2(0, 52)
 modulate = Color(0.9, 0.96, 1.06, 1)
@@ -2347,7 +2347,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@352" type="Sprite3D" parent="InvertedFlora" unique_id=1029741627]
+[node name="@Sprite3D@356" type="Sprite3D" parent="InvertedFlora" unique_id=457142665]
 transform = Transform3D(1.22, 0, 0, 0, 1.22, 0, 0, 0, 1.22, -18.2, 0.02, -1.2)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2358,7 +2358,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@353" type="Sprite3D" parent="InvertedFlora" unique_id=111139162]
+[node name="@Sprite3D@357" type="Sprite3D" parent="InvertedFlora" unique_id=1929271265]
 transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, -16.5, 0.02, -9.2)
 offset = Vector2(0, 52)
 modulate = Color(0.86, 1, 1.04, 1)
@@ -2368,7 +2368,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@354" type="Sprite3D" parent="InvertedFlora" unique_id=564817851]
+[node name="@Sprite3D@358" type="Sprite3D" parent="InvertedFlora" unique_id=2081853463]
 transform = Transform3D(1.04, 0, 0, 0, 1.04, 0, 0, 0, 1.04, 7.5, 0.02, 13.5)
 offset = Vector2(0, 52)
 flip_h = true
@@ -2379,7 +2379,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("17_b0h58")
 
-[node name="@Sprite3D@355" type="Sprite3D" parent="InvertedFlora" unique_id=1604377578]
+[node name="@Sprite3D@359" type="Sprite3D" parent="InvertedFlora" unique_id=762712418]
 transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, -14.6, 0.04, 9.2)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -2389,7 +2389,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_yre8p")
 
-[node name="@Sprite3D@356" type="Sprite3D" parent="InvertedFlora" unique_id=207272918]
+[node name="@Sprite3D@360" type="Sprite3D" parent="InvertedFlora" unique_id=82701692]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -7.4, 0.04, 9.4)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -2400,7 +2400,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_yre8p")
 
-[node name="@Sprite3D@357" type="Sprite3D" parent="InvertedFlora" unique_id=2008492441]
+[node name="@Sprite3D@361" type="Sprite3D" parent="InvertedFlora" unique_id=37450979]
 transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, -14.2, 0.04, 13.8)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -2411,7 +2411,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_yre8p")
 
-[node name="@Sprite3D@358" type="Sprite3D" parent="InvertedFlora" unique_id=1477459133]
+[node name="@Sprite3D@362" type="Sprite3D" parent="InvertedFlora" unique_id=2061077897]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -3.8, 0.04, 17.6)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -2421,7 +2421,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_yre8p")
 
-[node name="@Sprite3D@359" type="Sprite3D" parent="InvertedFlora" unique_id=1136684190]
+[node name="@Sprite3D@363" type="Sprite3D" parent="InvertedFlora" unique_id=1049911509]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 3.8, 0.04, 17.6)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -2432,7 +2432,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("18_yre8p")
 
-[node name="@Sprite3D@360" type="Sprite3D" parent="InvertedFlora" unique_id=1519006734]
+[node name="@Sprite3D@364" type="Sprite3D" parent="InvertedFlora" unique_id=1434695901]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -5, 0.02, 4.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2443,7 +2443,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@361" type="Sprite3D" parent="InvertedFlora" unique_id=327876155]
+[node name="@Sprite3D@365" type="Sprite3D" parent="InvertedFlora" unique_id=433041799]
 transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 5, 0.02, 4.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2455,7 +2455,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@362" type="Sprite3D" parent="InvertedFlora" unique_id=909971713]
+[node name="@Sprite3D@366" type="Sprite3D" parent="InvertedFlora" unique_id=358682448]
 transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, -5.2, 0.02, -0.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2467,7 +2467,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@363" type="Sprite3D" parent="InvertedFlora" unique_id=307745287]
+[node name="@Sprite3D@367" type="Sprite3D" parent="InvertedFlora" unique_id=1002559042]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 5.2, 0.02, -0.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2478,7 +2478,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@364" type="Sprite3D" parent="InvertedFlora" unique_id=1348522006]
+[node name="@Sprite3D@368" type="Sprite3D" parent="InvertedFlora" unique_id=1090814234]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -9.2, 0.02, -13.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2489,7 +2489,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@365" type="Sprite3D" parent="InvertedFlora" unique_id=2018504553]
+[node name="@Sprite3D@369" type="Sprite3D" parent="InvertedFlora" unique_id=880252054]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 9.2, 0.02, -13.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2501,7 +2501,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@366" type="Sprite3D" parent="InvertedFlora" unique_id=1580253191]
+[node name="@Sprite3D@370" type="Sprite3D" parent="InvertedFlora" unique_id=1935711072]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, -7.6, 0.02, -16.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2513,7 +2513,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@367" type="Sprite3D" parent="InvertedFlora" unique_id=987719312]
+[node name="@Sprite3D@371" type="Sprite3D" parent="InvertedFlora" unique_id=109716412]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 7.6, 0.02, -16.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2524,7 +2524,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_tnnqy")
 
-[node name="@Sprite3D@368" type="Sprite3D" parent="InvertedFlora" unique_id=526156174]
+[node name="@Sprite3D@372" type="Sprite3D" parent="InvertedFlora" unique_id=1723466150]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, -4.2, 0.02, 6.2)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -2535,7 +2535,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_k3si3")
 
-[node name="@Sprite3D@369" type="Sprite3D" parent="InvertedFlora" unique_id=609083572]
+[node name="@Sprite3D@373" type="Sprite3D" parent="InvertedFlora" unique_id=1507311388]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 4.2, 0.02, 6.2)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -2547,7 +2547,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_k3si3")
 
-[node name="@Sprite3D@370" type="Sprite3D" parent="InvertedFlora" unique_id=2024877862]
+[node name="@Sprite3D@374" type="Sprite3D" parent="InvertedFlora" unique_id=1713019561]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, -4.8, 0.02, -15.4)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -2558,7 +2558,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_k3si3")
 
-[node name="@Sprite3D@371" type="Sprite3D" parent="InvertedFlora" unique_id=1758349537]
+[node name="@Sprite3D@375" type="Sprite3D" parent="InvertedFlora" unique_id=1564001951]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 4.8, 0.02, -15.4)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -2570,29 +2570,29 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("20_k3si3")
 
-[node name="Vistas" type="Node3D" parent="." unique_id=317234966]
+[node name="Vistas" type="Node3D" parent="." unique_id=750896124]
 
-[node name="GreatFaultVista" type="Area3D" parent="Vistas" unique_id=534446516]
+[node name="GreatFaultVista" type="Area3D" parent="Vistas" unique_id=611177197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -17.4)
 script = ExtResource("21_hkfp2")
 vista_offset = Vector3(0, 11.2, 16)
 vista_look_offset = Vector3(0, -4, -11.5)
 vista_fov = 47.0
 
-[node name="@CollisionShape3D@391" type="CollisionShape3D" parent="Vistas/GreatFaultVista" unique_id=1062029393]
+[node name="@CollisionShape3D@395" type="CollisionShape3D" parent="Vistas/GreatFaultVista" unique_id=2105106726]
 shape = SubResource("BoxShape3D_ghsws")
 
-[node name="Spawns" type="Node3D" parent="." unique_id=2006526234]
+[node name="Spawns" type="Node3D" parent="." unique_id=122777453]
 
-[node name="layer1_arrival" type="Marker3D" parent="Spawns" unique_id=611082025]
+[node name="layer1_arrival" type="Marker3D" parent="Spawns" unique_id=346345758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 15)
 
-[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=819399269]
+[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=1170126891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.1, 12.2)
 
-[node name="Interactables" type="Node3D" parent="." unique_id=155908589]
+[node name="Interactables" type="Node3D" parent="." unique_id=152808459]
 
-[node name="SeekerCampfire" type="Node3D" parent="Interactables" unique_id=443052230]
+[node name="SeekerCampfire" type="Node3D" parent="Interactables" unique_id=588196241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0.04, 11)
 script = ExtResource("22_l8iq1")
 kind = 1
@@ -2600,7 +2600,7 @@ interact_id = "abyss2_campfire"
 anim_fps = 7.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/SeekerCampfire" unique_id=1803891876]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/SeekerCampfire" unique_id=2096213793]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2609,7 +2609,7 @@ texture_filter = 0
 texture = ExtResource("23_1voje")
 hframes = 4
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/SeekerCampfire" unique_id=541149392]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/SeekerCampfire" unique_id=452834487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2620,15 +2620,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/SeekerCampfire" unique_id=1413841696]
+[node name="TriggerArea" type="Area3D" parent="Interactables/SeekerCampfire" unique_id=1198953658]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@392" type="CollisionShape3D" parent="Interactables/SeekerCampfire/TriggerArea" unique_id=743959534]
+[node name="@CollisionShape3D@396" type="CollisionShape3D" parent="Interactables/SeekerCampfire/TriggerArea" unique_id=1995016695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_1cpjy")
 
-[node name="CampfireLight" type="OmniLight3D" parent="Interactables/SeekerCampfire" unique_id=1555072717]
+[node name="CampfireLight" type="OmniLight3D" parent="Interactables/SeekerCampfire" unique_id=870111995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.15)
 light_color = Color(1, 0.64, 0.26, 1)
 light_energy = 3.8
@@ -2636,21 +2636,21 @@ omni_range = 12.0
 script = ExtResource("25_cahuk")
 base_energy = 3.8
 
-[node name="EmberParticles" type="GPUParticles3D" parent="Interactables/SeekerCampfire" unique_id=745931606]
+[node name="EmberParticles" type="GPUParticles3D" parent="Interactables/SeekerCampfire" unique_id=484574977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 amount = 16
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_bhg0k")
 draw_pass_1 = SubResource("QuadMesh_o0p06")
 
-[node name="WatcherWillNpc" type="Node3D" parent="Interactables" unique_id=1093402461]
+[node name="WatcherWillNpc" type="Node3D" parent="Interactables" unique_id=492179591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0.04, 11.4)
 script = ExtResource("22_l8iq1")
 interact_id = "npc_watcher_will"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/WatcherWillNpc" unique_id=512090975]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/WatcherWillNpc" unique_id=1233988983]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2659,7 +2659,7 @@ texture_filter = 0
 texture = ExtResource("26_fstk4")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/WatcherWillNpc" unique_id=1973269660]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/WatcherWillNpc" unique_id=1481412803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2670,22 +2670,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/WatcherWillNpc" unique_id=1830786604]
+[node name="TriggerArea" type="Area3D" parent="Interactables/WatcherWillNpc" unique_id=1921406258]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@393" type="CollisionShape3D" parent="Interactables/WatcherWillNpc/TriggerArea" unique_id=465850252]
+[node name="@CollisionShape3D@397" type="CollisionShape3D" parent="Interactables/WatcherWillNpc/TriggerArea" unique_id=56031123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_xbnpm")
 
-[node name="Abyss2ReturnLift" type="Node3D" parent="Interactables" unique_id=126468322]
+[node name="Abyss2ReturnLift" type="Node3D" parent="Interactables" unique_id=2129679806]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 18)
 script = ExtResource("22_l8iq1")
 interact_id = "abyss2_return_lift"
 anim_fps = 3.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/Abyss2ReturnLift" unique_id=1970228558]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/Abyss2ReturnLift" unique_id=274606310]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2695,7 +2695,7 @@ texture_filter = 0
 texture = ExtResource("27_u4x5s")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/Abyss2ReturnLift" unique_id=2034187345]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/Abyss2ReturnLift" unique_id=703445924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2425, 0)
 visible = false
 cast_shadow = 0
@@ -2706,15 +2706,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/Abyss2ReturnLift" unique_id=77224991]
+[node name="TriggerArea" type="Area3D" parent="Interactables/Abyss2ReturnLift" unique_id=1986724747]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@394" type="CollisionShape3D" parent="Interactables/Abyss2ReturnLift/TriggerArea" unique_id=1886994930]
+[node name="@CollisionShape3D@398" type="CollisionShape3D" parent="Interactables/Abyss2ReturnLift/TriggerArea" unique_id=1459428744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_a8klp")
 
-[node name="@Label3D@395" type="Label3D" parent="Interactables/Abyss2ReturnLift" unique_id=2019919880]
+[node name="@Label3D@399" type="Label3D" parent="Interactables/Abyss2ReturnLift" unique_id=987647261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 billboard = 1
 no_depth_test = true
@@ -2723,14 +2723,14 @@ text = "↑ 沿索道返回深界一层（注意上升负荷）"
 font_size = 26
 outline_size = 8
 
-[node name="SeekerCampSign" type="Node3D" parent="Interactables" unique_id=196645992]
+[node name="SeekerCampSign" type="Node3D" parent="Interactables" unique_id=295735572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.02, 12.5)
 script = ExtResource("22_l8iq1")
 interact_id = "abyss2_sign"
 dialogue = SubResource("Resource_3e63d")
 anim_fps = 5.5
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/SeekerCampSign" unique_id=1704845664]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/SeekerCampSign" unique_id=2119529990]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2738,7 +2738,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("29_am707")
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/SeekerCampSign" unique_id=642908039]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/SeekerCampSign" unique_id=915925942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2749,15 +2749,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/SeekerCampSign" unique_id=393055533]
+[node name="TriggerArea" type="Area3D" parent="Interactables/SeekerCampSign" unique_id=804836002]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@396" type="CollisionShape3D" parent="Interactables/SeekerCampSign/TriggerArea" unique_id=889724447]
+[node name="@CollisionShape3D@400" type="CollisionShape3D" parent="Interactables/SeekerCampSign/TriggerArea" unique_id=21692739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_vsw8u")
 
-[node name="Abyss2ChestWest" type="Node3D" parent="Interactables" unique_id=363164164]
+[node name="Abyss2ChestWest" type="Node3D" parent="Interactables" unique_id=110774741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0.02, -5.8)
 script = ExtResource("22_l8iq1")
 kind = 2
@@ -2766,7 +2766,7 @@ chest_item_1 = ExtResource("30_kajvo")
 chest_item_2 = ExtResource("31_uk4s2")
 chest_count_2 = 2
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/Abyss2ChestWest" unique_id=1137277876]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/Abyss2ChestWest" unique_id=1442720219]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2775,7 +2775,7 @@ texture_filter = 0
 texture = ExtResource("32_hi2an")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/Abyss2ChestWest" unique_id=529455180]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/Abyss2ChestWest" unique_id=1091202052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2786,15 +2786,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/Abyss2ChestWest" unique_id=1983322899]
+[node name="TriggerArea" type="Area3D" parent="Interactables/Abyss2ChestWest" unique_id=1271067970]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@397" type="CollisionShape3D" parent="Interactables/Abyss2ChestWest/TriggerArea" unique_id=1636212467]
+[node name="@CollisionShape3D@401" type="CollisionShape3D" parent="Interactables/Abyss2ChestWest/TriggerArea" unique_id=528398896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_d7qwj")
 
-[node name="Abyss2ChestEast" type="Node3D" parent="Interactables" unique_id=680542896]
+[node name="Abyss2ChestEast" type="Node3D" parent="Interactables" unique_id=1642272367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0.02, -5.8)
 script = ExtResource("22_l8iq1")
 kind = 2
@@ -2803,7 +2803,7 @@ chest_item_1 = ExtResource("30_kajvo")
 chest_item_2 = ExtResource("33_po1jy")
 chest_count_2 = 3
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/Abyss2ChestEast" unique_id=1280289037]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/Abyss2ChestEast" unique_id=605062979]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -2812,7 +2812,7 @@ texture_filter = 0
 texture = ExtResource("32_hi2an")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/Abyss2ChestEast" unique_id=457858258]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/Abyss2ChestEast" unique_id=1127722504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2823,22 +2823,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/Abyss2ChestEast" unique_id=602707550]
+[node name="TriggerArea" type="Area3D" parent="Interactables/Abyss2ChestEast" unique_id=1671768434]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@398" type="CollisionShape3D" parent="Interactables/Abyss2ChestEast/TriggerArea" unique_id=1055723]
+[node name="@CollisionShape3D@402" type="CollisionShape3D" parent="Interactables/Abyss2ChestEast/TriggerArea" unique_id=1321542480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_yxy1a")
 
-[node name="CorpseSovereignBoss" type="Node3D" parent="Interactables" unique_id=1256129375]
+[node name="CorpseSovereignBoss" type="Node3D" parent="Interactables" unique_id=568744308]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -11.8)
 script = ExtResource("22_l8iq1")
 interact_id = "boss_corpse_sovereign_npc"
 anim_fps = 5.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/CorpseSovereignBoss" unique_id=505948203]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/CorpseSovereignBoss" unique_id=1558690506]
 transform = Transform3D(1.48, 0, 0, 0, 1.48, 0, 0, 0, 1.48, 0, 0, 0)
 offset = Vector2(0, 38)
 pixel_size = 0.025
@@ -2848,7 +2848,7 @@ texture_filter = 0
 texture = ExtResource("34_4hj3f")
 hframes = 4
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/CorpseSovereignBoss" unique_id=925794348]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/CorpseSovereignBoss" unique_id=770381500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.886, 0)
 visible = false
 cast_shadow = 0
@@ -2859,28 +2859,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/CorpseSovereignBoss" unique_id=878515780]
+[node name="TriggerArea" type="Area3D" parent="Interactables/CorpseSovereignBoss" unique_id=950789834]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@399" type="CollisionShape3D" parent="Interactables/CorpseSovereignBoss/TriggerArea" unique_id=1085051973]
+[node name="@CollisionShape3D@403" type="CollisionShape3D" parent="Interactables/CorpseSovereignBoss/TriggerArea" unique_id=1524729356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_l31gg")
 
-[node name="@OmniLight3D@400" type="OmniLight3D" parent="Interactables/CorpseSovereignBoss" unique_id=1309624687]
+[node name="@OmniLight3D@404" type="OmniLight3D" parent="Interactables/CorpseSovereignBoss" unique_id=2068677442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.3)
 light_color = Color(0.88, 0.32, 0.96, 1)
 light_energy = 3.2
 omni_range = 8.5
 
-[node name="Layer3FaultMonument" type="Node3D" parent="Interactables" unique_id=372251140]
+[node name="Layer3FaultMonument" type="Node3D" parent="Interactables" unique_id=759014438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -18.2)
 script = ExtResource("22_l8iq1")
 interact_id = "layer3_fault_monument"
 anim_fps = 3.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/Layer3FaultMonument" unique_id=134744740]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/Layer3FaultMonument" unique_id=14900343]
 transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 0, 0)
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2890,7 +2890,7 @@ texture_filter = 0
 texture = ExtResource("27_u4x5s")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/Layer3FaultMonument" unique_id=1339380559]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/Layer3FaultMonument" unique_id=21342260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6325, 0)
 visible = false
 cast_shadow = 0
@@ -2901,15 +2901,15 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/Layer3FaultMonument" unique_id=1167940662]
+[node name="TriggerArea" type="Area3D" parent="Interactables/Layer3FaultMonument" unique_id=1825770356]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@401" type="CollisionShape3D" parent="Interactables/Layer3FaultMonument/TriggerArea" unique_id=1198144050]
+[node name="@CollisionShape3D@405" type="CollisionShape3D" parent="Interactables/Layer3FaultMonument/TriggerArea" unique_id=490288345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_kimrv")
 
-[node name="@Label3D@402" type="Label3D" parent="Interactables/Layer3FaultMonument" unique_id=432686]
+[node name="@Label3D@406" type="Label3D" parent="Interactables/Layer3FaultMonument" unique_id=1119923447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 billboard = 1
 no_depth_test = true
@@ -2918,15 +2918,15 @@ text = "◆ 深界三层「大断层」先辈纪念碑"
 font_size = 28
 outline_size = 8
 
-[node name="Puzzles" type="Node3D" parent="." unique_id=1726725281]
+[node name="Puzzles" type="Node3D" parent="." unique_id=503240020]
 
-[node name="RelicBeaconWest" type="Node3D" parent="Puzzles" unique_id=2117697087]
+[node name="RelicBeaconWest" type="Node3D" parent="Puzzles" unique_id=1911757586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0.02, -4.2)
 script = ExtResource("35_tltkl")
 flag_id = "abyss2_beacon_west"
 interact_id = "abyss2_beacon_west"
 
-[node name="Sprite3D" type="Sprite3D" parent="Puzzles/RelicBeaconWest" unique_id=944208893]
+[node name="Sprite3D" type="Sprite3D" parent="Puzzles/RelicBeaconWest" unique_id=702991884]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2935,7 +2935,7 @@ texture_filter = 0
 texture = ExtResource("27_u4x5s")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RelicBeaconWest" unique_id=141424051]
+[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RelicBeaconWest" unique_id=288091044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2946,28 +2946,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Puzzles/RelicBeaconWest" unique_id=1854103880]
+[node name="TriggerArea" type="Area3D" parent="Puzzles/RelicBeaconWest" unique_id=2060967702]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@403" type="CollisionShape3D" parent="Puzzles/RelicBeaconWest/TriggerArea" unique_id=37381122]
+[node name="@CollisionShape3D@407" type="CollisionShape3D" parent="Puzzles/RelicBeaconWest/TriggerArea" unique_id=44977477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_8vqfp")
 
-[node name="GlowLight" type="OmniLight3D" parent="Puzzles/RelicBeaconWest" unique_id=60334517]
+[node name="GlowLight" type="OmniLight3D" parent="Puzzles/RelicBeaconWest" unique_id=947386695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.2)
 visible = false
 light_color = Color(0.84, 0.56, 1, 1)
 light_energy = 2.8
 omni_range = 7.5
 
-[node name="RelicBeaconCenter" type="Node3D" parent="Puzzles" unique_id=1559106522]
+[node name="RelicBeaconCenter" type="Node3D" parent="Puzzles" unique_id=1326310713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.5)
 script = ExtResource("35_tltkl")
 flag_id = "abyss2_beacon_center"
 interact_id = "abyss2_beacon_center"
 
-[node name="Sprite3D" type="Sprite3D" parent="Puzzles/RelicBeaconCenter" unique_id=1958291807]
+[node name="Sprite3D" type="Sprite3D" parent="Puzzles/RelicBeaconCenter" unique_id=1470562096]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2976,7 +2976,7 @@ texture_filter = 0
 texture = ExtResource("27_u4x5s")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RelicBeaconCenter" unique_id=539387718]
+[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RelicBeaconCenter" unique_id=1148950373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -2987,28 +2987,28 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Puzzles/RelicBeaconCenter" unique_id=500628794]
+[node name="TriggerArea" type="Area3D" parent="Puzzles/RelicBeaconCenter" unique_id=746020350]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@404" type="CollisionShape3D" parent="Puzzles/RelicBeaconCenter/TriggerArea" unique_id=550965431]
+[node name="@CollisionShape3D@408" type="CollisionShape3D" parent="Puzzles/RelicBeaconCenter/TriggerArea" unique_id=1394930079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_jfyf2")
 
-[node name="GlowLight" type="OmniLight3D" parent="Puzzles/RelicBeaconCenter" unique_id=71927743]
+[node name="GlowLight" type="OmniLight3D" parent="Puzzles/RelicBeaconCenter" unique_id=20867992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.2)
 visible = false
 light_color = Color(0.84, 0.56, 1, 1)
 light_energy = 2.8
 omni_range = 7.5
 
-[node name="RelicBeaconEast" type="Node3D" parent="Puzzles" unique_id=2059456329]
+[node name="RelicBeaconEast" type="Node3D" parent="Puzzles" unique_id=978080922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0.02, -4.2)
 script = ExtResource("35_tltkl")
 flag_id = "abyss2_beacon_east"
 interact_id = "abyss2_beacon_east"
 
-[node name="Sprite3D" type="Sprite3D" parent="Puzzles/RelicBeaconEast" unique_id=748787973]
+[node name="Sprite3D" type="Sprite3D" parent="Puzzles/RelicBeaconEast" unique_id=683892124]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -3017,7 +3017,7 @@ texture_filter = 0
 texture = ExtResource("27_u4x5s")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RelicBeaconEast" unique_id=400532808]
+[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RelicBeaconEast" unique_id=947113773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -3028,48 +3028,48 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("24_fifoh")
 
-[node name="TriggerArea" type="Area3D" parent="Puzzles/RelicBeaconEast" unique_id=1797435920]
+[node name="TriggerArea" type="Area3D" parent="Puzzles/RelicBeaconEast" unique_id=653844935]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@405" type="CollisionShape3D" parent="Puzzles/RelicBeaconEast/TriggerArea" unique_id=831211829]
+[node name="@CollisionShape3D@409" type="CollisionShape3D" parent="Puzzles/RelicBeaconEast/TriggerArea" unique_id=846897564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_owehr")
 
-[node name="GlowLight" type="OmniLight3D" parent="Puzzles/RelicBeaconEast" unique_id=1356357737]
+[node name="GlowLight" type="OmniLight3D" parent="Puzzles/RelicBeaconEast" unique_id=1715097282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.2)
 visible = false
 light_color = Color(0.84, 0.56, 1, 1)
 light_energy = 2.8
 omni_range = 7.5
 
-[node name="MiasmaBarrierGate" type="StaticBody3D" parent="Puzzles" unique_id=1150215081]
+[node name="MiasmaBarrierGate" type="StaticBody3D" parent="Puzzles" unique_id=1063412287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -7.2)
 script = ExtResource("36_ht5xr")
 required_flags = PackedStringArray("abyss2_beacon_west", "abyss2_beacon_center", "abyss2_beacon_east")
 
-[node name="Mesh" type="MeshInstance3D" parent="Puzzles/MiasmaBarrierGate" unique_id=1681037216]
+[node name="Mesh" type="MeshInstance3D" parent="Puzzles/MiasmaBarrierGate" unique_id=19472562]
 mesh = SubResource("BoxMesh_fky83")
 
-[node name="Collision" type="CollisionShape3D" parent="Puzzles/MiasmaBarrierGate" unique_id=846024619]
+[node name="Collision" type="CollisionShape3D" parent="Puzzles/MiasmaBarrierGate" unique_id=1625891340]
 shape = SubResource("BoxShape3D_6xqe0")
 
-[node name="Portals" type="Node3D" parent="." unique_id=38194462]
+[node name="Portals" type="Node3D" parent="." unique_id=558237341]
 
-[node name="Enemies" type="Node3D" parent="." unique_id=1742763667]
+[node name="Enemies" type="Node3D" parent="." unique_id=1527169208]
 
-[node name="CorpseWeeperEnemy" type="CharacterBody3D" parent="Enemies" unique_id=1730293956]
+[node name="CorpseWeeperEnemy" type="CharacterBody3D" parent="Enemies" unique_id=224061608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.1, -3.5)
 script = ExtResource("37_w057t")
 enemy_id = "enemy_abyss2_weeper_01"
 encounter = ExtResource("38_6u8w5")
 patrol_offsets = Array[Vector3]([Vector3(-2.6, 0, -1.2), Vector3(2.6, 0, 1.2)])
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/CorpseWeeperEnemy" unique_id=292972748]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/CorpseWeeperEnemy" unique_id=1320274447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("CapsuleShape3D_uk7e0")
 
-[node name="Sprite3D" type="Sprite3D" parent="Enemies/CorpseWeeperEnemy" unique_id=1477728407]
+[node name="Sprite3D" type="Sprite3D" parent="Enemies/CorpseWeeperEnemy" unique_id=1319124523]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -3078,7 +3078,7 @@ texture_filter = 0
 texture = ExtResource("39_i8p16")
 hframes = 4
 
-[node name="AlertIcon" type="Sprite3D" parent="Enemies/CorpseWeeperEnemy" unique_id=1470286068]
+[node name="AlertIcon" type="Sprite3D" parent="Enemies/CorpseWeeperEnemy" unique_id=1304384205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 visible = false
 cast_shadow = 0
@@ -3089,24 +3089,24 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("40_w8bsl")
 
-[node name="TriggerArea" type="Area3D" parent="Enemies/CorpseWeeperEnemy" unique_id=930168439]
+[node name="TriggerArea" type="Area3D" parent="Enemies/CorpseWeeperEnemy" unique_id=116344665]
 
-[node name="@CollisionShape3D@406" type="CollisionShape3D" parent="Enemies/CorpseWeeperEnemy/TriggerArea" unique_id=2112243250]
+[node name="@CollisionShape3D@410" type="CollisionShape3D" parent="Enemies/CorpseWeeperEnemy/TriggerArea" unique_id=1650682927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_y1j3p")
 
-[node name="InbyoEnemy" type="CharacterBody3D" parent="Enemies" unique_id=585083522]
+[node name="InbyoEnemy" type="CharacterBody3D" parent="Enemies" unique_id=1558319533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.1, -3.5)
 script = ExtResource("37_w057t")
 enemy_id = "enemy_abyss2_inbyo_01"
 encounter = ExtResource("41_6t082")
 patrol_offsets = Array[Vector3]([Vector3(-2.4, 0, 1.2), Vector3(2.6, 0, -1.2)])
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/InbyoEnemy" unique_id=1263656525]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/InbyoEnemy" unique_id=1708734326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("CapsuleShape3D_j45lt")
 
-[node name="Sprite3D" type="Sprite3D" parent="Enemies/InbyoEnemy" unique_id=1242537513]
+[node name="Sprite3D" type="Sprite3D" parent="Enemies/InbyoEnemy" unique_id=337444411]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -3115,7 +3115,7 @@ texture_filter = 0
 texture = ExtResource("42_3itbw")
 hframes = 4
 
-[node name="AlertIcon" type="Sprite3D" parent="Enemies/InbyoEnemy" unique_id=1639200374]
+[node name="AlertIcon" type="Sprite3D" parent="Enemies/InbyoEnemy" unique_id=891367767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 visible = false
 cast_shadow = 0
@@ -3126,22 +3126,22 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("40_w8bsl")
 
-[node name="TriggerArea" type="Area3D" parent="Enemies/InbyoEnemy" unique_id=1434881931]
+[node name="TriggerArea" type="Area3D" parent="Enemies/InbyoEnemy" unique_id=1917997752]
 
-[node name="@CollisionShape3D@407" type="CollisionShape3D" parent="Enemies/InbyoEnemy/TriggerArea" unique_id=1711309542]
+[node name="@CollisionShape3D@411" type="CollisionShape3D" parent="Enemies/InbyoEnemy/TriggerArea" unique_id=1916252964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_g0m5w")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1819757031]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=808637106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 15)
 floor_max_angle = 0.83775806
 script = ExtResource("43_5kkh7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=568247805]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=2141075057]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_13t5c")
 
-[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=80973198]
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=621101792]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -3151,20 +3151,20 @@ texture = ExtResource("44_bhli6")
 hframes = 8
 vframes = 4
 
-[node name="InteractArea" type="Area3D" parent="Player" unique_id=1598706921]
+[node name="InteractArea" type="Area3D" parent="Player" unique_id=484942107]
 collision_layer = 0
 collision_mask = 2
 
-[node name="@CollisionShape3D@408" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1214439520]
+[node name="@CollisionShape3D@412" type="CollisionShape3D" parent="Player/InteractArea" unique_id=367797338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_18wtn")
 
-[node name="CompanionFollower" type="Node3D" parent="." unique_id=212447200]
+[node name="CompanionFollower" type="Node3D" parent="." unique_id=491374823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.1, 15.8)
 visible = false
 script = ExtResource("45_sr5e7")
 
-[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=1948039700]
+[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=263650319]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -3174,7 +3174,7 @@ texture = ExtResource("46_ni5wp")
 hframes = 8
 vframes = 4
 
-[node name="OverworldCamera" type="Camera3D" parent="." unique_id=1603402515]
+[node name="OverworldCamera" type="Camera3D" parent="." unique_id=421812222]
 attributes = SubResource("CameraAttributesPractical_6or4y")
 current = true
 fov = 35.0

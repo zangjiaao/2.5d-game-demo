@@ -1,0 +1,130 @@
+{
+  "id": "villager_overlook",
+  "routes": [
+    {
+      "when": { "quest_completed": "sq_rusty_bell" },
+      "node": "after_bell_done"
+    },
+    {
+      "when": { "flag": "bell_story_learned", "quest_active": "sq_rusty_bell" },
+      "node": "bell_return"
+    },
+    {
+      "when": { "quest_active": "sq_rusty_bell" },
+      "node": "bell_in_progress"
+    }
+  ],
+  "default_node": "start",
+  "nodes": {
+    "start": {
+      "speaker": "眺望深渊的镇民",
+      "cg": "town_overlook",
+      "emote": "!",
+      "emote_target": "villager_overlook",
+      "lines": [
+        "站在这座北崖观景台上往下看，每次都会被直径千米的「无尽星渊」震撼到说不出话来。",
+        "对了，我刚才在护栏缝里捡到一枚刻着歪斜名字的【生锈铜铃】……好像是孤儿院见习持铃生不小心弄掉的。"
+      ],
+      "choices": [
+        {
+          "label": "「生锈的铜铃？我去集市帮忙打听是谁丢的！」（接取支线）",
+          "next": "accept_bell",
+          "actions": [
+            { "type": "start_quest", "quest_id": "sq_rusty_bell" },
+            { "type": "advance_quest", "quest_id": "sq_rusty_bell", "step": 1 }
+          ]
+        },
+        {
+          "label": "「我想先听听关于传奇白笛的传说。」",
+          "next": "ask_white_whistle",
+          "actions": [
+            { "type": "unlock_note", "note_id": "note_white_whistle" }
+          ]
+        },
+        {
+          "label": "「只是来吹吹悬崖的风，一会儿再聊。」",
+          "next": "bye"
+        }
+      ]
+    },
+    "accept_bell": {
+      "speaker": "眺望深渊的镇民",
+      "emote": "heart",
+      "emote_target": "villager_overlook",
+      "sfx": "ui_confirm",
+      "lines": [
+        "太感谢你了！集市南边那位消息灵通的【集市商旅】认识镇上每一个孤儿院孩子，你去问问他一定知道铜铃的主人！",
+        "（★ 已接取支线委托【生锈的铜铃】，按 Esc 切换「任务日志」可随时查看进度！）"
+      ]
+    },
+    "ask_white_whistle": {
+      "speaker": "星陨卿传说 · 见闻",
+      "portrait": "serena",
+      "emote": "star",
+      "emote_target": "player",
+      "lines": [
+        "据说只有最顶尖的探窟大师才能戴上【白笛】，那是唯一能开启深界六层绝界门的『生命回响之石』。",
+        "十年前踏上绝界行的传奇白笛「星陨卿 · 塞蕾娜」至今仍是全镇孩子的憧憬……（★ 已收录探窟手记：白笛与生命回响之石！）"
+      ],
+      "next": "start_offer_again"
+    },
+    "start_offer_again": {
+      "speaker": "眺望深渊的镇民",
+      "lines": [
+        "说起来，这枚在护栏边捡到的【生锈铜铃】，你愿意顺路帮我向集市商旅打听一下失主吗？"
+      ],
+      "choices": [
+        {
+          "label": "「没问题，包在我身上！」（接取支线：生锈的铜铃）",
+          "next": "accept_bell",
+          "actions": [
+            { "type": "start_quest", "quest_id": "sq_rusty_bell" },
+            { "type": "advance_quest", "quest_id": "sq_rusty_bell", "step": 1 }
+          ]
+        },
+        {
+          "label": "「等我忙完手头的事再来帮忙。」",
+          "next": "bye"
+        }
+      ]
+    },
+    "bell_in_progress": {
+      "speaker": "眺望深渊的镇民",
+      "emote": "?",
+      "emote_target": "villager_overlook",
+      "lines": [
+        "那枚【生锈的铜铃】我替你好好收着呢。集市南边的【集市商旅】见多识广，去向他打听一下吧！"
+      ]
+    },
+    "bell_return": {
+      "speaker": "眺望深渊的镇民",
+      "emote": "heart",
+      "emote_target": "villager_overlook",
+      "sfx": "victory",
+      "actions": [
+        { "type": "complete_quest", "quest_id": "sq_rusty_bell", "branch": "将见习生的勇气与旧铜铃妥善送回" },
+        { "type": "grant_gold", "amount": 35 },
+        { "type": "grant_item", "item_id": "herb_potion", "count": 1 }
+      ],
+      "lines": [
+        "原来这枚铜铃属于一个因为害怕深渊诅咒、却依然鼓起勇气练习攀爬的小见习生啊……",
+        "我这就亲自把铜铃送回孤儿院！这是我攒下的一点谢礼（获得 35 金币 + 草药药水 ×1），祝你总有一天也能成为伟大的探窟家！"
+      ]
+    },
+    "after_bell_done": {
+      "speaker": "眺望深渊的镇民",
+      "emote": "music",
+      "emote_target": "villager_overlook",
+      "lines": [
+        "那个小见习生收到铜铃后眼睛都亮起来了，还说总有一天要追上你的背影呢！",
+        "每次站在这崖口看着云海翻涌，都会觉得深渊既令人敬畏，又美得不可思议。"
+      ]
+    },
+    "bye": {
+      "speaker": "眺望深渊的镇民",
+      "lines": [
+        "嗯，悬崖边风大，欣赏完大深渊的景色后可要小心脚下呀。"
+      ]
+    }
+  }
+}

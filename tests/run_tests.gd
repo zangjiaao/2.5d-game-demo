@@ -16,6 +16,7 @@ func _assert(cond: bool, label: String) -> void:
 func _initialize() -> void:
 	print("=== Running HD-2D Abyss RPG Chapter 1 Headless Test Suite ===")
 	_test_party_state_and_save()
+	_test_quest_manager_and_dialogue_scripts()
 	_test_battle_engine_core_and_flee()
 	_test_two_member_party_and_boss_mechanics()
 	_test_rune_sequence_puzzle()
@@ -93,6 +94,61 @@ func _test_party_state_and_save() -> void:
 	_assert(loaded.get_flag("eira_awakened") and loaded.is_enemy_defeated("enemy_slime_01"), "Restores world flags and defeated enemies")
 	_assert(loaded.current_zone_id == "forest" and loaded.current_spawn_id == "south_exit", "Restores saved zone and spawn point")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
+
+
+func _test_quest_manager_and_dialogue_scripts() -> void:
+	print("-- QuestManager & Data-Driven Branching DialogueScriptRunner tests --")
+	var party := _make_test_party()
+	var i_cat := {
+		"herb_potion": load("res://data/items/herb_potion.tres"),
+		"azure_dew": load("res://data/items/azure_dew.tres"),
+		"mega_potion": load("res://data/items/mega_potion.tres"),
+	}
+	_assert(party.quests != null and party.quests.is_quest_active("main_prologue_crisis"), "New game initializes main prologue quest in QuestManager")
+	_assert(party.quests.get_unlocked_notes().size() >= 2, "New game unlocks starting Abyss Explorer Notes")
+
+	# Test branching script: villager_overlook -> accept sq_rusty_bell
+	var runner := DialogueScriptRunner.new()
+	_assert(runner.begin("villager_overlook", party, i_cat), "Loads villager_overlook JSON branching script")
+	_assert(runner.get_visible_choices().size() == 3, "Exposes 3 branching choices on overlook start node")
+	var pick0 := runner.select_choice(0)
+	_assert(not pick0["finished"] and party.quests.is_quest_active("sq_rusty_bell"), "Picking choice 0 starts sq_rusty_bell side quest")
+	_assert(party.quests.get_active_side_quest_count() == 1, "Tracks 1 active side quest")
+
+	# Test route switching on villager_market once sq_rusty_bell is active
+	var m_runner := DialogueScriptRunner.new()
+	_assert(m_runner.begin("villager_market", party, i_cat), "Routes villager_market to bell_clue when sq_rusty_bell active")
+	m_runner.execute_current_node_actions()
+	_assert(party.get_flag("bell_story_learned"), "Executing bell_clue sets bell_story_learned flag")
+
+	# Return to villager_overlook -> completes sq_rusty_bell & grants gold + potion!
+	var gold_before := party.gold
+	var ov2 := DialogueScriptRunner.new()
+	_assert(ov2.begin("villager_overlook", party, i_cat), "Routes villager_overlook to bell_return after clue learned")
+	ov2.execute_current_node_actions()
+	_assert(party.quests.is_quest_completed("sq_rusty_bell") and party.gold == gold_before + 35, "Completes sq_rusty_bell and grants 35G reward")
+
+	# Test moral dilemma branching on villager_market (sq_whispering_egg -> release)
+	var m2 := DialogueScriptRunner.new()
+	_assert(m2.begin("villager_market", party, i_cat) and m2.get_visible_choices().size() == 3, "Routes villager_market to egg_dilemma choice branch")
+	var mega_before := party.get_item_count("mega_potion")
+	m2.select_choice(0)
+	_assert(party.get_flag("egg_released") and party.quests.is_quest_completed("sq_whispering_egg") and party.get_item_count("mega_potion") == mega_before + 1, "Choosing release completes sq_whispering_egg and grants Mega Potion")
+
+	# Test npc_watcher_will deferred open_shop action & journal note unlocks
+	var w_runner := DialogueScriptRunner.new()
+	_assert(w_runner.begin("npc_watcher_will", party, i_cat), "Loads npc_watcher_will JSON script")
+	w_runner.execute_current_node_actions()
+	_assert(party.get_flag("met_watcher_will") and party.quests.get_unlocked_notes().size() >= 4, "Watcher Will unlocks Sealed Letter & Nalu trace journal notes")
+
+	# Verify QuestManager persists through SaveManager v3 JSON!
+	var save_p := "user://test_quest_v3_save.json"
+	_assert(SaveManager.save_game(party, save_p), "Saves v3 PartyState with QuestManager")
+	var restored := PartyState.new()
+	var c_cat := {"hero": load("res://data/combatants/hero.tres"), "eira": load("res://data/combatants/eira.tres")}
+	_assert(SaveManager.load_game(restored, c_cat, i_cat, save_p), "Loads v3 save back cleanly")
+	_assert(restored.quests.is_quest_completed("sq_rusty_bell") and restored.quests.is_quest_completed("sq_whispering_egg") and restored.quests.get_unlocked_notes().size() >= 4, "Restores completed side quests & unlocked journal notes from save")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(save_p))
 
 
 func _test_battle_engine_core_and_flee() -> void:
@@ -211,6 +267,17 @@ func _test_data_resources_and_scenes() -> void:
 		"res://assets/art/portraits/portrait_hero.png",
 		"res://assets/art/portraits/portrait_eira.png",
 		"res://assets/art/portraits/portrait_watcher.png",
+		"res://assets/art/portraits/portrait_lino.png",
+		"res://assets/art/portraits/portrait_noa.png",
+		"res://assets/art/portraits/portrait_nalu.png",
+		"res://assets/art/portraits/portrait_fureta.png",
+		"res://assets/art/portraits/portrait_toby.png",
+		"res://assets/art/portraits/portrait_mila.png",
+		"res://assets/art/portraits/portrait_edwin.png",
+		"res://assets/art/portraits/portrait_bark.png",
+		"res://assets/art/portraits/portrait_serena.png",
+		"res://assets/art/portraits/portrait_will.png",
+		"res://assets/art/portraits/portrait_karlos.png",
 		"res://assets/audio/bgm/bgm_town.mp3",
 		"res://assets/audio/bgm/bgm_forest.mp3",
 		"res://assets/audio/bgm/bgm_sunlit_abyss.mp3",

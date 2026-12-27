@@ -236,3 +236,21 @@ func _on_enemy_caught_player(encounter: EncounterData, enemy_id: String) -> void
 
 func _on_portal_triggered(target_zone: String, target_spawn: String) -> void:
 	portal_entered.emit(target_zone, target_spawn)
+
+
+func find_actor_node(actor_id: String) -> Node3D:
+	if actor_id.is_empty() or actor_id == "player":
+		return player
+	if actor_id == "companion":
+		return follower if (follower != null and follower.visible) else player
+	if interactables_root != null:
+		for child in interactables_root.get_children():
+			if child is OverworldInteractable and (child as OverworldInteractable).interact_id == actor_id:
+				return child as Node3D
+	return null
+
+
+func spawn_emotion_bubble(actor_id: String, emote_key: String) -> void:
+	var target := find_actor_node(actor_id)
+	if target != null:
+		EmotionBubble.spawn_over(target, emote_key)
