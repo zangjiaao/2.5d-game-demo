@@ -285,8 +285,8 @@ func _on_interactable_activated(target: Node) -> void:
 				_transition_to_zone("abyss_1", "layer2_return")
 			_start_dialogue("深界二层上升索道", PackedStringArray([
 				"拉动索道绞盘向深界一层缓缓攀升……一股强烈的眩晕与寒意袭来（深界二层的『上升负荷』诅咒！）。",
-				"艾拉连忙扶住你：『深渊的诅咒越深越剧烈……还好只是短距折返，深呼吸，我们回到了阳光明媚的深界一层！』"
-			]))
+				"诺亚连忙伸出机械臂扶住莉诺：『深渊的诅咒越深越剧烈……还好只是短距折返，深呼吸莉诺，我们回到了阳光明媚的晨曦绿谷！』"
+			]), "", "noa")
 			return
 		"npc_watcher_will":
 			_handle_watcher_will_dialogue()
@@ -413,7 +413,7 @@ func _handle_apothecary_interact() -> void:
 		if party.get_flag("has_luminous_core"):
 			party.set_quest_stage(3)
 		_start_dialogue("镇上药师", PackedStringArray([
-			"听说你们救回了一位神秘的古代机械少女？老学者刚才托我调配了这瓶「导能药液」，快拿去用吧！",
+			"听说你们救回了一位神秘的古代机械少年？艾德文班长刚才悄悄托我调配了这瓶「导能药液」，拿去用吧，别告诉院长哦！",
 			"（获得关键道具「导能药液」与赠品「草药药水 ×1」！今后也可以随时来我这里用金币补给药水。）"
 		]))
 		return
@@ -438,13 +438,13 @@ func _handle_eira_recharge() -> void:
 			missing.append("镇上药师的「导能药液」")
 		if not has_core:
 			missing.append("森林夜光史莱姆的「微光晶核」")
-		_start_dialogue("休眠中的机械少女", PackedStringArray([
-			"银发机械少女胸口的核心微弱闪烁着，目前仍处于低电量休眠状态。",
-			"还需要收集：" + " 与 ".join(missing) + " 才能为她充能唤醒。"
-		]))
+		_start_dialogue("休眠中的机械少年", PackedStringArray([
+			"戴着青铜双耳冠盔的机械少年正安静地蜷缩在布垫上休眠，额心的青蓝星核微弱闪烁着。",
+			"还需要收集：" + " 与 ".join(missing) + " 才能为他充能唤醒。"
+		]), "", "noa")
 		return
 
-	# Awaken Eira & permanently recruit Companion #2!
+	# Awaken Mechanical Boy Noa & permanently recruit Companion #2!
 	AudioManager.play_sfx("heal", -5.0)
 	party.set_flag("eira_awakened", true)
 	party.recruit_companion(eira_data)
@@ -452,14 +452,14 @@ func _handle_eira_recharge() -> void:
 	SaveManager.save_game(party)
 	if current_zone != null:
 		current_zone.sync_world_from_party(party)
-	_start_dialogue("机械少女 · 艾拉", PackedStringArray([
-		"将「微光晶核」与「导能药液」接入核心接口——柔和的青蓝光晕瞬间流遍全身！",
-		"艾拉缓缓睁开眼：『……系统重启完成。你是……刚才救下我的人吗？』",
-		"『奇怪……我什么都不记得了。但我能清晰感受到，我来自森林最深处的巨大深渊，那里还有我必须回去完成的使命。』",
-		"主角握紧剑柄：『既然你救了我和伙伴，这一次换我陪你一起下到深渊深处，找回你的记忆与使命吧！』",
-		"★ 机械少女「艾拉」正式加入探窟小队！（大地图随行 + 2 人协同作战，掌握【星辉脉冲】与全队治愈【星辉共鸣】！）",
-		"老学者递来先辈的『星象拓片』：去森林神庙高台，按『左 → 右 → 中』顺序点亮三座符文火盆，就能开启深渊之门！"
-	]), "town_overlook")
+	_start_dialogue("机械少年 · 诺亚", PackedStringArray([
+		"将「微光晶核」与「导能药液」接入机械臂接口——璀璨的青蓝星光瞬间流遍全身！",
+		"机械少年揉着金色大眼睛缓缓坐起：『……我、我是谁？刚才好像……有个很重要的声音叫我必须保护好大家……』",
+		"莉诺眼睛一亮，笑着拍拍他的肩膀：『既然记不得名字，以后就叫你「诺亚」吧！我把你先假扮成孤儿院新来的伙伴，等准备好了，我陪你一起下到深渊最底层——去找你的记忆，还有我的妈妈「星陨卿·塞蕾娜」！』",
+		"诺亚红着脸重重点头：『嗯！不管深渊有多危险，我都会拼命保护莉诺的！』",
+		"★ 机械少年「诺亚」正式加入探窟小队！（大地图 Q 萌随行 + 2 人协同作战，掌握【星骸火葬炮】与全队治愈【星辉援护】！）",
+		"班长艾德文暗中递来线索：前往森林东侧「星辉神庙」，按『左 → 右 → 中』顺序点亮三座符文火盆，即可启动大深渊绝壁的升降吊台！"
+	]), "town_overlook", "noa")
 
 
 func _handle_forest_crisis_event() -> void:
@@ -467,9 +467,9 @@ func _handle_forest_crisis_event() -> void:
 	_post_dialogue_callback = func() -> void:
 		_start_battle_with_encounter(enc, "event_forest_crisis", kain_data)
 	_start_dialogue("好友 · 米拉", PackedStringArray([
-		"米拉被堵在神庙石柱旁：『别过来！这只深渊暴走兽太强了，我完全打不动它！』",
-		"凯恩冲上前拔出工具镐：『别怕米拉，我们来了！撑住，一起上！！』"
-	]))
+		"米拉紧紧抱住深渊地图躲在石柱旁：『别过来！这头绯红裂颚兽太强了，我完全跑不掉！』",
+		"托比抄起木弹弓和探窟镐冲上前：『别怕米拉，我和莉诺来了！撑住，一起上！！』"
+	]), "", "mila")
 
 
 func _handle_boss_warden_event() -> void:
@@ -477,23 +477,23 @@ func _handle_boss_warden_event() -> void:
 	_post_dialogue_callback = func() -> void:
 		_start_battle_with_encounter(enc, "boss_abyss_warden", null)
 	_start_dialogue("浅渊守望者", PackedStringArray([
-		"古老的武装骑士缓缓举起铭刻翠绿符文的巨剑，发出了震彻洞窟的嗡鸣……",
-		"艾拉胸口核心剧烈闪烁：『好熟悉的气息……它是第一层神庙的守层者！只有堂堂正正击败它，通往第二层的道路才会打开！』",
+		"古老的武装遗物骑士缓缓举起铭刻翠绿符文的巨剑，发出了震彻峡谷的嗡鸣……",
+		"诺亚额心的青蓝星核剧烈共鸣：『好熟悉的力量……它是深界一层的守层遗物！莉诺退后一点，我们联手突破它！』",
 		"（提示：当守望者蓄力准备释放全体大招【翠渊破灭斩】时，提前选择【防御】可大幅减伤并回复 MP！）"
-	]))
+	]), "", "noa")
 
 
 func _handle_layer2_descent() -> void:
 	_post_dialogue_callback = func() -> void:
-		_transition_to_zone("abyss_2", "layer1_arrival", "机械少女 · 艾拉", PackedStringArray([
+		_transition_to_zone("abyss_2", "layer1_arrival", "机械少年 · 诺亚", PackedStringArray([
 			"穿破厚重的紫蓝色云雾，脚下豁然变成一片上下颠倒、光影诡谲的远古密林——",
-			"艾拉抬头望向从高空岩壁倒垂而下的参天巨树：『这里就是深界二层「诱惑之森 · 逆之森」……空气里有甜腻的瘴气，小心模仿人声的泣尸鸟！』",
-			"『西南方向那棵被掏空的巨树里有温暖灯火，好像是先辈探窟者建的「树洞监视基地」，先去看看吧！』"
+			"诺亚护在莉诺身前望向高空倒垂的参天巨树：『这里就是深界二层「逆风迷林」……空气里有甜腻的瘴气，小心模仿人声的泣尸鸟！』",
+			"『西南方向那棵被掏空的巨树里有温暖炉火，应该就是班长提到的「穹枝堡垒」——守渊卿维尔就在里面，我们快去吧！』"
 		]), "inverted_forest")
 	_start_dialogue("深界二层下降索道", PackedStringArray([
-		"下方 1350 米深处翻涌着神秘的紫绿雾海——深界二层「诱惑之森」就在脚下！",
-		"挂好探窟滑轮扣，与艾拉一同沿悬崖索道滑入迷雾深处……"
-	]))
+		"下方 1350 米深处翻涌着神秘的紫绿雾海——深界二层「逆风迷林」就在脚下！",
+		"挂好探窟滑轮扣，莉诺与诺亚一同沿悬崖索道滑入迷雾深处……"
+	]), "", "lino")
 
 
 func _handle_watcher_will_dialogue() -> void:
@@ -525,12 +525,12 @@ func _handle_boss_sovereign_event() -> void:
 
 func _handle_layer3_monument() -> void:
 	party.set_flag("chapter1_reported", true)
-	_start_dialogue("深界三层 · 大断层先辈纪念碑", PackedStringArray([
-		"你们站在深界二层最北端的悬崖边，脚下是垂直落差数千米、云海翻腾的【深界三层 · 大断层】！",
-		"艾拉按住胸口共鸣的核心，眼中泛起微光：『我想起来了……创造我的那位白笛前辈，就在比大断层还要遥远的深渊尽头等着我。』",
-		"主角迎着深渊吹来的炽烈上升气流露出笑容：『不管有多深，我都会一直陪你走到底！』",
-		"★ 恭喜完成《深渊的呼唤 · 第一章（双层异世界篇）》！深界三层「大断层」篇敬请期待，你可继续探索、清理工会悬赏与挑战收集！"
-	]))
+	_start_dialogue("深界三层 · 千仞大断层先辈纪念碑", PackedStringArray([
+		"莉诺与诺亚站在深界二层最北端的悬崖边，脚下是垂直落差数千米、云海翻腾的【深界三层 · 千仞大断层】！",
+		"诺亚按住胸口共鸣的核心，眼中泛起金色星光：『我想起来了一点……那个在奈落之底等待的声音，还有塞蕾娜大人温暖的笑脸，就在更深处！』",
+		"莉诺扶正大圆框眼镜，迎着炽烈的上升气流灿烂一笑：『不管有多深，我都会陪你走到底——出发吧，诺亚！』",
+		"★ 恭喜完成《深渊的呼唤 · 序章 & 第一章》！深界三层「千仞大断层」与四层「琥珀巨杯 · 娜露篇」敬请期待！"
+	]), "", "lino")
 
 
 func _handle_gondola_lift_descent() -> void:
@@ -544,8 +544,8 @@ func _handle_gondola_lift_descent() -> void:
 		_transition_to_zone("abyss_1", "surface_lift")
 	_start_dialogue("探窟升降吊台", PackedStringArray([
 		"升降机核心亮起耀眼青光！木制吊台缓缓滑出悬崖边缘，笔直垂入阳光普照的巨大深渊峡谷——",
-		"艾拉迎着峡谷清风望向远方瀑布与绿野：『好辽阔的天空……这就是深界一层「阿比斯之渊」！我们出发吧！』"
-	]))
+		"莉诺趴在吊台护栏边激动地望向远方瀑布与绿野：『好辽阔的天空……这就是深界一层「晨曦绿谷」！妈妈，我们来了！』"
+	]), "", "lino")
 
 
 func _start_dialogue(speaker: String, lines: PackedStringArray, cg_id: String = "", portrait_id: String = "") -> void:
@@ -678,11 +678,11 @@ func _on_battle_finished(result: Dictionary) -> void:
 		_mount_zone("town", "town_hearth")
 		SaveManager.save_game(party)
 		await transition.fade_from_black(0.30)
-		_start_dialogue("机械少女 · 艾拉", PackedStringArray([
-			"千钧一发之际，银发机械少女自星夜高空疾落，一记耀眼星辉光束击退了恐怖的深渊暴走兽！",
-			"你们把耗尽能量昏迷的少女安全带回了大渊畔镇，米拉也平安脱险了。",
-			"守火老学者惊叹道：『这是来自深渊极深处的古代遗物少女！想为她充电唤醒，请先向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧！』"
-		]), "eira_rescue")
+		_start_dialogue("神秘机械少年 · 诺亚", PackedStringArray([
+			"千钧一发之际，一名戴着青铜双耳冠盔的机械少年自高空疾落，一记耀眼的【星骸火葬炮】轰退了恐怖的绯红裂颚兽！",
+			"你们把耗尽能量昏迷的少年偷偷带回了环渊之城，米拉也平安脱险了。",
+			"班长艾德文低声说道：『看在他救了米拉的份上先替你们保密。想唤醒他，去向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧——对了，黑笛巴克大叔正在广场篝火旁找你！』"
+		]), "eira_rescue", "noa")
 		return
 
 	# 3. Normal or Boss Victory
@@ -706,19 +706,19 @@ func _on_battle_finished(result: Dictionary) -> void:
 			party.set_flag("boss_warden_defeated", true)
 			party.set_quest_stage(6)
 			SaveManager.save_game(party)
-			post_speaker = "机械少女 · 艾拉"
+			post_speaker = "机械少年 · 诺亚"
 			post_lines = PackedStringArray([
-				"浅渊守望者化作金色光尘消散，北侧悬崖通往【深界二层 · 诱惑之森】的下降索道随之亮起！",
-				"艾拉凝望下方翻涌的紫色雾海：『我的核心正回应着更深处的呼唤……走吧，下潜至深界二层「诱惑之森」！』"
+				"浅渊守望者化作金色光尘消散，北侧悬崖通往【深界二层 · 逆风迷林】的下降索道随之亮起！",
+				"诺亚凝望下方翻涌的紫色雾海：『我的核心正回应着更深处的呼唤……走吧莉诺，下潜至深界二层「逆风迷林」！』"
 			])
 		elif _pending_enemy_id == "boss_corpse_sovereign":
 			party.set_flag("boss_sovereign_defeated", true)
 			party.set_quest_stage(7)
 			SaveManager.save_game(party)
-			post_speaker = "机械少女 · 艾拉"
+			post_speaker = "机械少年 · 诺亚"
 			post_lines = PackedStringArray([
-				"伴随着最后一声凄厉悲鸣，霸占逆之森的【逆森泣尸巨枭】彻底倒下了！",
-				"北侧迷雾缓缓散开——前方就是直坠数千米的【深界三层 · 大断层】先辈纪念碑崖口！快上前看看吧！"
+				"伴随着最后一声凄厉悲鸣，霸占逆风迷林的【逆森泣尸巨枭】彻底倒下了！",
+				"北侧迷雾缓缓散开——前方就是直坠数千米的【深界三层 · 千仞大断层】先辈纪念碑崖口！快上前看看吧！"
 			])
 
 		if current_zone != null:

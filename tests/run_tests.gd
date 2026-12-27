@@ -141,6 +141,22 @@ func _test_quest_manager_and_dialogue_scripts() -> void:
 	w_runner.execute_current_node_actions()
 	_assert(party.get_flag("met_watcher_will") and party.quests.get_unlocked_notes().size() >= 4, "Watcher Will unlocks Sealed Letter & Nalu trace journal notes")
 
+	# Test Prologue Orphanage cast JSON scripts (Edwin, Toby, Mila, Bark)
+	var ed_r := DialogueScriptRunner.new()
+	_assert(ed_r.begin("npc_elder_town", party, i_cat), "Loads Edwin (npc_elder_town) Prologue JSON script")
+	ed_r.execute_current_node_actions()
+	_assert(party.get_flag("talked_elder_start"), "Edwin Stage 0 sets talked_elder_start flag")
+	var tb_r := DialogueScriptRunner.new()
+	_assert(tb_r.begin("npc_friend_a", party, i_cat), "Loads Toby (npc_friend_a) crisis JSON script")
+	tb_r.execute_current_node_actions()
+	_assert(party.quest_stage == 1, "Toby crisis dialogue advances quest_stage to 1")
+	var bk_r := DialogueScriptRunner.new()
+	_assert(bk_r.begin("npc_bark", party, i_cat), "Loads Black Whistle Bark (npc_bark) Sealed Letter JSON script")
+	bk_r.execute_current_node_actions()
+	_assert(party.get_flag("bark_letter_seen"), "Bark delivers Mother Serena's Sealed Letter")
+	var ml_r := DialogueScriptRunner.new()
+	_assert(ml_r.begin("npc_friend_b_town", party, i_cat), "Loads Mila (npc_friend_b_town) Prologue JSON script")
+
 	# Verify QuestManager persists through SaveManager v3 JSON!
 	var save_p := "user://test_quest_v3_save.json"
 	_assert(SaveManager.save_game(party, save_p), "Saves v3 PartyState with QuestManager")
@@ -260,6 +276,7 @@ func _test_data_resources_and_scenes() -> void:
 		"res://data/skills/mimic_wail.tres",
 		"res://data/skills/shadow_pounce.tres",
 		"res://data/skills/sovereign_requiem.tres",
+		"res://assets/sprites/characters/npc_bark.png",
 		"res://assets/art/keyart/cover_keyart.jpg",
 		"res://assets/art/cg/cg_eira_rescue.jpg",
 		"res://assets/art/cg/cg_town_overlook.jpg",

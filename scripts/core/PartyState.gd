@@ -6,10 +6,10 @@ signal inventory_changed
 signal quest_changed
 
 const EQUIPMENT_CATALOG := [
-	{"id": "steel_sword", "name": "精钢长剑", "desc": "主角攻击 +6", "price": 55, "target": "hero", "atk": 6, "def": 0, "hp": 0, "mp": 0},
-	{"id": "starlight_blade", "name": "星辉符文剑", "desc": "主角攻击 +13", "price": 110, "target": "hero", "atk": 13, "def": 0, "hp": 0, "mp": 0},
-	{"id": "star_amplifier", "name": "星能增幅器", "desc": "艾拉攻击 +6、最大MP +10", "price": 65, "target": "eira", "atk": 6, "def": 0, "hp": 0, "mp": 10},
-	{"id": "delver_armor", "name": "探窟皮甲", "desc": "全队防御 +4、最大HP +20", "price": 60, "target": "all", "atk": 0, "def": 4, "hp": 20, "mp": 0},
+	{"id": "steel_sword", "name": "精钢探窟镐", "desc": "莉诺攻击 +6", "price": 55, "target": "hero", "atk": 6, "def": 0, "hp": 0, "mp": 0},
+	{"id": "starlight_blade", "name": "星陨符文镐", "desc": "莉诺攻击 +13", "price": 110, "target": "hero", "atk": 13, "def": 0, "hp": 0, "mp": 0},
+	{"id": "star_amplifier", "name": "星能增幅核", "desc": "诺亚攻击 +6、最大MP +10", "price": 65, "target": "eira", "atk": 6, "def": 0, "hp": 0, "mp": 10},
+	{"id": "delver_armor", "name": "探窟抗咒斗篷", "desc": "全队防御 +4、最大HP +20", "price": 60, "target": "all", "atk": 0, "def": 4, "hp": 20, "mp": 0},
 ]
 
 const BOUNTY_CATALOG := [
@@ -460,40 +460,40 @@ func get_quest_objective_text() -> String:
 	match quest_stage:
 		0:
 			if not get_flag("talked_elder_start"):
-				return "【大渊畔镇】前往西侧高台研究所找守火老学者（北侧崖台可远眺巨大深渊）"
-			return "【大渊畔镇】东侧出镇大门旁的好友凯恩似乎有急事，快去问问！"
+				return "【环渊之城】前往西侧高台找班长艾德文报到（也可先找篝火旁的黑笛巴克大叔）"
+			return "【环渊之城】东门旁的好友托比气喘吁吁地跑回来了，快去问问出了什么事！"
 		1:
-			return "【紧急营救】从东门进入镇外广阔森林，赶往东侧「森林神庙高台」营救米拉！"
+			return "【紧急营救】从东门进入镇外广阔森林，与托比一起赶往东侧「森林神庙高台」营救米拉！"
 		2:
 			var has_core := get_flag("has_luminous_core")
 			var has_sol := get_flag("has_conductive_solution")
 			if not has_core and not has_sol:
-				return "【唤醒少女】向集市药师取「导能药液」，并击败森林西侧古林史莱姆取得「微光晶核」"
+				return "【唤醒诺亚】向集市药师取「导能药液」，并击败森林西侧古林史莱姆取得「微光晶核」"
 			elif not has_sol:
-				return "【唤醒少女】找渊畔镇集市药师取得「导能药液」"
+				return "【唤醒诺亚】找环渊之城集市药师取得「导能药液」"
 			elif not has_core:
-				return "【唤醒少女】前往森林西侧微光古林击败夜光史莱姆取得「微光晶核」"
-			return "【唤醒少女】带齐材料返回渊畔镇西高台，为休眠中的机械少女充电！"
+				return "【唤醒诺亚】前往森林西侧微光古林击败夜光史莱姆取得「微光晶核」"
+			return "【唤醒诺亚】带齐材料返回西侧高台，为休眠中的机械少年充能唤醒！"
 		3:
-			return "【唤醒少女】前往西侧高台研究所旁，为休眠中的机械少女充能！"
+			return "【唤醒诺亚】前往西侧高台孤儿院工坊旁，为休眠中的机械少年充能！"
 		4:
-			return "【启动吊台】携艾拉前往森林东侧「星辉神庙」，按石碑线索点亮三座符文火盆激活深渊升降机"
+			return "【午夜启程】携诺亚前往森林东侧「星辉神庙」，按石碑线索（左→右→中）点亮三座火盆启动吊台"
 		5:
 			if current_zone_id != "abyss_1":
 				return "【下潜深渊】前往森林最北端「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深界一层！"
 			if not get_flag("abyss1_gate_open"):
-				return "【深界一层·阿比斯之渊】跨越瀑布吊桥，激活西崖推石压力板与东崖共鸣晶柱！"
-			return "【深界一层·阿比斯之渊】前往北侧露天祈祷祭坛，击败一层守层头目「浅渊守望者」！"
+				return "【深界一层·晨曦绿谷】跨越瀑布吊桥，激活西崖推石压力板与东崖共鸣晶柱！"
+			return "【深界一层·晨曦绿谷】前往北侧露天祈祷祭坛，击败一层守层头目「浅渊守望者」！"
 		6:
 			if current_zone_id != "abyss_2":
-				return "【踏入诱惑之森】前往深界一层最北断崖，乘索道下潜至深界二层「诱惑之森 / 逆之森」！"
+				return "【踏入逆风迷林】前往深界一层北悬崖，乘索道下潜至深界二层「逆风迷林」！"
 			if not get_flag("abyss2_gate_open"):
-				return "【深界二层·诱惑之森】探访树洞监视基地，并点亮逆之森三座遗物共鸣灯塔驱散紫瘴！"
-			return "【深界二层·诱惑之森】迎战北侧林海霸主「逆森泣尸巨枭」，开赴深界三层大断层断崖！"
+				return "【深界二层·逆风迷林】探访穹枝堡垒见守渊卿维尔，并点亮三座遗物共鸣灯塔驱散紫瘴！"
+			return "【深界二层·逆风迷林】迎战北侧林海霸主「逆森泣尸巨枭」，抵达深界三层大断层断崖！"
 		_:
 			if not get_flag("chapter1_reported"):
-				return "【第一章大结局】在深界三层大断层崖口查看先辈纪念碑，或返回大渊畔镇向老学者汇报！"
-			return "【第一章完结】已解锁双层深渊全地图，可自由探索、清悬赏、购神装！"
+				return "【第一章大结局】在深界三层大断层崖口查看先辈纪念碑，或返回环渊之城向班长汇报！"
+			return "【第一章完结】已解锁双层深渊全地图，可自由探索、清支线、购神装！"
 
 
 func to_save_dict() -> Dictionary:

@@ -1,0 +1,85 @@
+{
+  "id": "npc_elder_town",
+  "routes": [
+    { "when": { "quest_stage_gte": 7 }, "node": "stage_7" },
+    { "when": { "quest_stage_eq": 6 }, "node": "stage_6" },
+    { "when": { "quest_stage_eq": 5 }, "node": "stage_5" },
+    { "when": { "quest_stage_eq": 4 }, "node": "stage_4" },
+    { "when": { "quest_stage_eq": 3 }, "node": "stage_2_3" },
+    { "when": { "quest_stage_eq": 2 }, "node": "stage_2_3" },
+    { "when": { "quest_stage_eq": 1 }, "node": "stage_1" }
+  ],
+  "default_node": "stage_0",
+  "nodes": {
+    "stage_0": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "emote": "!",
+      "emote_target": "npc_elder_town",
+      "actions": [
+        { "type": "set_flag", "flag": "talked_elder_start", "value": true }
+      ],
+      "lines": [
+        "莉诺！又踩着晨钟的点跑过来，昨晚是不是又偷偷在被窝里翻看塞蕾娜大人的遗物手记了？",
+        "今天的赤笛任务还是去镇外浅渊采集遗物。托比和米拉一大早就先出发了……咦？你看东门那边，托比怎么慌慌张张跑回来了？快去看看出了什么事！"
+      ]
+    },
+    "stage_1": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "emote": "!",
+      "emote_target": "npc_elder_town",
+      "lines": [
+        "深层掠食者竟然窜到了浅渊神庙高台？！米拉还在上面，我立刻去通知公会支援——莉诺，你和托比快从东门赶去撑住，千万注意安全！"
+      ]
+    },
+    "stage_2_3": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "emote": "...",
+      "emote_target": "npc_elder_town",
+      "lines": [
+        "……莉诺，别以为藏在工坊角落里就瞒得过我。那孩子绝不是普通孤儿——那种象牙白瓷与青铜齿轮构成的机械义臂，是连白笛都梦寐以求的特级古代遗物。",
+        "看在他救了米拉的份上，我暂时替你们瞒着院长。想为他充电唤醒，需要向药师拿「导能药液」，再去森林西侧古林击败夜光史莱姆取得「高纯微光晶核」。另外，黑笛巴克大叔刚刚从深渊归来，正站在广场篝火旁找你。"
+      ]
+    },
+    "stage_4": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "emote": "star",
+      "emote_target": "npc_elder_town",
+      "lines": [
+        "……果然还是拦不住你啊，那双和塞蕾娜大人一模一样的暖琥珀金眼瞳，一旦下定决心就谁也拉不回来。",
+        "听好了：今晚巡逻换班时我会在东门『不小心』晚到十分钟。森林东侧星辉神庙的三座符文火盆按『左 → 右 → 中』顺序点亮，就能启动大深渊绝壁崖口的升降吊台。",
+        "下到深界二层后，去穹枝堡垒找『守渊卿 · 维尔』——当年正是他帮塞蕾娜大人把你带回地面的。保重，莉诺……还有诺亚。"
+      ]
+    },
+    "stage_5": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "lines": [
+        "深界一层「晨曦绿谷」看似阳光明媚，实则潜伏着丝牙蛇与锤喙鸟。千万牢记赤笛守则：不要贸然向高处攀爬触发上升负荷。"
+      ]
+    },
+    "stage_6": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "lines": [
+        "你们竟然已经踏入深界二层「逆风迷林」并见到了守渊卿维尔吗……务必小心拟声泣尸鸟与剧烈的上升负荷！"
+      ]
+    },
+    "stage_7": {
+      "speaker": "班长 · 艾德文",
+      "portrait": "edwin",
+      "emote": "heart",
+      "emote_target": "npc_elder_town",
+      "actions": [
+        { "type": "set_flag", "flag": "chapter1_reported", "value": true }
+      ],
+      "lines": [
+        "穿越了晨曦绿谷与逆风迷林，直抵「深界三层 · 千仞大断层」崖口……塞蕾娜大人如果看到今天的你，一定会骄傲地大笑吧。",
+        "★ 恭喜通关《深渊的呼唤 · 序章 & 第一章》！你可以继续探索双层深渊、完成支线与探窟悬赏，静候深界三层与四层（娜露篇）的到来！"
+      ]
+    }
+  }
+}

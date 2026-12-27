@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_skill")
 id = "starlight_bolt"
-display_name = "星辉脉冲"
-description = "艾拉释放深渊核心能量束，对单体造成 1.6 倍星能伤害"
+display_name = "星骸火葬炮"
+description = "诺亚展开右臂星渊核心释放青蓝光束，对单体造成 1.6 倍毁灭星能伤害"
 mp_cost = 5
 power_multiplier = 1.6
 heal_ratio = 0.0

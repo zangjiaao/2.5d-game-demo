@@ -182,16 +182,16 @@ func _play_scripted_eira_rescue() -> void:
 	_awaiting_player = false
 	battle_hud.set_commands_enabled(false)
 
-	battle_hud.set_banner("千钧一发！怪物正欲扑下，一道银白身影突然从神庙上方疾落！")
+	battle_hud.set_banner("千钧一发！怪物正欲扑下，一道披着残破红斗篷的机械少年身影从神庙高空疾落！")
 	AudioManager.play_sfx("alert", -5.0)
 	await get_tree().create_timer(1.25).timeout
 
-	# Materialize Mechanical Girl Eira on the battlefield
+	# Materialize Mechanical Boy Noa on the battlefield
 	var eira_data: CombatantData = load("res://data/combatants/eira.tres")
 	var eira_actor := BattleEngine.BattleActor.new()
 	eira_actor.uid = "scripted_eira"
 	eira_actor.data = eira_data
-	eira_actor.display_name = "神秘机械少女"
+	eira_actor.display_name = "神秘机械少年"
 	eira_actor.is_player = true
 	eira_actor.max_hp = 70
 	eira_actor.hp = 70
@@ -204,7 +204,7 @@ func _play_scripted_eira_rescue() -> void:
 	drop_tw.tween_property(eira_unit, "position", Vector3(1.1, 0.05, 0.2), 0.42)
 	await drop_tw.finished
 
-	battle_hud.set_banner("神秘机械少女举起泛着青蓝光芒的手臂：『星骸破灭炮——解放！』")
+	battle_hud.set_banner("神秘机械少年举起泛着青蓝星光的机械右臂：『星骸火葬炮——解放！』")
 	await eira_unit.play_charge_glow()
 	AudioManager.play_sfx("skill", -3.0)
 	await get_tree().create_timer(0.55).timeout
@@ -221,7 +221,7 @@ func _play_scripted_eira_rescue() -> void:
 		beast.hp = 0
 		await beast_unit.play_death()
 
-	battle_hud.set_banner("深渊暴走兽哀嚎着逃入了森林深处！但机械少女因能量耗尽倒了下来……")
+	battle_hud.set_banner("绯红裂颚兽哀嚎着逃入了深渊暗影！但机械少年因能量耗尽直直倒了下来……")
 	AudioManager.play_sfx("victory", -7.0)
 	await get_tree().create_timer(1.5).timeout
 

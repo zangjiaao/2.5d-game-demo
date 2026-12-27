@@ -1,0 +1,93 @@
+{
+  "id": "npc_bark",
+  "routes": [
+    { "when": { "flag": "bark_letter_seen" }, "node": "bark_chat" }
+  ],
+  "default_node": "bark_delivery",
+  "nodes": {
+    "bark_delivery": {
+      "speaker": "黑笛大叔 · 巴克",
+      "portrait": "bark",
+      "emote": "!",
+      "emote_target": "npc_bark",
+      "actions": [
+        { "type": "set_flag", "flag": "bark_letter_seen", "value": true },
+        { "type": "unlock_note", "note_id": "note_white_whistle" },
+        { "type": "unlock_note", "note_id": "note_sealed_letter" }
+      ],
+      "lines": [
+        "哈哈哈！这不是我们晨星孤儿院最爱乱跑的小赤笛莉诺嘛！来得正好，大叔这趟从深界四层带回了一件极其贵重的东西。",
+        "……是你的母亲、传说白笛「星陨卿 · 塞蕾娜」的白笛与密封探窟封书。"
+      ],
+      "next": "serena_echo"
+    },
+    "serena_echo": {
+      "speaker": "母亲的封书 · 神秘纸条",
+      "portrait": "serena",
+      "cg": "town_overlook",
+      "emote": "star",
+      "emote_target": "player",
+      "lines": [
+        "翻开泛黄的封书手记——其中一页赫然画着一名头戴青铜双角星环头盔的机械少年素描，与刚救下你们的少年几乎一模一样！",
+        "一张坚不可摧的古老纸片从夹层滑落，上面刻着一行令人心跳骤停的文字：『我在奈落之底等待着。』"
+      ],
+      "next": "bark_choices"
+    },
+    "bark_choices": {
+      "speaker": "黑笛大叔 · 巴克",
+      "portrait": "bark",
+      "lines": [
+        "大人们都觉得白笛被送回地面意味着塞蕾娜已经不在了……可看着你这双和她一模一样的暖琥珀眼睛，大叔知道你心里肯定有别的想法。想问大叔什么？"
+      ],
+      "choices": [
+        {
+          "label": "「巴克大叔，妈妈当年真的独自下到六层了吗？」",
+          "next": "ask_mother"
+        },
+        {
+          "label": "「大叔，深渊各层的上升负荷到底有多可怕？」",
+          "next": "ask_layers"
+        },
+        {
+          "label": "「谢谢你把妈妈的白笛和封书带回来，大叔！」",
+          "next": "bark_bye"
+        }
+      ]
+    },
+    "ask_mother": {
+      "speaker": "黑笛大叔 · 巴克",
+      "portrait": "bark",
+      "lines": [
+        "塞蕾娜大人可是整个环渊之城最耀眼的传奇白笛！十年前她在深界四层生下你后，托付给二层的守渊卿维尔把你送回地面，自己则继续走向了绝界深处。",
+        "她总是笑着说，深渊最底层藏着星辰坠落的地方……"
+      ],
+      "next": "bark_choices"
+    },
+    "ask_layers": {
+      "speaker": "黑笛大叔 · 巴克",
+      "portrait": "bark",
+      "lines": [
+        "一层会头晕，二层会反胃脱力，三层会产生幻听失衡，到了四层『琥珀巨杯』哪怕只往上爬十几米就会全身渗血！",
+        "所以赤笛孩子千万别乱逞强——不过如果真有那么一天你要踏上绝界行，记住：活着比任何遗物都珍贵！"
+      ],
+      "next": "bark_choices"
+    },
+    "bark_chat": {
+      "speaker": "黑笛大叔 · 巴克",
+      "portrait": "bark",
+      "emote": "music",
+      "emote_target": "npc_bark",
+      "lines": [
+        "哈哈哈！小莉诺，塞蕾娜大人的白笛和封书你可要贴身收好啊！有什么深渊问题随时来问大叔。"
+      ],
+      "next": "bark_choices"
+    },
+    "bark_bye": {
+      "speaker": "黑笛大叔 · 巴克",
+      "portrait": "bark",
+      "lines": [
+        "哈哈，不客气！大叔永远站在勇敢的小探窟家这边！"
+      ]
+    }
+  }
+}

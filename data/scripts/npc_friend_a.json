@@ -1,0 +1,74 @@
+{
+  "id": "npc_friend_a",
+  "routes": [
+    { "when": { "quest_stage_gte": 4 }, "node": "stage_4_farewell" },
+    { "when": { "quest_stage_gte": 2 }, "node": "stage_2_3" }
+  ],
+  "default_node": "stage_0_crisis",
+  "nodes": {
+    "stage_0_crisis": {
+      "speaker": "好友 · 托比",
+      "portrait": "toby",
+      "emote": "!",
+      "emote_target": "npc_friend_a",
+      "actions": [
+        { "type": "set_flag", "flag": "talked_elder_start", "value": true },
+        { "type": "set_quest_stage", "stage": 1 },
+        { "type": "sync_world" }
+      ],
+      "lines": [
+        "呼、呼……莉诺！大事不好了！！",
+        "我和米拉按班长的委托去镇外森林神庙采集遗物，结果突然窜出一头深层跑上来的恐怖怪物「绯红裂颚兽」！",
+        "米拉为了掩护我逃回来报信，现在还被堵在东侧神庙高台上！别废话了，抄上探窟镐跟我一起冲过去救她！"
+      ]
+    },
+    "stage_2_3": {
+      "speaker": "好友 · 托比",
+      "portrait": "toby",
+      "emote": "sweat",
+      "emote_target": "npc_friend_a",
+      "lines": [
+        "刚才真是差点把命丢在神庙里……幸亏那个戴着奇怪青铜双角头盔的机械男孩从天而降，一炮就把怪物轰跑了！",
+        "喂，你打算真的把他偷偷藏在孤儿院充电吗？快去药师和西侧古林集齐材料，别被玛莎院长发现了！"
+      ]
+    },
+    "stage_4_farewell": {
+      "speaker": "好友 · 托比",
+      "portrait": "toby",
+      "emote": "heart",
+      "emote_target": "npc_friend_a",
+      "lines": [
+        "……笨蛋莉诺，下到六层可是有去无回的『绝界行』啊！我本来超生气的，根本不想放你走……",
+        "但看到你拿着母亲的白笛和那张『在奈落之底等待着』的封书时，我就知道没人拦得住你。诺亚，你这家伙一定要拼死保护好莉诺啊！"
+      ],
+      "choices": [
+        {
+          "label": "「托比，谢谢你一直帮我打掩护……我一定会活着找到妈妈！」",
+          "next": "farewell_promise"
+        },
+        {
+          "label": "「放心吧，以后等我的白笛传说传回孤儿院，请你吃大餐！」",
+          "next": "farewell_laugh"
+        }
+      ]
+    },
+    "farewell_promise": {
+      "speaker": "好友 · 托比",
+      "portrait": "toby",
+      "emote": "heart",
+      "emote_target": "player",
+      "lines": [
+        "少、少说这种让人想哭的话啦！巡逻大人那边我帮你们引开了，快去森林东侧点亮神庙火盆，顺着大深渊悬崖吊台出发吧！"
+      ]
+    },
+    "farewell_laugh": {
+      "speaker": "好友 · 托比",
+      "portrait": "toby",
+      "emote": "music",
+      "emote_target": "npc_friend_a",
+      "lines": [
+        "哈哈，这可是你说的！等你变成超越星陨卿的大人物，我就在环渊之城替你们吹一辈子牛皮！一路顺风，莉诺、诺亚！"
+      ]
+    }
+  }
+}

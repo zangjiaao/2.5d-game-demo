@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_skill")
 id = "starlit_grace"
-display_name = "星辉共鸣"
-description = "展开星光力场，回复我方全体约 45% 最大生命值"
+display_name = "星辉援护"
+description = "诺亚展开古代力场护罩并激发星能修复，回复我方全体约 45% 最大生命值"
 mp_cost = 7
 power_multiplier = 0.0
 heal_ratio = 0.45

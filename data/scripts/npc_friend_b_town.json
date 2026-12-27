@@ -1,0 +1,32 @@
+{
+  "id": "npc_friend_b_town",
+  "routes": [
+    { "when": { "quest_stage_gte": 4 }, "node": "stage_4_map" }
+  ],
+  "default_node": "stage_2_3",
+  "nodes": {
+    "stage_2_3": {
+      "speaker": "好友 · 米拉",
+      "portrait": "mila",
+      "emote": "heart",
+      "emote_target": "npc_friend_b_town",
+      "lines": [
+        "吓死我了……谢谢莉诺和托比赶来救我，还有那位从高空落下的机械少年！",
+        "我仔细对照了巴克大叔带回来的母亲封书——里面竟然画着一个和他一模一样的机械少年素描！快找齐「导能药液」和「微光晶核」唤醒他吧！"
+      ]
+    },
+    "stage_4_map": {
+      "speaker": "好友 · 米拉",
+      "portrait": "mila",
+      "emote": "star",
+      "emote_target": "npc_friend_b_town",
+      "actions": [
+        { "type": "unlock_note", "note_id": "note_abyss_layers" }
+      ],
+      "lines": [
+        "诺亚醒来后看起来又呆萌又可靠呢！这是我熬夜手绘的《深界一层~二层详图》，已经塞进你的探窟背篓里了。",
+        "记住森林神庙的星象石碑密码是『左 → 右 → 中』——点亮三座符文火盆后，北边绝壁的升降吊台就会启动！祝你们一路平安！"
+      ]
+    }
+  }
+}

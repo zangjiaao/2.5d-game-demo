@@ -1366,7 +1366,7 @@ func _build_town_zone() -> void:
 	root.name = "AbyssEdgeTown"
 	root.set_script(load("res://scripts/overworld/OverworldZone.gd"))
 	root.set("zone_id", "town")
-	root.set("display_name", "大渊畔镇 · 探窟者之城")
+	root.set("display_name", "环渊之城 · 欧尔特兰")
 	root.set("battle_theme", "forest")
 
 	root.add_child(_make_world_env(Color(0.14, 0.13, 0.25), Color(0.46, 0.30, 0.25), Color(0.55, 0.45, 0.38), 0.72, Color(0.24, 0.22, 0.28), 0.0055))
@@ -1575,6 +1575,7 @@ func _build_town_zone() -> void:
 	inter.name = "Interactables"
 	root.add_child(inter)
 	_make_campfire(inter, "TownCampfire", Vector3(0.0, 0.02, 1.6), "town_campfire")
+	_make_npc(inter, "NpcBark", "npc_bark", "res://assets/sprites/characters/npc_bark.png", Vector3(-3.6, 0.02, 1.8))
 	_make_npc(inter, "ElderTown", "npc_elder_town", "res://assets/sprites/characters/elder_idle.png", Vector3(-13.2, 1.02, -0.5))
 	_make_npc(inter, "EiraSleeping", "npc_eira_sleeping", "res://assets/sprites/props/eira_sleeping.png", Vector3(-12.6, 1.02, 1.8), 1, 1, 1.0, 1.0, 24.0)
 	_make_npc(inter, "FriendBTown", "npc_friend_b_town", "res://assets/sprites/characters/friend_b_idle.png", Vector3(-15.0, 1.02, 1.6))

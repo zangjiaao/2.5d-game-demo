@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_comb")
 id = "kain"
-display_name = "凯恩"
+display_name = "托比"
 max_hp = 64
 max_mp = 12
 attack = 14
