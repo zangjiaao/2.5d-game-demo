@@ -512,9 +512,8 @@ func _add_orth_colossal_abyss(parent: Node3D, node_name: String, center: Vector3
 	abyss_up.omni_range = 46.0
 	chasm.add_child(abyss_up)
 
-	var spores := _make_ember_particles(Color(0.95, 0.94, 0.86, 0.72), Color(0.84, 0.90, 0.88), 32, Vector3(radius * 0.65, 4.0, radius * 0.55))
+	var spores := _make_ember_particles(Color(0.95, 0.94, 0.86, 0.55), Color(0.84, 0.90, 0.88), 28, Vector3(radius * 0.65, 4.0, radius * 0.55), 0.095, 0.25, 0.65, 0.06, 4.4)
 	spores.position = Vector3(0.0, -8.0, radius * 0.30)
-	spores.lifetime = 4.2
 	chasm.add_child(spores)
 
 
@@ -767,37 +766,76 @@ func _make_dof_attributes(far_dist: float = 28.0, far_amt: float = 0.06) -> Came
 	return attr
 
 
-func _make_ember_particles(col_main: Color = Color(1.0, 0.78, 0.30, 0.95), col_em: Color = Color(1.0, 0.58, 0.15), amt: int = 16, spread_box: Vector3 = Vector3.ZERO) -> GPUParticles3D:
+func _make_particle_fade_ramp(col: Color) -> GradientTexture1D:
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.18, 0.68, 1.0])
+	grad.colors = PackedColorArray([
+		Color(col.r, col.g, col.b, 0.0),
+		col,
+		Color(col.r, col.g, col.b, col.a * 0.85),
+		Color(col.r, col.g, col.b, 0.0),
+	])
+	var gtex := GradientTexture1D.new()
+	gtex.gradient = grad
+	return gtex
+
+
+func _make_soft_particle_quad(size_m: float, glow_boost: float = 1.6, sharpness: float = 2.2) -> QuadMesh:
+	var quad := QuadMesh.new()
+	quad.size = Vector2(size_m, size_m)
+	var smat := ShaderMaterial.new()
+	smat.shader = load("res://assets/shaders/soft_particle.gdshader")
+	smat.set_shader_parameter("glow_boost", glow_boost)
+	smat.set_shader_parameter("core_sharpness", sharpness)
+	quad.material = smat
+	return quad
+
+
+func _make_ember_particles(col_main: Color = Color(1.0, 0.78, 0.34, 0.88), _col_em: Color = Color(1.0, 0.58, 0.15), amt: int = 14, spread_box: Vector3 = Vector3.ZERO, size_m: float = 0.062, vel_min: float = 0.45, vel_max: float = 1.10, grav_y: float = 0.12, life_s: float = 1.55) -> GPUParticles3D:
 	var gp := GPUParticles3D.new()
 	gp.name = "EmberParticles"
 	gp.amount = amt
-	gp.lifetime = 2.2
+	gp.lifetime = life_s
 	var pm := ParticleProcessMaterial.new()
 	pm.direction = Vector3(0.0, 1.0, 0.0)
-	pm.spread = 22.0
-	pm.initial_velocity_min = 0.8
-	pm.initial_velocity_max = 1.9
-	pm.gravity = Vector3(0.0, 0.25, 0.0)
-	pm.scale_min = 0.6
-	pm.scale_max = 1.3
-	pm.color = col_main
+	pm.spread = 28.0
+	pm.initial_velocity_min = vel_min
+	pm.initial_velocity_max = vel_max
+	pm.gravity = Vector3(0.0, grav_y, 0.0)
+	pm.damping_min = 0.18
+	pm.damping_max = 0.42
+	pm.scale_min = 0.55
+	pm.scale_max = 1.15
+	pm.color = Color.WHITE
+	pm.color_ramp = _make_particle_fade_ramp(col_main)
 	if spread_box != Vector3.ZERO:
 		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 		pm.emission_box_extents = spread_box
 	gp.process_material = pm
+	gp.draw_pass_1 = _make_soft_particle_quad(size_m, 1.55, 2.2)
+	return gp
 
-	var quad := QuadMesh.new()
-	quad.size = Vector2(0.11, 0.11)
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = col_main
-	mat.emission_enabled = true
-	mat.emission = col_em
-	mat.emission_energy_multiplier = 2.4
-	quad.material = mat
-	gp.draw_pass_1 = quad
+
+func _make_water_splash_particles(col_main: Color = Color(0.82, 0.96, 1.0, 0.72), amt: int = 18, spread_box: Vector3 = Vector3(0.16, 0.06, 0.16), size_m: float = 0.065, vel_min: float = 1.2, vel_max: float = 1.9, grav_y: float = -5.6, life_s: float = 0.78) -> GPUParticles3D:
+	var gp := GPUParticles3D.new()
+	gp.name = "WaterSplashParticles"
+	gp.amount = amt
+	gp.lifetime = life_s
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = Vector3(0.0, 1.0, 0.0)
+	pm.spread = 36.0
+	pm.initial_velocity_min = vel_min
+	pm.initial_velocity_max = vel_max
+	pm.gravity = Vector3(0.0, grav_y, 0.0)
+	pm.scale_min = 0.55
+	pm.scale_max = 1.10
+	pm.color = Color.WHITE
+	pm.color_ramp = _make_particle_fade_ramp(col_main)
+	if spread_box != Vector3.ZERO:
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pm.emission_box_extents = spread_box
+	gp.process_material = pm
+	gp.draw_pass_1 = _make_soft_particle_quad(size_m, 1.15, 1.9)
 	return gp
 
 
@@ -950,9 +988,8 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 	abyss_up.omni_range = 34.0
 	chasm.add_child(abyss_up)
 
-	var spores := _make_ember_particles(Color(0.55, 1.0, 0.92, 0.85), Color(0.32, 0.98, 0.88), 36, Vector3(radius * 0.55, 3.0, radius * 0.55))
+	var spores := _make_ember_particles(Color(0.62, 0.96, 0.92, 0.62), Color(0.32, 0.98, 0.88), 32, Vector3(radius * 0.55, 3.0, radius * 0.55), 0.088, 0.25, 0.65, 0.08, 3.8)
 	spores.position = Vector3(0.0, -7.0, radius * 0.25)
-	spores.lifetime = 3.6
 	chasm.add_child(spores)
 
 	# Overhanging Delver Wooden Gantry & Gondola Lift flush with surface Y = 0.0!
@@ -2087,8 +2124,8 @@ func _build_town_zone() -> void:
 	fbowl.mesh = fbowl_c
 	fbowl.position = Vector3(0.0, 1.85, 0.0)
 	ftn.add_child(fbowl)
-	var fsplash := _make_ember_particles(Color(0.75, 0.96, 1.0, 0.85), Color(0.35, 0.88, 1.0), 14, Vector3(0.45, 0.3, 0.45))
-	fsplash.position = Vector3(0.0, 1.95, 0.0)
+	var fsplash := _make_water_splash_particles(Color(0.82, 0.96, 1.0, 0.76), 22, Vector3(0.14, 0.05, 0.14), 0.068, 1.15, 1.85, -5.8, 0.76)
+	fsplash.position = Vector3(0.0, 1.98, 0.0)
 	ftn.add_child(fsplash)
 
 	# -----------------------------------------------------------------------
@@ -2254,10 +2291,9 @@ func _build_town_zone() -> void:
 	]:
 		_add_box_static(geo, par[0], par[1], par[2], par[3], Vector3.ZERO, true)
 
-	# Lazy warm golden sunset dust motes drifting across Orth's terraced streets (Octopath atmospheric depth!)
-	var sunset_motes := _make_ember_particles(Color(1.0, 0.88, 0.56, 0.52), Color(1.0, 0.74, 0.36), 34, Vector3(20.0, 4.0, 14.0))
-	sunset_motes.position = Vector3(1.0, 3.2, 1.5)
-	sunset_motes.lifetime = 4.6
+	# Lazy, whisper-fine warm golden sunset dust motes drifting across Orth's terraced streets (soft radial glow orbs!)
+	var sunset_motes := _make_ember_particles(Color(1.0, 0.92, 0.70, 0.46), Color(1.0, 0.82, 0.50), 30, Vector3(20.0, 3.8, 14.0), 0.068, 0.08, 0.26, 0.02, 5.4)
+	sunset_motes.position = Vector3(1.0, 2.8, 1.5)
 	geo.add_child(sunset_motes)
 
 	# Full-height invisible safety colliders preventing any clipping off cliffs or terraces
@@ -3075,7 +3111,7 @@ func _build_abyss_layer1_zone() -> void:
 	mat_waterfall_vert.emission_energy_multiplier = 0.28
 	_add_box_static(geo, "WaterfallCliffW", Vector3(6.5, 14.0, 11.0), Vector3(-26.0, 6.8, 6.5), mat_cliff, Vector3.ZERO, false)
 	_add_box_static(geo, "WaterfallSheet", Vector3(0.45, 13.0, 5.0), Vector3(-22.6, 6.4, 6.5), mat_waterfall_vert, Vector3.ZERO, false)
-	var splash := _make_ember_particles(Color(0.84, 0.98, 1.0, 0.85), Color(0.45, 0.92, 1.0), 28, Vector3(1.8, 0.6, 3.0))
+	var splash := _make_water_splash_particles(Color(0.86, 0.97, 1.0, 0.52), 28, Vector3(1.8, 0.45, 3.0), 0.14, 0.8, 1.6, -2.8, 1.25)
 	splash.position = Vector3(-21.5, 0.5, 6.5)
 	geo.add_child(splash)
 	_add_box_static(geo, "CanyonStream", Vector3(48.0, 0.02, 4.4), Vector3(0.0, 0.006, 6.5), mat_water, Vector3.ZERO, false)
@@ -3227,7 +3263,7 @@ func _build_abyss_layer1_zone() -> void:
 	l2_glow.light_energy = 3.8
 	l2_glow.omni_range = 30.0
 	l2_preview.add_child(l2_glow)
-	var l2_spores := _make_ember_particles(Color(0.76, 0.62, 1.0, 0.85), Color(0.58, 0.42, 0.98), 42, Vector3(18.0, 3.0, 11.0))
+	var l2_spores := _make_ember_particles(Color(0.78, 0.66, 1.0, 0.62), Color(0.58, 0.42, 0.98), 36, Vector3(18.0, 3.0, 11.0), 0.082, 0.18, 0.52, 0.06, 4.2)
 	l2_spores.position = Vector3(0.0, 2.2, 3.5)
 	l2_preview.add_child(l2_spores)
 
@@ -3583,9 +3619,8 @@ func _build_abyss_layer2_zone() -> void:
 		_add_inverted_giant_tree(geo, "InvertedTree_%d" % idx, inv_positions[idx], mat_bark)
 
 	# Drifting violet-cyan bioluminescent spores filling the Inverted Forest!
-	var forest_spores := _make_ember_particles(Color(0.76, 0.56, 1.0, 0.82), Color(0.36, 0.96, 0.88), 44, Vector3(22.0, 5.0, 18.0))
+	var forest_spores := _make_ember_particles(Color(0.78, 0.64, 1.0, 0.58), Color(0.36, 0.96, 0.88), 38, Vector3(22.0, 5.0, 18.0), 0.078, 0.12, 0.36, 0.04, 4.8)
 	forest_spores.position = Vector3(0.0, 2.8, 0.0)
-	forest_spores.lifetime = 4.2
 	geo.add_child(forest_spores)
 
 	# Giant Bioluminescent Mushroom Clusters (multi-scale, asymmetric Rule-of-3) + Seeker Camp crates & mossy rocks!
