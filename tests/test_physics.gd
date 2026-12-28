@@ -19,6 +19,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	print("=== Running Dual-Layer Abyss Open-World Jolt Physics Tests ===")
+	await _test_beauty_corner()
 	await _test_town_overlook_vista_and_elder_ramp()
 	await _test_interiors_walking_and_exit_bounds()
 	await _test_forest_shrine_ramp_and_abyss_rim_vista()
@@ -26,6 +27,59 @@ func _run() -> void:
 	await _test_abyss_layer2_inverted_forest_and_beacons()
 	print("=== Physics Result: %d passed, %d failed ===" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)
+
+
+func _test_beauty_corner() -> void:
+	print("-- Beauty Corner: stair transitions, retaining wall and perimeter --")
+	var demo := preload("res://scenes/overworld/BeautyCornerDemo.tscn").instantiate()
+	add_child(demo)
+	var player := demo.get_node("Player") as PlayerController
+	await get_tree().physics_frame
+	for light_name in ["StreetlampPool", "TavernPorchGlow"]:
+		var lamp := demo.get_node("PracticalLights/" + light_name) as FlickerLight
+		var expected := 2.4 if light_name == "StreetlampPool" else 2.1
+		_assert(is_equal_approx(lamp.base_energy, expected), light_name + " respects authored energy")
+
+	# Exercise the real controller, including floor snap and gravity. Check each tick
+	# so recovery to the last safe position cannot turn a fall into a passing test.
+	for route in [
+		["Ascent", Vector3(3.65, 0.02, 1.4), "move_up", 110, 0.0],
+		["Descent", Vector3(3.65, 2.67, -5.7), "move_down", 120, 0.0],
+		["West alley", Vector3(-8.1, 0.02, 2.8), "move_up", 170, 0.0],
+		["North edge", Vector3(1.8, 2.67, -6.0), "move_up", 130, 2.66],
+		["East edge", Vector3(3.65, 2.67, -5.7), "move_right", 90, 2.66],
+		["West edge", Vector3(-6.8, 2.67, -5.7), "move_left", 90, 2.66],
+		["South edge", Vector3(0, 0.02, 2.4), "move_down", 90, 0.0],
+		["Behind tavern", Vector3(3.65, 2.67, -6.1), "move_left", 85, 2.66],
+		["Parapet", Vector3(-2.05, 2.67, -6.2), "move_down", 60, 2.66],
+		["Left stair wall", Vector3(3.65, 1.54, -2.25), "move_left", 50, 1.4],
+		["Right stair wall", Vector3(3.65, 1.54, -2.25), "move_right", 50, 1.4],
+	]:
+		player.position = route[1]
+		player.velocity = Vector3.ZERO
+		await get_tree().physics_frame
+		Input.action_press(route[2])
+		var safe := true
+		for tick in range(route[3]):
+			await get_tree().physics_frame
+			if player.position.y < float(route[4]) - 0.03 or player.velocity.y < -2.0:
+				safe = false
+				break
+		Input.action_release(route[2])
+		var pos := player.position
+		match route[0]:
+			"Ascent": safe = safe and pos.z < -5.0 and pos.y > 2.63
+			"Descent": safe = safe and pos.z > 1.0 and pos.y < 0.03
+			"West alley": safe = safe and pos.z < -3.0 and pos.z > -4.6
+			"North edge": safe = safe and pos.z > -10.65
+			"East edge": safe = safe and pos.x < 5.85
+			"West edge": safe = safe and pos.x > -8.55
+			"South edge": safe = safe and pos.z > 4.8 and pos.z < 5.35
+			"Behind tavern": safe = safe and pos.x < -2.4
+			"Parapet": safe = safe and pos.z < -4.7
+		_assert(safe, "%s stays on the playable surface (pos=%s)" % [route[0], pos])
+	demo.queue_free()
+	await get_tree().process_frame
 
 
 func _test_town_overlook_vista_and_elder_ramp() -> void:

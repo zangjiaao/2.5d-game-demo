@@ -1,7 +1,8 @@
 class_name FlickerLight
 extends OmniLight3D
 
-@export var base_energy: float = 3.2
+## Negative uses the authored OmniLight3D energy. Explicit overrides still take priority.
+@export var base_energy: float = -1.0
 @export var flicker_amplitude: float = 0.55
 @export var flicker_speed: float = 7.5
 
@@ -10,6 +11,8 @@ var _phase: float = 0.0
 
 
 func _ready() -> void:
+	if base_energy < 0.0:
+		base_energy = light_energy
 	_phase = randf() * TAU
 
 
