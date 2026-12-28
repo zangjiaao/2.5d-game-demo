@@ -40,7 +40,7 @@ func _ready() -> void:
 		_sync_dof_focus()
 
 
-func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 3.8, far_margin: float = 6.4) -> void:
+func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 2.6, far_margin: float = 4.8, halo_col: Color = Color(1.0, 0.84, 0.56, 1.0), halo_str: float = 0.24) -> void:
 	if _dof_mat == null:
 		return
 	_dof_mat.set_shader_parameter("far_haze_color", haze_col)
@@ -50,6 +50,8 @@ func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_
 	_dof_mat.set_shader_parameter("vignette_color", vig_col)
 	_dof_mat.set_shader_parameter("focus_near_margin", near_margin)
 	_dof_mat.set_shader_parameter("focus_far_margin", far_margin)
+	_dof_mat.set_shader_parameter("sun_halo_color", halo_col)
+	_dof_mat.set_shader_parameter("sun_halo_strength", halo_str)
 
 
 func set_dof_enabled(enabled: bool) -> void:
@@ -162,16 +164,12 @@ func _update_occlusion_fade(delta: float) -> void:
 		_faded_meshes.erase(m)
 
 
-func _is_valid_occluder(collider: Object, hit_normal: Vector3) -> bool:
+func _is_valid_occluder(collider: Object, _hit_normal: Vector3) -> bool:
+	# Only explicitly tagged hollow-interior roofs/trunks fade out; solid town walls & houses NEVER vanish!
+	# Occluded player visibility behind solid buildings is handled cleanly by Player's OccludedSilhouette X-ray shader.
 	if not (collider is StaticBody3D):
 		return false
-	var node := collider as Node3D
-	var nname := node.name
-	if nname.contains("Ground") or nname.contains("Floor") or nname.contains("Meadow") or nname.contains("Terrace") or nname.contains("Ramp") or nname.contains("Bound") or nname.contains("PushBlock") or nname.contains("Chasm") or nname.contains("Deck") or nname.contains("Bridge") or nname.contains("Stream") or nname.contains("Waterfall"):
-		return false
-	if hit_normal.y > 0.85 and node.global_position.y < _target.global_position.y + 0.3:
-		return false
-	return true
+	return (collider as Node).is_in_group("occlusion_fadeable")
 
 
 func _collect_meshes_for_collider(collider: Node, out_map: Dictionary) -> void:

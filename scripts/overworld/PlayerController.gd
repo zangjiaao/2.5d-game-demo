@@ -18,12 +18,19 @@ var _has_safe_pos: bool = false
 
 @onready var sprite: Sprite3D = $Sprite3D
 @onready var interact_area: Area3D = $InteractArea
+@onready var _silhouette_mesh: MeshInstance3D = get_node_or_null("OccludedSilhouette") as MeshInstance3D
+var _silhouette_mat: ShaderMaterial = null
 
 
 func _ready() -> void:
 	if interact_area != null:
 		interact_area.area_entered.connect(_on_area_entered)
 		interact_area.area_exited.connect(_on_area_exited)
+	if _silhouette_mesh != null:
+		var m := _silhouette_mesh.get_active_material(0)
+		if m is ShaderMaterial:
+			_silhouette_mat = m.duplicate() as ShaderMaterial
+			_silhouette_mesh.set_surface_override_material(0, _silhouette_mat)
 	_update_sprite_frame(false, 0.0)
 
 
@@ -80,13 +87,17 @@ func _update_sprite_frame(moving: bool, delta: float) -> void:
 	var cols := maxi(1, sprite.hframes)
 	var rows := maxi(1, sprite.vframes)
 	var row := clampi(facing_row, 0, rows - 1)
+	var col := 0
 	if moving:
 		_anim_time += delta * walk_fps
-		var col := int(floor(_anim_time)) % cols
+		col = int(floor(_anim_time)) % cols
 		sprite.frame = row * cols + col
 	else:
 		_anim_time = 0.0
 		sprite.frame = row * cols
+	if _silhouette_mat != null:
+		_silhouette_mat.set_shader_parameter("frame_uv_scale", Vector2(1.0 / float(cols), 1.0 / float(rows)))
+		_silhouette_mat.set_shader_parameter("frame_uv_offset", Vector2(float(col) / float(cols), float(row) / float(rows)))
 
 
 func _on_area_entered(area: Area3D) -> void:

@@ -166,18 +166,18 @@ func _apply_diorama_grade(zone_id: String) -> void:
 	var cam := current_zone.overworld_camera
 	match zone_id:
 		"town":
-			# Warm golden sunset Orth: true 3D optical defocus (foreground & far cliff blur, focal buildings razor-sharp!)
-			cam.configure_dof_grade(Color(0.98, 0.72, 0.46, 1.0), 0.22, 4.6, 0.30, Color(0.09, 0.05, 0.07), 3.6, 7.2)
+			# Warm golden sunset Orth: rich optical bokeh + delicate uneven drifting golden mist wisps (preserves deep Abyss cliffs!)
+			cam.configure_dof_grade(Color(0.96, 0.72, 0.46, 1.0), 0.14, 6.8, 0.34, Color(0.07, 0.04, 0.06), 2.6, 4.8, Color(1.0, 0.82, 0.52, 1.0), 0.09)
 		"forest":
-			cam.configure_dof_grade(Color(0.40, 0.56, 0.78, 1.0), 0.24, 4.4, 0.34, Color(0.03, 0.05, 0.10), 3.6, 6.8)
+			cam.configure_dof_grade(Color(0.36, 0.52, 0.74, 1.0), 0.13, 6.4, 0.38, Color(0.02, 0.04, 0.08), 2.6, 4.8, Color(0.58, 0.74, 0.96, 1.0), 0.07)
 		"abyss_1":
-			cam.configure_dof_grade(Color(0.90, 0.96, 0.98, 1.0), 0.24, 4.5, 0.24, Color(0.06, 0.09, 0.08), 3.8, 7.2)
+			cam.configure_dof_grade(Color(0.88, 0.94, 0.96, 1.0), 0.15, 6.6, 0.26, Color(0.05, 0.08, 0.07), 2.8, 5.0, Color(1.0, 0.96, 0.84, 1.0), 0.10)
 		"abyss_2":
-			cam.configure_dof_grade(Color(0.54, 0.40, 0.80, 1.0), 0.24, 4.6, 0.36, Color(0.06, 0.03, 0.12), 3.6, 6.8)
+			cam.configure_dof_grade(Color(0.50, 0.36, 0.76, 1.0), 0.16, 6.8, 0.40, Color(0.05, 0.02, 0.10), 2.6, 4.8, Color(0.74, 0.56, 0.98, 1.0), 0.09)
 		"orphanage", "tavern":
-			cam.configure_dof_grade(Color(0.96, 0.82, 0.60, 1.0), 0.04, 1.8, 0.24, Color(0.08, 0.05, 0.06), 4.0, 9.5)
+			cam.configure_dof_grade(Color(0.96, 0.82, 0.60, 1.0), 0.03, 2.2, 0.26, Color(0.07, 0.04, 0.05), 3.6, 9.0, Color(1.0, 0.86, 0.60, 1.0), 0.03)
 		_:
-			cam.configure_dof_grade(Color(0.90, 0.86, 0.80, 1.0), 0.16, 4.0, 0.28, Color(0.07, 0.05, 0.07), 3.8, 6.5)
+			cam.configure_dof_grade(Color(0.90, 0.86, 0.80, 1.0), 0.12, 5.8, 0.28, Color(0.06, 0.04, 0.06), 2.8, 5.0, Color(1.0, 0.90, 0.72, 1.0), 0.07)
 
 
 func _mount_zone(zone_id: String, spawn_id: String) -> void:

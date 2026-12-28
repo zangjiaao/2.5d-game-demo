@@ -55,8 +55,21 @@ func _test_town_overlook_vista_and_elder_ramp() -> void:
 		await get_tree().physics_frame
 	_assert(player.global_position.z < -1.2 and player.global_position.y >= 2.35, "Player climbs Central Grand Stairs to Middle Promenade (pos=%s)" % str(player.global_position))
 
-	# 2. Climb Upper Orphanage Grand Staircase: Middle West Landing (+2.4m, x=-4.0) -> Upper Orphanage Courtyard (+4.8m, x=-11.2)
-	player.global_position = Vector3(-4.0, 2.5, -0.6)
+	# 1b. Climb West Market Staircase (0.0m, z=7.2) -> Middle West Landing (+2.4m, z=-2.2) -> walk East onto Middle Promenade (ZERO pinch or dead-end!)
+	player.global_position = Vector3(-7.8, 0.1, 7.2)
+	await get_tree().physics_frame
+	for _i in range(155):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	for _i in range(90):
+		player.velocity = Vector3(player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.x > -3.5 and player.global_position.z < -2.0 and player.global_position.y >= 2.35, "Player climbs West Market Stairs & walks smoothly onto Middle Promenade (pos=%s)" % str(player.global_position))
+
+	# 2. Climb Upper Orphanage Grand Staircase: Middle West Promenade (+2.4m, x=-4.0, z=-5.4) -> Upper Orphanage Courtyard (+4.8m, x=-11.2)
+	player.global_position = Vector3(-4.0, 2.5, -5.4)
 	await get_tree().physics_frame
 	for _i in range(135):
 		player.velocity = Vector3(-player.move_speed, 0.0, 0.0)

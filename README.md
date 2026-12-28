@@ -6,9 +6,9 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 
 ## Screenshots
 
-| Orth Market — 3D Optical DoF & Foreground Balustrade | Orth Middle Tier — Sharp Focal Guild & Hazy Abyss | Upper Tier — Sharp Orphanage & Near-Blur Roof | Layer 1 — Telephoto Sunlit Diorama & Optical DoF |
+| Orth Sunset Market — Rich 3D Optical Bokeh & Wispy Mist | Orth Middle Tier — Sharp Guild Roof & Deep Abyss | Moonlit Forest — Wispy Uneven Mist & 3D Pines | Solid Architecture + Occluded Player X-Ray Silhouette |
 |---|---|---|---|
-| ![Orth Market Optical DoF](docs/screenshots/m13_optical_town_market.png) | ![Orth Guild Optical DoF](docs/screenshots/m13_optical_town_middle.png) | ![Orphanage Optical DoF](docs/screenshots/m13_optical_town_orphanage.png) | ![Layer 1 Optical DoF](docs/screenshots/m13_optical_layer1_bridge.png) |
+| ![Orth Market Sunset Bokeh](docs/screenshots/m14_sunset_halo_market.png) | ![Orth Guild Deep Abyss](docs/screenshots/m14_sunset_halo_middle.png) | ![Moonlit Forest Wispy Mist](docs/screenshots/m14_forest_wispy_mist.png) | ![Occluded Player Silhouette](docs/screenshots/m14_occluded_silhouette.png) |
 
 | Orth 3-Tier Cliffside City — Overview | Morning Star Orphanage (Enterable Interior) | Delver's Tavern (Enterable Interior) | Layer 2 — Inverted Forest & Seeker Camp |
 |---|---|---|---|
@@ -17,7 +17,7 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 ## Chapter 1 Story & Dual-Layer Open-World Abyss Features
 
 - **Octopath-Style HD-2D Miniature Diorama Rendering, True 3D Pixel Props & Full Audio/Art Overhaul:**
-  - **True 3D Depth-Buffer Optical Defocus (`hd2d_depth_dof.gdshader`) + Telephoto Diorama Lens (`FollowCamera`)**: Pulled-back telephoto lens (`offset=(0, 10.6, 22.0)`, `FOV=29°`) captures bustling multi-tier streetscapes while a Reverse-Z depth-buffer spatial shader dynamically auto-focuses on the player's exact 3D distance (`< 0.20ms`, Intel Mac AMD GPU safe) — keeping tall buildings in the player's focal plane 100% razor-sharp up to their rooftops while naturally defocusing nearer foreground balustrades/bushes and farther background cliffs/alleys.
+  - **True 3D Depth-Buffer Dual-Ring Optical Defocus + Uneven Drifting Mist Wisps (`hd2d_depth_dof.gdshader`) & Occluded X-Ray Silhouette (`player_occluded_silhouette.gdshader`)**: Pulled-back telephoto lens (`offset=(0, 10.6, 22.0)`, `FOV=29°`) dynamically auto-focuses on the player's 3D depth with rich 12-tap optical bokeh, delicate uneven drifting mist wisps (never a flat milky blanket!), and a warm-gold occluded player X-ray silhouette so solid 3D walls & houses never vanish when walking behind them.
   - **True 3D Pixel-Textured World Props & Matte PBR Relief**: 5-tier 3D alpine pixel spruces, 3D wrought-iron glowing street lanterns, handcrafted 3D wooden picket fences, matte low-specular stone & timber (`specular = 0.12`, boosted normal-map relief), dramatic low-ambient / high-key directional shadows, and `fog_aerial_perspective` depth separation — keeping characters, NPCs, signposts & small flora crisp 2D sprites.
   - **2K Key Art Title Screen (`TitleOverlay`)**, **3 Fullscreen Painterly Story CGs**, and **Dialogue Character Bust Portraits** (Hero, Mechanical Girl Eira, Black-Whistle Watcher Will).
   - **6 Original Looping Orchestral & Battle BGM Tracks** (`AudioManager`) automatically cross-switching across Town, Night Forest, Sunlit Layer 1, Twilight Layer 2, Normal Battles, and Boss Battles.
