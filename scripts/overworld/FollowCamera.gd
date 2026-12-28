@@ -40,7 +40,7 @@ func _ready() -> void:
 		_sync_dof_focus()
 
 
-func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 2.6, far_margin: float = 4.8, bloom_tint: Color = Color(1.0, 0.90, 0.72, 1.0), bloom_str: float = 0.52, hi_boost: float = 2.8) -> void:
+func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 2.6, far_margin: float = 4.8, bloom_tint: Color = Color(1.0, 0.94, 0.82, 1.0), bloom_str: float = 0.54, hi_boost: float = 2.9, sat: float = 0.84) -> void:
 	if _dof_mat == null:
 		return
 	_dof_mat.set_shader_parameter("far_haze_color", haze_col)
@@ -53,6 +53,7 @@ func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_
 	_dof_mat.set_shader_parameter("bokeh_bloom_tint", bloom_tint)
 	_dof_mat.set_shader_parameter("bokeh_bloom_strength", bloom_str)
 	_dof_mat.set_shader_parameter("bokeh_highlight_boost", hi_boost)
+	_dof_mat.set_shader_parameter("saturation", sat)
 
 
 func set_dof_enabled(enabled: bool) -> void:

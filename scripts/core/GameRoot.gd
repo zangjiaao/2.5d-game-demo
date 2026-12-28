@@ -166,18 +166,18 @@ func _apply_diorama_grade(zone_id: String) -> void:
 	var cam := current_zone.overworld_camera
 	match zone_id:
 		"town":
-			# Warm golden sunset Orth: optical bokeh + astigmatic highlight sheets (real windows/lanterns/sunlit rims!) + wispy mist
-			cam.configure_dof_grade(Color(0.96, 0.72, 0.46, 1.0), 0.13, 6.8, 0.34, Color(0.07, 0.04, 0.06), 2.6, 4.8, Color(1.0, 0.88, 0.66, 1.0), 0.56, 3.0)
+			# Octopath Filmic Warm-Ivory Dusk: balanced warm contrast + luminous sunlit aerial perspective + soft 2-layer bokeh!
+			cam.configure_dof_grade(Color(0.95, 0.88, 0.76, 1.0), 0.18, 7.4, 0.28, Color(0.07, 0.05, 0.06), 2.6, 4.8, Color(1.0, 0.93, 0.80, 1.0), 0.52, 2.9, 0.88)
 		"forest":
-			cam.configure_dof_grade(Color(0.36, 0.52, 0.74, 1.0), 0.12, 6.4, 0.38, Color(0.02, 0.04, 0.08), 2.6, 4.8, Color(0.84, 0.92, 1.0, 1.0), 0.50, 2.8)
+			cam.configure_dof_grade(Color(0.56, 0.68, 0.82, 1.0), 0.16, 7.0, 0.32, Color(0.04, 0.06, 0.10), 2.6, 4.8, Color(0.88, 0.94, 1.0, 1.0), 0.48, 2.7, 0.88)
 		"abyss_1":
-			cam.configure_dof_grade(Color(0.88, 0.94, 0.96, 1.0), 0.14, 6.6, 0.26, Color(0.05, 0.08, 0.07), 2.8, 5.0, Color(1.0, 0.96, 0.86, 1.0), 0.58, 3.0)
+			cam.configure_dof_grade(Color(0.93, 0.96, 0.93, 1.0), 0.20, 7.2, 0.22, Color(0.06, 0.08, 0.07), 2.8, 5.0, Color(1.0, 0.97, 0.90, 1.0), 0.54, 2.9, 0.88)
 		"abyss_2":
-			cam.configure_dof_grade(Color(0.50, 0.36, 0.76, 1.0), 0.15, 6.8, 0.40, Color(0.05, 0.02, 0.10), 2.6, 4.8, Color(0.86, 0.74, 1.0, 1.0), 0.56, 3.0)
+			cam.configure_dof_grade(Color(0.62, 0.52, 0.82, 1.0), 0.18, 7.4, 0.34, Color(0.06, 0.04, 0.10), 2.6, 4.8, Color(0.88, 0.80, 1.0, 1.0), 0.50, 2.9, 0.90)
 		"orphanage", "tavern":
-			cam.configure_dof_grade(Color(0.96, 0.82, 0.60, 1.0), 0.03, 2.2, 0.26, Color(0.07, 0.04, 0.05), 3.6, 9.0, Color(1.0, 0.88, 0.68, 1.0), 0.24, 1.8)
+			cam.configure_dof_grade(Color(0.96, 0.88, 0.74, 1.0), 0.03, 2.4, 0.22, Color(0.08, 0.06, 0.06), 3.6, 9.0, Color(1.0, 0.92, 0.78, 1.0), 0.22, 1.8, 0.90)
 		_:
-			cam.configure_dof_grade(Color(0.90, 0.86, 0.80, 1.0), 0.12, 5.8, 0.28, Color(0.06, 0.04, 0.06), 2.8, 5.0, Color(1.0, 0.92, 0.76, 1.0), 0.46, 2.6)
+			cam.configure_dof_grade(Color(0.92, 0.89, 0.84, 1.0), 0.16, 6.4, 0.24, Color(0.07, 0.06, 0.07), 2.8, 5.0, Color(1.0, 0.94, 0.84, 1.0), 0.44, 2.5, 0.88)
 
 
 func _mount_zone(zone_id: String, spawn_id: String) -> void:

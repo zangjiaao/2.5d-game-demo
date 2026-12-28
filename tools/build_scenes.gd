@@ -109,6 +109,27 @@ func _make_water_shader_mat(tint: Color, emission_col: Color, emission_str: floa
 	return smat
 
 
+func _add_cloud_sea_layer(parent: Node3D, node_name: String, pos: Vector3, diameter: float, crest_col: Color, valley_col: Color, opacity: float, scale_f: float, speed_f: float, phase_f: float) -> void:
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(diameter, diameter)
+	var smat := ShaderMaterial.new()
+	smat.shader = load("res://assets/shaders/abyss_cloud_sea.gdshader")
+	smat.set_shader_parameter("crest_color", crest_col)
+	smat.set_shader_parameter("valley_color", valley_col)
+	smat.set_shader_parameter("cloud_opacity", opacity)
+	smat.set_shader_parameter("cloud_scale", scale_f)
+	smat.set_shader_parameter("drift_speed", speed_f)
+	smat.set_shader_parameter("phase_offset", phase_f)
+	smat.set_shader_parameter("edge_fade_start", 0.34)
+	pm.material = smat
+	mi.mesh = pm
+	mi.position = pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+
+
 func _make_emissive_window_mat(col: Color = Color(1.0, 0.72, 0.34), energy: float = 1.15) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = col
@@ -478,69 +499,22 @@ func _add_orth_colossal_abyss(parent: Node3D, node_name: String, center: Vector3
 		cable.look_at_from_position((p1 + p2) * 0.5, p2, Vector3.UP)
 		chasm.add_child(cable)
 
-	# 4 Swirling Bioluminescent Cloud & Mist Strata inside the colossal Abyss!
-	for ml in [
-		[-6.5, Color(0.30, 0.72, 0.76, 0.16), radius * 0.94],
-		[-13.5, Color(0.20, 0.64, 0.72, 0.30), radius * 0.90],
-		[-21.5, Color(0.14, 0.52, 0.64, 0.52), radius * 0.86],
-		[-29.5, Color(0.08, 0.34, 0.46, 0.88), radius * 0.82],
-	]:
-		var mi := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = ml[2]
-		cyl.bottom_radius = ml[2]
-		cyl.height = 0.35
-		cyl.radial_segments = 28
-		var mmat := StandardMaterial3D.new()
-		mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mmat.albedo_color = ml[1]
-		mmat.emission_enabled = true
-		mmat.emission = Color(ml[1].r, ml[1].g, ml[1].b)
-		mmat.emission_energy_multiplier = 1.15
-		cyl.material = mmat
-		mi.mesh = cyl
-		mi.position = Vector3(0.0, ml[0], 0.0)
-		chasm.add_child(mi)
-
-	# 4 Diagonal Golden-Cyan Volumetric Light Shafts plunging into the chasm!
-	for sdef in [
-		[Vector3(-14.0, 2.0, 6.0), Vector3(11, 0, -14), 3.4],
-		[Vector3(-2.0, 2.0, 2.0), Vector3(9, 0, -10), 4.2],
-		[Vector3(12.0, 2.0, 5.0), Vector3(12, 0, -15), 3.2],
-		[Vector3(24.0, 2.0, -2.0), Vector3(13, 0, -14), 2.8],
-	]:
-		var beam := MeshInstance3D.new()
-		var bm := CylinderMesh.new()
-		bm.top_radius = sdef[2] * 0.6
-		bm.bottom_radius = sdef[2] * 1.5
-		bm.height = 64.0
-		bm.radial_segments = 16
-		bm.cap_top = false
-		bm.cap_bottom = false
-		var bmat := StandardMaterial3D.new()
-		bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		bmat.albedo_color = Color(0.36, 0.86, 0.86, 0.068)
-		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		bm.material = bmat
-		beam.mesh = bm
-		beam.position = sdef[0]
-		beam.rotation_degrees = sdef[1]
-		chasm.add_child(beam)
+	# 4 Soft Swirling Cloud-Sea Strata inside the colossal Abyss (sculpted Ghibli clouds + soft depth-fade, ZERO stiff tubes or flat gray!)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_0", Vector3(0.0, -5.8, 0.0), radius * 2.08, Color(0.96, 0.89, 0.78, 1.0), Color(0.46, 0.56, 0.66, 1.0), 0.42, 5.4, 0.032, 0.0)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_1", Vector3(0.0, -11.5, 0.0), radius * 2.04, Color(0.84, 0.80, 0.74, 1.0), Color(0.32, 0.46, 0.58, 1.0), 0.62, 4.4, -0.025, 2.1)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_2", Vector3(0.0, -18.5, 0.0), radius * 1.98, Color(0.56, 0.66, 0.74, 1.0), Color(0.20, 0.34, 0.46, 1.0), 0.82, 3.6, 0.020, 4.7)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_3", Vector3(0.0, -26.5, 0.0), radius * 1.92, Color(0.32, 0.46, 0.56, 1.0), Color(0.11, 0.20, 0.30, 1.0), 0.95, 3.0, -0.014, 7.3)
 
 	var abyss_up := OmniLight3D.new()
 	abyss_up.position = Vector3(0.0, -6.0, radius * 0.55)
-	abyss_up.light_color = Color(0.28, 0.90, 0.86)
-	abyss_up.light_energy = 5.5
-	abyss_up.omni_range = 48.0
+	abyss_up.light_color = Color(0.76, 0.82, 0.84)
+	abyss_up.light_energy = 2.4
+	abyss_up.omni_range = 46.0
 	chasm.add_child(abyss_up)
 
-	var spores := _make_ember_particles(Color(0.58, 1.0, 0.92, 0.85), Color(0.34, 0.96, 0.88), 44, Vector3(radius * 0.65, 4.0, radius * 0.55))
+	var spores := _make_ember_particles(Color(0.95, 0.94, 0.86, 0.72), Color(0.84, 0.90, 0.88), 32, Vector3(radius * 0.65, 4.0, radius * 0.55))
 	spores.position = Vector3(0.0, -8.0, radius * 0.30)
-	spores.lifetime = 3.8
+	spores.lifetime = 4.2
 	chasm.add_child(spores)
 
 
@@ -963,65 +937,16 @@ func _add_colossal_abyss_chasm(parent: Node3D, node_name: String, center: Vector
 			var rot_y := rad_to_deg(ang)
 			_add_box_static(chasm, "ChasmWall_%d_%d" % [tier, i], Vector3(seg_w, h, 2.2), seg_pos, mat, Vector3(0.0, rot_y, 0.0), false)
 
-	# Glowing bioluminescent mist strata inside the chasm!
-	var mist_layers := [
-		[-7.5, Color(0.20, 0.72, 0.74, 0.22), radius * 0.92],
-		[-14.5, Color(0.14, 0.62, 0.68, 0.38), radius * 0.86],
-		[-22.5, Color(0.08, 0.42, 0.50, 0.82), radius * 0.82],
-	]
-	for idx in range(mist_layers.size()):
-		var ml = mist_layers[idx]
-		var mi := MeshInstance3D.new()
-		mi.name = "AbyssMist_%d" % idx
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = ml[2]
-		cyl.bottom_radius = ml[2]
-		cyl.height = 0.25
-		cyl.radial_segments = 24
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.albedo_color = ml[1]
-		mat.emission_enabled = true
-		mat.emission = Color(ml[1].r, ml[1].g, ml[1].b)
-		mat.emission_energy_multiplier = 1.4
-		cyl.material = mat
-		mi.mesh = cyl
-		mi.position = Vector3(0.0, ml[0], 0.0)
-		chasm.add_child(mi)
-
-	# 3 Volumetric diagonal light shafts piercing seamlessly from high sky down into the colossal Abyss!
-	for sdef in [
-		[Vector3(-6.2, 2.0, 1.5), Vector3(11, 0, -14), 2.5],
-		[Vector3(1.8, 1.5, -2.5), Vector3(9, 0, -10), 3.2],
-		[Vector3(8.5, 2.0, 3.2), Vector3(13, 0, -16), 2.1],
-	]:
-		var beam := MeshInstance3D.new()
-		var bm := CylinderMesh.new()
-		bm.top_radius = sdef[2] * 0.62
-		bm.bottom_radius = sdef[2] * 1.45
-		bm.height = 56.0
-		bm.radial_segments = 16
-		bm.cap_top = false
-		bm.cap_bottom = false
-		var bmat := StandardMaterial3D.new()
-		bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		bmat.albedo_color = Color(0.32, 0.86, 0.84, 0.085)
-		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		bm.material = bmat
-		beam.mesh = bm
-		beam.position = sdef[0]
-		beam.rotation_degrees = sdef[1]
-		chasm.add_child(beam)
+	# Soft Swirling Bioluminescent Cloud-Sea Strata inside the Forest Abyss Chasm (zero hard discs or stiff tubes!)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_0", Vector3(0.0, -6.8, 0.0), radius * 2.02, Color(0.68, 0.84, 0.90, 1.0), Color(0.34, 0.54, 0.68, 1.0), 0.38, 2.8, 0.030, 0.5)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_1", Vector3(0.0, -13.8, 0.0), radius * 1.96, Color(0.46, 0.72, 0.82, 1.0), Color(0.20, 0.40, 0.54, 1.0), 0.64, 2.2, -0.022, 3.2)
+	_add_cloud_sea_layer(chasm, "AbyssCloudSea_2", Vector3(0.0, -21.8, 0.0), radius * 1.88, Color(0.26, 0.50, 0.62, 1.0), Color(0.10, 0.24, 0.36, 1.0), 0.92, 1.7, 0.016, 6.4)
 
 	# Deep Abyss up-glow light + rising bioluminescent spores
 	var abyss_up := OmniLight3D.new()
 	abyss_up.position = Vector3(0.0, -5.0, radius * 0.55)
-	abyss_up.light_color = Color(0.28, 0.94, 0.86)
-	abyss_up.light_energy = 5.5
+	abyss_up.light_color = Color(0.48, 0.84, 0.88)
+	abyss_up.light_energy = 3.2
 	abyss_up.omni_range = 34.0
 	chasm.add_child(abyss_up)
 
@@ -2056,14 +1981,14 @@ func _build_town_zone() -> void:
 	root.set("display_name", "环渊之城 · 欧尔特兰")
 	root.set("battle_theme", "forest")
 
-	# Dramatic Warm Golden Sunset Orth Atmosphere (crisp dark shadows + blazing sunset + whisper-light uneven mist!)
-	root.add_child(_make_world_env(Color(0.10, 0.10, 0.24), Color(0.84, 0.46, 0.24), Color(0.42, 0.34, 0.48), 0.38, Color(0.40, 0.28, 0.34), 0.0024))
+	# Octopath Filmic Golden-Ivory Dusk Orth Atmosphere (balanced twilight shadow depth + creamy warm sun & luminous horizon!)
+	root.add_child(_make_world_env(Color(0.24, 0.30, 0.44), Color(0.90, 0.78, 0.64), Color(0.50, 0.46, 0.52), 0.44, Color(0.82, 0.74, 0.64), 0.0024))
 
 	var dusk_sun := DirectionalLight3D.new()
 	dusk_sun.name = "DuskSun"
 	dusk_sun.rotation_degrees = Vector3(-28, -42, 0)
-	dusk_sun.light_color = Color(1.0, 0.72, 0.40)
-	dusk_sun.light_energy = 1.42
+	dusk_sun.light_color = Color(1.0, 0.86, 0.66)
+	dusk_sun.light_energy = 1.28
 	_configure_dir_light_shadows(dusk_sun, 62.0)
 	root.add_child(dusk_sun)
 
@@ -2086,7 +2011,7 @@ func _build_town_zone() -> void:
 	# -----------------------------------------------------------------------
 	# 1. Surrounding Southern Ocean & Colossal Caldera Abyss (ZERO flat green lawn!)
 	# -----------------------------------------------------------------------
-	_add_box_static(geo, "SouthernOceanPlane", Vector3(240.0, 0.3, 180.0), Vector3(0.0, -8.4, 24.0), mat_ocean, Vector3.ZERO, false)
+	_add_box_static(geo, "SouthernOceanPlane", Vector3(240.0, 0.3, 140.0), Vector3(0.0, -8.4, 62.0), mat_ocean, Vector3.ZERO, false)
 	_add_orth_colossal_abyss(geo, "OrthColossalAbyss", Vector3(0.0, 0.0, -56.0), 42.0, 38.0)
 
 	# Craggy rocky island cliff foundation supporting the entire terraced city above the ocean (staggered Y heights -> ZERO Z-fighting!)
@@ -2213,8 +2138,8 @@ func _build_town_zone() -> void:
 	for clx in [-3.4, 3.4]:
 		var cl := OmniLight3D.new()
 		cl.position = Vector3(clx, 5.6, -17.3)
-		cl.light_color = Color(1.0, 0.74, 0.36)
-		cl.light_energy = 2.4
+		cl.light_color = Color(1.0, 0.86, 0.62)
+		cl.light_energy = 1.35
 		cl.omni_range = 10.0
 		geo.add_child(cl)
 
@@ -3143,33 +3068,6 @@ func _build_abyss_layer1_zone() -> void:
 		var fh := 28.0 + float((i * 5) % 4) * 5.0
 		_add_box_static(geo, "DistantHorizonCliff_%d" % i, Vector3(26.0, fh, 6.0), Vector3(fx, fh * 0.42 - 4.0, fz), mat_cliff_far, Vector3(0.0, rad_to_deg(ang), 0.0), false)
 
-	# 3 Soft Golden Diagonal Sunbeams streaming down from the 1km bright sky opening
-	for sdef in [
-		[Vector3(-12.0, 16.0, 2.0), Vector3(12, 0, -14), 3.0],
-		[Vector3(2.0, 18.0, -4.0), Vector3(10, 0, -10), 3.6],
-		[Vector3(14.0, 16.0, 4.0), Vector3(14, 0, -16), 2.8],
-	]:
-		var beam := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = sdef[2] * 0.6
-		cyl.bottom_radius = sdef[2] * 1.5
-		cyl.height = 60.0
-		cyl.radial_segments = 16
-		cyl.cap_top = false
-		cyl.cap_bottom = false
-		var bmat := StandardMaterial3D.new()
-		bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		bmat.albedo_color = Color(1.0, 0.95, 0.72, 0.030)
-		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		cyl.material = bmat
-		beam.mesh = cyl
-		beam.position = sdef[0]
-		beam.rotation_degrees = sdef[1]
-		geo.add_child(beam)
-
 	# West Sunlit Cliff Waterfall & Sparkling Turquoise Canyon Stream!
 	var mat_waterfall_vert := _make_pixel_mat("res://assets/textures/waterfall_water.png", Vector3(0.32, 0.32, 0.32), true, 0.24, 0.40)
 	mat_waterfall_vert.emission_enabled = true
@@ -3309,32 +3207,11 @@ func _build_abyss_layer1_zone() -> void:
 		[Vector3(19.5, 5.5, 6.2), 1.25, false],
 	]:
 		_add_prop_sprite(l2_preview, "res://assets/sprites/props/prop_boulders.png", rim_rock[0], 0.028, 24.0, rim_rock[1], rim_rock[2], true, Color(0.86, 0.90, 0.94), false)
-	# 4 Soft layered atmospheric mist strata descending smoothly into Layer 2's twilight violet-emerald canopy!
-	var mist_defs := [
-		[-1.8, 28.0, Color(0.42, 0.62, 0.80, 0.16), 0.45],
-		[-4.4, 26.0, Color(0.28, 0.36, 0.64, 0.28), 0.70],
-		[-7.2, 24.0, Color(0.24, 0.16, 0.48, 0.48), 0.95],
-		[-10.4, 22.0, Color(0.15, 0.09, 0.32, 0.80), 1.10],
-	]
-	for midx in range(mist_defs.size()):
-		var md = mist_defs[midx]
-		var mi := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = md[1]
-		cyl.bottom_radius = md[1]
-		cyl.height = 0.32
-		cyl.radial_segments = 28
-		var mmat := StandardMaterial3D.new()
-		mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mmat.albedo_color = md[2]
-		mmat.emission_enabled = true
-		mmat.emission = Color(md[2].r, md[2].g, md[2].b)
-		mmat.emission_energy_multiplier = md[3]
-		cyl.material = mmat
-		mi.mesh = cyl
-		mi.position = Vector3(0.0, md[0], -1.0)
-		l2_preview.add_child(mi)
+	# 4 Soft Swirling Cloud-Sea Strata descending smoothly into Layer 2's twilight violet-emerald canopy!
+	_add_cloud_sea_layer(l2_preview, "Layer2Cloud_0", Vector3(0.0, -1.8, -1.0), 58.0, Color(0.86, 0.90, 0.94, 1.0), Color(0.56, 0.68, 0.80, 1.0), 0.34, 2.8, 0.028, 1.0)
+	_add_cloud_sea_layer(l2_preview, "Layer2Cloud_1", Vector3(0.0, -4.4, -1.0), 54.0, Color(0.64, 0.62, 0.84, 1.0), Color(0.36, 0.38, 0.64, 1.0), 0.56, 2.3, -0.024, 3.4)
+	_add_cloud_sea_layer(l2_preview, "Layer2Cloud_2", Vector3(0.0, -7.2, -1.0), 50.0, Color(0.46, 0.36, 0.68, 1.0), Color(0.24, 0.18, 0.46, 1.0), 0.78, 1.9, 0.018, 5.8)
+	_add_cloud_sea_layer(l2_preview, "Layer2Cloud_3", Vector3(0.0, -10.4, -1.0), 46.0, Color(0.28, 0.20, 0.48, 1.0), Color(0.14, 0.10, 0.30, 1.0), 0.94, 1.6, -0.014, 8.2)
 	# Subtle, asymmetric, multi-scale mist-veiled silhouettes of Layer 2's colossal bioluminescent flora (deep below, NEVER lined up!)
 	for dsh_def in [
 		[Vector3(-12.2, -5.6, -2.5), 0.92, false, Color(0.56, 0.48, 0.80, 0.84)],
@@ -3344,31 +3221,6 @@ func _build_abyss_layer1_zone() -> void:
 		[Vector3(15.2, -6.6, -8.5), 0.68, false, Color(0.46, 0.42, 0.72, 0.74)],
 	]:
 		_add_prop_sprite(l2_preview, "res://assets/sprites/props/giant_mushroom.png", dsh_def[0], 0.056, 52.0, dsh_def[1], dsh_def[2], false, dsh_def[3])
-	# Twin soft volumetric violet-cyan mist shafts rising from the Inverted Forest chasm
-	for sdef in [
-		[Vector3(-6.0, -1.0, -4.0), Vector3(8, 0, -10), 2.8],
-		[Vector3(7.5, -1.5, -5.5), Vector3(10, 0, 12), 3.4],
-	]:
-		var l2beam := MeshInstance3D.new()
-		var bcyl := CylinderMesh.new()
-		bcyl.top_radius = sdef[2] * 1.4
-		bcyl.bottom_radius = sdef[2] * 0.7
-		bcyl.height = 24.0
-		bcyl.radial_segments = 16
-		bcyl.cap_top = false
-		bcyl.cap_bottom = false
-		var bmat := StandardMaterial3D.new()
-		bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		bmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		bmat.albedo_color = Color(0.52, 0.42, 0.92, 0.038)
-		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		bcyl.material = bmat
-		l2beam.mesh = bcyl
-		l2beam.position = sdef[0]
-		l2beam.rotation_degrees = sdef[1]
-		l2_preview.add_child(l2beam)
 	var l2_glow := OmniLight3D.new()
 	l2_glow.position = Vector3(0.0, 2.0, 6.0)
 	l2_glow.light_color = Color(0.56, 0.36, 0.96)
