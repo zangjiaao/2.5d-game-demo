@@ -62,11 +62,14 @@ func _make_pixel_mat(tex_path: String, uv_scale: Vector3 = Vector3(1, 1, 1), tri
 	if ResourceLoader.exists(tex_path):
 		mat.albedo_texture = load(tex_path)
 	if use_normal:
-		var norm_path := tex_path.replace(".png", "_normal.png")
+		var norm_path := tex_path.replace("_albedo.png", "_normal.png") if tex_path.ends_with("_albedo.png") else tex_path.replace(".png", "_normal.png")
 		if ResourceLoader.exists(norm_path):
 			mat.normal_enabled = true
 			mat.normal_texture = load(norm_path)
 			mat.normal_scale = clampf(normal_scale * 1.32, 0.2, 2.0)
+	var rough_path := tex_path.replace("_albedo.png", "_roughness.png") if tex_path.ends_with("_albedo.png") else tex_path.replace(".png", "_roughness.png")
+	if ResourceLoader.exists(rough_path):
+		mat.roughness_texture = load(rough_path)
 	mat.roughness = maxf(roughness, 0.90)
 	mat.metallic_specular = 0.12
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -630,6 +633,10 @@ func _make_world_env(top: Color, horizon: Color, ambient: Color, ambient_e: floa
 	env.ambient_light_color = ambient
 	env.ambient_light_energy = ambient_e
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.ssao_enabled = true
+	env.ssao_radius = 0.90
+	env.ssao_intensity = 1.55
+	env.ssao_power = 1.45
 	env.glow_enabled = true
 	env.glow_intensity = 0.62
 	env.glow_bloom = 0.16
@@ -2007,8 +2014,78 @@ func _build_battle_arena() -> void:
 
 
 # ---------------------------------------------------------------------------
-# Zone 0: 环渊之城 · 欧尔特兰 (Anime-Grounded 3-Tier Semicircular Orth Cliffside City!)
+# Zone 0: 环渊之城 · 欧尔特兰 (Route B: Airtight 3-Tier Godot Metric Terrain + 13 Modular Blender GLB Kit Assets!)
 # ---------------------------------------------------------------------------
+
+func _add_kit_piece(parent: Node3D, node_name: String, glb_path: String, pos: Vector3, rot_y_deg: float = 0.0, scale_f: float = 1.0, box_colliders: Array = [], cyl_colliders: Array = [], plaque_text: String = "", plaque_height: float = 7.6) -> Node3D:
+	"""Route B modular Blender GLB instancer: pure visual GLB mesh + clean primitive Godot colliders (Box/Cylinder)."""
+	var wrapper := Node3D.new()
+	wrapper.name = node_name
+	wrapper.position = pos
+	wrapper.rotation_degrees = Vector3(0.0, rot_y_deg, 0.0)
+	parent.add_child(wrapper)
+
+	var packed := load(glb_path) as PackedScene
+	if packed != null:
+		var inst := packed.instantiate() as Node3D
+		inst.name = "VisualGLB"
+		inst.scale = Vector3(scale_f, scale_f, scale_f)
+		wrapper.add_child(inst)
+	else:
+		push_warning("Missing modular kit GLB: " + glb_path)
+
+	for i in range(box_colliders.size()):
+		var bdef: Array = box_colliders[i] # [size: Vector3, local_pos: Vector3]
+		var sb := StaticBody3D.new()
+		sb.name = "BoxCol_%d" % i
+		sb.position = bdef[1]
+		var cs := CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = bdef[0]
+		cs.shape = bs
+		sb.add_child(cs)
+		wrapper.add_child(sb)
+
+	for i in range(cyl_colliders.size()):
+		var cdef: Array = cyl_colliders[i] # [radius: float, height: float, local_pos: Vector3]
+		var sb := StaticBody3D.new()
+		sb.name = "CylCol_%d" % i
+		sb.position = cdef[2]
+		var cs := CollisionShape3D.new()
+		var cy := CylinderShape3D.new()
+		cy.radius = float(cdef[0])
+		cy.height = float(cdef[1])
+		cs.shape = cy
+		sb.add_child(cs)
+		wrapper.add_child(sb)
+
+	if not plaque_text.is_empty():
+		var lbl := Label3D.new()
+		lbl.name = "BuildingPlaque"
+		lbl.text = plaque_text
+		lbl.position = Vector3(0.0, plaque_height, 0.4)
+		lbl.font_size = 42
+		lbl.outline_size = 10
+		lbl.modulate = Color(1.0, 0.93, 0.64)
+		lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		lbl.no_depth_test = true
+		lbl.render_priority = 10
+		wrapper.add_child(lbl)
+	return wrapper
+
+
+func _add_invisible_wall(parent: Node3D, node_name: String, size: Vector3, pos: Vector3, rot_y_deg: float = 0.0) -> void:
+	var wb := StaticBody3D.new()
+	wb.name = node_name
+	wb.position = pos
+	wb.rotation_degrees = Vector3(0.0, rot_y_deg, 0.0)
+	var wcs := CollisionShape3D.new()
+	var wsh := BoxShape3D.new()
+	wsh.size = size
+	wcs.shape = wsh
+	wb.add_child(wcs)
+	parent.add_child(wb)
+
 
 func _build_town_zone() -> void:
 	var root := Node3D.new()
@@ -2018,434 +2095,509 @@ func _build_town_zone() -> void:
 	root.set("display_name", "环渊之城 · 欧尔特兰")
 	root.set("battle_theme", "forest")
 
-	# Octopath Filmic Golden-Ivory Dusk Orth Atmosphere (balanced twilight shadow depth + creamy warm sun & luminous horizon!)
-	root.add_child(_make_world_env(Color(0.24, 0.30, 0.44), Color(0.90, 0.78, 0.64), Color(0.50, 0.46, 0.52), 0.44, Color(0.82, 0.74, 0.64), 0.0024))
+	# Golden Afternoon Orth Atmosphere matching TapNow 3-View Blueprint (01 / 01B / 01C)
+	root.add_child(_make_world_env(Color(0.28, 0.42, 0.62), Color(0.95, 0.80, 0.60), Color(0.52, 0.48, 0.52), 0.56, Color(0.90, 0.78, 0.64), 0.0022))
 
 	var dusk_sun := DirectionalLight3D.new()
 	dusk_sun.name = "DuskSun"
-	dusk_sun.rotation_degrees = Vector3(-28, -42, 0)
-	dusk_sun.light_color = Color(1.0, 0.86, 0.66)
-	dusk_sun.light_energy = 1.28
-	_configure_dir_light_shadows(dusk_sun, 62.0)
+	dusk_sun.rotation_degrees = Vector3(-34, -46, 0)
+	dusk_sun.light_color = Color(1.0, 0.88, 0.68)
+	dusk_sun.light_energy = 1.40
+	_configure_dir_light_shadows(dusk_sun, 90.0)
 	root.add_child(dusk_sun)
 
 	var geo := Node3D.new()
 	geo.name = "OrthThreeTierCity"
 	root.add_child(geo)
 
-	var mat_cobble := _make_pixel_mat("res://assets/textures/cobble_town.png", Vector3(0.32, 0.32, 0.32), true, 0.90, 0.95)
-	var mat_stone := _make_pixel_mat("res://assets/textures/stone_floor.png", Vector3(0.34, 0.34, 0.34), true, 0.90, 0.95)
-	var mat_wall := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.30, 0.30, 0.30), true, 0.92, 1.05)
-	var mat_cliff := _make_pixel_mat("res://assets/textures/canyon_cliff.png", Vector3(0.22, 0.22, 0.22), true, 0.92, 0.95)
-	var mat_house := _make_pixel_mat("res://assets/textures/half_timber_wall.png", Vector3(0.36, 0.36, 0.36), true, 0.88, 0.85)
-	var mat_wood := _make_pixel_mat("res://assets/textures/wood_planks.png", Vector3(0.38, 0.38, 0.38), true, 0.88, 0.85)
-	var mat_roof_red := _make_tinted_roof_mat(Color(1.0, 0.92, 0.88))
-	var mat_roof_slate := _make_tinted_roof_mat(Color(0.56, 0.66, 0.82))
-	var mat_roof_moss := _make_tinted_roof_mat(Color(0.68, 0.84, 0.66))
-	var mat_ocean := _make_water_shader_mat(Color(0.14, 0.28, 0.44, 1.0), Color(0.08, 0.18, 0.30), 0.14, Vector2(0.03, 0.015))
-	var mat_fountain_water := _make_water_shader_mat(Color(0.75, 0.96, 1.0, 1.0), Color(0.22, 0.68, 0.82), 0.32, Vector2(0.06, 0.06))
+	var mat_cobble := _make_pixel_mat("res://assets/textures/hd2d_pbr/hd2d_cobble_albedo.png", Vector3(0.36, 0.36, 0.36), true, 0.90, 0.95)
+	var mat_stone := _make_pixel_mat("res://assets/textures/hd2d_pbr/hd2d_stone_wall_albedo.png", Vector3(0.34, 0.34, 0.34), true, 0.91, 0.95)
+	var mat_wall := _make_pixel_mat("res://assets/textures/hd2d_pbr/hd2d_stone_wall_albedo.png", Vector3(0.30, 0.30, 0.30), true, 0.92, 1.05)
+	var mat_cliff := _make_pixel_mat("res://assets/textures/hd2d_pbr/hd2d_cliff_albedo.png", Vector3(0.22, 0.22, 0.22), true, 0.93, 1.00)
+	var mat_wood := _make_pixel_mat("res://assets/textures/hd2d_pbr/hd2d_wood_albedo.png", Vector3(0.40, 0.40, 0.40), true, 0.89, 0.88)
+	var mat_grass := _make_pixel_mat("res://assets/textures/sunlit_grass.png", Vector3(0.28, 0.28, 0.28), true, 0.92, 0.85)
 
 	# -----------------------------------------------------------------------
-	# 1. Surrounding Southern Ocean & Colossal Caldera Abyss (ZERO flat green lawn!)
+	# 1. EAST COLOSSAL ABYSS CHASM, AERIAL CABLES & WEST/NW SUNLIT CLIFF BLUFFS (TapNow 01/01B/01C!)
 	# -----------------------------------------------------------------------
-	_add_box_static(geo, "SouthernOceanPlane", Vector3(240.0, 0.3, 140.0), Vector3(0.0, -8.4, 62.0), mat_ocean, Vector3.ZERO, false)
-	_add_orth_colossal_abyss(geo, "OrthColossalAbyss", Vector3(0.0, 0.0, -56.0), 42.0, 38.0)
+	var abyss_pivot := Node3D.new()
+	abyss_pivot.name = "EastAbyssPivot"
+	abyss_pivot.position = Vector3(54.0, 0.0, -4.0)
+	abyss_pivot.rotation_degrees = Vector3(0.0, -90.0, 0.0) # Rotates open mouth to -X (facing Orth city) & opposite rim + cables to +X East!
+	geo.add_child(abyss_pivot)
+	_add_orth_colossal_abyss(abyss_pivot, "OrthColossalAbyss", Vector3.ZERO, 40.0, 42.0)
 
-	# Craggy rocky island cliff foundation supporting the entire terraced city above the ocean (staggered Y heights -> ZERO Z-fighting!)
-	_add_box_static(geo, "IslandCliffCore", Vector3(54.0, 8.2, 29.0), Vector3(0.5, -4.50, 1.5), mat_cliff, Vector3.ZERO, false)
-	_add_box_static(geo, "IslandCliffShoulderW", Vector3(14.0, 8.2, 20.0), Vector3(-24.5, -4.62, -2.0), mat_cliff, Vector3(0.0, 18.0, 0.0), false)
-	_add_box_static(geo, "IslandCliffShoulderE", Vector3(14.0, 8.2, 20.0), Vector3(25.5, -4.74, -1.5), mat_cliff, Vector3(0.0, -18.0, 0.0), false)
-	_add_box_static(geo, "IslandCliffSouthW", Vector3(22.0, 8.2, 10.0), Vector3(-12.5, -4.68, 14.5), mat_cliff, Vector3(0.0, -10.0, 0.0), false)
-	_add_box_static(geo, "IslandCliffSouthE", Vector3(22.0, 8.2, 10.0), Vector3(13.5, -4.80, 14.5), mat_cliff, Vector3(0.0, 10.0, 0.0), false)
-
-	# -----------------------------------------------------------------------
-	# 2. TIER 1 (Y = 0.0m): Winding Lower Market Street, Octagonal Fountain & Blacksmith Alley (flush non-overlapping slabs!)
-	# -----------------------------------------------------------------------
-	_add_box_static(geo, "LowerMarketFloor", Vector3(46.0, 0.5, 12.6), Vector3(2.5, -0.25, 7.82), mat_cobble, Vector3.ZERO, true)
-	_add_box_static(geo, "LowerCenterStrip", Vector3(15.56, 0.5, 2.70), Vector3(3.2, -0.25, 0.16), mat_cobble, Vector3.ZERO, true)
-	# East forest exit stone approach deck (x: +25.52 .. +28.5, z: +6.2 .. +11.4, flush butt!)
-	_add_box_static(geo, "EastGateApproach", Vector3(3.2, 0.5, 5.4), Vector3(27.12, -0.25, 8.8), mat_stone, Vector3.ZERO, true)
-	# South coastal carved stone balustrade & foreground diorama framing (flush non-overlapping segments!)
-	_add_box_static(geo, "SouthSeawallL", Vector3(17.96, 0.85, 0.55), Vector3(-11.02, 0.42, 13.85), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "SouthSeawallC", Vector3(10.96, 0.78, 0.55), Vector3(3.5, 0.39, 13.85), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "SouthSeawallR", Vector3(15.46, 0.85, 0.55), Vector3(16.77, 0.42, 13.85), mat_wall, Vector3.ZERO, true)
-	for bpx in [-16.0, -12.0, -8.0, -4.0, 0.0, 4.0, 8.0, 12.0, 16.0, 20.0]:
-		_add_box_static(geo, "BalustradePost_%d" % int(bpx), Vector3(0.56, 1.18, 0.68), Vector3(float(bpx), 0.59, 13.85), mat_stone, Vector3.ZERO, false)
-	# Foreground lower-cliff framing bushes perched along the open central stone balustrade (Octopath near-field defocus framing!)
-	_add_prop_sprite(geo, "res://assets/sprites/props/bush.png", Vector3(1.2, 0.45, 14.2), 0.036, 22.0, 1.35, false, true, Color(0.86, 0.94, 0.78), false)
-	_add_prop_sprite(geo, "res://assets/sprites/props/bush.png", Vector3(-4.8, 0.45, 14.2), 0.032, 22.0, 1.15, true, true, Color(0.84, 0.92, 0.76), false)
-
-	# Iconic Octagonal Stone Fountain in the Lower Market Square (NOT a flat empty courtyard!)
-	var ftn := Node3D.new()
-	ftn.name = "MarketOctagonalFountain"
-	ftn.position = Vector3(3.0, 0.0, 8.6)
-	geo.add_child(ftn)
-	var fbase_mi := MeshInstance3D.new()
-	var fbase_c := CylinderMesh.new()
-	fbase_c.top_radius = 2.05
-	fbase_c.bottom_radius = 2.25
-	fbase_c.height = 0.62
-	fbase_c.radial_segments = 8
-	fbase_c.material = mat_wall
-	fbase_mi.mesh = fbase_c
-	fbase_mi.position = Vector3(0.0, 0.31, 0.0)
-	ftn.add_child(fbase_mi)
-	var fcol_body := StaticBody3D.new()
-	var fcol_cs := CollisionShape3D.new()
-	var fcol_sh := CylinderShape3D.new()
-	fcol_sh.radius = 2.15
-	fcol_sh.height = 1.2
-	fcol_cs.shape = fcol_sh
-	fcol_cs.position = Vector3(0.0, 0.6, 0.0)
-	fcol_body.add_child(fcol_cs)
-	ftn.add_child(fcol_body)
-	var fwat_mi := MeshInstance3D.new()
-	var fwat_c := CylinderMesh.new()
-	fwat_c.top_radius = 1.72
-	fwat_c.bottom_radius = 1.72
-	fwat_c.height = 0.08
-	fwat_c.radial_segments = 8
-	fwat_c.material = mat_fountain_water
-	fwat_mi.mesh = fwat_c
-	fwat_mi.position = Vector3(0.0, 0.635, 0.0)
-	ftn.add_child(fwat_mi)
-	# Low carved octagonal stone rim ring framing the shimmering turquoise water!
-	for rim_i in range(8):
-		var rang := (float(rim_i) / 8.0) * TAU + PI / 8.0
-		_add_box_static(ftn, "FtnRim_%d" % rim_i, Vector3(1.58, 0.22, 0.28), Vector3(sin(rang) * 1.92, 0.68, cos(rang) * 1.92), mat_stone, Vector3(0.0, rad_to_deg(rang), 0.0), false)
-	_add_pillar(ftn, "FountainSpire", Vector3(0.0, 0.55, 0.0), 1.65, mat_stone, 0.32)
-	var fbowl := MeshInstance3D.new()
-	var fbowl_c := CylinderMesh.new()
-	fbowl_c.top_radius = 0.78
-	fbowl_c.bottom_radius = 0.35
-	fbowl_c.height = 0.32
-	fbowl_c.radial_segments = 8
-	fbowl_c.material = mat_stone
-	fbowl.mesh = fbowl_c
-	fbowl.position = Vector3(0.0, 1.85, 0.0)
-	ftn.add_child(fbowl)
-	var fsplash := _make_water_splash_particles(Color(0.82, 0.96, 1.0, 0.76), 22, Vector3(0.14, 0.05, 0.14), 0.068, 1.15, 1.85, -5.8, 0.76)
-	fsplash.position = Vector3(0.0, 1.98, 0.0)
-	ftn.add_child(fsplash)
+	# Deep craggy limestone cliff foundations beneath all 3 terraces + scenic West/NW sunlit bluffs (ZERO gray void!)
+	_add_box_static(geo, "CliffMass_Main", Vector3(44.0, 14.0, 48.0), Vector3(-6.0, -7.2, -1.0), mat_cliff, Vector3.ZERO, false)
+	_add_box_static(geo, "CliffBluff_NW_Back", Vector3(36.0, 22.0, 14.0), Vector3(-12.0, 4.5, -31.0), mat_cliff, Vector3(0.0, 6.0, 0.0), false)
+	_add_box_static(geo, "CliffBluff_W_Upper", Vector3(14.0, 20.0, 28.0), Vector3(-31.5, 3.5, -14.0), mat_cliff, Vector3(0.0, -8.0, 0.0), false)
+	_add_box_static(geo, "CliffBluff_W_Lower", Vector3(14.0, 16.0, 26.0), Vector3(-31.5, 0.5, 11.0), mat_cliff, Vector3(0.0, 10.0, 0.0), false)
+	_add_box_static(geo, "CliffCap_GrassNW", Vector3(34.0, 0.6, 12.0), Vector3(-12.0, 15.6, -31.0), mat_grass, Vector3(0.0, 6.0, 0.0), false)
+	_add_box_static(geo, "CliffCap_GrassW", Vector3(12.0, 0.6, 26.0), Vector3(-31.5, 13.6, -14.0), mat_grass, Vector3(0.0, -8.0, 0.0), false)
+	# South forest edge grassy slope extending smoothly past the Town Gate
+	_add_box_static(geo, "SouthForestSlope", Vector3(42.0, 4.0, 24.0), Vector3(-10.0, -2.2, 31.5), mat_grass, Vector3.ZERO, false)
 
 	# -----------------------------------------------------------------------
-	# 3. TIER 2 (Y = +2.4m): Semicircular Abyss Promenade, Wharf Cranes, Guild HQ & L-Shaped Tavern!
+	# 2. AIRTIGHT 3-TIER TAPNOW BLUEPRINT TERRAIN SLABS (Zero cracks, zero gaps!)
+	#    Tier 1 Lower = 0.0m | Tier 2 Middle = +3.6m | Tier 3 Upper = +7.2m
 	# -----------------------------------------------------------------------
-	# Center Abyss Promenade (x: -9.98 .. +10.98, z: -13.8 .. -1.20, top Y = +2.40, flush non-overlapping!)
-	_add_box_static(geo, "MidCenterPromenade", Vector3(20.96, 2.4, 12.6), Vector3(0.50, 1.2, -7.5), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "MidCenterPaving", Vector3(20.80, 0.04, 12.44), Vector3(0.50, 2.42, -7.5), mat_stone, Vector3.ZERO, false)
-	# Middle West Stair Landing (x: -9.98 .. -4.60, z: -1.18 .. +1.50, top Y = +2.40, ZERO overlap with UpperBastion!)
-	_add_box_static(geo, "MidWestLanding", Vector3(5.38, 2.4, 2.68), Vector3(-7.29, 1.2, 0.16), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "MidWestPaving", Vector3(5.26, 0.04, 2.56), Vector3(-7.29, 2.42, 0.16), mat_stone, Vector3.ZERO, false)
-	# Middle East District (x: +11.02 .. +25.0, z: -12.8 .. +1.50, top Y = +2.40, flush butt!)
-	_add_box_static(geo, "MidEastDistrict", Vector3(13.98, 2.4, 14.3), Vector3(18.01, 1.2, -5.65), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "MidEastPaving", Vector3(13.82, 0.04, 14.14), Vector3(18.01, 2.42, -5.65), mat_cobble, Vector3.ZERO, false)
+	# TIER 1 (Y = 0.0m): Lower Market Street, Arch Alley, SW Forge, SE Fountain Plaza & SE Cliff Balcony
+	_add_box_static(geo, "LowerMainMarket", Vector3(37.0, 0.6, 17.9), Vector3(-6.0, -0.30, 10.55), mat_cobble, Vector3.ZERO, true)
+	_add_box_static(geo, "LowerArchAlley", Vector3(12.6, 0.6, 8.2), Vector3(-8.8, -0.30, -2.0), mat_cobble, Vector3.ZERO, true)
+	_add_box_static(geo, "LowerEastStrip", Vector3(14.2, 0.6, 2.8), Vector3(4.5, -0.30, 0.7), mat_cobble, Vector3.ZERO, true)
+	_add_box_static(geo, "SWGateApproach", Vector3(8.4, 0.6, 6.4), Vector3(-17.4, -0.30, 21.8), mat_stone, Vector3.ZERO, true)
+	# SE Abyss Overlook Cliff Balcony + flush wooden footbridge (matching TapNow 01, 01B, 01C & Sheet 01B!)
+	_add_box_static(geo, "SEOverlookBase", Vector3(4.8, 6.0, 4.6), Vector3(14.4, -3.00, 11.4), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "SEOverlookPaving", Vector3(4.6, 0.04, 4.4), Vector3(14.4, 0.01, 11.4), mat_stone, Vector3.ZERO, false)
+	_add_box_static(geo, "SEWoodenBridge", Vector3(2.4, 0.14, 2.6), Vector3(12.2, -0.05, 11.4), mat_wood, Vector3.ZERO, true)
+	# Decorative sunlit grass garden strips around Fountain Plaza & Upper Terrace (zero collision, recessed flush)
+	_add_box_static(geo, "FountainGrassL", Vector3(2.8, 0.05, 3.2), Vector3(4.6, 0.01, 15.8), mat_grass, Vector3.ZERO, false)
+	_add_box_static(geo, "FountainGrassR", Vector3(2.8, 0.05, 3.2), Vector3(10.2, 0.01, 15.8), mat_grass, Vector3.ZERO, false)
 
-	# Retaining-wall decorative cellar storeroom wooden doors & iron bands built into the 2.4m cliff wall!
+	# TIER 2 (Y = +3.6m): Center Guild Promenade + West Tavern Terrace (linked by SM_Orth_ArchBridge!)
+	_add_box_static(geo, "MidGuildPromenade", Vector3(15.8, 3.6, 12.6), Vector3(-1.5, 1.80, -6.7), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "MidGuildPaving", Vector3(15.6, 0.04, 12.4), Vector3(-1.5, 3.61, -6.7), mat_stone, Vector3.ZERO, false)
+	_add_box_static(geo, "WestTavernTerrace", Vector3(9.6, 3.6, 13.2), Vector3(-19.8, 1.80, -5.0), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "WestTavernPaving", Vector3(9.4, 0.04, 13.0), Vector3(-19.8, 3.61, -5.0), mat_cobble, Vector3.ZERO, false)
+	# Under-Arch scenic stone back wall (closes LowerArchAlley neatly at Z=-5.8 beneath the Stone Arch Bridge!)
+	_add_box_static(geo, "UnderArchBackWall", Vector3(6.8, 3.6, 0.6), Vector3(-12.2, 1.80, -5.8), mat_wall, Vector3.ZERO, true)
 	var cellar_wood := StandardMaterial3D.new()
 	cellar_wood.albedo_color = Color(0.24, 0.15, 0.10)
 	cellar_wood.roughness = 0.90
-	for ax_val in [-15.0, -11.5, 4.6, 8.2, 18.4, 21.8]:
-		var ax: float = float(ax_val)
-		var az: float = 1.56 if (ax < -10.0 or ax > 10.5) else -1.14
-		_add_box_static(geo, "CellarDoor_%d" % int(ax * 10), Vector3(1.65, 1.65, 0.18), Vector3(ax, 0.85, az), cellar_wood, Vector3.ZERO, false)
-		_add_box_static(geo, "CellarFrameL_%d" % int(ax * 10), Vector3(0.22, 1.75, 0.28), Vector3(ax - 0.88, 0.88, az + 0.02), mat_stone, Vector3.ZERO, false)
-		_add_box_static(geo, "CellarFrameR_%d" % int(ax * 10), Vector3(0.22, 1.75, 0.28), Vector3(ax + 0.88, 0.88, az + 0.02), mat_stone, Vector3.ZERO, false)
-		_add_box_static(geo, "CellarLintel_%d" % int(ax * 10), Vector3(2.15, 0.24, 0.30), Vector3(ax, 1.78, az + 0.02), mat_stone, Vector3.ZERO, false)
-		_add_box_static(geo, "CellarBar_%d" % int(ax * 10), Vector3(1.55, 0.12, 0.22), Vector3(ax, 0.95, az + 0.03), mat_wood, Vector3.ZERO, false)
+	_add_box_static(geo, "ArchTunnelDoor", Vector3(2.1, 2.2, 0.20), Vector3(-12.2, 1.10, -5.45), cellar_wood, Vector3.ZERO, false)
+	_add_box_static(geo, "ArchTunnelLintel", Vector3(2.6, 0.28, 0.34), Vector3(-12.2, 2.30, -5.42), mat_stone, Vector3.ZERO, false)
 
-	# Overhanging Timber Wharf & Gondola Crane Deck jutting straight over the Colossal Abyss (Y = +2.42m)!
-	_add_box_static(geo, "WharfOverhangDeck", Vector3(11.8, 0.36, 5.2), Vector3(0.0, 2.26, -16.2), mat_wood, Vector3.ZERO, true)
-	# Diagonal timber support struts anchored into sheer Abyss cliff underneath the overhanging wharf!
-	for sx in [-4.8, -1.6, 1.6, 4.8]:
-		_add_box_static(geo, "WharfStrut_%d" % int(sx * 10), Vector3(0.32, 0.32, 5.8), Vector3(sx, 0.45, -15.9), mat_wood, Vector3(-34.0, 0.0, 0.0), false)
-	# Wharf guardrails (flush corners, zero Z-fighting)
-	_add_box_static(geo, "WharfRailN", Vector3(11.72, 0.62, 0.22), Vector3(0.0, 2.75, -18.7), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "WharfRailL", Vector3(0.22, 0.62, 4.96), Vector3(-5.78, 2.75, -16.1), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "WharfRailR", Vector3(0.22, 0.62, 4.96), Vector3(5.78, 2.75, -16.1), mat_wood, Vector3.ZERO, true)
-	# Twin tall Wharf Delver Crane Towers + overhead hoist arm + suspended wooden Gondola Cage over the void!
-	_add_box_static(geo, "WharfCranePostL", Vector3(0.42, 5.2, 0.42), Vector3(-3.4, 5.0, -17.8), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "WharfCranePostR", Vector3(0.42, 5.2, 0.42), Vector3(3.4, 5.0, -17.8), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "WharfCraneBeam", Vector3(7.8, 0.44, 0.50), Vector3(0.0, 7.6, -17.8), mat_wood, Vector3.ZERO, false)
-	_add_box_static(geo, "WharfHoistArm", Vector3(0.42, 0.42, 4.4), Vector3(0.0, 7.35, -19.2), mat_wood, Vector3.ZERO, false)
-	_add_box_static(geo, "WharfGondolaFloor", Vector3(2.8, 0.24, 2.4), Vector3(0.0, 1.5, -20.2), mat_wood, Vector3.ZERO, false)
-	for gcx in [-1.15, 1.15]:
-		for gcz in [-19.2, -21.2]:
-			_add_box_static(geo, "WharfCable_%d_%d" % [int(gcx * 10), int(gcz * 10)], Vector3(0.09, 6.0, 0.09), Vector3(gcx, 4.4, gcz), mat_wood, Vector3.ZERO, false)
-	for clx in [-3.4, 3.4]:
-		var cl := OmniLight3D.new()
-		cl.position = Vector3(clx, 5.6, -17.3)
-		cl.light_color = Color(1.0, 0.86, 0.62)
-		cl.light_energy = 1.35
-		cl.omni_range = 10.0
-		geo.add_child(cl)
+	# TIER 3 (Y = +7.2m): Upper Crown Terrace — Morning Star Orphanage (Left) & Gothic Clocktower (Right)!
+	_add_box_static(geo, "UpperCrownBastion", Vector3(26.0, 7.2, 11.2), Vector3(-9.0, 3.60, -18.6), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "UpperCrownPaving", Vector3(25.8, 0.04, 11.0), Vector3(-9.0, 7.21, -18.6), mat_stone, Vector3.ZERO, false)
+	_add_box_static(geo, "UpperGardenGrassL", Vector3(4.2, 0.05, 2.4), Vector3(-19.2, 7.22, -14.6), mat_grass, Vector3.ZERO, false)
+	_add_box_static(geo, "UpperGardenGrassR", Vector3(3.6, 0.05, 2.4), Vector3(-10.8, 7.22, -14.6), mat_grass, Vector3.ZERO, false)
+	for bx in [-20.5, -14.5, -3.0, 2.5]:
+		_add_box_static(geo, "UpperButtress_%d" % int(bx * 10), Vector3(1.1, 7.0, 1.1), Vector3(bx, 3.5, -12.8), mat_stone, Vector3.ZERO, false)
 
 	# -----------------------------------------------------------------------
-	# 4. TIER 3 (Y = +4.8m): Northwest Cliff Crown — Morning Star Orphanage & Skybridge Lookout!
+	# 3. THREE WIDE SMOOTH JOLT STAIRCASES (<= 26.5 deg, ZERO snags, TapNow 01B circulation!)
 	# -----------------------------------------------------------------------
-	_add_box_static(geo, "UpperOrphanageBastion", Vector3(14.48, 4.8, 14.0), Vector3(-17.26, 2.4, -4.5), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "UpperOrphanagePaving", Vector3(14.32, 0.04, 13.84), Vector3(-17.26, 4.82, -4.5), mat_stone, Vector3.ZERO, false)
-	# Heavy fortified stone buttresses supporting the 4.8m high Orphanage cliff bastion!
-	for bx in [-23.2, -17.5, -11.8]:
-		_add_box_static(geo, "BastionButtress_%d" % int(bx * 10), Vector3(1.1, 4.7, 1.2), Vector3(bx, 2.35, 3.12), mat_stone, Vector3.ZERO, false)
-	# North-West Overhanging Wooden Cliffside Catwalk (Y = +4.82m) + Raised Timber Skybridge Lookout over the Middle Promenade!
-	_add_box_static(geo, "UpperCliffCatwalk", Vector3(11.4, 0.32, 2.8), Vector3(-16.0, 4.68, -12.92), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "UpperSkybridgeLookout", Vector3(5.3, 0.32, 2.8), Vector3(-7.35, 4.68, -9.8), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "SkybridgeSupportPost", Vector3(0.55, 2.36, 0.55), Vector3(-5.0, 3.60, -10.8), mat_stone, Vector3.ZERO, true)
-	_add_box_static(geo, "SkybridgeRailN", Vector3(5.3, 0.60, 0.18), Vector3(-7.35, 5.12, -11.1), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "SkybridgeRailS", Vector3(5.3, 0.60, 0.18), Vector3(-7.35, 5.12, -8.5), mat_wood, Vector3.ZERO, true)
-	_add_box_static(geo, "SkybridgeRailE", Vector3(0.18, 0.60, 2.40), Vector3(-4.72, 5.12, -9.8), mat_wood, Vector3.ZERO, true)
+	# (a) Central Grand Staircase: Lower Market Square (0.0m) -> Middle Guild Promenade (+3.6m)
+	_add_terraced_staircase(geo, "CentralGrandStairs", Vector3(-4.8, 0.0, 6.8), Vector3(-4.8, 3.6, -0.4), 4.0, 14, mat_stone, mat_wall)
+	# (b) West Tavern Staircase: Lower Market Forge/Stall Alley (0.0m) -> West Tavern Terrace (+3.6m)
+	_add_terraced_staircase(geo, "WestTavernStairs", Vector3(-16.6, 0.0, 8.8), Vector3(-16.6, 3.6, 1.6), 3.2, 14, mat_stone, mat_wall)
+	# (c) Upper Crown Staircase: Middle Guild Promenade (+3.6m) -> Upper Orphanage & Clocktower (+7.2m)
+	_add_terraced_staircase(geo, "UpperCrownStairs", Vector3(-7.2, 3.6, -5.8), Vector3(-7.2, 7.2, -13.0), 3.6, 14, mat_stone, mat_wall)
 
 	# -----------------------------------------------------------------------
-	# 5. FOUR SMOOTH JOLT STAIRCASES (<= 24 deg, ZERO dead-ends, continuous 3-tier circulation loop!)
+	# 4. ALL 16 MODULAR BLENDER GLB KIT ASSETS (100% TapNow 01/01B/01C & Sheet 01A/01B Placement!)
 	# -----------------------------------------------------------------------
-	# 5a. Central Grand Ceremonial Staircase: Lower Fountain Square (0m) -> Middle Abyss Promenade (+2.4m)
-	_add_terraced_staircase(geo, "CentralGrandStairs", Vector3(0.0, 0.0, 4.2), Vector3(0.0, 2.4, -1.2), 4.6, 10, mat_stone, mat_wall)
-	# 5b. West Market Staircase: Lower Apothecary Market (0m) -> Open Middle West Landing (+2.4m, ZERO wall blocking top!)
-	_add_terraced_staircase(geo, "WestMarketStairs", Vector3(-7.8, 0.0, 6.9), Vector3(-7.8, 2.4, 1.5), 3.2, 10, mat_stone, mat_wall)
-	# 5c. East Forge-to-Tavern Staircase: Lower Blacksmith Alley (0m) -> Middle East Guild/Tavern (+2.4m)
-	_add_terraced_staircase(geo, "EastTavernStairs", Vector3(13.8, 0.0, 6.9), Vector3(13.8, 2.4, 1.5), 3.6, 10, mat_stone, mat_wall)
-	# 5d. Upper Orphanage Grand Staircase (placed cleanly at z=-5.4 -> opens a wide 2.0m corridor between WestMarketStairs & Promenade!)
-	_add_terraced_staircase(geo, "OrphanageGrandStairs", Vector3(-4.6, 2.4, -5.4), Vector3(-10.0, 4.8, -5.4), 3.4, 10, mat_stone, mat_wall)
+	var kits := Node3D.new()
+	kits.name = "OrthModularKits"
+	geo.add_child(kits)
 
-	# -----------------------------------------------------------------------
-	# 6. FIVE DISTINCT ANIME-GROUNDED ARCHITECTURAL LANDMARKS (ZERO cookie-cutter boxes!)
-	# -----------------------------------------------------------------------
-	# Archetype 1 (Upper Tier Y=4.8m): Morning Star Orphanage + 9.5m Gothic Belltower!
-	_add_orphanage_belltower(geo, "MorningStarOrphanage", Vector3(-17.3, 4.8, -6.6), mat_wall, mat_house, mat_roof_slate, mat_roof_red, mat_wood)
-	# Archetype 2 (Middle East-Center Y=2.4m): Cave Raider Guild Headquarters (4-column stone portico!)
-	_add_guild_hall_landmark(geo, "GuildHallHQ", Vector3(6.2, 2.4, -9.2), -8.0, mat_wall, mat_house, mat_roof_slate, mat_wood)
-	# Archetype 3 (Middle East-Arc Y=2.4m): L-Shaped 2-Wing Corner Delver's Tavern!
-	_add_l_shaped_tavern(geo, "DelverTavern", Vector3(17.0, 2.4, -6.2), -16.0, mat_wall, mat_house, mat_roof_red, mat_roof_moss, mat_wood)
-	# Archetype 4 (Lower East Alley Y=0.0m): Open-Air Blacksmith Forge Pavilion & Blast Chimney!
-	_add_blacksmith_forge_landmark(geo, "BlacksmithForge", Vector3(19.2, 0.0, 4.8), -14.0, mat_wall, mat_house, mat_roof_slate, mat_wood)
-	# Archetype 5 (Staggered, Angled Multi-Color Roof Shops, Cliff Shanties & Residences!)
-	var apoth := _add_storybook_building(geo, "ApothecaryShop", Vector3(-15.6, 0.0, 6.0), Vector3(5.2, 2.9, 3.8), mat_wall, mat_house, mat_roof_moss, mat_wood, "◆ 药师草药铺", true, true)
-	apoth.rotation_degrees.y = 18.0
-	var slum_e := _add_storybook_building(geo, "EastCliffShanty", Vector3(22.4, 2.4, -10.8), Vector3(3.8, 2.5, 3.2), mat_wood, mat_house, mat_roof_red, mat_wood, "", false, true)
-	slum_e.rotation_degrees.y = -24.0
-	var cot_sw := _add_storybook_building(geo, "HarborCottageSW", Vector3(-14.6, 0.0, 12.6), Vector3(4.6, 2.6, 3.4), mat_wall, mat_house, mat_roof_red, mat_wood, "", false, true)
-	cot_sw.rotation_degrees.y = -15.0
-	var cot_s := _add_storybook_building(geo, "RelicAppraiserS", Vector3(-8.8, 0.0, 12.8), Vector3(4.2, 2.4, 3.2), mat_wall, mat_house, mat_roof_slate, mat_wood, "", false, false)
-	cot_s.rotation_degrees.y = -8.0
-	var cot_se := _add_storybook_building(geo, "DelverInnSE", Vector3(11.4, 0.0, 12.6), Vector3(4.8, 2.8, 3.6), mat_wall, mat_house, mat_roof_moss, mat_wood, "", false, true)
-	cot_se.rotation_degrees.y = 16.0
+	# [TIER 3 UPPER-LEFT] Morning Star Orphanage
+	_add_kit_piece(kits, "MorningStarOrphanage", "res://assets/models/kits/orth/SM_Orth_Orphanage.glb",
+		Vector3(-14.6, 7.20, -19.2), 0.0, 0.86,
+		[
+			[Vector3(9.3, 6.0, 5.0), Vector3(0.0, 3.0, 0.0)],
+			[Vector3(3.3, 6.0, 1.4), Vector3(2.24, 3.0, 3.15)],
+		], [], "◆ 晨星孤儿院（推门进入）", 8.2)
 
-	# Lower Market Colorful Cloth Awning Stalls + Campfire Benches!
-	for mdef in [
-		[Vector3(-12.2, 0.0, 10.2), 14.0, mat_roof_red],
-		[Vector3(-5.2, 0.0, 11.4), -10.0, mat_roof_moss],
-		[Vector3(7.6, 0.0, 11.2), 12.0, mat_roof_slate],
+	# [TIER 3 UPPER-RIGHT] Upgraded Gothic Clocktower + Side Chapel Annex + Blue Guild Flag!
+	_add_kit_piece(kits, "OrthClocktower", "res://assets/models/kits/orth/SM_Orth_Clocktower.glb",
+		Vector3(-1.6, 7.20, -18.8), -8.0, 0.78,
+		[
+			[Vector3(3.2, 10.0, 3.2), Vector3(0.0, 5.0, 0.0)],
+			[Vector3(3.1, 5.0, 3.4), Vector3(2.0, 2.5, 0.8)],
+			[Vector3(1.7, 3.5, 2.2), Vector3(-2.0, 1.75, 0.3)],
+		])
+
+	# [TIER 2 MIDDLE-CENTER] Hero Rose-Window Cave Raider Guild Hall!
+	_add_kit_piece(kits, "GuildHallHQ", "res://assets/models/kits/orth/SM_Orth_GuildHall.glb",
+		Vector3(-0.4, 3.60, -8.8), -6.0, 0.78,
+		[[Vector3(6.4, 6.0, 4.8), Vector3(0.0, 3.0, 0.0)]], [], "◆ 探窟公会总部", 8.2)
+
+	# [TIER 2 MIDDLE-EAST] Upgraded Sleek Cantilevered Official Guild Wharf & Roofed Gondola (jutting EAST over Abyss!)
+	# Rotated -90 deg: entrance at X=+6.3 flush with Promenade, pier tip rail at X=+16.54, roofed gondola over X=+18.85!
+	_add_kit_piece(kits, "OfficialWharfCrane", "res://assets/models/kits/orth/SM_Orth_WharfCrane.glb",
+		Vector3(10.8, 3.60, -6.2), -90.0, 1.0,
+		[
+			# Walkable deck slab flush at Y=+3.60 (in local space before -90 rot: X width=5.0, Z len=10.6 centered at Z=-0.7)
+			[Vector3(5.0, 0.36, 10.6), Vector3(0.0, -0.18, -0.7)],
+			# Checkpoint Booth collider (local X=-1.75, Z=+1.2)
+			[Vector3(1.45, 2.8, 1.95), Vector3(-1.75, 1.4, 1.2)],
+			# Jib Winch collider (local X=+1.75, Z=-1.2)
+			[Vector3(1.10, 2.4, 1.25), Vector3(1.75, 1.2, -1.2)],
+		], [], "◆ 探窟公会官方主吊台", 5.8)
+
+	# [TIER 2 MIDDLE-BRIDGE] Sculpted Masonry Stone Arch Bridge linking Guild Promenade <-> West Tavern Terrace!
+	_add_kit_piece(kits, "OrthStoneArchBridge", "res://assets/models/kits/orth/SM_Orth_ArchBridge.glb",
+		Vector3(-12.2, 3.60, -3.8), 0.0, 1.0,
+		[
+			# Solid flush walkable roadway at Y=+3.60
+			[Vector3(7.2, 0.44, 3.4), Vector3(0.0, -0.22, 0.0)],
+			# 4m airtight North & South bridge parapet walls (ZERO fall-off!)
+			[Vector3(6.6, 4.0, 0.48), Vector3(0.0, 2.0, -1.68)],
+			[Vector3(6.6, 4.0, 0.48), Vector3(0.0, 2.0,  1.68)],
+		])
+
+	# [TIER 2 MIDDLE-WEST] Cozy L-Shaped Delver's Tavern + Twin Cliffside Updraft Windmills behind it!
+	_add_kit_piece(kits, "DelverTavern", "res://assets/models/kits/orth/SM_Orth_Tavern.glb",
+		Vector3(-20.4, 3.60, -4.6), 16.0, 0.80,
+		[
+			[Vector3(6.2, 6.0, 4.5), Vector3(-0.2, 3.0, -0.2)],
+			[Vector3(2.5, 5.0, 3.0), Vector3(2.5, 2.5, 1.1)],
+		], [], "◆ 探窟酒馆（推门进入）", 7.6)
+	_add_kit_piece(kits, "WindmillWest1", "res://assets/models/kits/orth/SM_Orth_Windmill.glb",
+		Vector3(-23.0, 3.60, -9.8), 28.0, 0.84, [], [[1.35, 4.0, Vector3(0.0, 2.0, 0.0)]])
+	_add_kit_piece(kits, "WindmillWest2", "res://assets/models/kits/orth/SM_Orth_Windmill.glb",
+		Vector3(-18.2, 3.60, -10.8), 18.0, 0.90, [], [[1.40, 4.0, Vector3(0.0, 2.0, 0.0)]])
+
+	# [TIER 1 LOWER-SOUTHWEST] Upgraded Gabled Open-Air Blacksmith Forge + Apothecary Corner Shop!
+	_add_kit_piece(kits, "BlacksmithForge", "res://assets/models/kits/orth/SM_Orth_Forge.glb",
+		Vector3(-19.2, 0.0, 13.0), 14.0, 0.84,
+		[[Vector3(5.6, 4.5, 3.8), Vector3(0.0, 2.25, -0.2)]], [], "◆ 铁匠锻炉铺", 5.8)
+	_add_kit_piece(kits, "ApothecaryShop", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
+		Vector3(-22.2, 0.0, 7.2), 48.0, 0.80,
+		[[Vector3(4.6, 5.0, 3.6), Vector3(0.0, 2.5, 0.0)]], [], "◆ 药师草药铺", 6.4)
+
+	# [TIER 1 LOWER-MID & SOUTH] Exact Shop Houses framing the Central Stairs & Fountain Plaza (TapNow 01B!)
+	_add_kit_piece(kits, "MidEastShopHouse", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
+		Vector3(1.4, 0.0, 4.4), -14.0, 0.84,
+		[[Vector3(4.9, 5.0, 3.8), Vector3(0.0, 2.5, 0.0)]])
+	_add_kit_piece(kits, "SouthMarketHouse", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
+		Vector3(-6.6, 0.0, 16.8), 166.0, 0.80,
+		[[Vector3(4.6, 5.0, 3.6), Vector3(0.0, 2.5, 0.0)]])
+
+	# [TIER 1 LOWER-SOUTHEAST] Iconic 3-Tier Octagonal Stone Fountain overlooking the East Abyss!
+	_add_kit_piece(kits, "MarketOctagonalFountain", "res://assets/models/kits/orth/SM_Orth_Fountain.glb",
+		Vector3(7.4, 0.0, 11.6), 0.0, 0.88,
+		[], [[2.40, 1.8, Vector3(0.0, 0.9, 0.0)]])
+	var fsplash := _make_water_splash_particles(Color(0.82, 0.96, 1.0, 0.78), 22, Vector3(0.16, 0.05, 0.16), 0.072, 1.15, 1.95, -5.8, 0.78)
+	fsplash.name = "FountainSplashParticles"
+	fsplash.position = Vector3(7.4, 3.05, 11.6)
+	geo.add_child(fsplash)
+
+	# [TIER 1 LOWER-SOUTHWEST FOREST EXIT] UNMISTAKABLE Grand Arched Stone Town Gatehouse!
+	# Clear 4.2m wide walk-through arch along Z straight South into EastGatePortal -> Map 2 Forest!
+	_add_kit_piece(kits, "OrthSouthWestTownGate", "res://assets/models/kits/orth/SM_Orth_TownGate.glb",
+		Vector3(-17.4, 0.0, 19.2), 0.0, 1.0,
+		[
+			[Vector3(2.6, 5.0, 3.4), Vector3(-3.4, 2.5, 0.0)],
+			[Vector3(2.6, 5.0, 3.4), Vector3( 3.4, 2.5, 0.0)],
+		], [], "↓ 镇外森林城门（出镇入口）", 7.8)
+
+	# [TIER 1 LOWER MARKET] 3 Striped-Awning Market Stalls lining the curved cobblestone street!
+	for sdef in [
+		["MarketStallW", Vector3(-12.4, 0.0, 10.6), 34.0],
+		["MarketStallMid", Vector3(-10.6, 0.0, 13.6), 44.0],
+		["MarketStallS", Vector3(-1.8, 0.0, 16.4), 164.0],
 	]:
-		var stall := Node3D.new()
-		stall.position = mdef[0]
-		stall.rotation_degrees.y = mdef[1]
-		geo.add_child(stall)
-		_add_box_static(stall, "Base", Vector3(2.8, 0.85, 1.2), Vector3(0.0, 0.425, 0.0), mat_wood, Vector3.ZERO, true)
-		_add_box_static(stall, "Canopy", Vector3(3.1, 0.14, 1.65), Vector3(0.0, 2.2, 0.0), mdef[2], Vector3(14.0, 0.0, 0.0), false)
-		for spx in [-1.25, 1.25]:
-			_add_box_static(stall, "Post_%d" % int(spx * 10), Vector3(0.14, 2.15, 0.14), Vector3(spx, 1.08, 0.0), mat_wood, Vector3.ZERO, false)
-	_add_box_static(geo, "CampBenchL", Vector3(0.68, 0.42, 2.0), Vector3(-3.5, 0.21, 7.6), mat_wood, Vector3(0.0, 12.0, 0.0), true)
+		_add_kit_piece(kits, sdef[0], "res://assets/models/kits/orth/SM_Orth_MarketStall.glb",
+			sdef[1], float(sdef[2]), 0.96,
+			[[Vector3(2.7, 2.2, 1.5), Vector3(0.0, 1.1, 0.0)]])
 
-	# Iconic Orth Updraft Windmills crowning the West & East Abyss Rim!
-	for wm_def in [
-		[Vector3(-22.8, 4.82, -10.8), 0.046, false],
-		[Vector3(23.4, 2.42, -11.6), 0.044, true],
-		[Vector3(-18.8, 0.02, 12.4), 0.036, false],
+	# [SHARED STREET FURNITURE] Crafted Wood & Iron Benches + Expedition Cargo Crate/Barrel Clusters!
+	for bdef in [
+		["Bench_FountainN", Vector3(7.4, 0.0, 7.6), 0.0],
+		["Bench_Campfire",  Vector3(-11.2, 0.0, 8.2), 78.0],
+		["Bench_GuildPlaza",Vector3(3.6, 3.60, -1.6), 180.0],
+		["Bench_Orphanage", Vector3(-10.8, 7.20, -14.2), 0.0],
 	]:
-		var wm := _make_sprite3d("res://assets/sprites/props/windmill_prop.png", 1, 1, wm_def[1], 68.0, true)
-		wm.position = wm_def[0]
-		wm.flip_h = wm_def[2]
-		geo.add_child(wm)
+		_add_kit_piece(kits, bdef[0], "res://assets/models/kits/shared/SM_Shared_Bench.glb",
+			bdef[1], float(bdef[2]), 1.0,
+			[[Vector3(1.95, 1.0, 0.65), Vector3(0.0, 0.5, 0.0)]])
 
-	# Festive Orth Triangular Bunting Garlands draped at multiple elevations!
-	_add_bunting_garland(geo, "BuntingWharf", Vector3(-6.2, 6.2, -11.5), Vector3(4.2, 5.8, -8.8), 9)
-	_add_bunting_garland(geo, "BuntingMidEast", Vector3(8.5, 5.8, -6.2), Vector3(15.2, 5.6, -4.5), 7)
-	_add_bunting_garland(geo, "BuntingLowerMarket", Vector3(-12.5, 3.6, 7.0), Vector3(10.5, 3.8, 6.2), 11)
-	_add_bunting_garland(geo, "BuntingOrphanage", Vector3(-13.2, 8.6, -3.5), Vector3(-6.5, 6.2, -2.5), 7)
+	for cgdef in [
+		["Cargo_Wharf",   Vector3(5.0, 3.60, -10.8), 22.0],
+		["Cargo_Tavern",  Vector3(-17.0, 3.60, -7.8), -18.0],
+		["Cargo_Forge",   Vector3(-15.0, 0.0, 11.4), 12.0],
+		["Cargo_Fountain",Vector3(4.6, 0.0, 7.4), -26.0],
+		["Cargo_Clock",   Vector3(-5.2, 7.20, -17.4), 15.0],
+	]:
+		_add_kit_piece(kits, cgdef[0], "res://assets/models/kits/shared/SM_Shared_CargoCluster.glb",
+			cgdef[1], float(cgdef[2]), 1.0,
+			[[Vector3(1.75, 1.5, 1.45), Vector3(0.0, 0.75, 0.0)]])
 
-	# Stone Arch East Gate leading out toward the Wilderness Forest!
-	_add_box_static(geo, "EastGatePillarN", Vector3(0.85, 3.6, 0.85), Vector3(23.2, 1.8, 6.4), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "EastGatePillarS", Vector3(0.85, 3.6, 0.85), Vector3(23.2, 1.8, 11.2), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "EastGateLintel", Vector3(0.95, 0.72, 5.8), Vector3(23.2, 3.65, 8.8), mat_stone, Vector3.ZERO, false)
+	# [SHARED STREET LIGHTING] 10 Wrought-Iron Streetlamps + Warm Golden Point Lights!
+	for lidx in range(10):
+		var ldefs := [
+			[Vector3(-11.4, 7.20, -13.6), 0.0],
+			[Vector3(-4.2, 7.20, -13.6), 0.0],
+			[Vector3(-8.4, 3.60, -1.2), 15.0],
+			[Vector3(5.4, 3.60, -2.8), -30.0],
+			[Vector3(-15.8, 3.60, -0.6), 20.0],
+			[Vector3(-7.4, 0.0, 7.0), 0.0],
+			[Vector3(4.2, 0.0, 11.4), 90.0],
+			[Vector3(11.4, 0.0, 8.8), -90.0],
+			[Vector3(-19.8, 0.0, 17.6), 0.0],
+			[Vector3(-15.0, 0.0, 17.6), 0.0],
+		]
+		var ld: Array = ldefs[lidx]
+		_add_kit_piece(kits, "LampPost_%d" % lidx, "res://assets/models/kits/shared/SM_Shared_LampPost.glb",
+			ld[0], float(ld[1]), 1.0, [], [[0.28, 3.0, Vector3(0.0, 1.5, 0.0)]])
+		var ol := OmniLight3D.new()
+		ol.name = "LampGlow_%d" % lidx
+		ol.position = (ld[0] as Vector3) + Vector3(0.0, 3.0, 0.0)
+		ol.light_color = Color(1.0, 0.74, 0.34)
+		ol.light_energy = 2.0
+		ol.omni_range = 9.5
+		geo.add_child(ol)
+
+	# Warm hero accent lights (Forge Furnace, SW Gate Tunnel, Fountain Shimmer, Wharf Tip)
+	for aldef in [
+		["Light_ForgeHearth", Vector3(-19.0, 1.35, 13.0), Color(1.0, 0.50, 0.16), 3.0, 10.0],
+		["Light_GateTunnel",  Vector3(-17.4, 2.80, 19.2), Color(1.0, 0.86, 0.52), 2.5, 11.5],
+		["Light_Fountain",    Vector3(7.4,   2.70, 11.6), Color(0.65, 0.92, 1.0), 1.5, 9.5],
+		["Light_WharfTip",    Vector3(15.2,  5.60, -6.2), Color(1.0, 0.84, 0.54), 1.9, 12.0],
+	]:
+		var aol := OmniLight3D.new()
+		aol.name = aldef[0]
+		aol.position = aldef[1]
+		aol.light_color = aldef[2]
+		aol.light_energy = aldef[3]
+		aol.omni_range = aldef[4]
+		geo.add_child(aol)
+
+	# [SHARED HD-2D PIXEL FOLIAGE] True Octopath Traveler Layered Pixel Trees, Bushes, Hanging Ivy & Wall Grass (ZERO cone trees!)
+	for tidx in range(12):
+		var tdefs := [
+			["res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb", Vector3(-20.8, 7.20, -14.4), 0.92, true],
+			["res://assets/models/kits/shared/SM_Shared_PineTree.glb",      Vector3(-9.8, 7.20, -22.2),  0.96, true],
+			["res://assets/models/kits/shared/SM_Shared_Cypress.glb",       Vector3(2.8, 7.20, -14.4),   0.98, true],
+			["res://assets/models/kits/shared/SM_Shared_PineTree.glb",      Vector3(-23.2, 3.60, 0.2),   0.94, true],
+			["res://assets/models/kits/shared/SM_Shared_Cypress.glb",       Vector3(5.0, 3.60, -12.0),   0.92, true],
+			["res://assets/models/kits/shared/SM_Shared_Cypress.glb",       Vector3(11.2, 0.0, 6.2),     1.04, true],
+			["res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb", Vector3(10.8, 0.0, 17.0),    0.88, true],
+			["res://assets/models/kits/shared/SM_Shared_PineTree.glb",      Vector3(-23.4, 0.0, 17.6),   1.02, true],
+			["res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb", Vector3(-12.2, 0.0, 18.2),   0.82, true],
+			["res://assets/models/kits/shared/SM_Shared_Cypress.glb",       Vector3(-0.2, 0.0, 18.4),    1.02, true],
+			# Background NW & West cliff crown pines (rich Octopath cliff framing!)
+			["res://assets/models/kits/shared/SM_Shared_PineTree.glb",      Vector3(-26.5, 13.8, -16.0), 1.35, false],
+			["res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb", Vector3(-16.0, 15.8, -26.5), 1.40, false],
+		]
+		var td: Array = tdefs[tidx]
+		var tcols := [[0.55, 3.0, Vector3(0.0, 1.5, 0.0)]] if bool(td[3]) else []
+		_add_kit_piece(kits, "HD2DTree_%d" % tidx, td[0], td[1], float(tidx * 37), float(td[2]), [], tcols)
+
+	# Lush Flowering Shrubs framing Orphanage gardens, Fountain Plaza & Tavern Terrace!
+	for bidx in range(6):
+		var fbdefs := [
+			[Vector3(-19.2, 7.20, -14.6), 0.95],
+			[Vector3(-10.8, 7.20, -14.6), 0.90],
+			[Vector3(4.6, 0.0, 15.8), 1.02],
+			[Vector3(10.2, 0.0, 15.8), 0.98],
+			[Vector3(-22.8, 3.60, -1.8), 0.92],
+			[Vector3(4.6, 3.60, -1.2), 0.88],
+		]
+		var fbd: Array = fbdefs[bidx]
+		_add_kit_piece(kits, "FlowerBush_%d" % bidx, "res://assets/models/kits/shared/SM_Shared_FlowerBush.glb",
+			fbd[0], float(bidx * 55), float(fbd[1]))
+
+	# Cascading Hanging Ivy & Balcony Flower Vines draped down cliff walls & Stone Arch Bridge!
+	for ividx in range(8):
+		var ivdefs := [
+			["res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(-16.5, 7.20, -12.90), 0.0, 1.05],
+			["res://assets/models/kits/shared/SM_Shared_BalconyIvy.glb", Vector3(-12.5, 7.20, -12.90), 0.0, 1.00],
+			["res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(-1.5,  7.20, -12.90), 0.0, 1.05],
+			["res://assets/models/kits/shared/SM_Shared_BalconyIvy.glb", Vector3(-12.2, 3.65, -1.95),  0.0, 1.05],
+			["res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(-8.2,  3.60, -0.35),  0.0, 1.00],
+			["res://assets/models/kits/shared/SM_Shared_BalconyIvy.glb", Vector3(2.8,   3.60, -0.35),  0.0, 1.00],
+			["res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(-21.2, 3.60,  1.65),  0.0, 1.05],
+			["res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(12.55, 0.15,  7.60), -90.0, 1.15],
+		]
+		var ivd: Array = ivdefs[ividx]
+		_add_kit_piece(kits, "HangingIvy_%d" % ividx, ivd[0], ivd[1], float(ivd[2]), float(ivd[3]))
+
+	# Wall-Base Mossy Grass & Fern-Rock Transitions (eliminates hard 90-deg floor/wall seams!)
+	for wgidx in range(6):
+		var wgdefs := [
+			[Vector3(-10.2, 0.0, 0.05), 0.0, 1.0],
+			[Vector3(-0.8, 0.0, 0.05), 0.0, 1.05],
+			[Vector3(5.6, 0.0, 0.05), 0.0, 1.0],
+			[Vector3(-21.8, 0.0, 2.05), 0.0, 1.05],
+			[Vector3(-19.5, 7.20, -13.35), 0.0, 1.0],
+			[Vector3(-3.0, 7.20, -13.35), 0.0, 1.0],
+		]
+		var wgd: Array = wgdefs[wgidx]
+		_add_kit_piece(kits, "WallGrass_%d" % wgidx, "res://assets/models/kits/shared/SM_Shared_WallGrass.glb",
+			wgd[0], float(wgd[1]), float(wgd[2]))
+	for fridx in range(5):
+		var frdefs := [
+			[Vector3(11.4, 0.0, 14.4), 0.95],
+			[Vector3(11.6, 0.0, 8.6), 0.90],
+			[Vector3(-23.2, 0.0, 14.6), 1.00],
+			[Vector3(-14.2, 0.0, -4.6), 0.92],
+			[Vector3(2.8, 7.20, -22.2), 0.96],
+		]
+		var frd: Array = frdefs[fridx]
+		_add_kit_piece(kits, "FernRock_%d" % fridx, "res://assets/models/kits/shared/SM_Shared_FernRock.glb",
+			frd[0], float(fridx * 63), float(frd[1]))
+
+	# Festive Orth Bunting Garlands draped over the Arch Bridge, Guild Plaza & Market Street!
+	_add_bunting_garland(geo, "BuntingArchBridge", Vector3(-16.2, 7.2, -3.8), Vector3(-6.2, 7.4, -4.6), 8)
+	_add_bunting_garland(geo, "BuntingMarketStreet", Vector3(-15.5, 4.2, 10.2), Vector3(-1.2, 4.2, 8.6), 10)
+	_add_bunting_garland(geo, "BuntingUpperCrown", Vector3(-10.8, 10.8, -16.8), Vector3(-3.8, 10.8, -16.8), 7)
 
 	# -----------------------------------------------------------------------
-	# 7. Airtight Terrace Balustrades & Safety Bounds (leaving all 4 staircases completely open!)
+	# 5. HERMETICALLY SEALED PARAPETS & 4m CONTINUOUS SAFETY WALLS (ZERO FALL-OFFS!)
 	# -----------------------------------------------------------------------
-	# Visible low stone/wood cliff edge parapets along North Abyss Rim & Terrace Drop-offs
 	for par in [
-		# Upper Orphanage Terrace perimeter rails (leaving OrphanageGrandStairs z=-7.2..-3.6 & Skybridge z=-11.2..-8.4 open!)
-		["RailUpperN", Vector3(11.4, 0.60, 0.24), Vector3(-16.0, 5.12, -14.25), mat_wood],
-		["RailUpperW", Vector3(0.24, 0.60, 14.0), Vector3(-24.3, 5.12, -4.5), mat_wall],
-		["RailUpperS", Vector3(14.0, 0.60, 0.24), Vector3(-17.26, 5.12, 2.35), mat_wall],
-		["RailUpperE_Mid", Vector3(0.24, 0.60, 1.0), Vector3(-10.16, 5.12, -7.85), mat_wall],
-		["RailUpperE_S", Vector3(0.24, 0.60, 5.6), Vector3(-10.16, 5.12, -0.55), mat_wall],
-		# Middle Promenade North Abyss cliff rails flanking the Wharf Deck
-		["RailMidN_W", Vector3(4.2, 0.62, 0.28), Vector3(-7.9, 2.74, -13.65), mat_wall],
-		["RailMidN_E", Vector3(5.0, 0.62, 0.28), Vector3(8.4, 2.74, -13.65), mat_wall],
-		["RailMidEastN", Vector3(13.6, 0.62, 0.28), Vector3(18.0, 2.74, -12.65), mat_wall],
-		# Middle Terrace South drop-off parapets (leaving Central, West & East staircase mouths open!)
-		["RailMidS_MidL", Vector3(2.1, 0.58, 0.24), Vector3(-3.50, 2.72, -1.32), mat_wall],
-		["RailMidS_MidR", Vector3(8.3, 0.58, 0.24), Vector3(6.65, 2.72, -1.32), mat_wall],
-		["RailMidS_EastR", Vector3(8.8, 0.58, 0.24), Vector3(20.3, 2.72, 1.38), mat_wall],
+		# Upper Crown Terrace stone parapets (leaving UpperCrownStairs X=-9.0..-5.4 completely open!)
+		["RailUpperN", Vector3(26.0, 0.65, 0.30), Vector3(-9.0, 7.52, -24.05), mat_wall],
+		["RailUpperW", Vector3(0.30, 0.65, 11.2), Vector3(-21.85, 7.52, -18.6), mat_wall],
+		["RailUpperE", Vector3(0.30, 0.65, 11.2), Vector3(3.85, 7.52, -18.6), mat_wall],
+		["RailUpperS_W", Vector3(13.0, 0.65, 0.30), Vector3(-15.5, 7.52, -13.10), mat_wall],
+		["RailUpperS_E", Vector3(9.4, 0.65, 0.30), Vector3(-0.7, 7.52, -13.10), mat_wall],
+		# Middle Guild Promenade parapets (leaving Wharf X=+6.4 Z=-8.7..-3.7, ArchBridge X=-9.4 Z=-5.4..-2.2, CentralStairs Z=-0.4 X=-6.8..-2.8 open!)
+		["RailMidN_E", Vector3(11.8, 0.65, 0.30), Vector3(0.5, 3.92, -12.90), mat_wall],
+		["RailMidW_N", Vector3(0.30, 0.65, 7.6), Vector3(-9.28, 3.92, -9.2), mat_wall],
+		["RailMidW_S", Vector3(0.30, 0.65, 1.9), Vector3(-9.28, 3.92, -1.3), mat_wall],
+		["RailMidE_N", Vector3(0.30, 0.65, 4.4), Vector3(6.28, 3.92, -10.8), mat_wall],
+		["RailMidE_S", Vector3(0.30, 0.65, 3.4), Vector3(6.28, 3.92, -2.05), mat_wall],
+		["RailMidS_W", Vector3(2.6, 0.65, 0.30), Vector3(-8.1, 3.92, -0.52), mat_wall],
+		["RailMidS_E", Vector3(9.2, 0.65, 0.30), Vector3(1.8, 3.92, -0.52), mat_wall],
+		# West Tavern Terrace parapets (leaving ArchBridge X=-15.0 Z=-5.4..-2.2 & WestTavernStairs Z=+1.6 X=-18.2..-15.0 open!)
+		["RailTavN", Vector3(9.6, 0.65, 0.30), Vector3(-19.8, 3.92, -11.45), mat_wall],
+		["RailTavW", Vector3(0.30, 0.65, 13.2), Vector3(-24.45, 3.92, -5.0), mat_wall],
+		["RailTavE_N", Vector3(0.30, 0.65, 6.2), Vector3(-15.10, 3.92, -8.5), mat_wall],
+		["RailTavE_S", Vector3(0.30, 0.65, 3.8), Vector3(-15.10, 3.92, -0.25), mat_wall],
+		["RailTavS_W", Vector3(6.4, 0.65, 0.30), Vector3(-21.3, 3.92, 1.48), mat_wall],
+		# Lower Tier East Abyss & South Parapets (leaving ONLY SEOverlook bridge Z=10.0..12.8 & SW TownGate arch X=-19.5..-15.3 open!)
+		["RailLowE_N", Vector3(0.32, 0.72, 8.6), Vector3(12.35, 0.36, 5.75), mat_wall],
+		["RailLowE_S", Vector3(0.32, 0.72, 6.8), Vector3(12.35, 0.36, 16.15), mat_wall],
+		["RailLowS_W", Vector3(5.0, 0.72, 0.32), Vector3(-22.0, 0.36, 19.35), mat_wall],
+		["RailLowS_E", Vector3(27.8, 0.72, 0.32), Vector3(-1.4, 0.36, 19.35), mat_wall],
+		["RailLowW",   Vector3(0.32, 0.72, 18.0), Vector3(-24.35, 0.36, 10.5), mat_wall],
+		# SE Abyss Overlook Balcony visible timber railings (3 sides, flush!)
+		["RailSE_N", Vector3(4.6, 0.72, 0.24), Vector3(14.4, 0.38, 9.30), mat_wood],
+		["RailSE_S", Vector3(4.6, 0.72, 0.24), Vector3(14.4, 0.38, 13.50), mat_wood],
+		["RailSE_E", Vector3(0.24, 0.72, 4.4), Vector3(16.58, 0.38, 11.40), mat_wood],
 	]:
 		_add_box_static(geo, par[0], par[1], par[2], par[3], Vector3.ZERO, true)
 
-	# Lazy, whisper-fine warm golden sunset dust motes drifting across Orth's terraced streets (soft radial glow orbs!)
-	var sunset_motes := _make_ember_particles(Color(1.0, 0.92, 0.70, 0.46), Color(1.0, 0.82, 0.50), 30, Vector3(20.0, 3.8, 14.0), 0.068, 0.08, 0.26, 0.02, 5.4)
-	sunset_motes.position = Vector3(1.0, 2.8, 1.5)
+	# Full-height 4.0m airtight invisible safety walls along EVERY outer cliff, Wharf edge & Balcony!
+	var bounds := Node3D.new()
+	bounds.name = "TownSafetyBounds"
+	geo.add_child(bounds)
+	for wdef in [
+		# Official Wharf 3-sided airtight 4m walls (IMPOSSIBLE to walk onto crane booms or fall!)
+		["BoundWharf_EastTip", Vector3(0.55, 4.0, 5.4), Vector3(16.50, 5.60, -6.20)],
+		["BoundWharf_North",   Vector3(10.8, 4.0, 0.55), Vector3(11.50, 5.60, -8.65)],
+		["BoundWharf_South",   Vector3(10.8, 4.0, 0.55), Vector3(11.50, 5.60, -3.75)],
+		# Upper Crown outer 4m walls (leaving UpperCrownStairs X=-9.0..-5.4 open!)
+		["BoundUpper_N",   Vector3(26.6, 4.0, 0.55), Vector3(-9.0, 9.20, -24.10)],
+		["BoundUpper_W",   Vector3(0.55, 4.0, 11.8), Vector3(-21.95, 9.20, -18.6)],
+		["BoundUpper_E",   Vector3(0.55, 4.0, 11.8), Vector3(3.95, 9.20, -18.6)],
+		["BoundUpper_SW",  Vector3(13.2, 4.0, 0.55), Vector3(-15.5, 9.20, -13.10)],
+		["BoundUpper_SE",  Vector3(9.6, 4.0, 0.55), Vector3(-0.7, 9.20, -13.10)],
+		# Middle Guild Promenade 4m cliff walls
+		["BoundMid_N_E",   Vector3(11.8, 4.0, 0.55), Vector3(0.5, 5.60, -12.95)],
+		["BoundMid_E_N",   Vector3(0.55, 4.0, 4.6), Vector3(6.35, 5.60, -10.8)],
+		["BoundMid_E_S",   Vector3(0.55, 4.0, 3.6), Vector3(6.35, 5.60, -2.05)],
+		["BoundMid_W_N",   Vector3(0.55, 4.0, 7.6), Vector3(-9.35, 5.60, -9.2)],
+		["BoundMid_W_S",   Vector3(0.55, 4.0, 1.9), Vector3(-9.35, 5.60, -1.3)],
+		["BoundMid_S_W",   Vector3(2.6, 4.0, 0.55), Vector3(-8.1, 5.60, -0.52)],
+		["BoundMid_S_E",   Vector3(9.4, 4.0, 0.55), Vector3(1.8, 5.60, -0.52)],
+		# West Tavern Terrace 4m walls
+		["BoundTav_N",     Vector3(10.0, 4.0, 0.55), Vector3(-19.8, 5.60, -11.50)],
+		["BoundTav_W",     Vector3(0.55, 4.0, 13.6), Vector3(-24.50, 5.60, -5.0)],
+		["BoundTav_E_N",   Vector3(0.55, 4.0, 6.2), Vector3(-15.08, 5.60, -8.5)],
+		["BoundTav_E_S",   Vector3(0.55, 4.0, 3.8), Vector3(-15.08, 5.60, -0.25)],
+		["BoundTav_S_W",   Vector3(6.5, 4.0, 0.55), Vector3(-21.3, 5.60, 1.50)],
+		# Lower Market outer 4m walls (leaving ONLY SW TownGate arch X=-19.5..-15.3 & SE Balcony Z=10.0..12.8 open!)
+		["BoundLow_W",     Vector3(0.65, 4.0, 18.6), Vector3(-24.45, 2.0, 10.5)],
+		["BoundLow_E_N",   Vector3(0.65, 4.0, 9.0), Vector3(12.40, 2.0, 5.5)],
+		["BoundLow_E_S",   Vector3(0.65, 4.0, 7.0), Vector3(12.40, 2.0, 16.2)],
+		["BoundLow_S_W",   Vector3(5.2, 4.0, 0.65), Vector3(-22.0, 2.0, 19.40)],
+		["BoundLow_S_E",   Vector3(28.0, 4.0, 0.65), Vector3(-1.4, 2.0, 19.40)],
+		["BoundLow_GateBack", Vector3(7.0, 4.0, 0.65), Vector3(-17.4, 2.0, 22.8)],
+		# SE Abyss Overlook Balcony 3-sided airtight 4m walls
+		["BoundSE_N",      Vector3(5.0, 4.0, 0.55), Vector3(14.4, 2.0, 9.25)],
+		["BoundSE_S",      Vector3(5.0, 4.0, 0.55), Vector3(14.4, 2.0, 13.55)],
+		["BoundSE_E",      Vector3(0.55, 4.0, 4.8), Vector3(16.65, 2.0, 11.40)],
+	]:
+		_add_invisible_wall(bounds, wdef[0], wdef[1], wdef[2])
+
+	# Whisper-fine warm golden sunset dust motes drifting across Orth's terraced streets
+	var sunset_motes := _make_ember_particles(Color(1.0, 0.92, 0.70, 0.46), Color(1.0, 0.82, 0.50), 30, Vector3(22.0, 4.5, 18.0), 0.068, 0.08, 0.26, 0.02, 5.4)
+	sunset_motes.position = Vector3(-4.0, 3.8, 2.0)
 	geo.add_child(sunset_motes)
 
-	# Full-height invisible safety colliders preventing any clipping off cliffs or terraces
-	for wdef in [
-		["BoundWharfN", Vector3(12.2, 4.0, 0.6), Vector3(0.0, 4.4, -18.75)],
-		["BoundWharfL", Vector3(0.6, 4.0, 5.4), Vector3(-5.85, 4.4, -16.1)],
-		["BoundWharfR", Vector3(0.6, 4.0, 5.4), Vector3(5.85, 4.4, -16.1)],
-		["BoundMidN_W", Vector3(5.2, 4.0, 0.6), Vector3(-8.2, 4.4, -13.75)],
-		["BoundMidN_E", Vector3(5.6, 4.0, 0.6), Vector3(8.4, 4.4, -13.75)],
-		["BoundMidEastN", Vector3(14.4, 4.0, 0.6), Vector3(18.0, 4.4, -12.75)],
-		["BoundMidEastE", Vector3(0.6, 4.0, 15.0), Vector3(24.9, 4.4, -5.5)],
-		["BoundUpperN", Vector3(13.0, 4.0, 0.6), Vector3(-16.5, 6.8, -14.3)],
-		["BoundUpperW", Vector3(0.6, 4.0, 17.0), Vector3(-24.4, 6.8, -5.5)],
-		["BoundUpperS", Vector3(15.0, 4.0, 0.6), Vector3(-17.2, 6.8, 2.4)],
-		["BoundLowerS", Vector3(48.0, 4.0, 0.8), Vector3(2.5, 2.0, 13.95)],
-		["BoundLowerW", Vector3(0.8, 4.0, 15.0), Vector3(-20.2, 2.0, 7.0)],
-		["BoundLowerE_N", Vector3(0.8, 4.0, 5.5), Vector3(24.2, 2.0, 3.6)],
-		["BoundLowerE_S", Vector3(0.8, 4.0, 3.6), Vector3(24.2, 2.0, 12.6)],
-		["BoundLowerE_Far", Vector3(0.8, 4.0, 6.5), Vector3(26.2, 2.0, 8.8)],
-	]:
-		var wb := StaticBody3D.new()
-		wb.name = wdef[0]
-		wb.position = wdef[2]
-		var wcs := CollisionShape3D.new()
-		var wsh := BoxShape3D.new()
-		wsh.size = wdef[1]
-		wcs.shape = wsh
-		wb.add_child(wcs)
-		geo.add_child(wb)
-
-	# -----------------------------------------------------------------------
-	# 8. True 3D Glowing Street Lanterns, 3D Pixel Pines, 3D Picket Fences & Foreground Diorama Framing!
-	# -----------------------------------------------------------------------
-	for lpos in [
-		Vector3(-12.5, 4.80, -1.8), Vector3(-19.5, 4.80, -2.5),
-		Vector3(-5.2, 2.40, -13.0), Vector3(5.2, 2.40, -13.0),
-		Vector3(10.8, 2.40, -4.6), Vector3(15.8, 2.40, -0.5),
-		Vector3(-4.2, 0.00, 5.8), Vector3(5.8, 0.00, 6.2),
-		Vector3(21.4, 0.00, 6.8), Vector3(21.4, 0.00, 10.8),
-	]:
-		_add_3d_street_lantern(geo, lpos, Color(1.0, 0.68, 0.28), 2.8, 9.2)
-
-	# Handcrafted 3D Wooden Picket Fences framing cliff gardens & alley edges (Octopath miniature vibe!)
-	_add_3d_picket_fence(geo, "FenceOrphanageGarden", Vector3(-20.2, 4.80, 1.8), Vector3(-12.4, 4.80, 1.8), mat_wood, false)
-	_add_3d_picket_fence(geo, "FenceApothGarden", Vector3(-19.2, 0.00, 3.2), Vector3(-12.4, 0.00, 3.2), mat_wood, false)
-	_add_3d_picket_fence(geo, "FenceEastCliff", Vector3(16.6, 0.00, 13.4), Vector3(23.0, 0.00, 13.4), mat_wood, false)
-
+	# Decorative street flower patches
 	var foliage := Node3D.new()
 	foliage.name = "Foliage"
 	root.add_child(foliage)
-	# True 3D tiered pixel pines across all 3 elevations + south foreground cliff framing for bottom tilt-shift parallax!
-	for tdef in [
-		[Vector3(-23.2, 4.80, 0.6), 1.08, Color(0.76, 0.90, 0.72), true],
-		[Vector3(-19.4, 0.00, 4.2), 0.96, Color(0.74, 0.88, 0.70), true],
-		[Vector3(-18.2, 0.00, 12.6), 1.05, Color(0.72, 0.86, 0.68), true],
-		[Vector3(16.8, 0.00, 12.8), 1.10, Color(0.74, 0.88, 0.70), true],
-		[Vector3(23.5, 2.40, -0.6), 0.94, Color(0.78, 0.92, 0.74), true],
-		[Vector3(-8.8, 2.40, -12.6), 0.92, Color(0.76, 0.90, 0.72), true],
-		# Foreground blurred miniature framing pines perched along the southern coastal cliff lip!
-		[Vector3(-15.8, -1.8, 15.8), 1.25, Color(0.56, 0.68, 0.56), false],
-		[Vector3(-7.6, -2.0, 16.2), 1.15, Color(0.54, 0.66, 0.54), false],
-		[Vector3(8.2, -2.0, 16.0), 1.20, Color(0.56, 0.68, 0.56), false],
-		[Vector3(19.6, -1.8, 15.6), 1.28, Color(0.54, 0.66, 0.54), false],
-	]:
-		_add_3d_pixel_pine(foliage, tdef[0], float(tdef[1]), tdef[2], bool(tdef[3]))
-	for cdef in [
-		[Vector3(-4.4, 2.44, -16.8), 0.95, false],
-		[Vector3(4.5, 2.44, -16.6), 0.90, true],
-		[Vector3(19.8, 2.42, -3.2), 1.02, false],
-		[Vector3(-19.8, 4.82, -3.2), 0.92, true],
-		[Vector3(15.2, 0.02, 4.4), 0.96, false],
-		[Vector3(-10.2, 0.02, 9.6), 0.92, true],
-	]:
-		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_crates.png", cdef[0], 0.024, 28.0, cdef[1], cdef[2], true, Color.WHITE, false)
 	for fdef in [
-		[Vector3(-13.8, 4.82, 1.4), 0.95, false],
-		[Vector3(-18.8, 4.82, 1.2), 0.90, true],
-		[Vector3(-11.2, 0.02, 6.2), 0.92, false],
-		[Vector3(0.4, 0.02, 11.8), 0.96, true],
-		[Vector3(6.2, 0.02, 12.0), 0.90, false],
-		[Vector3(10.5, 2.42, -2.4), 0.92, true],
+		[Vector3(-19.2, 7.22, -14.6), 0.96, false],
+		[Vector3(-10.8, 7.22, -14.6), 0.92, true],
+		[Vector3(4.6, 0.02, 15.8), 0.96, false],
+		[Vector3(10.2, 0.02, 15.8), 0.94, true],
+		[Vector3(-13.8, 0.02, 7.8), 0.90, false],
+		[Vector3(3.8, 3.62, -11.4), 0.92, true],
 	]:
 		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", fdef[0], 0.023, 21.0, fdef[1], fdef[2], true, Color.WHITE, false)
-	for ldef in [
-		[Vector3(-2.8, 0.02, 4.6), 0.94, false],
-		[Vector3(2.8, 0.02, 4.6), 0.94, true],
-		[Vector3(-4.6, 2.42, -2.8), 0.92, false],
-		[Vector3(11.6, 2.42, 0.8), 0.92, true],
-	]:
-		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_cairn.png", ldef[0], 0.024, 36.0, ldef[1], ldef[2], true, Color.WHITE, false)
 
-	# Panoramic Abyss Overlook Vista Zones (BOTH Wharf Deck AND Upper Orphanage Catwalk!)
+	# -----------------------------------------------------------------------
+	# 6. Panoramic East Abyss Overlook Vista Zones (Official Wharf Pier & SE Fountain Balcony!)
+	# -----------------------------------------------------------------------
 	var vistas := Node3D.new()
 	vistas.name = "Vistas"
 	root.add_child(vistas)
-	_add_vista_zone(vistas, "TownWharfVista", Vector3(0.0, 3.6, -15.6), Vector3(12.2, 3.0, 6.2), Vector3(0.0, 12.2, 16.5), Vector3(0.0, -4.5, -14.0), 48.0)
-	_add_vista_zone(vistas, "OrphanageCliffVista", Vector3(-14.5, 6.0, -12.6), Vector3(12.0, 3.0, 3.6), Vector3(2.5, 11.5, 16.0), Vector3(4.0, -3.5, -12.0), 46.0)
+	_add_vista_zone(vistas, "TownWharfVista", Vector3(12.2, 4.8, -6.2), Vector3(8.8, 3.2, 4.6), Vector3(-8.5, 11.5, 15.5), Vector3(10.0, -3.5, -2.0), 48.0)
+	_add_vista_zone(vistas, "SEBalconyVista", Vector3(14.4, 1.4, 11.4), Vector3(4.2, 3.0, 4.0), Vector3(-7.5, 10.5, 14.5), Vector3(11.0, -3.5, -2.0), 46.0)
 
-	# Spawns across all 3 elevation tiers!
+	# -----------------------------------------------------------------------
+	# 7. Spawns across all 3 TapNow tiers (aligned cleanly to every doorway & plaza!)
+	# -----------------------------------------------------------------------
 	var spawns := Node3D.new()
 	spawns.name = "Spawns"
 	root.add_child(spawns)
-	_add_spawn(spawns, "home_start", Vector3(-17.3, 4.9, -1.2))
-	_add_spawn(spawns, "from_orphanage", Vector3(-17.3, 4.9, -1.2))
-	_add_spawn(spawns, "from_tavern", Vector3(17.0, 2.5, -1.4))
-	_add_spawn(spawns, "town_hearth", Vector3(-1.4, 0.1, 9.2))
-	_add_spawn(spawns, "from_forest", Vector3(20.6, 0.1, 8.8))
-	_add_spawn(spawns, "campfire_respawn", Vector3(-1.4, 0.1, 9.2))
+	_add_spawn(spawns, "home_start", Vector3(-14.8, 7.32, -14.4))
+	_add_spawn(spawns, "from_orphanage", Vector3(-14.8, 7.32, -14.4))
+	_add_spawn(spawns, "from_tavern", Vector3(-18.6, 3.72, 0.0))
+	_add_spawn(spawns, "town_hearth", Vector3(-8.8, 0.12, 10.2))
+	_add_spawn(spawns, "from_forest", Vector3(-17.4, 0.12, 16.6))
+	_add_spawn(spawns, "campfire_respawn", Vector3(-8.8, 0.12, 10.2))
 
-	# Interactables distributed naturally across Lower Market, Middle Guild/Wharf & East Gate!
+	# -----------------------------------------------------------------------
+	# 8. Interactables & NPCs (aligned to TapNow 01B landmarks + Official Lift Guard lore!)
+	# -----------------------------------------------------------------------
 	var inter := Node3D.new()
 	inter.name = "Interactables"
 	root.add_child(inter)
-	_make_campfire(inter, "TownCampfire", Vector3(-1.4, 0.02, 7.6), "town_campfire")
-	_make_npc(inter, "ApothecaryNpc", "npc_apothecary", "res://assets/sprites/characters/npc_apothecary.png", Vector3(-12.4, 0.02, 8.4))
-	_make_npc(inter, "BlacksmithNpc", "npc_blacksmith", "res://assets/sprites/characters/npc_blacksmith.png", Vector3(16.6, 0.02, 7.6))
-	_make_npc(inter, "GuildReceptionist", "npc_guild", "res://assets/sprites/characters/npc_guild.png", Vector3(4.6, 2.42, -5.0))
-	_make_npc(inter, "BountyBoard", "town_bounty_board", "res://assets/sprites/props/bounty_board.png", Vector3(8.4, 2.42, -5.2), 1, 1)
-	_make_npc(inter, "FriendA", "npc_friend_a", "res://assets/sprites/characters/friend_a_idle.png", Vector3(20.2, 0.02, 10.2))
+	_make_campfire(inter, "TownCampfire", Vector3(-8.8, 0.02, 8.4), "town_campfire")
+	_make_npc(inter, "ApothecaryNpc", "npc_apothecary", "res://assets/sprites/characters/npc_apothecary.png", Vector3(-19.2, 0.02, 9.4))
+	_make_npc(inter, "BlacksmithNpc", "npc_blacksmith", "res://assets/sprites/characters/npc_blacksmith.png", Vector3(-16.2, 0.02, 14.2))
+	_make_npc(inter, "GuildReceptionist", "npc_guild", "res://assets/sprites/characters/npc_guild.png", Vector3(-0.6, 3.62, -4.6))
+	_make_npc(inter, "BountyBoard", "town_bounty_board", "res://assets/sprites/props/bounty_board.png", Vector3(2.8, 3.62, -4.6), 1, 1)
+	_make_npc(inter, "FriendA", "npc_friend_a", "res://assets/sprites/characters/friend_a_idle.png", Vector3(-13.8, 0.02, 16.4))
 
-	var v1 := _make_npc(inter, "VillagerOverlook", "villager_overlook", "res://assets/sprites/characters/npc_villager.png", Vector3(3.2, 2.44, -15.4))
+	var v1 := _make_npc(inter, "VillagerOverlook", "villager_overlook", "res://assets/sprites/characters/npc_villager.png", Vector3(8.4, 3.62, -6.0))
 	var vd1 := DialogueData.new()
-	vd1.speaker_name = "眺望深渊的镇民"
+	vd1.speaker_name = "公会主吊台守卫"
 	vd1.lines = PackedStringArray([
-		"站在这座悬空旧吊车码头往下看，对岸环崖上的风车和跨渊钢索历历在目……整座环渊之城就是建在这口直径千米的深渊边缘呢。",
-		"穿过下层东侧铁匠巷尽头的石拱门，就能前往镇外广阔森林和深渊下潜崖口了。"
+		"站住！这里是探窟公会官方主吊台，只对苍笛以上的正式探窟家开放。赤笛实习生没导师带队可不准擅自下潜！",
+		"……什么？你说穿过西南边大石门、到城外森林深处的旧悬崖上还有个没人管的废弃老绞盘？嘘，小声点，那种偷渡暗口我可什么都没听说过！"
 	])
 	v1.set("dialogue", vd1)
 
-	var v2 := _make_npc(inter, "VillagerMarket", "villager_market", "res://assets/sprites/characters/npc_villager.png", Vector3(-5.4, 0.02, 9.8))
+	var v2 := _make_npc(inter, "VillagerMarket", "villager_market", "res://assets/sprites/characters/npc_villager.png", Vector3(-6.2, 0.02, 11.4))
 	var vd2 := DialogueData.new()
 	vd2.speaker_name = "集市商旅"
 	vd2.lines = PackedStringArray([
-		"环渊之城依崖分三层：最顶上钟楼高地是晨星孤儿院，中层环渊大道东边是探窟公会总部和转角酒馆，下层斜街是药师铺和铁匠锻炉！",
-		"走中央大石阶上去就能直达悬崖码头和公会悬赏板，可别在阶梯间迷路啦！"
+		"环渊之城依崖分三层：最顶上左边是晨星孤儿院、右边是哥特钟楼；中层居中是玫瑰窗公会大厅，往西过石拱桥是探窟酒馆和双风车，往东直出悬崖官方主吊台！",
+		"下层西南边就是铁匠锻炉和出镇大石门，往东南则是八角喷泉广场与临渊观景台。"
 	])
 	v2.set("dialogue", vd2)
 
-	var sign := _make_npc(inter, "TownGateSign", "town_sign", "res://assets/sprites/props/signpost.png", Vector3(21.4, 0.02, 7.2), 1, 1)
+	var sign := _make_npc(inter, "TownGateSign", "town_sign", "res://assets/sprites/props/signpost.png", Vector3(-14.6, 0.02, 18.0), 1, 1)
 	var sd := DialogueData.new()
-	sd.speaker_name = "东崖城门路牌"
-	sd.lines = PackedStringArray(["→ 东出石拱门：前往镇外广阔森林与大深渊绝壁崖口", "↑ 登东酒馆石阶：中层探窟酒馆 & 探窟公会总部", "↖ 登西北高地：上层晨星孤儿院钟楼"])
+	sd.speaker_name = "西南城门路牌"
+	sd.lines = PackedStringArray(["↓ 穿过西南大石门：前往镇外广阔森林与大深渊绝壁旧吊台", "↑ 登中央石阶：中层玫瑰窗公会大厅、石拱桥酒馆 & 东侧官方主吊台", "↖ 登顶层高台：晨星孤儿院与哥特钟楼"])
 	sign.set("dialogue", sd)
 
-	# Extra lively street-level market urns, merchant crates & chatting townsfolk (Octopath town density!)
-	for udef in [Vector3(-3.4, 0.0, 3.8), Vector3(3.4, 0.0, 3.8), Vector3(-4.2, 2.4, -3.6), Vector3(10.6, 2.4, -6.2)]:
-		_add_pillar(geo, "FlowerUrn_%d_%d" % [int(udef.x * 10), int(udef.z * 10)], udef, 0.85, mat_stone, 0.36)
-		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", udef + Vector3(0.0, 0.82, 0.0), 0.020, 18.0, 0.85, udef.x > 0.0, true, Color.WHITE, false)
 	for extra_v in [
-		["TownsfolkFountainA", "townsfolk_fountain_a", Vector3(5.8, 0.02, 8.6), "晚风吹起的时候，环渊之城三层灯火一层一层亮起来，真是百看不厌啊！"],
-		["TownsfolkGuildA", "townsfolk_guild_a", Vector3(2.2, 2.42, -5.8), "听说今天有黑笛探窟家刚从深界带回珍贵遗物，工会和酒馆里全都挤满人了！"],
-		["TownsfolkUpperA", "townsfolk_upper_a", Vector3(-13.2, 4.82, -2.4), "从孤儿院钟楼高台往下望，连下层市集的八角喷泉和东边悬崖风车都尽收眼底呢。"],
+		["TownsfolkFountainA", "townsfolk_fountain_a", Vector3(4.4, 0.02, 11.6), "在东南八角喷泉广场听着水声，再走上崖边木桥观景台，东边整片大深渊的云海和跨渊索道全都一览无余！"],
+		["TownsfolkGuildA", "townsfolk_guild_a", Vector3(-8.2, 3.62, -3.6), "往西跨过这座石拱桥就是探窟酒馆，往东走到底就是悬挑在深渊上空的官方大吊台！"],
+		["TownsfolkUpperA", "townsfolk_upper_a", Vector3(-6.4, 7.22, -15.4), "从晨星孤儿院和哥特钟楼往下看，三层崖城、石拱桥、双风车和跨渊索道层层叠叠真壮观啊。"],
 	]:
 		var ev := _make_npc(inter, extra_v[0], extra_v[1], "res://assets/sprites/characters/npc_villager.png", extra_v[2])
 		var evd := DialogueData.new()
@@ -2453,13 +2605,15 @@ func _build_town_zone() -> void:
 		evd.lines = PackedStringArray([extra_v[3]])
 		ev.set("dialogue", evd)
 
-	# Portals (Upper Orphanage Door, Middle L-Tavern Door, Lower East Forest Gate!)
+	# -----------------------------------------------------------------------
+	# 9. Portals (Upper Orphanage Door, West Tavern Door, SW Grand TownGate Arch!)
+	# -----------------------------------------------------------------------
 	var portals := Node3D.new()
 	portals.name = "Portals"
 	root.add_child(portals)
-	_add_portal(portals, "OrphanageDoorPortal", Vector3(-17.3, 5.5, -3.7), Vector3(2.4, 2.0, 1.0), "orphanage", "from_town", "", Color(1.0, 0.90, 0.58), "↑ 进入晨星孤儿院")
-	_add_portal(portals, "TavernDoorPortal", Vector3(17.0, 3.1, -3.4), Vector3(2.4, 2.0, 1.0), "tavern", "from_town", "", Color(1.0, 0.82, 0.45), "↑ 进入探窟酒馆")
-	_add_portal(portals, "EastGatePortal", Vector3(24.2, 0.6, 8.8), Vector3(1.6, 2.0, 4.6), "forest", "south_exit", "", Color(1.0, 0.88, 0.55), "→ 前往镇外广阔森林")
+	_add_portal(portals, "OrphanageDoorPortal", Vector3(-14.8, 7.9, -16.1), Vector3(2.2, 2.0, 1.1), "orphanage", "from_town", "", Color(1.0, 0.90, 0.58), "↑ 进入晨星孤儿院")
+	_add_portal(portals, "TavernDoorPortal", Vector3(-19.6, 4.3, -1.6), Vector3(2.4, 2.0, 1.2), "tavern", "from_town", "", Color(1.0, 0.82, 0.45), "↑ 进入探窟酒馆")
+	_add_portal(portals, "EastGatePortal", Vector3(-17.4, 0.7, 20.4), Vector3(4.2, 2.2, 1.8), "forest", "south_exit", "", Color(1.0, 0.88, 0.55), "↓ 穿过城门前往镇外森林")
 
 	var enemies := Node3D.new()
 	enemies.name = "Enemies"
@@ -2468,7 +2622,7 @@ func _build_town_zone() -> void:
 	puzzles.name = "Puzzles"
 	root.add_child(puzzles)
 
-	_add_player_and_follower(root, Vector3(-16.5, 4.9, -1.0), Vector2(-22.0, -16.5), Vector2(22.0, 12.5))
+	_add_player_and_follower(root, Vector3(-14.8, 7.32, -14.4), Vector2(-24.5, -24.0), Vector2(18.0, 22.0))
 	_save_scene(root, "res://scenes/overworld/AbyssEdgeTown.tscn")
 
 

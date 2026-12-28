@@ -29,7 +29,7 @@ func _run() -> void:
 
 
 func _test_town_overlook_vista_and_elder_ramp() -> void:
-	print("-- Orth 3-Tier Cliffside City: Central/Orphanage/East Stairs & Overhanging Wharf Vista --")
+	print("-- TapNow-Blueprint Route B Orth City: 3 Stairs, Arch Bridge, East Wharf Anti-Fall & SW TownGate --")
 	var town: OverworldZone = (load("res://scenes/overworld/AbyssEdgeTown.tscn") as PackedScene).instantiate() as OverworldZone
 	add_child(town)
 	await get_tree().physics_frame
@@ -46,67 +46,84 @@ func _test_town_overlook_vista_and_elder_ramp() -> void:
 	var player := town.player
 	player.control_enabled = false
 
-	# 1. Climb Central Grand Ceremonial Staircase: Lower Market (0.0m, z=5.0) -> Middle Abyss Promenade (+2.4m, z=-2.0)
-	player.global_position = Vector3(0.0, 0.1, 5.0)
+	# 1. Climb Central Grand Staircase: Lower Market (Y=0.0, X=-4.8, Z=+7.4) -> Middle Guild Promenade (Y=+3.6, Z=-1.5)
+	player.global_position = Vector3(-4.8, 0.12, 7.4)
 	await get_tree().physics_frame
-	for _i in range(135):
+	for _i in range(160):
 		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.z < -1.2 and player.global_position.y >= 2.35, "Player climbs Central Grand Stairs to Middle Promenade (pos=%s)" % str(player.global_position))
+	_assert(player.global_position.z < -0.6 and player.global_position.y >= 3.50, "Player climbs Central Grand Stairs to Middle Guild Promenade (pos=%s)" % str(player.global_position))
 
-	# 1b. Climb West Market Staircase (0.0m, z=7.2) -> Middle West Landing (+2.4m, z=-2.2) -> walk East onto Middle Promenade (ZERO pinch or dead-end!)
-	player.global_position = Vector3(-7.8, 0.1, 7.2)
+	# 2. Climb West Tavern Staircase: Lower Forge Alley (Y=0.0, X=-16.6, Z=+9.4) -> West Tavern Terrace (Y=+3.6, Z=+0.5)
+	player.global_position = Vector3(-16.6, 0.12, 9.4)
 	await get_tree().physics_frame
-	for _i in range(155):
+	for _i in range(160):
 		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	for _i in range(90):
+	_assert(player.global_position.z < 1.2 and player.global_position.y >= 3.50, "Player climbs West Tavern Stairs to West Tavern Terrace (pos=%s)" % str(player.global_position))
+
+	# 3. Walk across Sculpted Stone Arch Bridge (WestTavernTerrace X=-15.5 -> MidGuildPromenade X=-8.2 at Z=-3.8, Y=+3.6)
+	player.global_position = Vector3(-15.5, 3.72, -3.8)
+	await get_tree().physics_frame
+	for _i in range(130):
 		player.velocity = Vector3(player.move_speed, 0.0, 0.0)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.x > -3.5 and player.global_position.z < -2.0 and player.global_position.y >= 2.35, "Player climbs West Market Stairs & walks smoothly onto Middle Promenade (pos=%s)" % str(player.global_position))
+	_assert(player.global_position.x > -9.2 and player.global_position.y >= 3.50, "Player crosses Stone Arch Bridge cleanly onto Guild Promenade (pos=%s)" % str(player.global_position))
 
-	# 2. Climb Upper Orphanage Grand Staircase: Middle West Promenade (+2.4m, x=-4.0, z=-5.4) -> Upper Orphanage Courtyard (+4.8m, x=-11.2)
-	player.global_position = Vector3(-4.0, 2.5, -5.4)
+	# 4. Climb Upper Crown Staircase: Middle Promenade (Y=+3.6, X=-7.2, Z=-5.2) -> Upper Orphanage/Clocktower (Y=+7.2, Z=-14.0)
+	player.global_position = Vector3(-7.2, 3.72, -5.2)
 	await get_tree().physics_frame
-	for _i in range(135):
-		player.velocity = Vector3(-player.move_speed, 0.0, 0.0)
-		player.move_and_slide()
-		await get_tree().physics_frame
-	_assert(player.global_position.x < -10.2 and player.global_position.y >= 4.75, "Player climbs Orphanage Grand Stairs to Upper Belltower Terrace (pos=%s)" % str(player.global_position))
-
-	# 3. Descend East Tavern Staircase: Middle East District (+2.4m, z=1.0) -> Lower Forge Alley (0.0m, z=7.8)
-	player.global_position = Vector3(13.8, 2.5, 1.0)
-	await get_tree().physics_frame
-	for _i in range(130):
-		player.velocity = Vector3(0.0, -4.0, player.move_speed)
-		player.move_and_slide()
-		await get_tree().physics_frame
-	_assert(player.global_position.z > 6.8 and player.global_position.y <= 0.18, "Player descends East Tavern Stairs cleanly into Lower Forge Alley (pos=%s)" % str(player.global_position))
-
-	# 4. Walk onto Overhanging Wharf Crane Deck (+2.4m) -> panoramic vista + airtight left rail + smooth retreat!
-	player.global_position = Vector3(0.0, 2.5, -12.5)
-	await get_tree().physics_frame
-	for _i in range(85):
+	for _i in range(165):
 		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z < -13.2 and player.global_position.y >= 7.10, "Player climbs Upper Crown Stairs to Orphanage/Clocktower Terrace (pos=%s)" % str(player.global_position))
+
+	# 5. Walk EAST onto Cantilevered Official Wharf Pier (Y=+3.6, Z=-6.2) -> Panoramic East Abyss Vista + 3-sided anti-fall!
+	player.global_position = Vector3(5.6, 3.72, -6.2)
+	await get_tree().physics_frame
+	for _i in range(170):
+		player.velocity = Vector3(player.move_speed, 0.0, 0.0)
 		player.move_and_slide()
 		await get_tree().physics_frame
 	for _i in range(25):
 		await get_tree().physics_frame
 		await get_tree().process_frame
-	_assert(town.overworld_camera.is_in_vista() and town.overworld_camera.fov > 42.0, "Orth Overhanging Wharf activates panoramic Abyss Vista (fov=%.1f)" % town.overworld_camera.fov)
-	for _i in range(110):
-		player.velocity = Vector3(-player.move_speed, 0.0, -1.0)
+	_assert(town.overworld_camera.is_in_vista() and town.overworld_camera.fov > 42.0, "TapNow East Wharf Pier activates panoramic Abyss Vista (fov=%.1f)" % town.overworld_camera.fov)
+	_assert(player.global_position.y >= 3.50 and player.global_position.x < 16.5, "Wharf East tip airtight wall blocks walking onto crane beams or falling (pos=%s)" % str(player.global_position))
+
+	# Slam hard NORTH & SOUTH on Wharf pier -> MUST NOT fall into Abyss!
+	for _i in range(70):
+		player.velocity = Vector3(0.0, 0.0, -player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.y >= 2.25 and player.global_position.x > -5.9, "Wharf left guardrail prevents falling into Abyss (pos=%s)" % str(player.global_position))
-	for _i in range(85):
+	_assert(player.global_position.y >= 3.50 and player.global_position.z > -8.65, "Wharf North airtight wall prevents falling into Abyss (pos=%s)" % str(player.global_position))
+	for _i in range(110):
 		player.velocity = Vector3(0.0, 0.0, player.move_speed)
 		player.move_and_slide()
 		await get_tree().physics_frame
-	_assert(player.global_position.z > -13.4 and player.global_position.y >= 2.25, "Player smoothly walks back south off Overhanging Wharf (z=%.2f)" % player.global_position.z)
+	_assert(player.global_position.y >= 3.50 and player.global_position.z < -3.75, "Wharf South airtight wall prevents falling into Abyss (pos=%s)" % str(player.global_position))
+
+	# 6. Walk EAST onto SE Fountain Cliff Overlook Balcony (X=11.0 -> X=16.0 at Z=11.4, Y=0.0) -> airtight balcony rails!
+	player.global_position = Vector3(11.0, 0.12, 11.4)
+	await get_tree().physics_frame
+	for _i in range(100):
+		player.velocity = Vector3(player.move_speed, 0.0, 0.0)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.x > 13.8 and player.global_position.x < 16.6 and player.global_position.y >= -0.05, "SE Abyss Overlook Balcony is walkable & airtight against falling (pos=%s)" % str(player.global_position))
+
+	# 7. Walk SOUTH straight through SW SM_Orth_TownGate archway into EastGatePortal (Z=16.6 -> Z=20.6 at X=-17.4)!
+	player.global_position = Vector3(-17.4, 0.12, 16.6)
+	await get_tree().physics_frame
+	for _i in range(95):
+		player.velocity = Vector3(0.0, 0.0, player.move_speed)
+		player.move_and_slide()
+		await get_tree().physics_frame
+	_assert(player.global_position.z >= 20.2 and player.global_position.y >= -0.05, "Player walks cleanly through SW SM_Orth_TownGate arch into Forest portal (pos=%s)" % str(player.global_position))
 
 	town.queue_free()
 	await get_tree().process_frame

@@ -1,0 +1,1 @@
+# Keep raw Blender source files out of Godot's asset importer (export .glb into assets/models/ instead)

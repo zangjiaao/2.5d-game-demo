@@ -23,6 +23,8 @@ var _silhouette_mat: ShaderMaterial = null
 
 
 func _ready() -> void:
+	floor_max_angle = deg_to_rad(54.0)
+	floor_snap_length = 0.35
 	if interact_area != null:
 		interact_area.area_entered.connect(_on_area_entered)
 		interact_area.area_exited.connect(_on_area_exited)
@@ -63,10 +65,10 @@ func _physics_process(delta: float) -> void:
 		_step_timer = 0.08
 
 	move_and_slide()
-	if is_on_floor() and global_position.y >= -0.35:
+	if is_on_floor() and global_position.y >= -4.8:
 		_last_safe_pos = global_position
 		_has_safe_pos = true
-	elif global_position.y < -4.0 and _has_safe_pos:
+	elif global_position.y < -8.5 and _has_safe_pos:
 		global_position = _last_safe_pos + Vector3(0.0, 0.25, 0.0)
 		velocity = Vector3.ZERO
 	_update_sprite_frame(moving, delta)

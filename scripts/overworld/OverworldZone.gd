@@ -48,6 +48,8 @@ func _ready() -> void:
 			if child is CameraVistaZone:
 				child.bind_camera(overworld_camera)
 	_wire_puzzles()
+	# Apply Scheme D unified screen-space depth-aware Bayer occlusion to all town/overworld occluders!
+	Hd2dOcclusionSetup.apply_to_scene(self)
 
 
 func _wire_puzzles() -> void:

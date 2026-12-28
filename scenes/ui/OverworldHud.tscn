@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/OverworldHud.gd" id="1_kw3iu"]
 
-[node name="OverworldHud" type="Control" unique_id=955686211]
+[node name="OverworldHud" type="Control" unique_id=1361047778]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1_kw3iu")
 
-[node name="StatusPanel" type="PanelContainer" parent="." unique_id=2145062514]
+[node name="StatusPanel" type="PanelContainer" parent="." unique_id=42368849]
 custom_minimum_size = Vector2(315, 96)
 layout_mode = 0
 offset_left = 18.0
@@ -18,11 +18,11 @@ offset_top = 16.0
 offset_right = 18.0
 offset_bottom = 16.0
 
-[node name="VBox" type="VBoxContainer" parent="StatusPanel" unique_id=1268127333]
+[node name="VBox" type="VBoxContainer" parent="StatusPanel" unique_id=527167848]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="QuestPanel" type="PanelContainer" parent="." unique_id=805885783]
+[node name="QuestPanel" type="PanelContainer" parent="." unique_id=1296466800]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -31,23 +31,23 @@ offset_top = 16.0
 offset_right = -18.0
 offset_bottom = 102.0
 
-[node name="VBox" type="VBoxContainer" parent="QuestPanel" unique_id=1656468341]
+[node name="VBox" type="VBoxContainer" parent="QuestPanel" unique_id=975804679]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="ZoneLabel" type="Label" parent="QuestPanel/VBox" unique_id=2080156352]
+[node name="ZoneLabel" type="Label" parent="QuestPanel/VBox" unique_id=159565711]
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 theme_override_colors/font_color = Color(0.98, 0.85, 0.48, 1)
 text = "◆ 大渊畔镇"
 
-[node name="QuestLabel" type="Label" parent="QuestPanel/VBox" unique_id=618424575]
+[node name="QuestLabel" type="Label" parent="QuestPanel/VBox" unique_id=1120707352]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.94, 0.95, 0.98, 1)
 autowrap_mode = 3
 
-[node name="HintPanel" type="PanelContainer" parent="." unique_id=1618124807]
+[node name="HintPanel" type="PanelContainer" parent="." unique_id=922655526]
 layout_mode = 0
 anchor_left = 1.0
 anchor_top = 1.0
@@ -58,7 +58,7 @@ offset_top = -52.0
 offset_right = -18.0
 offset_bottom = -14.0
 
-[node name="@Label@4" type="Label" parent="HintPanel" unique_id=1323947110]
+[node name="@Label@4" type="Label" parent="HintPanel" unique_id=367235935]
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 theme_override_colors/font_color = Color(0.88, 0.88, 0.92, 1)

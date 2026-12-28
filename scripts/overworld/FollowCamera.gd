@@ -3,6 +3,7 @@ extends Camera3D
 
 @export var target_path: NodePath
 @export var offset: Vector3 = Vector3(0.0, 10.6, 22.0)
+@export var default_look_offset: Vector3 = Vector3(0.0, 0.7, 0.0)
 @export var base_fov: float = 29.0
 @export var smooth_speed: float = 6.5
 @export var min_bounds: Vector2 = Vector2(-22.0, -22.0)
@@ -10,9 +11,19 @@ extends Camera3D
 @export var occluder_transparency: float = 0.74
 @export var fade_speed: float = 10.0
 
+# Unified Scheme D Screen-Space Bayer Occlusion Parameters (shared across all occluders via shader_globals!)
+@export var occlusion_inner_radius_1080p: float = 102.0
+@export var occlusion_outer_radius_1080p: float = 185.0
+@export var occlusion_center_opacity: float = 0.0
+@export var occlusion_depth_margin: float = 0.50
+@export var occlusion_fade_in_time: float = 0.15
+@export var occlusion_fade_out_time: float = 0.25
+
 var _target: Node3D
 var _faded_meshes: Dictionary = {}
 var _dof_mat: ShaderMaterial = null
+var _bayer_occ_strength: float = 0.0
+var _player_chest_offset: Vector3 = Vector3(0.0, 0.78, 0.0)
 
 # Dynamic Panoramic Vista Override (for Abyss Overlook & Great Rim!)
 var _in_vista: bool = false
@@ -25,6 +36,7 @@ var _cur_look_offset: Vector3 = Vector3(0.0, 0.7, 0.0)
 
 func _ready() -> void:
 	_cur_offset = offset
+	_cur_look_offset = default_look_offset
 	fov = base_fov
 	var dof_quad := get_node_or_null("DepthDofQuad") as MeshInstance3D
 	if dof_quad != null and dof_quad.mesh != null:
@@ -38,6 +50,7 @@ func _ready() -> void:
 		global_position = _desired_pos()
 		look_at(_target.global_position + _cur_look_offset, Vector3.UP)
 		_sync_dof_focus()
+		_update_bayer_occlusion_globals(1.0)
 
 
 func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 2.6, far_margin: float = 4.8, bloom_tint: Color = Color(1.0, 0.94, 0.82, 1.0), bloom_str: float = 0.54, hi_boost: float = 2.9, sat: float = 0.84) -> void:
@@ -68,6 +81,94 @@ func _sync_dof_focus() -> void:
 	_dof_mat.set_shader_parameter("focus_distance", dist)
 
 
+func _update_bayer_occlusion_globals(delta: float) -> void:
+	if _target == null:
+		return
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var vp_size := vp.get_visible_rect().size
+	if vp_size.x <= 1.0 or vp_size.y <= 1.0:
+		return
+
+	var chest_world := _target.global_position + _player_chest_offset
+	var in_front := not is_position_behind(chest_world)
+	var screen_px := unproject_position(chest_world)
+	var screen_uv := Vector2(screen_px.x / vp_size.x, screen_px.y / vp_size.y)
+	# Exact view-space depth along camera -Z axis (matches -VERTEX.z in fragment shader!)
+	var cam_local := global_transform.affine_inverse() * chest_world
+	var view_depth := maxf(0.1, -cam_local.z)
+
+	# Detect whether ANY tagged occluder (building, roof, arch, bridge, tree) sits between camera & player!
+	var occluded := in_front and _is_occluded_by_tagged_meshes(chest_world)
+
+	# Smooth fade-in (0.15s) / fade-out (0.25s) animation (Requirement 14!)
+	var goal := 1.0 if occluded else 0.0
+	var dur := occlusion_fade_in_time if goal > _bayer_occ_strength else occlusion_fade_out_time
+	_bayer_occ_strength = move_toward(_bayer_occ_strength, goal, delta / maxf(0.01, dur))
+
+	RenderingServer.global_shader_parameter_set(
+		&"hd2d_player_screen_depth",
+		Vector4(screen_uv.x, screen_uv.y, view_depth, _bayer_occ_strength)
+	)
+	RenderingServer.global_shader_parameter_set(&"hd2d_player_world_pos", _target.global_position)
+	RenderingServer.global_shader_parameter_set(&"hd2d_main_cam_world_pos", global_position)
+	RenderingServer.global_shader_parameter_set(
+		&"hd2d_occlusion_params",
+		Vector4(occlusion_inner_radius_1080p, occlusion_outer_radius_1080p, occlusion_center_opacity, occlusion_depth_margin)
+	)
+
+
+func _is_occluded_by_tagged_meshes(chest_world: Vector3) -> bool:
+	var tree := get_tree()
+	if tree == null:
+		return false
+	var occluders := tree.get_nodes_in_group("hd2d_occluder")
+	if occluders.is_empty():
+		return false
+
+	var cam_pos := global_position
+	var py := _target.global_position.y
+	# 5 sample points covering player head, chest, feet & left/right shoulder margins
+	var samples: Array[Vector3] = [
+		chest_world,
+		_target.global_position + Vector3(0.0, 1.32, 0.0),
+		_target.global_position + Vector3(0.0, 0.28, 0.0),
+		chest_world + Vector3(-0.42, 0.0, 0.0),
+		chest_world + Vector3(0.42, 0.0, 0.0),
+	]
+
+	for node in occluders:
+		if not (node is MeshInstance3D):
+			continue
+		var mi := node as MeshInstance3D
+		if not mi.visible or mi.mesh == null:
+			continue
+		var aabb: AABB = mi.global_transform * mi.mesh.get_aabb()
+		# Ignore occluders entirely below player's feet
+		if aabb.end.y <= py + 0.10:
+			continue
+		# For mixed terrace (shared with floor slab), test only above player feet!
+		if mi.get_meta("hd2d_is_mixed_terrace", false):
+			aabb = AABB(Vector3(aabb.position.x, maxf(aabb.position.y, py + 0.15), aabb.position.z),
+				Vector3(aabb.size.x, maxf(0.1, aabb.end.y - maxf(aabb.position.y, py + 0.15)), aabb.size.z))
+		# For walkable bridges: if player is ON TOP of the bridge deck, only trigger if parapet/arch rises above chest!
+		if mi.get_meta("hd2d_is_bridge", false) and py >= aabb.end.y - 1.15:
+			continue
+
+		for pt in samples:
+			var dist_to_pt := cam_pos.distance_to(pt)
+			# If standing inside concave arch/roof AABB (e.g. under Stone Arch Bridge!), it's occluding!
+			if aabb.has_point(pt) and aabb.end.y > py + 0.45:
+				return true
+			var hit = aabb.intersects_segment(cam_pos, pt)
+			if hit != null:
+				var hit_dist := cam_pos.distance_to(hit as Vector3)
+				if hit_dist < dist_to_pt - 0.35:
+					return true
+	return false
+
+
 func enter_vista(vista_cam_offset: Vector3, v_look: Vector3, v_fov: float) -> void:
 	_in_vista = true
 	_vista_offset = vista_cam_offset
@@ -88,7 +189,7 @@ func _process(delta: float) -> void:
 		return
 	var blend := 1.0 - exp(-4.2 * delta)
 	var goal_off := _vista_offset if _in_vista else offset
-	var goal_look := _vista_look_offset if _in_vista else Vector3(0.0, 0.7, 0.0)
+	var goal_look := _vista_look_offset if _in_vista else default_look_offset
 	var goal_fov := _vista_fov if _in_vista else base_fov
 	_cur_offset = _cur_offset.lerp(goal_off, blend)
 	_cur_look_offset = _cur_look_offset.lerp(goal_look, blend)
@@ -98,6 +199,7 @@ func _process(delta: float) -> void:
 	global_position = global_position.lerp(desired, 1.0 - exp(-smooth_speed * delta))
 	look_at(_target.global_position + _cur_look_offset, Vector3.UP)
 	_sync_dof_focus()
+	_update_bayer_occlusion_globals(delta)
 	_update_occlusion_fade(delta)
 
 

@@ -8,3 +8,4 @@ tools/nb3_work/
 
 __pycache__/
 *.pyc
+*.blend1

@@ -1,0 +1,343 @@
+class_name Hd2dWeatherController
+extends Node3D
+## Global HD-2D Wind Field & Independent Rain Weather Manager.
+## Broadcasts hd2d_wind_params + hd2d_rain_params to all foliage, trunks, roofs & bunting,
+## dynamically tunes sunlight/sky/wetness/particles, and supports live [1]/[2]/[3] switching!
+
+# Fast CPU-side mirror of current wind/gust state (avoids expensive RenderingServer.global_shader_parameter_get!)
+static var live_wind_strength: float = 0.28
+static var live_wind_speed: float = 1.55
+static var live_gust_strength: float = 0.28
+static var live_rain_intensity: float = 0.0
+static var live_wetness: float = 0.0
+
+enum Preset {
+	SUNNY_BREEZE = 0,  # [1] 晴朗微风
+	WINDY_GUST   = 1,  # [2] 暮色阵风
+	RAINY_DUSK   = 2,  # [3] 细雨暮光
+}
+
+@export var current_preset: Preset = Preset.SUNNY_BREEZE
+@export var transition_speed: float = 2.6
+@export var show_hud_hint: bool = true
+
+var _wind_dir := Vector2(0.92, 0.38)
+var _cur_wind_str := 0.28
+var _cur_wind_spd := 1.55
+var _cur_gust := 0.28
+var _cur_rain := 0.0
+var _cur_wetness := 0.0
+
+var _target_wind_str := 0.28
+var _target_wind_spd := 1.55
+var _target_gust := 0.28
+var _target_rain := 0.0
+var _target_wetness := 0.0
+
+var _sun: DirectionalLight3D = null
+var _env: Environment = null
+var _sky_mat: ProceduralSkyMaterial = null
+var _rain_particles: GPUParticles3D = null
+var _splash_particles: GPUParticles3D = null
+var _leaf_particles: GPUParticles3D = null
+var _dust_particles: GPUParticles3D = null
+var _smoke_particles: GPUParticles3D = null
+var _hint_label: Label = null
+
+# Cached dry baseline lighting so weather interpolates smoothly back and forth
+var _base_sun_energy := 1.62
+var _base_sun_col := Color(1.0, 0.86, 0.64)
+var _base_amb_col := Color(0.22, 0.34, 0.62)
+var _base_amb_energy := 0.56
+var _base_fog_col := Color(0.82, 0.66, 0.58)
+var _base_fog_density := 0.0062
+var _base_sky_top := Color(0.09, 0.15, 0.32)
+var _base_sky_hor := Color(0.88, 0.58, 0.38)
+
+
+func _ready() -> void:
+	var root := get_parent()
+	if root != null:
+		_sun = root.get_node_or_null("OctopathGoldenSun") as DirectionalLight3D
+		if _sun == null:
+			_sun = root.get_node_or_null("DuskSun") as DirectionalLight3D
+		var we := root.get_node_or_null("WorldEnvironment") as WorldEnvironment
+		if we != null and we.environment != null:
+			_env = we.environment
+			if _env.sky != null and _env.sky.sky_material is ProceduralSkyMaterial:
+				_sky_mat = _env.sky.sky_material as ProceduralSkyMaterial
+		_dust_particles = root.get_node_or_null("WarmDustMotes") as GPUParticles3D
+		_smoke_particles = root.get_node_or_null("ChimneySmoke") as GPUParticles3D
+
+	if _sun != null:
+		_base_sun_energy = _sun.light_energy
+		_base_sun_col = _sun.light_color
+	if _env != null:
+		_base_amb_col = _env.ambient_light_color
+		_base_amb_energy = _env.ambient_light_energy
+		_base_fog_col = _env.fog_light_color
+		_base_fog_density = _env.fog_density
+	if _sky_mat != null:
+		_base_sky_top = _sky_mat.sky_top_color
+		_base_sky_hor = _sky_mat.sky_horizon_color
+
+	_build_weather_particles()
+	if show_hud_hint:
+		_build_hud_hint()
+	set_weather_preset(current_preset, true)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		var kc := (event as InputEventKey).keycode
+		if kc == KEY_1:
+			set_weather_preset(Preset.SUNNY_BREEZE)
+		elif kc == KEY_2:
+			set_weather_preset(Preset.WINDY_GUST)
+		elif kc == KEY_3:
+			set_weather_preset(Preset.RAINY_DUSK)
+
+
+func set_weather_preset(preset: Preset, immediate: bool = false) -> void:
+	current_preset = preset
+	match preset:
+		Preset.SUNNY_BREEZE:
+			_target_wind_str = 0.28
+			_target_wind_spd = 1.55
+			_target_gust = 0.28
+			_target_rain = 0.0
+			_target_wetness = 0.0
+		Preset.WINDY_GUST:
+			_target_wind_str = 0.82
+			_target_wind_spd = 2.65
+			_target_gust = 0.92
+			_target_rain = 0.0
+			_target_wetness = 0.0
+		Preset.RAINY_DUSK:
+			_target_wind_str = 0.56
+			_target_wind_spd = 2.15
+			_target_gust = 0.52
+			_target_rain = 0.92
+			_target_wetness = 0.88
+
+	if immediate:
+		_cur_wind_str = _target_wind_str
+		_cur_wind_spd = _target_wind_spd
+		_cur_gust = _target_gust
+		_cur_rain = _target_rain
+		_cur_wetness = _target_wetness
+		_apply_globals_and_mood()
+	_update_hint_text()
+
+
+func _process(delta: float) -> void:
+	var t := 1.0 - exp(-transition_speed * delta)
+	_cur_wind_str = lerpf(_cur_wind_str, _target_wind_str, t)
+	_cur_wind_spd = lerpf(_cur_wind_spd, _target_wind_spd, t)
+	_cur_gust = lerpf(_cur_gust, _target_gust, t)
+	_cur_rain = lerpf(_cur_rain, _target_rain, t)
+	_cur_wetness = lerpf(_cur_wetness, _target_wetness, t)
+	_apply_globals_and_mood()
+
+
+func _apply_globals_and_mood() -> void:
+	live_wind_strength = _cur_wind_str
+	live_wind_speed = _cur_wind_spd
+	live_gust_strength = _cur_gust
+	live_rain_intensity = _cur_rain
+	live_wetness = _cur_wetness
+
+	RenderingServer.global_shader_parameter_set(
+		&"hd2d_wind_params",
+		Vector4(_wind_dir.x, _wind_dir.y, _cur_wind_str, _cur_wind_spd)
+	)
+	RenderingServer.global_shader_parameter_set(
+		&"hd2d_rain_params",
+		Vector4(_cur_rain, _cur_wetness, _cur_gust, 0.0)
+	)
+
+	var w := _cur_wetness
+	if _sun != null:
+		# Rainy dusk dims & cools direct sunlight so warm glowing windows & streetlamp POP dramatically!
+		_sun.light_energy = lerpf(_base_sun_energy, 0.42, w)
+		_sun.light_color = _base_sun_col.lerp(Color(0.62, 0.72, 0.92), w)
+	if _env != null:
+		_env.ambient_light_color = _base_amb_col.lerp(Color(0.16, 0.25, 0.44), w)
+		_env.ambient_light_energy = lerpf(_base_amb_energy, 0.62, w)
+		_env.fog_light_color = _base_fog_col.lerp(Color(0.32, 0.40, 0.56), w)
+		_env.fog_density = lerpf(_base_fog_density, 0.0135, w)
+	if _sky_mat != null:
+		_sky_mat.sky_top_color = _base_sky_top.lerp(Color(0.06, 0.10, 0.20), w)
+		_sky_mat.sky_horizon_color = _base_sky_hor.lerp(Color(0.28, 0.36, 0.50), w)
+
+	if _rain_particles != null:
+		_rain_particles.emitting = _cur_rain > 0.08
+	if _splash_particles != null:
+		_splash_particles.emitting = _cur_rain > 0.15
+	if _leaf_particles != null:
+		_leaf_particles.emitting = _cur_wind_str > 0.35
+		var pm := _leaf_particles.process_material as ParticleProcessMaterial
+		if pm != null:
+			pm.initial_velocity_min = 1.0 + _cur_wind_str * 2.6
+			pm.initial_velocity_max = 1.8 + _cur_wind_str * 4.0
+			pm.direction = Vector3(_wind_dir.x, -0.32, _wind_dir.y).normalized()
+	if _dust_particles != null:
+		_dust_particles.emitting = _cur_rain < 0.25
+		var dpm := _dust_particles.process_material as ParticleProcessMaterial
+		if dpm != null:
+			dpm.direction = Vector3(_wind_dir.x * (0.4 + _cur_wind_str * 1.8), 0.18, _wind_dir.y * (0.4 + _cur_wind_str * 1.8)).normalized()
+			dpm.initial_velocity_min = 0.14 + _cur_wind_str * 1.25
+			dpm.initial_velocity_max = 0.36 + _cur_wind_str * 2.15
+	if _smoke_particles != null:
+		var spm := _smoke_particles.process_material as ParticleProcessMaterial
+		if spm != null:
+			# Calm breeze -> tall lazy vertical plume; Windy gust -> smoke whipped sharply sideways along wind_dir!
+			var h_push := _cur_wind_str * 2.8 + _cur_gust * 0.9
+			var lift := maxf(0.32, 1.0 - _cur_wind_str * 0.45 - _cur_rain * 0.28)
+			spm.direction = Vector3(_wind_dir.x * h_push, lift, _wind_dir.y * h_push).normalized()
+			spm.initial_velocity_min = 0.48 + _cur_wind_str * 1.45
+			spm.initial_velocity_max = 0.85 + _cur_wind_str * 2.35
+			spm.gravity = Vector3(_wind_dir.x * (_cur_wind_str * 2.4), 0.14 - _cur_rain * 0.22, _wind_dir.y * (_cur_wind_str * 2.4))
+			spm.spread = lerpf(14.0, 26.0, _cur_wind_str)
+
+
+func _build_weather_particles() -> void:
+	# 1. Slanted crisp rain streaks (HD-2D stylized rain!)
+	_rain_particles = GPUParticles3D.new()
+	_rain_particles.name = "RainStreaks"
+	_rain_particles.position = Vector3(-1.0, 9.5, 0.5)
+	_rain_particles.amount = 240
+	_rain_particles.lifetime = 0.85
+	_rain_particles.preprocess = 0.8
+	_rain_particles.emitting = false
+	_rain_particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	var rpm := ParticleProcessMaterial.new()
+	rpm.particle_flag_align_y = true
+	rpm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	rpm.emission_box_extents = Vector3(11.0, 1.5, 9.0)
+	rpm.direction = Vector3(0.24, -1.0, 0.08).normalized()
+	rpm.spread = 2.0
+	rpm.initial_velocity_min = 14.0
+	rpm.initial_velocity_max = 17.5
+	rpm.gravity = Vector3(0.0, -4.0, 0.0)
+	_rain_particles.process_material = rpm
+
+	var rqm := QuadMesh.new()
+	rqm.size = Vector2(0.024, 0.68)
+	var rmat := StandardMaterial3D.new()
+	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	rmat.albedo_color = Color(0.76, 0.87, 1.0, 0.38)
+	rmat.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+	rmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	rqm.material = rmat
+	_rain_particles.draw_pass_1 = rqm
+	add_child(_rain_particles)
+
+	# 2. Delicate cobblestone ground raindrop ripples / splashes
+	_splash_particles = GPUParticles3D.new()
+	_splash_particles.name = "RainSplashes"
+	_splash_particles.position = Vector3(-1.2, 0.08, 1.2)
+	_splash_particles.amount = 64
+	_splash_particles.lifetime = 0.35
+	_splash_particles.preprocess = 0.35
+	_splash_particles.emitting = false
+	_splash_particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	var spm := ParticleProcessMaterial.new()
+	spm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	spm.emission_box_extents = Vector3(7.0, 0.04, 4.8)
+	spm.direction = Vector3(0.0, 1.0, 0.0)
+	spm.spread = 45.0
+	spm.initial_velocity_min = 0.45
+	spm.initial_velocity_max = 0.95
+	spm.gravity = Vector3(0.0, -4.2, 0.0)
+	_splash_particles.process_material = spm
+
+	var sqm := QuadMesh.new()
+	sqm.size = Vector2(0.11, 0.11)
+	var smat := ShaderMaterial.new()
+	smat.shader = load("res://assets/shaders/soft_particle.gdshader")
+	smat.set_shader_parameter("base_color", Color(0.80, 0.90, 1.0, 0.55))
+	smat.set_shader_parameter("core_brightness", 1.2)
+	smat.set_shader_parameter("softness", 2.0)
+	sqm.material = smat
+	_splash_particles.draw_pass_1 = sqm
+	add_child(_splash_particles)
+
+	# 3. Wind-blown crisp pixel-leaf shapes (muted warm olive-amber, active during strong gusts!)
+	_leaf_particles = GPUParticles3D.new()
+	_leaf_particles.name = "WindBlownLeaves"
+	_leaf_particles.position = Vector3(-5.0, 3.8, 0.5)
+	_leaf_particles.amount = 28
+	_leaf_particles.lifetime = 4.2
+	_leaf_particles.preprocess = 2.8
+	_leaf_particles.emitting = false
+	_leaf_particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	var lpm := ParticleProcessMaterial.new()
+	lpm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	lpm.emission_box_extents = Vector3(4.5, 2.4, 5.2)
+	lpm.direction = Vector3(0.92, -0.32, 0.38).normalized()
+	lpm.spread = 22.0
+	lpm.initial_velocity_min = 1.6
+	lpm.initial_velocity_max = 3.2
+	lpm.gravity = Vector3(0.30, -0.38, 0.12)
+	lpm.angular_velocity_min = -220.0
+	lpm.angular_velocity_max = 220.0
+	lpm.scale_min = 0.75
+	lpm.scale_max = 1.25
+	_leaf_particles.process_material = lpm
+
+	var lqm := QuadMesh.new()
+	lqm.size = Vector2(0.13, 0.085)
+	var lmat := ShaderMaterial.new()
+	var lsh := Shader.new()
+	lsh.code = """
+shader_type spatial;
+render_mode cull_disabled, depth_draw_opaque;
+void fragment() {
+	vec2 p = abs(UV - vec2(0.5)) * 2.0;
+	if (p.x * 0.85 + p.y > 0.92) discard;
+	float edge = smoothstep(0.55, 0.92, p.x * 0.85 + p.y);
+	ALBEDO = mix(vec3(0.46, 0.52, 0.24), vec3(0.22, 0.26, 0.14), edge);
+	ROUGHNESS = 0.88;
+}
+"""
+	lmat.shader = lsh
+	lqm.material = lmat
+	_leaf_particles.draw_pass_1 = lqm
+	add_child(_leaf_particles)
+
+
+func _build_hud_hint() -> void:
+	var cl := CanvasLayer.new()
+	cl.name = "WeatherHintHud"
+	var panel := PanelContainer.new()
+	panel.position = Vector2(18, 16)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.09, 0.14, 0.72)
+	sb.border_color = Color(0.86, 0.72, 0.44, 0.75)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	panel.add_theme_stylebox_override("panel", sb)
+
+	_hint_label = Label.new()
+	_hint_label.add_theme_color_override("font_color", Color(0.98, 0.94, 0.84))
+	_hint_label.add_theme_font_size_override("font_size", 15)
+	panel.add_child(_hint_label)
+	cl.add_child(panel)
+	add_child(cl)
+
+
+func _update_hint_text() -> void:
+	if _hint_label == null:
+		return
+	var names: Array[String] = ["晴朗微风", "暮色阵风", "细雨暮光"]
+	var cur: String = names[int(current_preset)]
+	_hint_label.text = "当前天气：%s  ｜  快捷键：[1] 晴朗微风  [2] 暮色阵风  [3] 细雨暮光  ｜  WASD 移动" % cur
