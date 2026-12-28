@@ -1,9 +1,9 @@
 shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled;
 
-// True 3D Depth-Buffer Optical Depth-of-Field + Uneven Drifting Mist Wisps
-// + Photographic Backlit Veiling Glare & Hexagonal Aperture Lens Flare Ghosts (Octopath style!).
-// Zero extra texture taps for flare/mist (<0.25ms total, 100% Intel Mac AMD GPU safe).
+// True 3D Depth-Buffer Optical Depth-of-Field + Luminance-Weighted Bokeh Scatter
+// + Defocus-Coupled Astigmatic Highlight Bloom (点状光源虚焦散光成片) + Uneven Drifting Mist.
+// 100% driven by real 3D scene pixels (zero fake screen stickers; <0.25ms, Intel Mac AMD GPU safe).
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
 
@@ -16,20 +16,20 @@ uniform float max_blur_px = 6.8;
 uniform float max_lod = 2.35;
 uniform float dof_enabled = 1.0;
 
+// Optical bokeh highlight expansion & astigmatic highlight sheet (only activates when out of focus!)
+uniform float highlight_threshold = 0.56;
+uniform float bokeh_highlight_boost = 2.8;
+uniform float bokeh_bloom_strength = 0.52;
+uniform vec4 bokeh_bloom_tint : source_color = vec4(1.0, 0.90, 0.72, 1.0);
+
 uniform vec4 far_haze_color : source_color = vec4(0.96, 0.72, 0.46, 1.0);
-uniform float far_haze_strength = 0.14;
+uniform float far_haze_strength = 0.13;
 uniform float haze_start_offset = 8.0;
 uniform float haze_range = 34.0;
 
-// Photographic Backlit Lens Flare & Veiling Glare parameters
-uniform vec2 sun_screen_uv = vec2(0.48, 0.03);
-uniform vec4 sun_halo_color : source_color = vec4(1.0, 0.84, 0.56, 1.0);
-uniform float sun_halo_strength = 0.32;    // Soft upper backlit veiling glare
-uniform float lens_flare_strength = 0.85;  // Hexagonal aperture ghosts + subtle streak (0 indoors)
-
 uniform vec3 vignette_color : source_color = vec3(0.06, 0.03, 0.06);
 uniform float vignette_strength = 0.34;
-uniform float contrast_boost = 1.06;
+uniform float contrast_boost = 1.05;
 
 void vertex() {
 	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
@@ -51,17 +51,20 @@ float mist_wisp(vec2 p, float t) {
 	return smoothstep(0.24, 0.86, w1 * 0.52 + w2 * 0.33 + w3 * 0.15);
 }
 
-// Signed distance for a crisp-soft hexagonal camera aperture bokeh ghost
-float hex_bokeh(vec2 uv, vec2 center, float radius, float aspect, float softness) {
-	vec2 p = (uv - center) * vec2(aspect, 1.0);
-	p = abs(p);
-	float d = max(dot(p, normalize(vec2(1.0, 1.73205))), p.x);
-	return 1.0 - smoothstep(radius * (1.0 - softness), radius, d);
+float bokeh_hi_weight(vec3 c) {
+	float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+	float hi = smoothstep(highlight_threshold, highlight_threshold + 0.50, luma);
+	return 1.0 + bokeh_highlight_boost * hi * hi;
+}
+
+vec3 extract_bright(vec3 c) {
+	float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+	float factor = smoothstep(highlight_threshold, highlight_threshold + 0.45, luma);
+	return c * factor;
 }
 
 void fragment() {
 	vec2 uv = SCREEN_UV;
-	float aspect = VIEWPORT_SIZE.x / max(1.0, VIEWPORT_SIZE.y);
 	float z = linear_depth_at(uv, INV_PROJECTION_MATRIX);
 
 	// True 3D optical Circle-of-Confusion (CoC) locked dynamically to player's 3D depth!
@@ -69,7 +72,8 @@ void fragment() {
 	float far_coc = smoothstep(focus_distance + focus_far_margin, focus_distance + focus_far_margin + far_transition, z);
 	float coc = clamp(max(near_coc, far_coc), 0.0, 1.0) * dof_enabled;
 
-	// Dual-ring 12-tap creamy miniature lens bokeh
+	// Luminance-weighted dual-ring optical bokeh: bright point lights/windows/sunlit edges
+	// physically expand into soft overlapping glowing patches as they go out of focus!
 	vec3 sharp = textureLod(screen_texture, uv, 0.0).rgb;
 	vec3 col = sharp;
 	if (coc > 0.002) {
@@ -77,60 +81,63 @@ void fragment() {
 		vec2 px = 1.0 / VIEWPORT_SIZE;
 		vec2 r_out = px * (coc * max_blur_px);
 		vec2 r_in = r_out * 0.48;
-		vec3 sum = textureLod(screen_texture, uv, lod).rgb * 0.16;
-		sum += textureLod(screen_texture, uv + vec2( 0.707,  0.707) * r_in, lod * 0.85).rgb * 0.09;
-		sum += textureLod(screen_texture, uv + vec2(-0.707,  0.707) * r_in, lod * 0.85).rgb * 0.09;
-		sum += textureLod(screen_texture, uv + vec2( 0.707, -0.707) * r_in, lod * 0.85).rgb * 0.09;
-		sum += textureLod(screen_texture, uv + vec2(-0.707, -0.707) * r_in, lod * 0.85).rgb * 0.09;
-		sum += textureLod(screen_texture, uv + vec2( 1.0,  0.0) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2(-1.0,  0.0) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2( 0.0,  1.0) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2( 0.0, -1.0) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2( 0.707,  0.707) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2(-0.707,  0.707) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2( 0.707, -0.707) * r_out, lod).rgb * 0.06;
-		sum += textureLod(screen_texture, uv + vec2(-0.707, -0.707) * r_out, lod).rgb * 0.06;
-		col = mix(sharp, sum, smoothstep(0.0, 0.12, coc));
+
+		vec3 acc = vec3(0.0);
+		float wsum = 0.0;
+
+		vec3 s0 = textureLod(screen_texture, uv, lod).rgb;
+		float w0 = 0.16 * bokeh_hi_weight(s0);
+		acc += s0 * w0; wsum += w0;
+
+		// Inner ring (4 diagonal taps)
+		vec2 in_offs[4] = {
+			vec2( 0.707,  0.707), vec2(-0.707,  0.707),
+			vec2( 0.707, -0.707), vec2(-0.707, -0.707)
+		};
+		for (int i = 0; i < 4; i++) {
+			vec3 s = textureLod(screen_texture, clamp(uv + in_offs[i] * r_in, vec2(0.001), vec2(0.999)), lod * 0.85).rgb;
+			float w = 0.09 * bokeh_hi_weight(s);
+			acc += s * w; wsum += w;
+		}
+
+		// Outer ring (8 radial taps)
+		vec2 out_offs[8] = {
+			vec2( 1.0,  0.0), vec2(-1.0,  0.0), vec2( 0.0,  1.0), vec2( 0.0, -1.0),
+			vec2( 0.707,  0.707), vec2(-0.707,  0.707), vec2( 0.707, -0.707), vec2(-0.707, -0.707)
+		};
+		for (int i = 0; i < 8; i++) {
+			vec3 s = textureLod(screen_texture, clamp(uv + out_offs[i] * r_out, vec2(0.001), vec2(0.999)), lod).rgb;
+			float w = 0.06 * bokeh_hi_weight(s);
+			acc += s * w; wsum += w;
+		}
+
+		vec3 bokeh_col = acc / max(wsum, 0.001);
+		col = mix(sharp, bokeh_col, smoothstep(0.0, 0.12, coc));
+
+		// Astigmatic / Optical Highlight Sheet (散光片状晕开):
+		// Samples wide hardware mipmaps of the ACTUAL defocused lights & sunlit surfaces so nearby
+		// bright points merge seamlessly into soft creamy sheets of light (zero fake screen flare!).
+		if (bokeh_bloom_strength > 0.005) {
+			float bloom_lod = 2.6 + coc * 2.1;
+			vec2 r_sheet = px * (coc * max_blur_px * 3.1) * vec2(1.20, 0.90);
+			vec3 b_sum = extract_bright(textureLod(screen_texture, uv, bloom_lod).rgb) * 0.28;
+			b_sum += extract_bright(textureLod(screen_texture, clamp(uv + vec2( 1.0,  0.35) * r_sheet, vec2(0.001), vec2(0.999)), bloom_lod).rgb) * 0.18;
+			b_sum += extract_bright(textureLod(screen_texture, clamp(uv + vec2(-1.0,  0.35) * r_sheet, vec2(0.001), vec2(0.999)), bloom_lod).rgb) * 0.18;
+			b_sum += extract_bright(textureLod(screen_texture, clamp(uv + vec2( 0.35, -1.0) * r_sheet, vec2(0.001), vec2(0.999)), bloom_lod).rgb) * 0.18;
+			b_sum += extract_bright(textureLod(screen_texture, clamp(uv + vec2(-0.35,  1.0) * r_sheet, vec2(0.001), vec2(0.999)), bloom_lod).rgb) * 0.18;
+
+			// Gently stronger in far defocused vista than foreground so distance glows dreamily
+			float defocus_sheet_mask = clamp(far_coc * 1.0 + near_coc * 0.55, 0.0, 1.0);
+			vec3 sheet = b_sum * bokeh_bloom_tint.rgb * bokeh_bloom_strength * defocus_sheet_mask;
+			col = 1.0 - (1.0 - col) * (1.0 - clamp(sheet, 0.0, 0.65));
+		}
 	}
 
 	// Patchy, uneven drifting Octopath mist wisps in the distance
 	float wisp = mist_wisp(uv * vec2(1.4, 1.1) + vec2(z * 0.015, 0.0), TIME);
 	float far_depth_t = smoothstep(focus_distance + haze_start_offset, focus_distance + haze_start_offset + haze_range, z);
 	float uneven_mist = far_depth_t * far_haze_strength * (0.22 + 0.78 * wisp);
-	col = mix(col, far_haze_color.rgb, clamp(uneven_mist, 0.0, 0.28));
-
-	// Photographic Backlit Veiling Glare + Hexagonal Aperture Lens Flare Ghosts!
-	if (lens_flare_strength > 0.005) {
-		vec2 to_sun = (uv - sun_screen_uv) * vec2(aspect * 0.62, 1.0);
-		float sun_dist = length(to_sun);
-		// 1. Broad sunlit backlit veiling glare spilling softly over far horizon & distant tree line
-		float glare_core = exp(-sun_dist * 3.2);
-		float glare_wide = exp(-sun_dist * 1.45) * 0.42;
-		float depth_gate = mix(0.28, 1.0, far_depth_t);
-		vec3 flare = sun_halo_color.rgb * (glare_core + glare_wide) * sun_halo_strength * depth_gate;
-
-		// 2. Subtle cinema-lens horizontal anamorphic shimmer right near the sun zenith
-		float streak = exp(-abs(uv.y - sun_screen_uv.y) * 24.0) * exp(-abs(uv.x - sun_screen_uv.x) * 3.0) * 0.14 * depth_gate;
-		flare += sun_halo_color.rgb * streak;
-
-		// 3. Real optical-axis hexagonal aperture ghosts (sun -> screen center -> opposite)
-		vec2 axis = vec2(0.5, 0.5) - sun_screen_uv;
-		// Primary iconic soft ivory-gold hexagon (just below top-center horizon, like Octopath!)
-		float g1 = hex_bokeh(uv, sun_screen_uv + axis * 0.44, 0.016, aspect, 0.65);
-		// Secondary ultra-delicate translucent aperture ring-hex
-		float g2_out = hex_bokeh(uv, sun_screen_uv + axis * 0.78, 0.034, aspect, 0.55);
-		float g2_in = hex_bokeh(uv, sun_screen_uv + axis * 0.78, 0.024, aspect, 0.65);
-		float g2 = clamp(g2_out - g2_in * 0.65, 0.0, 1.0);
-		// Whisper-faint warm chromatic bokeh ghost slightly past lens center
-		float g3 = hex_bokeh(uv, sun_screen_uv + axis * 1.24, 0.048, aspect, 0.72);
-
-		flare += mix(sun_halo_color.rgb, vec3(1.0, 0.98, 0.92), 0.55) * g1 * 0.20 * lens_flare_strength;
-		flare += sun_halo_color.rgb * g2 * 0.045 * lens_flare_strength;
-		flare += (sun_halo_color.rgb * vec3(1.06, 0.94, 0.88)) * g3 * 0.032 * lens_flare_strength;
-
-		// Screen-blend style addition so highlights stay luminous & creamy without harsh clipping!
-		col = 1.0 - (1.0 - col) * (1.0 - clamp(flare, 0.0, 0.82));
-	}
+	col = mix(col, far_haze_color.rgb, clamp(uneven_mist, 0.0, 0.26));
 
 	// Rich Octopath dark-shadow contrast
 	col = clamp((col - 0.5) * contrast_boost + 0.5, 0.0, 1.0);

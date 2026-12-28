@@ -77,9 +77,9 @@ ambient_light_color = Color(0.5, 0.64, 0.62, 1)
 ambient_light_energy = 0.4
 tonemap_mode = 3
 glow_enabled = true
-glow_intensity = 0.92
-glow_bloom = 0.28
-glow_hdr_threshold = 0.78
+glow_intensity = 0.62
+glow_bloom = 0.16
+glow_hdr_threshold = 0.9
 fog_enabled = true
 fog_light_color = Color(0.66, 0.84, 0.9, 1)
 fog_sun_scatter = 0.14
@@ -2024,7 +2024,7 @@ dof_blur_far_transition = 14.0
 dof_blur_amount = 0.05
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_54bjn"]
-render_priority = 0
+render_priority = -10
 shader = ExtResource("59_bhx6n")
 shader_parameter/focus_distance = null
 shader_parameter/focus_near_margin = null
@@ -2034,12 +2034,14 @@ shader_parameter/far_transition = null
 shader_parameter/max_blur_px = null
 shader_parameter/max_lod = null
 shader_parameter/dof_enabled = null
+shader_parameter/highlight_threshold = null
+shader_parameter/bokeh_highlight_boost = null
+shader_parameter/bokeh_bloom_strength = null
+shader_parameter/bokeh_bloom_tint = null
 shader_parameter/far_haze_color = null
 shader_parameter/far_haze_strength = null
 shader_parameter/haze_start_offset = null
 shader_parameter/haze_range = null
-shader_parameter/sun_halo_color = null
-shader_parameter/sun_halo_strength = null
 shader_parameter/vignette_color = null
 shader_parameter/vignette_strength = null
 shader_parameter/contrast_boost = null
@@ -2048,16 +2050,16 @@ shader_parameter/contrast_boost = null
 material = SubResource("ShaderMaterial_54bjn")
 size = Vector2(2, 2)
 
-[node name="AbyssLayer1" type="Node3D" unique_id=1780490168]
+[node name="AbyssLayer1" type="Node3D" unique_id=971981551]
 script = ExtResource("1_ee32u")
 zone_id = "abyss_1"
 display_name = "深界一层 · 阿比斯之渊 (0~1350m)"
 battle_theme = "abyss_sunlit"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1298623459]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=729845862]
 environment = SubResource("Environment_vm5bn")
 
-[node name="AbyssSunLight" type="DirectionalLight3D" parent="." unique_id=1069524335]
+[node name="AbyssSunLight" type="DirectionalLight3D" parent="." unique_id=1752464077]
 transform = Transform3D(0.809017, 0.32868534, -0.48729607, 0, 0.8290376, 0.5591929, 0.58778524, -0.45239657, 0.6707055, 0, 0, 0)
 light_color = Color(1, 0.88, 0.66, 1)
 light_energy = 1.34
@@ -2066,229 +2068,229 @@ directional_shadow_mode = 1
 directional_shadow_fade_start = 0.82
 directional_shadow_max_distance = 54.0
 
-[node name="SunlitHighlandCanyon" type="Node3D" parent="." unique_id=1257445417]
+[node name="SunlitHighlandCanyon" type="Node3D" parent="." unique_id=1735163179]
 
-[node name="MeadowGround" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1013517985]
+[node name="MeadowGround" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1326583978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 1.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/MeadowGround" unique_id=1596065865]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/MeadowGround" unique_id=1684246833]
 mesh = SubResource("BoxMesh_2niji")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/MeadowGround" unique_id=913657682]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/MeadowGround" unique_id=1487017676]
 shape = SubResource("BoxShape3D_wvhhh")
 
-[node name="SouthTrail" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1147860990]
+[node name="SouthTrail" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1800119727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 12.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SouthTrail" unique_id=1003989020]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SouthTrail" unique_id=1025934732]
 mesh = SubResource("BoxMesh_tq1a7")
 
-[node name="CenterTrail" type="Node3D" parent="SunlitHighlandCanyon" unique_id=62121079]
+[node name="CenterTrail" type="Node3D" parent="SunlitHighlandCanyon" unique_id=659451752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -1.45)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/CenterTrail" unique_id=1969122893]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/CenterTrail" unique_id=1677677242]
 mesh = SubResource("BoxMesh_lq4s2")
 
-[node name="WestRuinPath" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1157381500]
+[node name="WestRuinPath" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1873353676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0.012, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestRuinPath" unique_id=688791605]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestRuinPath" unique_id=367217835]
 mesh = SubResource("BoxMesh_yjcfa")
 
-[node name="EastRuinPath" type="Node3D" parent="SunlitHighlandCanyon" unique_id=459226724]
+[node name="EastRuinPath" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1122578986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0.012, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastRuinPath" unique_id=649550526]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastRuinPath" unique_id=2135222301]
 mesh = SubResource("BoxMesh_pexnx")
 
-[node name="DistantHorizonCliff_0" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1545481689]
+[node name="DistantHorizonCliff_0" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1534869254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.76, 56)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_0" unique_id=1154441837]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_0" unique_id=820431690]
 mesh = SubResource("BoxMesh_3uwkl")
 
-[node name="DistantHorizonCliff_1" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1432313738]
+[node name="DistantHorizonCliff_1" type="Node3D" parent="SunlitHighlandCanyon" unique_id=2073179803]
 transform = Transform3D(0.9238795, 0, 0.38268346, 0, 1, 0, -0.38268346, 0, 0.9238795, 21.430273, 9.86, 51.737255)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_1" unique_id=1766741012]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_1" unique_id=1632701483]
 mesh = SubResource("BoxMesh_irp8y")
 
-[node name="DistantHorizonCliff_2" type="Node3D" parent="SunlitHighlandCanyon" unique_id=925265553]
+[node name="DistantHorizonCliff_2" type="Node3D" parent="SunlitHighlandCanyon" unique_id=139804102]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 39.59798, 11.96, 39.59798)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_2" unique_id=1608605457]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_2" unique_id=1088478967]
 mesh = SubResource("BoxMesh_njpuk")
 
-[node name="DistantHorizonCliff_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=40669160]
+[node name="DistantHorizonCliff_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=370725361]
 transform = Transform3D(0.38268343, 0, 0.9238795, 0, 1, 0, -0.9238795, 0, 0.38268343, 51.737255, 14.06, 21.430273)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_3" unique_id=592976367]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_3" unique_id=12584672]
 mesh = SubResource("BoxMesh_5fk11")
 
-[node name="DistantHorizonCliff_4" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1579948999]
+[node name="DistantHorizonCliff_4" type="Node3D" parent="SunlitHighlandCanyon" unique_id=692342323]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 56, 7.76, 3.429011e-15)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_4" unique_id=687373886]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_4" unique_id=483656208]
 mesh = SubResource("BoxMesh_am022")
 
-[node name="DistantHorizonCliff_5" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1733962640]
+[node name="DistantHorizonCliff_5" type="Node3D" parent="SunlitHighlandCanyon" unique_id=92819012]
 transform = Transform3D(-0.3826834, 0, 0.92387956, 0, 1, 0, -0.92387956, 0, -0.3826834, 51.737255, 9.86, -21.430273)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_5" unique_id=286348645]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_5" unique_id=321453549]
 mesh = SubResource("BoxMesh_3hxhl")
 
-[node name="DistantHorizonCliff_11" type="Node3D" parent="SunlitHighlandCanyon" unique_id=565436059]
+[node name="DistantHorizonCliff_11" type="Node3D" parent="SunlitHighlandCanyon" unique_id=493244382]
 transform = Transform3D(-0.38268358, 0, -0.9238795, 0, 1, 0, 0.9238795, 0, -0.38268358, -51.737255, 14.06, -21.430273)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_11" unique_id=1832051755]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_11" unique_id=310146416]
 mesh = SubResource("BoxMesh_njexu")
 
-[node name="DistantHorizonCliff_12" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1866910511]
+[node name="DistantHorizonCliff_12" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1866668369]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -56, 7.76, -1.0287033e-14)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_12" unique_id=171550174]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_12" unique_id=965651208]
 mesh = SubResource("BoxMesh_d1rt6")
 
-[node name="DistantHorizonCliff_13" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1684193003]
+[node name="DistantHorizonCliff_13" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1195995490]
 transform = Transform3D(0.3826836, 0, -0.92387944, 0, 1, 0, 0.92387944, 0, 0.3826836, -51.737255, 9.86, 21.430273)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_13" unique_id=600069746]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_13" unique_id=642765762]
 mesh = SubResource("BoxMesh_rpdlh")
 
-[node name="DistantHorizonCliff_14" type="Node3D" parent="SunlitHighlandCanyon" unique_id=865280513]
+[node name="DistantHorizonCliff_14" type="Node3D" parent="SunlitHighlandCanyon" unique_id=59705592]
 transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, 0.70710665, -39.59798, 11.96, 39.59798)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_14" unique_id=862837530]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_14" unique_id=2120623095]
 mesh = SubResource("BoxMesh_r15ux")
 
-[node name="DistantHorizonCliff_15" type="Node3D" parent="SunlitHighlandCanyon" unique_id=616595547]
+[node name="DistantHorizonCliff_15" type="Node3D" parent="SunlitHighlandCanyon" unique_id=808090866]
 transform = Transform3D(0.92387956, 0, -0.38268343, 0, 1, 0, 0.38268343, 0, 0.92387956, -21.430273, 14.06, 51.737255)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_15" unique_id=479617045]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/DistantHorizonCliff_15" unique_id=542486407]
 mesh = SubResource("BoxMesh_s725f")
 
-[node name="@MeshInstance3D@516" type="MeshInstance3D" parent="SunlitHighlandCanyon" unique_id=1877751463]
+[node name="@MeshInstance3D@516" type="MeshInstance3D" parent="SunlitHighlandCanyon" unique_id=2030071051]
 transform = Transform3D(0.9702957, 0.2419219, 0, -0.23663533, 0.94909245, -0.2079117, -0.050298393, 0.20173584, 0.9781476, -12, 16, 2)
 mesh = SubResource("CylinderMesh_bmxb1")
 
-[node name="@MeshInstance3D@517" type="MeshInstance3D" parent="SunlitHighlandCanyon" unique_id=2067817240]
+[node name="@MeshInstance3D@517" type="MeshInstance3D" parent="SunlitHighlandCanyon" unique_id=1520286465]
 transform = Transform3D(0.9848077, 0.17364818, 0, -0.17101006, 0.96984625, -0.17364818, -0.03015369, 0.17101006, 0.9848077, 2, 18, -4)
 mesh = SubResource("CylinderMesh_53bmc")
 
-[node name="@MeshInstance3D@518" type="MeshInstance3D" parent="SunlitHighlandCanyon" unique_id=1109378359]
+[node name="@MeshInstance3D@518" type="MeshInstance3D" parent="SunlitHighlandCanyon" unique_id=1344014754]
 transform = Transform3D(0.9612617, 0.27563736, 0, -0.26744974, 0.9327081, -0.2419219, -0.06668271, 0.23255026, 0.9702957, 14, 16, 4)
 mesh = SubResource("CylinderMesh_djw8h")
 
-[node name="WaterfallCliffW" type="Node3D" parent="SunlitHighlandCanyon" unique_id=2077872770]
+[node name="WaterfallCliffW" type="Node3D" parent="SunlitHighlandCanyon" unique_id=822066936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 6.8, 6.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WaterfallCliffW" unique_id=69201846]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WaterfallCliffW" unique_id=1583314040]
 mesh = SubResource("BoxMesh_c87f6")
 
-[node name="WaterfallSheet" type="Node3D" parent="SunlitHighlandCanyon" unique_id=76462011]
+[node name="WaterfallSheet" type="Node3D" parent="SunlitHighlandCanyon" unique_id=188751576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 6.4, 6.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WaterfallSheet" unique_id=1327829045]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WaterfallSheet" unique_id=1526541230]
 mesh = SubResource("BoxMesh_toh0d")
 
-[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon" unique_id=1971586617]
+[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon" unique_id=1649456994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.5, 0.5, 6.5)
 amount = 28
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_6arrk")
 draw_pass_1 = SubResource("QuadMesh_atxon")
 
-[node name="CanyonStream" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1066055570]
+[node name="CanyonStream" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1873634039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 6.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/CanyonStream" unique_id=739901935]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/CanyonStream" unique_id=812687339]
 mesh = SubResource("BoxMesh_07os8")
 
-[node name="BoundRiverW" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1548312945]
+[node name="BoundRiverW" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=530741916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.25, 6.5)
 
-[node name="@CollisionShape3D@519" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundRiverW" unique_id=1713153465]
+[node name="@CollisionShape3D@519" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundRiverW" unique_id=1611308394]
 shape = SubResource("BoxShape3D_p4v8j")
 
-[node name="BoundRiverE" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=214354167]
+[node name="BoundRiverE" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1827287468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.25, 6.5)
 
-[node name="@CollisionShape3D@520" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundRiverE" unique_id=2079676367]
+[node name="@CollisionShape3D@520" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundRiverE" unique_id=563924335]
 shape = SubResource("BoxShape3D_dwuyn")
 
-[node name="SuspensionBridgeDeck" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=144178749]
+[node name="SuspensionBridgeDeck" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=560915211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 6.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SuspensionBridgeDeck" unique_id=1386070788]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SuspensionBridgeDeck" unique_id=57308435]
 mesh = SubResource("BoxMesh_eqdei")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SuspensionBridgeDeck" unique_id=584677557]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SuspensionBridgeDeck" unique_id=1596105349]
 shape = SubResource("BoxShape3D_roo0y")
 
-[node name="BridgeRailL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=912533883]
+[node name="BridgeRailL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=640808030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.4, 6.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgeRailL" unique_id=2092866664]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgeRailL" unique_id=1318634588]
 mesh = SubResource("BoxMesh_bdoc8")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/BridgeRailL" unique_id=1202186368]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/BridgeRailL" unique_id=927951318]
 shape = SubResource("BoxShape3D_vvb6l")
 
-[node name="BridgeRailR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=547768495]
+[node name="BridgeRailR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=207975849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.4, 6.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgeRailR" unique_id=71971837]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgeRailR" unique_id=2073685742]
 mesh = SubResource("BoxMesh_t6d6q")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/BridgeRailR" unique_id=581669578]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/BridgeRailR" unique_id=599393850]
 shape = SubResource("BoxShape3D_iq2ie")
 
-[node name="BridgePost_-3_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=2131576043]
+[node name="BridgePost_-3_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=798725273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.9, 3.3)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_-3_3" unique_id=725566894]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_-3_3" unique_id=1279975877]
 mesh = SubResource("BoxMesh_ue8kx")
 
-[node name="BridgePost_3_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=224409807]
+[node name="BridgePost_3_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=86268947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.9, 3.3)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_3_3" unique_id=441458325]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_3_3" unique_id=1298866721]
 mesh = SubResource("BoxMesh_rw3tl")
 
-[node name="BridgePost_-3_9" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1968087463]
+[node name="BridgePost_-3_9" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1330937958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.9, 9.7)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_-3_9" unique_id=324754712]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_-3_9" unique_id=1241128578]
 mesh = SubResource("BoxMesh_kklgt")
 
-[node name="BridgePost_3_9" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1615788769]
+[node name="BridgePost_3_9" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1901048905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.9, 9.7)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_3_9" unique_id=1376717979]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BridgePost_3_9" unique_id=1311983346]
 mesh = SubResource("BoxMesh_plb3f")
 
-[node name="GondolaLandingDeck" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=493750376]
+[node name="GondolaLandingDeck" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=674773072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 17.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/GondolaLandingDeck" unique_id=1359654720]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/GondolaLandingDeck" unique_id=1138419697]
 mesh = SubResource("BoxMesh_1ps2m")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/GondolaLandingDeck" unique_id=845855283]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/GondolaLandingDeck" unique_id=435601635]
 shape = SubResource("BoxShape3D_nir5l")
 
-[node name="LiftMooringPost_-42" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1879563439]
+[node name="LiftMooringPost_-42" type="Node3D" parent="SunlitHighlandCanyon" unique_id=831533273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 2.3, 18.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/LiftMooringPost_-42" unique_id=1388715511]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/LiftMooringPost_-42" unique_id=1608435404]
 mesh = SubResource("BoxMesh_tpnoa")
 
-[node name="LiftMooringPost_42" type="Node3D" parent="SunlitHighlandCanyon" unique_id=589753337]
+[node name="LiftMooringPost_42" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1512483755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.3, 18.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/LiftMooringPost_42" unique_id=509647953]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/LiftMooringPost_42" unique_id=190886822]
 mesh = SubResource("BoxMesh_8cwof")
 
-[node name="@Sprite3D@521" type="Sprite3D" parent="SunlitHighlandCanyon" unique_id=132440820]
+[node name="@Sprite3D@521" type="Sprite3D" parent="SunlitHighlandCanyon" unique_id=1755946007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0.02, 15.8)
 offset = Vector2(0, 68)
 pixel_size = 0.038
@@ -2297,205 +2299,205 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("12_lhd0p")
 
-[node name="WestRuinTerrace" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1725038804]
+[node name="WestRuinTerrace" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=484413241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 0.6, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestRuinTerrace" unique_id=461515487]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestRuinTerrace" unique_id=920885048]
 mesh = SubResource("BoxMesh_3teck")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/WestRuinTerrace" unique_id=2120272431]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/WestRuinTerrace" unique_id=745626490]
 shape = SubResource("BoxShape3D_hukdp")
 
-[node name="WestRuinFloorCap" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1093996270]
+[node name="WestRuinFloorCap" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1589426053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 1.21, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestRuinFloorCap" unique_id=1828347057]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestRuinFloorCap" unique_id=943111689]
 mesh = SubResource("BoxMesh_vluti")
 
-[node name="WestRuinRampCollider" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=2127133020]
+[node name="WestRuinRampCollider" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=2121353475]
 transform = Transform3D(0.9170601, 0.39874908, 0, -0.39874908, 0.9170601, 0, 0, 0, 1, -8.559813, 0.47244102, -1)
 
-[node name="@CollisionShape3D@522" type="CollisionShape3D" parent="SunlitHighlandCanyon/WestRuinRampCollider" unique_id=1442008228]
+[node name="@CollisionShape3D@522" type="CollisionShape3D" parent="SunlitHighlandCanyon/WestRuinRampCollider" unique_id=1928471700]
 shape = SubResource("BoxShape3D_ub1ht")
 
-[node name="WestStair_0" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1840543412]
+[node name="WestStair_0" type="Node3D" parent="SunlitHighlandCanyon" unique_id=333743437]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.1, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_0" unique_id=2025569247]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_0" unique_id=1498380168]
 mesh = SubResource("BoxMesh_2mpd5")
 
-[node name="WestStair_1" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1606951871]
+[node name="WestStair_1" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1985858566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.78, 0.2, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_1" unique_id=744137121]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_1" unique_id=532581023]
 mesh = SubResource("BoxMesh_j1q01")
 
-[node name="WestStair_2" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1442588469]
+[node name="WestStair_2" type="Node3D" parent="SunlitHighlandCanyon" unique_id=678926719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.26, 0.3, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_2" unique_id=1483823816]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_2" unique_id=1757959803]
 mesh = SubResource("BoxMesh_gg2h0")
 
-[node name="WestStair_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=2092726220]
+[node name="WestStair_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1830883914]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.74, 0.4, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_3" unique_id=1411320836]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_3" unique_id=541924158]
 mesh = SubResource("BoxMesh_v6rqa")
 
-[node name="WestStair_4" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1002593437]
+[node name="WestStair_4" type="Node3D" parent="SunlitHighlandCanyon" unique_id=611635409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.22, 0.5, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_4" unique_id=1509813716]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_4" unique_id=185579764]
 mesh = SubResource("BoxMesh_bur3j")
 
-[node name="WestStair_5" type="Node3D" parent="SunlitHighlandCanyon" unique_id=24928189]
+[node name="WestStair_5" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1310214312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0.6, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_5" unique_id=1206302578]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/WestStair_5" unique_id=45474532]
 mesh = SubResource("BoxMesh_qtatf")
 
-[node name="EastRuinTerrace" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=858088597]
+[node name="EastRuinTerrace" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=2022456346]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0.6, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastRuinTerrace" unique_id=852954132]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastRuinTerrace" unique_id=1728550089]
 mesh = SubResource("BoxMesh_oel1c")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/EastRuinTerrace" unique_id=1549253321]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/EastRuinTerrace" unique_id=1534323673]
 shape = SubResource("BoxShape3D_ogbtw")
 
-[node name="EastRuinFloorCap" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1564023183]
+[node name="EastRuinFloorCap" type="Node3D" parent="SunlitHighlandCanyon" unique_id=802725868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 1.21, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastRuinFloorCap" unique_id=1298676701]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastRuinFloorCap" unique_id=526400644]
 mesh = SubResource("BoxMesh_juhvk")
 
-[node name="EastRuinRampCollider" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=936650438]
+[node name="EastRuinRampCollider" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=563796146]
 transform = Transform3D(0.9170601, -0.39874908, 0, 0.39874908, 0.9170601, 0, 0, 0, 1, 8.559813, 0.47244102, -1)
 
-[node name="@CollisionShape3D@523" type="CollisionShape3D" parent="SunlitHighlandCanyon/EastRuinRampCollider" unique_id=804415116]
+[node name="@CollisionShape3D@523" type="CollisionShape3D" parent="SunlitHighlandCanyon/EastRuinRampCollider" unique_id=2028321010]
 shape = SubResource("BoxShape3D_5ranj")
 
-[node name="EastStair_0" type="Node3D" parent="SunlitHighlandCanyon" unique_id=996857137]
+[node name="EastStair_0" type="Node3D" parent="SunlitHighlandCanyon" unique_id=397383731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 0.1, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_0" unique_id=1350202910]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_0" unique_id=2039038149]
 mesh = SubResource("BoxMesh_j3t2e")
 
-[node name="EastStair_1" type="Node3D" parent="SunlitHighlandCanyon" unique_id=53309315]
+[node name="EastStair_1" type="Node3D" parent="SunlitHighlandCanyon" unique_id=438110993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.78, 0.2, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_1" unique_id=2060466920]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_1" unique_id=1083531989]
 mesh = SubResource("BoxMesh_itg36")
 
-[node name="EastStair_2" type="Node3D" parent="SunlitHighlandCanyon" unique_id=140212401]
+[node name="EastStair_2" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1364560059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.26, 0.3, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_2" unique_id=781973343]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_2" unique_id=312274278]
 mesh = SubResource("BoxMesh_tjw47")
 
-[node name="EastStair_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1961810852]
+[node name="EastStair_3" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1520071538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.74, 0.4, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_3" unique_id=861740673]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_3" unique_id=357546671]
 mesh = SubResource("BoxMesh_d18sl")
 
-[node name="EastStair_4" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1996806059]
+[node name="EastStair_4" type="Node3D" parent="SunlitHighlandCanyon" unique_id=438657568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 0.5, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_4" unique_id=2065417397]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_4" unique_id=575829202]
 mesh = SubResource("BoxMesh_6lwgu")
 
-[node name="EastStair_5" type="Node3D" parent="SunlitHighlandCanyon" unique_id=665008532]
+[node name="EastStair_5" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1286943151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 0.6, -1)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_5" unique_id=1052332939]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/EastStair_5" unique_id=826838511]
 mesh = SubResource("BoxMesh_64ycj")
 
-[node name="BurialAltarFloor" type="Node3D" parent="SunlitHighlandCanyon" unique_id=835577514]
+[node name="BurialAltarFloor" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1526979371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -10.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BurialAltarFloor" unique_id=1385959107]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/BurialAltarFloor" unique_id=2134362362]
 mesh = SubResource("BoxMesh_e8cas")
 
-[node name="AltarWallL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=936864804]
+[node name="AltarWallL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1196978466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0.575, -6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/AltarWallL" unique_id=153001305]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/AltarWallL" unique_id=81918273]
 mesh = SubResource("BoxMesh_rbgdg")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/AltarWallL" unique_id=1979435301]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/AltarWallL" unique_id=1884108986]
 shape = SubResource("BoxShape3D_ddmlp")
 
-[node name="AltarWallR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=49757972]
+[node name="AltarWallR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1152444723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.575, -6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/AltarWallR" unique_id=1879097627]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/AltarWallR" unique_id=1725481895]
 mesh = SubResource("BoxMesh_tlk8q")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/AltarWallR" unique_id=8363318]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/AltarWallR" unique_id=1304124535]
 shape = SubResource("BoxShape3D_5vycw")
 
-[node name="SunlitPillar_-2_-6" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1599650250]
+[node name="SunlitPillar_-2_-6" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=402680937]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.9, -6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_-2_-6" unique_id=1538676811]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_-2_-6" unique_id=799840509]
 mesh = SubResource("CylinderMesh_ed25x")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_-2_-6" unique_id=721957029]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_-2_-6" unique_id=2081791976]
 shape = SubResource("CylinderShape3D_qqj3i")
 
-[node name="SunlitPillar_2_-6" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=2093280228]
+[node name="SunlitPillar_2_-6" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1725829047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.9, -6.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_2_-6" unique_id=305561506]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_2_-6" unique_id=683847480]
 mesh = SubResource("CylinderMesh_4jg8w")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_2_-6" unique_id=1343323357]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_2_-6" unique_id=1007017399]
 shape = SubResource("CylinderShape3D_4dh20")
 
-[node name="SunlitPillar_-7_-14" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=939896789]
+[node name="SunlitPillar_-7_-14" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1822601781]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1.9, -14.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_-7_-14" unique_id=1718067995]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_-7_-14" unique_id=1437011202]
 mesh = SubResource("CylinderMesh_4sdx0")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_-7_-14" unique_id=386329360]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_-7_-14" unique_id=49577416]
 shape = SubResource("CylinderShape3D_x5brs")
 
-[node name="SunlitPillar_7_-14" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=386166090]
+[node name="SunlitPillar_7_-14" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1045609633]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.9, -14.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_7_-14" unique_id=1709991625]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_7_-14" unique_id=837468514]
 mesh = SubResource("CylinderMesh_on4dp")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_7_-14" unique_id=1578651973]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_7_-14" unique_id=1872484235]
 shape = SubResource("CylinderShape3D_k0ltv")
 
-[node name="SunlitPillar_-18_-3" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=126995948]
+[node name="SunlitPillar_-18_-3" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1213807793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 3.1, -3.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_-18_-3" unique_id=1213062336]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_-18_-3" unique_id=637449120]
 mesh = SubResource("CylinderMesh_17b6t")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_-18_-3" unique_id=77089758]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_-18_-3" unique_id=1999614739]
 shape = SubResource("CylinderShape3D_77w8s")
 
-[node name="SunlitPillar_18_-3" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1837746351]
+[node name="SunlitPillar_18_-3" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=476645329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 3.1, -3.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_18_-3" unique_id=632929235]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/SunlitPillar_18_-3" unique_id=303993680]
 mesh = SubResource("CylinderMesh_isyqi")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_18_-3" unique_id=1923761544]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/SunlitPillar_18_-3" unique_id=630406104]
 shape = SubResource("CylinderShape3D_wqvng")
 
-[node name="AltarBrazierL" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1998229197]
+[node name="AltarBrazierL" type="Node3D" parent="SunlitHighlandCanyon" unique_id=2140066497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0.04, -7.2)
 script = ExtResource("18_h0n6a")
 anim_fps = 7.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="SunlitHighlandCanyon/AltarBrazierL" unique_id=1879285646]
+[node name="Sprite3D" type="Sprite3D" parent="SunlitHighlandCanyon/AltarBrazierL" unique_id=1409086807]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2504,7 +2506,7 @@ texture_filter = 0
 texture = ExtResource("19_c4whv")
 hframes = 4
 
-[node name="FlameLight" type="OmniLight3D" parent="SunlitHighlandCanyon/AltarBrazierL" unique_id=1111582173]
+[node name="FlameLight" type="OmniLight3D" parent="SunlitHighlandCanyon/AltarBrazierL" unique_id=1918613762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.2)
 light_color = Color(1, 0.72, 0.3, 1)
 light_energy = 2.6
@@ -2513,20 +2515,20 @@ script = ExtResource("20_0qcmm")
 base_energy = 2.6
 flicker_amplitude = 0.45
 
-[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon/AltarBrazierL" unique_id=851678355]
+[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon/AltarBrazierL" unique_id=793087623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 amount = 10
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_vqh2d")
 draw_pass_1 = SubResource("QuadMesh_8hk3w")
 
-[node name="AltarBrazierR" type="Node3D" parent="SunlitHighlandCanyon" unique_id=805926076]
+[node name="AltarBrazierR" type="Node3D" parent="SunlitHighlandCanyon" unique_id=191517043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.04, -7.2)
 script = ExtResource("18_h0n6a")
 anim_fps = 7.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="SunlitHighlandCanyon/AltarBrazierR" unique_id=342115720]
+[node name="Sprite3D" type="Sprite3D" parent="SunlitHighlandCanyon/AltarBrazierR" unique_id=244724807]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -2535,7 +2537,7 @@ texture_filter = 0
 texture = ExtResource("19_c4whv")
 hframes = 4
 
-[node name="FlameLight" type="OmniLight3D" parent="SunlitHighlandCanyon/AltarBrazierR" unique_id=1273230548]
+[node name="FlameLight" type="OmniLight3D" parent="SunlitHighlandCanyon/AltarBrazierR" unique_id=1117286547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.2)
 light_color = Color(1, 0.72, 0.3, 1)
 light_energy = 2.6
@@ -2544,101 +2546,101 @@ script = ExtResource("20_0qcmm")
 base_energy = 2.6
 flicker_amplitude = 0.45
 
-[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon/AltarBrazierR" unique_id=2094148725]
+[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon/AltarBrazierR" unique_id=986415201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 amount = 10
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_2coki")
 draw_pass_1 = SubResource("QuadMesh_obca6")
 
-[node name="Layer2OverlookDeck" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1814377552]
+[node name="Layer2OverlookDeck" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1697011206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -17.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2OverlookDeck" unique_id=1125087594]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2OverlookDeck" unique_id=726356389]
 mesh = SubResource("BoxMesh_obpcb")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/Layer2OverlookDeck" unique_id=2678109]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/Layer2OverlookDeck" unique_id=1921152763]
 shape = SubResource("BoxShape3D_bwgh8")
 
-[node name="OverlookRailN" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=465889060]
+[node name="OverlookRailN" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=104970095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -19.7)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/OverlookRailN" unique_id=1283086300]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/OverlookRailN" unique_id=894941781]
 mesh = SubResource("BoxMesh_7pe56")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/OverlookRailN" unique_id=1288724608]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/OverlookRailN" unique_id=1608766193]
 shape = SubResource("BoxShape3D_bdkp7")
 
-[node name="OverlookRailL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=374086359]
+[node name="OverlookRailL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=77159327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.28, -17.44)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/OverlookRailL" unique_id=2079596634]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/OverlookRailL" unique_id=347386633]
 mesh = SubResource("BoxMesh_s0llx")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/OverlookRailL" unique_id=796506194]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/OverlookRailL" unique_id=1267973560]
 shape = SubResource("BoxShape3D_tu2r3")
 
-[node name="OverlookRailR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1597330478]
+[node name="OverlookRailR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=689691750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.28, -17.44)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/OverlookRailR" unique_id=631734685]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/OverlookRailR" unique_id=1121093668]
 mesh = SubResource("BoxMesh_ptb8a")
 
-[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/OverlookRailR" unique_id=704920603]
+[node name="Collision" type="CollisionShape3D" parent="SunlitHighlandCanyon/OverlookRailR" unique_id=983326317]
 shape = SubResource("BoxShape3D_l7gxh")
 
-[node name="Layer2CanopyDropVista" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1399809261]
+[node name="Layer2CanopyDropVista" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1030668774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, -34)
 
-[node name="DropCliffL_Near" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=2104531769]
+[node name="DropCliffL_Near" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=513097687]
 transform = Transform3D(0.92718387, 0, 0.37460658, 0, 1, 0, -0.37460658, 0, 0.92718387, -20.5, -2.5, 8.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffL_Near" unique_id=2036312658]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffL_Near" unique_id=1247545177]
 mesh = SubResource("BoxMesh_un2q3")
 
-[node name="DropCliffL_Mid" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=907777306]
+[node name="DropCliffL_Mid" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1057085461]
 transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, -25.5, -1.5, -1.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffL_Mid" unique_id=1465396092]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffL_Mid" unique_id=227842174]
 mesh = SubResource("BoxMesh_anqik")
 
-[node name="DropCliffL_Far" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=533916392]
+[node name="DropCliffL_Far" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1331829884]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -23, -3.5, -12.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffL_Far" unique_id=665988795]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffL_Far" unique_id=1713775984]
 mesh = SubResource("BoxMesh_mrdce")
 
-[node name="DropCliffR_Near" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=694004702]
+[node name="DropCliffR_Near" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=644858461]
 transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 20.5, -2.5, 8.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffR_Near" unique_id=1675290057]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffR_Near" unique_id=837171839]
 mesh = SubResource("BoxMesh_pgjrc")
 
-[node name="DropCliffR_Mid" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1873903938]
+[node name="DropCliffR_Mid" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=252588450]
 transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, 25.5, -1.5, -1.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffR_Mid" unique_id=2145027472]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffR_Mid" unique_id=1401603401]
 mesh = SubResource("BoxMesh_e67gi")
 
-[node name="DropCliffR_Far" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1052045106]
+[node name="DropCliffR_Far" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=396325079]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 23, -3.5, -12.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffR_Far" unique_id=1863367160]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffR_Far" unique_id=1160430234]
 mesh = SubResource("BoxMesh_ixnsb")
 
-[node name="DropCliffShelfL" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=432197258]
+[node name="DropCliffShelfL" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1767844904]
 transform = Transform3D(0.8480481, 0, 0.52991927, 0, 1, 0, -0.52991927, 0, 0.8480481, -16.2, -1.5, 5.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffShelfL" unique_id=1840497195]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffShelfL" unique_id=1839271155]
 mesh = SubResource("BoxMesh_scxlb")
 
-[node name="DropCliffShelfR" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1979845159]
+[node name="DropCliffShelfR" type="Node3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=96008941]
 transform = Transform3D(0.8480481, 0, -0.52991927, 0, 1, 0, 0.52991927, 0, 0.8480481, 16.2, -1.5, 5.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffShelfR" unique_id=1414692184]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista/DropCliffShelfR" unique_id=707767474]
 mesh = SubResource("BoxMesh_hmps1")
 
-[node name="@Sprite3D@524" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1859935862]
+[node name="@Sprite3D@524" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=259997267]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -17.8, 5.4, 8.2)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2649,7 +2651,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@525" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1999895271]
+[node name="@Sprite3D@525" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=273921113]
 transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -21.2, 7.8, 0.5)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2661,7 +2663,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@526" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=280233846]
+[node name="@Sprite3D@526" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=391179581]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 17.8, 5.4, 8.2)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2673,7 +2675,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@527" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1549984551]
+[node name="@Sprite3D@527" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=645547051]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 21.2, 7.8, 0.5)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2684,7 +2686,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@528" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=856281292]
+[node name="@Sprite3D@528" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1410584299]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -15.5, 0.6, 4.8)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2695,7 +2697,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@529" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=2097722311]
+[node name="@Sprite3D@529" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1806277701]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 15.5, 0.6, 4.8)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2707,7 +2709,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@530" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=2139309901]
+[node name="@Sprite3D@530" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=393501346]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -24.2, 8, -7.5)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2718,7 +2720,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@531" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1525066354]
+[node name="@Sprite3D@531" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1822981262]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 24.2, 8, -7.5)
 cast_shadow = 0
 offset = Vector2(0, 60)
@@ -2730,7 +2732,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("21_53s5f")
 
-[node name="@Sprite3D@532" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=259213426]
+[node name="@Sprite3D@532" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1045779853]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -16.2, 0.7, 5.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2741,7 +2743,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@533" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1822893406]
+[node name="@Sprite3D@533" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=2038644884]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 16.2, 0.7, 5.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2753,7 +2755,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@534" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=22354810]
+[node name="@Sprite3D@534" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1883976843]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -19.5, 5.5, 6.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2765,7 +2767,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@535" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1305636140]
+[node name="@Sprite3D@535" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1298934106]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 19.5, 5.5, 6.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -2776,23 +2778,23 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@MeshInstance3D@536" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1051840262]
+[node name="@MeshInstance3D@536" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=109486059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, -1)
 mesh = SubResource("CylinderMesh_w2q8a")
 
-[node name="@MeshInstance3D@537" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1173561298]
+[node name="@MeshInstance3D@537" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1830469646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.4, -1)
 mesh = SubResource("CylinderMesh_4otva")
 
-[node name="@MeshInstance3D@538" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=541271526]
+[node name="@MeshInstance3D@538" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1861008359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.2, -1)
 mesh = SubResource("CylinderMesh_mw4bb")
 
-[node name="@MeshInstance3D@539" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1180956494]
+[node name="@MeshInstance3D@539" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=592586600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.4, -1)
 mesh = SubResource("CylinderMesh_mmvo8")
 
-[node name="@Sprite3D@540" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1697231704]
+[node name="@Sprite3D@540" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1529435592]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -12.2, -5.6, -2.5)
 cast_shadow = 0
 offset = Vector2(0, 52)
@@ -2802,7 +2804,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_fyehc")
 
-[node name="@Sprite3D@541" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1277944331]
+[node name="@Sprite3D@541" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=208466264]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, -5.8, -7.2, -9.8)
 cast_shadow = 0
 offset = Vector2(0, 52)
@@ -2813,7 +2815,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_fyehc")
 
-[node name="@Sprite3D@542" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1338046862]
+[node name="@Sprite3D@542" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=2093127276]
 transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 3.4, -7.8, -11.5)
 cast_shadow = 0
 offset = Vector2(0, 52)
@@ -2823,7 +2825,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_fyehc")
 
-[node name="@Sprite3D@543" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1557772430]
+[node name="@Sprite3D@543" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=859902074]
 transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 10.8, -5.9, -4.2)
 cast_shadow = 0
 offset = Vector2(0, 52)
@@ -2834,7 +2836,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_fyehc")
 
-[node name="@Sprite3D@544" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=887812291]
+[node name="@Sprite3D@544" type="Sprite3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1014975110]
 transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, 15.2, -6.6, -8.5)
 cast_shadow = 0
 offset = Vector2(0, 52)
@@ -2844,756 +2846,756 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("23_fyehc")
 
-[node name="@MeshInstance3D@545" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=891880448]
+[node name="@MeshInstance3D@545" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1261301893]
 transform = Transform3D(0.9848077, 0.17364818, 0, -0.17195824, 0.97522366, -0.1391731, -0.024167156, 0.13705875, 0.99026805, -6, -1, -4)
 mesh = SubResource("CylinderMesh_vhgsf")
 
-[node name="@MeshInstance3D@546" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1367169929]
+[node name="@MeshInstance3D@546" type="MeshInstance3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=841624151]
 transform = Transform3D(0.9781476, -0.2079117, 0, 0.20475306, 0.96328735, -0.17364818, 0.036103487, 0.16985355, 0.9848077, 7.5, -1.5, -5.5)
 mesh = SubResource("CylinderMesh_2618j")
 
-[node name="@OmniLight3D@547" type="OmniLight3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=153475947]
+[node name="@OmniLight3D@547" type="OmniLight3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1464811575]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 6)
 light_color = Color(0.56, 0.36, 0.96, 1)
 light_energy = 3.8
 omni_range = 30.0
 
-[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=1321132064]
+[node name="EmberParticles" type="GPUParticles3D" parent="SunlitHighlandCanyon/Layer2CanopyDropVista" unique_id=89245867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 3.5)
 amount = 42
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_b6tjs")
 draw_pass_1 = SubResource("QuadMesh_w206s")
 
-[node name="BoundN_L" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=193290291]
+[node name="BoundN_L" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=918529569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 2, -15.6)
 
-[node name="@CollisionShape3D@548" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundN_L" unique_id=413203455]
+[node name="@CollisionShape3D@548" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundN_L" unique_id=1120552999]
 shape = SubResource("BoxShape3D_iqmx0")
 
-[node name="BoundN_R" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1076453389]
+[node name="BoundN_R" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=615893243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 2, -15.6)
 
-[node name="@CollisionShape3D@549" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundN_R" unique_id=1465998526]
+[node name="@CollisionShape3D@549" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundN_R" unique_id=343708170]
 shape = SubResource("BoxShape3D_fsxal")
 
-[node name="BoundOverlookN" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=145339513]
+[node name="BoundOverlookN" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=2123863675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -19.7)
 
-[node name="@CollisionShape3D@550" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundOverlookN" unique_id=1700732499]
+[node name="@CollisionShape3D@550" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundOverlookN" unique_id=1661406437]
 shape = SubResource("BoxShape3D_n3veh")
 
-[node name="BoundOverlookL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=429782049]
+[node name="BoundOverlookL" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1834832167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 2, -17.6)
 
-[node name="@CollisionShape3D@551" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundOverlookL" unique_id=140499975]
+[node name="@CollisionShape3D@551" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundOverlookL" unique_id=1557029784]
 shape = SubResource("BoxShape3D_t2vgd")
 
-[node name="BoundOverlookR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1137387110]
+[node name="BoundOverlookR" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1759158887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 2, -17.6)
 
-[node name="@CollisionShape3D@552" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundOverlookR" unique_id=33964459]
+[node name="@CollisionShape3D@552" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundOverlookR" unique_id=649022949]
 shape = SubResource("BoxShape3D_cpkv7")
 
-[node name="BoundS" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1560929720]
+[node name="BoundS" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1234017108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 20.2)
 
-[node name="@CollisionShape3D@553" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundS" unique_id=1494170062]
+[node name="@CollisionShape3D@553" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundS" unique_id=1521592078]
 shape = SubResource("BoxShape3D_onf71")
 
-[node name="BoundW" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=235535830]
+[node name="BoundW" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1507793586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.2, 2, 0)
 
-[node name="@CollisionShape3D@554" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundW" unique_id=1999903191]
+[node name="@CollisionShape3D@554" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundW" unique_id=2006979236]
 shape = SubResource("BoxShape3D_2h0ac")
 
-[node name="BoundE" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=1256348483]
+[node name="BoundE" type="StaticBody3D" parent="SunlitHighlandCanyon" unique_id=2008889749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 2, 0)
 
-[node name="@CollisionShape3D@555" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundE" unique_id=1682245441]
+[node name="@CollisionShape3D@555" type="CollisionShape3D" parent="SunlitHighlandCanyon/BoundE" unique_id=1990532704]
 shape = SubResource("BoxShape3D_8yuk7")
 
-[node name="L1FenceW" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1853649716]
+[node name="L1FenceW" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1754638912]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.25, 0, 9.6)
 
-[node name="RailTop" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1077836832]
+[node name="RailTop" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1026876608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/RailTop" unique_id=96888539]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/RailTop" unique_id=2058482135]
 mesh = SubResource("BoxMesh_1rivu")
 
-[node name="RailBot" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=832653475]
+[node name="RailBot" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1018138129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/RailBot" unique_id=131674360]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/RailBot" unique_id=1144218960]
 mesh = SubResource("BoxMesh_yju07")
 
-[node name="Picket_0" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=711445207]
+[node name="Picket_0" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1618474237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -3.25)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_0" unique_id=132722992]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_0" unique_id=799958872]
 mesh = SubResource("BoxMesh_1gan3")
 
-[node name="Picket_1" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1643393209]
+[node name="Picket_1" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=785258707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, -2.7857144)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_1" unique_id=1639752189]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_1" unique_id=862253488]
 mesh = SubResource("BoxMesh_d32ds")
 
-[node name="Picket_2" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1400343988]
+[node name="Picket_2" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=363828141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -2.3214285)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_2" unique_id=528834061]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_2" unique_id=542663849]
 mesh = SubResource("BoxMesh_gcxxm")
 
-[node name="Picket_3" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=767760355]
+[node name="Picket_3" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1676334054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -1.8571428)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_3" unique_id=640788256]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_3" unique_id=445276625]
 mesh = SubResource("BoxMesh_uwyw5")
 
-[node name="Picket_4" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=843397985]
+[node name="Picket_4" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=607994673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, -1.3928572)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_4" unique_id=1386964975]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_4" unique_id=2103131791]
 mesh = SubResource("BoxMesh_8ftsc")
 
-[node name="Picket_5" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=509482742]
+[node name="Picket_5" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=2130980076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -0.9285714)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_5" unique_id=902573490]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_5" unique_id=142907450]
 mesh = SubResource("BoxMesh_8a8p7")
 
-[node name="Picket_6" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1529911326]
+[node name="Picket_6" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=240199530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -0.4642857)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_6" unique_id=647169315]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_6" unique_id=668749018]
 mesh = SubResource("BoxMesh_qv3pb")
 
-[node name="Picket_7" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1427563058]
+[node name="Picket_7" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1210454207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_7" unique_id=1425691764]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_7" unique_id=606669574]
 mesh = SubResource("BoxMesh_g8xlq")
 
-[node name="Picket_8" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1767328989]
+[node name="Picket_8" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=885170769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.4642857)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_8" unique_id=914971469]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_8" unique_id=1896958539]
 mesh = SubResource("BoxMesh_l8qam")
 
-[node name="Picket_9" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=791491778]
+[node name="Picket_9" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1416383253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.9285714)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_9" unique_id=1880531998]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_9" unique_id=1068618099]
 mesh = SubResource("BoxMesh_5pyvh")
 
-[node name="Picket_10" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=458648016]
+[node name="Picket_10" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1410491886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 1.3928572)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_10" unique_id=1053257702]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_10" unique_id=426471667]
 mesh = SubResource("BoxMesh_g1atn")
 
-[node name="Picket_11" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1155640023]
+[node name="Picket_11" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1199084667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 1.8571428)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_11" unique_id=591631695]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_11" unique_id=415026205]
 mesh = SubResource("BoxMesh_yjxs7")
 
-[node name="Picket_12" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=515233308]
+[node name="Picket_12" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=2088969964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 2.3214285)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_12" unique_id=1774343696]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_12" unique_id=172552158]
 mesh = SubResource("BoxMesh_xdht0")
 
-[node name="Picket_13" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1241421022]
+[node name="Picket_13" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1183674823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 2.7857144)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_13" unique_id=403708748]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_13" unique_id=1898935079]
 mesh = SubResource("BoxMesh_vbjtl")
 
-[node name="Picket_14" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1758123007]
+[node name="Picket_14" type="Node3D" parent="SunlitHighlandCanyon/L1FenceW" unique_id=1027043705]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 3.25)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_14" unique_id=1479995760]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceW/Picket_14" unique_id=2063984779]
 mesh = SubResource("BoxMesh_vlxd8")
 
-[node name="L1FenceE" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1661887111]
+[node name="L1FenceE" type="Node3D" parent="SunlitHighlandCanyon" unique_id=2136271883]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.75, 0, 9.6)
 
-[node name="RailTop" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1892376560]
+[node name="RailTop" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=770318239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/RailTop" unique_id=484046311]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/RailTop" unique_id=330627698]
 mesh = SubResource("BoxMesh_ti54i")
 
-[node name="RailBot" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=234853357]
+[node name="RailBot" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1355438556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/RailBot" unique_id=1983245251]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/RailBot" unique_id=1449774496]
 mesh = SubResource("BoxMesh_hc1a8")
 
-[node name="Picket_0" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=555444385]
+[node name="Picket_0" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=290942412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -3.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_0" unique_id=660480872]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_0" unique_id=423138178]
 mesh = SubResource("BoxMesh_o2l02")
 
-[node name="Picket_1" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=694972397]
+[node name="Picket_1" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=246611144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, -3.28125)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_1" unique_id=719496032]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_1" unique_id=211551192]
 mesh = SubResource("BoxMesh_d7wdc")
 
-[node name="Picket_2" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1468557337]
+[node name="Picket_2" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=53298804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -2.8125)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_2" unique_id=2039360292]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_2" unique_id=2003536529]
 mesh = SubResource("BoxMesh_lr1k7")
 
-[node name="Picket_3" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=137221603]
+[node name="Picket_3" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1005562470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -2.34375)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_3" unique_id=218223604]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_3" unique_id=860872709]
 mesh = SubResource("BoxMesh_32l72")
 
-[node name="Picket_4" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=519546220]
+[node name="Picket_4" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=322271929]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, -1.875)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_4" unique_id=1826634382]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_4" unique_id=2065429113]
 mesh = SubResource("BoxMesh_kgq53")
 
-[node name="Picket_5" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=854520303]
+[node name="Picket_5" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=888340455]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -1.40625)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_5" unique_id=91646612]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_5" unique_id=822496121]
 mesh = SubResource("BoxMesh_5iwfk")
 
-[node name="Picket_6" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=532039905]
+[node name="Picket_6" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1648254905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, -0.9375)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_6" unique_id=644234013]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_6" unique_id=1003285318]
 mesh = SubResource("BoxMesh_xbjcg")
 
-[node name="Picket_7" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=2130007653]
+[node name="Picket_7" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=95561838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, -0.46875)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_7" unique_id=1241962899]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_7" unique_id=1861693194]
 mesh = SubResource("BoxMesh_mu3m7")
 
-[node name="Picket_8" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1005964829]
+[node name="Picket_8" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1638879393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_8" unique_id=281389958]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_8" unique_id=1648779496]
 mesh = SubResource("BoxMesh_xureq")
 
-[node name="Picket_9" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=115989535]
+[node name="Picket_9" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1958662304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.46875)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_9" unique_id=1191667013]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_9" unique_id=1003371354]
 mesh = SubResource("BoxMesh_00rci")
 
-[node name="Picket_10" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=288416092]
+[node name="Picket_10" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1916528080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0.9375)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_10" unique_id=529431472]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_10" unique_id=1019521688]
 mesh = SubResource("BoxMesh_jbh5m")
 
-[node name="Picket_11" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=344500850]
+[node name="Picket_11" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1008386199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 1.40625)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_11" unique_id=1400898030]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_11" unique_id=628967466]
 mesh = SubResource("BoxMesh_fe15e")
 
-[node name="Picket_12" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=363070415]
+[node name="Picket_12" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=802222774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 1.875)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_12" unique_id=323049417]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_12" unique_id=49102275]
 mesh = SubResource("BoxMesh_2dvvt")
 
-[node name="Picket_13" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=312190302]
+[node name="Picket_13" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=790912570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 2.34375)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_13" unique_id=318749045]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_13" unique_id=1464002267]
 mesh = SubResource("BoxMesh_a41r7")
 
-[node name="Picket_14" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1953214396]
+[node name="Picket_14" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=2095097986]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 2.8125)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_14" unique_id=1886603639]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_14" unique_id=1209117491]
 mesh = SubResource("BoxMesh_ggp1c")
 
-[node name="Picket_15" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=21798292]
+[node name="Picket_15" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=456176538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 3.28125)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_15" unique_id=533250126]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_15" unique_id=663026207]
 mesh = SubResource("BoxMesh_i55nf")
 
-[node name="Picket_16" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=978615867]
+[node name="Picket_16" type="Node3D" parent="SunlitHighlandCanyon/L1FenceE" unique_id=1004005332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 3.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_16" unique_id=989086919]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/L1FenceE/Picket_16" unique_id=1637550901]
 mesh = SubResource("BoxMesh_oiia7")
 
-[node name="@Node3D@654" type="Node3D" parent="SunlitHighlandCanyon" unique_id=1702433276]
+[node name="@Node3D@654" type="Node3D" parent="SunlitHighlandCanyon" unique_id=708786050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, 13.8)
 
-[node name="Plinth" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=589625615]
+[node name="Plinth" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=1087771783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/Plinth" unique_id=110902647]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/Plinth" unique_id=185417819]
 mesh = SubResource("BoxMesh_dljir")
 
-[node name="Post" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=285726372]
+[node name="Post" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=1193258125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/Post" unique_id=1613224045]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/Post" unique_id=721587279]
 mesh = SubResource("BoxMesh_6t3dp")
 
-[node name="Arm" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=1096695764]
+[node name="Arm" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=87759118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 2.28, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/Arm" unique_id=291042469]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/Arm" unique_id=1036222765]
 mesh = SubResource("BoxMesh_c8dp8")
 
-[node name="LanternCap" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=748077353]
+[node name="LanternCap" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=2084925064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 2.16, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/LanternCap" unique_id=1542744684]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/LanternCap" unique_id=1871633195]
 mesh = SubResource("BoxMesh_5ay14")
 
-[node name="LanternGlow" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=2115355307]
+[node name="LanternGlow" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=992667031]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.94, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/LanternGlow" unique_id=807705222]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@654/LanternGlow" unique_id=126117919]
 mesh = SubResource("BoxMesh_rplu1")
 
-[node name="@OmniLight3D@655" type="OmniLight3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=1753248703]
+[node name="@OmniLight3D@655" type="OmniLight3D" parent="SunlitHighlandCanyon/@Node3D@654" unique_id=261079738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.85, 0.05)
 light_color = Color(1, 0.74, 0.34, 1)
 light_energy = 2.4
 omni_range = 8.5
 
-[node name="@Node3D@656" type="Node3D" parent="SunlitHighlandCanyon" unique_id=184566482]
+[node name="@Node3D@656" type="Node3D" parent="SunlitHighlandCanyon" unique_id=220767248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, 13.8)
 
-[node name="Plinth" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1278453247]
+[node name="Plinth" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1624752539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/Plinth" unique_id=935439330]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/Plinth" unique_id=1872552615]
 mesh = SubResource("BoxMesh_46pd4")
 
-[node name="Post" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=69310410]
+[node name="Post" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=457910601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/Post" unique_id=982403208]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/Post" unique_id=1902626608]
 mesh = SubResource("BoxMesh_ei46o")
 
-[node name="Arm" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1969417198]
+[node name="Arm" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1076378820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 2.28, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/Arm" unique_id=1881567283]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/Arm" unique_id=1468119062]
 mesh = SubResource("BoxMesh_34r65")
 
-[node name="LanternCap" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=495125377]
+[node name="LanternCap" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=453021905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 2.16, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/LanternCap" unique_id=1061725818]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/LanternCap" unique_id=1868094836]
 mesh = SubResource("BoxMesh_gpf72")
 
-[node name="LanternGlow" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=60324200]
+[node name="LanternGlow" type="Node3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1731439764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.94, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/LanternGlow" unique_id=1948832588]
+[node name="Mesh" type="MeshInstance3D" parent="SunlitHighlandCanyon/@Node3D@656/LanternGlow" unique_id=424641190]
 mesh = SubResource("BoxMesh_pnjof")
 
-[node name="@OmniLight3D@657" type="OmniLight3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1219035419]
+[node name="@OmniLight3D@657" type="OmniLight3D" parent="SunlitHighlandCanyon/@Node3D@656" unique_id=1642841841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.85, 0.05)
 light_color = Color(1, 0.74, 0.34, 1)
 light_energy = 2.4
 omni_range = 8.5
 
-[node name="Foliage" type="Node3D" parent="." unique_id=1886678239]
+[node name="Foliage" type="Node3D" parent="." unique_id=552341381]
 
-[node name="@Node3D@556" type="Node3D" parent="Foliage" unique_id=289371098]
+[node name="@Node3D@556" type="Node3D" parent="Foliage" unique_id=1932394160]
 transform = Transform3D(0.8715528, 0, -0.35213023, 0, 0.94, 0, 0.35213023, 0, 0.8715528, -14.5, 0, 16.5)
 
-[node name="@MeshInstance3D@557" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=333954540]
+[node name="@MeshInstance3D@557" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=735128453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_0d6yc")
 
-[node name="@MeshInstance3D@558" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=734719982]
+[node name="@MeshInstance3D@558" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=763611318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_45trp")
 
-[node name="@MeshInstance3D@559" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=704242179]
+[node name="@MeshInstance3D@559" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=1661638472]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_0rbam")
 
-[node name="@MeshInstance3D@560" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=251708147]
+[node name="@MeshInstance3D@560" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=207168912]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_yxqkp")
 
-[node name="@MeshInstance3D@561" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=1637657081]
+[node name="@MeshInstance3D@561" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=1017676896]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_5hs88")
 
-[node name="@MeshInstance3D@562" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=34730763]
+[node name="@MeshInstance3D@562" type="MeshInstance3D" parent="Foliage/@Node3D@556" unique_id=1367068486]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_px58a")
 
-[node name="@Node3D@563" type="Node3D" parent="Foliage" unique_id=1487028987]
+[node name="@Node3D@563" type="Node3D" parent="Foliage" unique_id=915481091]
 transform = Transform3D(0.8679924, 0, 0.6757139, 0, 1.1, 0, -0.6757139, 0, 0.8679924, -18.5, 0, 12.2)
 
-[node name="@MeshInstance3D@564" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=1578255200]
+[node name="@MeshInstance3D@564" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=1358209132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_ew4ds")
 
-[node name="@MeshInstance3D@565" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=1804373617]
+[node name="@MeshInstance3D@565" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=1823317088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_ci47u")
 
-[node name="@MeshInstance3D@566" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=341610103]
+[node name="@MeshInstance3D@566" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=1094278639]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_ltb8l")
 
-[node name="@MeshInstance3D@567" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=194486618]
+[node name="@MeshInstance3D@567" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=319267491]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_71kcl")
 
-[node name="@MeshInstance3D@568" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=1520664171]
+[node name="@MeshInstance3D@568" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=2078361358]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_88ve0")
 
-[node name="@MeshInstance3D@569" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=179648720]
+[node name="@MeshInstance3D@569" type="MeshInstance3D" parent="Foliage/@Node3D@563" unique_id=263302011]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_e17no")
 
-[node name="@Node3D@570" type="Node3D" parent="Foliage" unique_id=579649837]
+[node name="@Node3D@570" type="Node3D" parent="Foliage" unique_id=529291206]
 transform = Transform3D(0.17753623, 0, -1.2474296, 0, 1.26, 0, 1.2474296, 0, 0.17753623, 13.5, 0, 16.2)
 
-[node name="@MeshInstance3D@571" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1288043708]
+[node name="@MeshInstance3D@571" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1118262468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_jhdd2")
 
-[node name="@MeshInstance3D@572" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1034175678]
+[node name="@MeshInstance3D@572" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1968803804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_cyddc")
 
-[node name="@MeshInstance3D@573" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1718964155]
+[node name="@MeshInstance3D@573" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=2124509733]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_y1bh6")
 
-[node name="@MeshInstance3D@574" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1268885193]
+[node name="@MeshInstance3D@574" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=786291743]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_gmycs")
 
-[node name="@MeshInstance3D@575" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1284217146]
+[node name="@MeshInstance3D@575" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=410372995]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_6g3jn")
 
-[node name="@MeshInstance3D@576" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=517951756]
+[node name="@MeshInstance3D@576" type="MeshInstance3D" parent="Foliage/@Node3D@570" unique_id=1783077185]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_c5bvv")
 
-[node name="@Node3D@577" type="Node3D" parent="Foliage" unique_id=272603177]
+[node name="@Node3D@577" type="Node3D" parent="Foliage" unique_id=1346878335]
 transform = Transform3D(-0.605476, 0, -0.71902627, 0, 0.94, 0, 0.71902627, 0, -0.605476, 18.5, 0, 11.8)
 
-[node name="@MeshInstance3D@578" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=1781171727]
+[node name="@MeshInstance3D@578" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=100246316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_ou225")
 
-[node name="@MeshInstance3D@579" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=164636307]
+[node name="@MeshInstance3D@579" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=866447977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_gu36w")
 
-[node name="@MeshInstance3D@580" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=1977959584]
+[node name="@MeshInstance3D@580" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=719459389]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_2vhax")
 
-[node name="@MeshInstance3D@581" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=80015944]
+[node name="@MeshInstance3D@581" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=1680679851]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_xuo1q")
 
-[node name="@MeshInstance3D@582" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=1406281033]
+[node name="@MeshInstance3D@582" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=1029514967]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_bipw5")
 
-[node name="@MeshInstance3D@583" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=276565599]
+[node name="@MeshInstance3D@583" type="MeshInstance3D" parent="Foliage/@Node3D@577" unique_id=1039182581]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_8flwr")
 
-[node name="@Node3D@584" type="Node3D" parent="Foliage" unique_id=1484762994]
+[node name="@Node3D@584" type="Node3D" parent="Foliage" unique_id=1963522491]
 transform = Transform3D(-0.90106726, 0, 0.6309341, 0, 1.1, 0, -0.6309341, 0, -0.90106726, -19.5, 0, -9.5)
 
-[node name="@MeshInstance3D@585" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=1026148742]
+[node name="@MeshInstance3D@585" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=1981032178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_8ltpj")
 
-[node name="@MeshInstance3D@586" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=270433356]
+[node name="@MeshInstance3D@586" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=1988127198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_cl7gj")
 
-[node name="@MeshInstance3D@587" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=136551350]
+[node name="@MeshInstance3D@587" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=699511429]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_1osle")
 
-[node name="@MeshInstance3D@588" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=1337927494]
+[node name="@MeshInstance3D@588" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=546138807]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_cdoer")
 
-[node name="@MeshInstance3D@589" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=1638106296]
+[node name="@MeshInstance3D@589" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=508834286]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_d67e3")
 
-[node name="@MeshInstance3D@590" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=181544074]
+[node name="@MeshInstance3D@590" type="MeshInstance3D" parent="Foliage/@Node3D@584" unique_id=1628932941]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_ew21y")
 
-[node name="@Node3D@591" type="Node3D" parent="Foliage" unique_id=1422463079]
+[node name="@Node3D@591" type="Node3D" parent="Foliage" unique_id=326882106]
 transform = Transform3D(-0.99289364, 0, -0.77573335, 0, 1.26, 0, 0.77573335, 0, -0.99289364, 19.5, 0, -9.5)
 
-[node name="@MeshInstance3D@592" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=136296185]
+[node name="@MeshInstance3D@592" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1690311010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_q1mf3")
 
-[node name="@MeshInstance3D@593" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1632956143]
+[node name="@MeshInstance3D@593" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=771903077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_n086j")
 
-[node name="@MeshInstance3D@594" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1606366309]
+[node name="@MeshInstance3D@594" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1088272902]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_xtp0n")
 
-[node name="@MeshInstance3D@595" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1654134803]
+[node name="@MeshInstance3D@595" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=657365984]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_nu8pm")
 
-[node name="@MeshInstance3D@596" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1572286829]
+[node name="@MeshInstance3D@596" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1294792608]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_4b8gx")
 
-[node name="@MeshInstance3D@597" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=1349368915]
+[node name="@MeshInstance3D@597" type="MeshInstance3D" parent="Foliage/@Node3D@591" unique_id=978414881]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_acg8m")
 
-[node name="@Node3D@598" type="Node3D" parent="Foliage" unique_id=229718194]
+[node name="@Node3D@598" type="Node3D" parent="Foliage" unique_id=802858713]
 transform = Transform3D(0.050834224, 0, 0.93862444, 0, 0.94, 0, -0.93862444, 0, 0.050834224, -12.2, 0, -13.5)
 
-[node name="@MeshInstance3D@599" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=934437147]
+[node name="@MeshInstance3D@599" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=963498040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_4gpgs")
 
-[node name="@MeshInstance3D@600" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=422434110]
+[node name="@MeshInstance3D@600" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=19037752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_s4kci")
 
-[node name="@MeshInstance3D@601" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=1752935736]
+[node name="@MeshInstance3D@601" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=1266944382]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_dcaro")
 
-[node name="@MeshInstance3D@602" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=9288707]
+[node name="@MeshInstance3D@602" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=1163243863]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_pga46")
 
-[node name="@MeshInstance3D@603" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=1797476252]
+[node name="@MeshInstance3D@603" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=692507822]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_youw3")
 
-[node name="@MeshInstance3D@604" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=1533192291]
+[node name="@MeshInstance3D@604" type="MeshInstance3D" parent="Foliage/@Node3D@598" unique_id=1100689900]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_kiyc0")
 
-[node name="@Node3D@605" type="Node3D" parent="Foliage" unique_id=1041952687]
+[node name="@Node3D@605" type="Node3D" parent="Foliage" unique_id=1281388443]
 transform = Transform3D(-0.11307177, 0, -1.0941731, 0, 1.1, 0, 1.0941731, 0, -0.11307177, 12.2, 0, -13.5)
 
-[node name="@MeshInstance3D@606" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=630015069]
+[node name="@MeshInstance3D@606" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=2127650635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_aavuu")
 
-[node name="@MeshInstance3D@607" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=1842411128]
+[node name="@MeshInstance3D@607" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=1549676241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_g5ksx")
 
-[node name="@MeshInstance3D@608" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=1090161429]
+[node name="@MeshInstance3D@608" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=878596618]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_biu8f")
 
-[node name="@MeshInstance3D@609" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=214359121]
+[node name="@MeshInstance3D@609" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=1689215014]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_i1xle")
 
-[node name="@MeshInstance3D@610" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=842215807]
+[node name="@MeshInstance3D@610" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=1809295044]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_8bfyu")
 
-[node name="@MeshInstance3D@611" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=1946005542]
+[node name="@MeshInstance3D@611" type="MeshInstance3D" parent="Foliage/@Node3D@605" unique_id=14839514]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_18e57")
 
-[node name="@Node3D@612" type="Node3D" parent="Foliage" unique_id=952131706]
+[node name="@Node3D@612" type="Node3D" parent="Foliage" unique_id=174253516]
 transform = Transform3D(-1.2511365, 0, -0.1491888, 0, 1.26, 0, 0.1491888, 0, -1.2511365, -8.2, 0, 2.2)
 
-[node name="@MeshInstance3D@613" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=914280154]
+[node name="@MeshInstance3D@613" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=1653933616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_uum06")
 
-[node name="@MeshInstance3D@614" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=663205235]
+[node name="@MeshInstance3D@614" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=771257273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_l2crw")
 
-[node name="@MeshInstance3D@615" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=219555355]
+[node name="@MeshInstance3D@615" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=335597264]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_rteqd")
 
-[node name="@MeshInstance3D@616" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=1818606292]
+[node name="@MeshInstance3D@616" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=1921854385]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_lnlth")
 
-[node name="@MeshInstance3D@617" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=451090586]
+[node name="@MeshInstance3D@617" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=1847553610]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_cnhrl")
 
-[node name="@MeshInstance3D@618" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=1827370070]
+[node name="@MeshInstance3D@618" type="MeshInstance3D" parent="Foliage/@Node3D@612" unique_id=1487211170]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_6dkj4")
 
-[node name="@Node3D@619" type="Node3D" parent="Foliage" unique_id=1474575775]
+[node name="@Node3D@619" type="Node3D" parent="Foliage" unique_id=1662736997]
 transform = Transform3D(0.13569476, 0, 0.93015426, 0, 0.94, 0, -0.93015426, 0, 0.13569476, 8.5, 0, 2.4)
 
-[node name="@MeshInstance3D@620" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=1247850106]
+[node name="@MeshInstance3D@620" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=53954108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_wqhpo")
 
-[node name="@MeshInstance3D@621" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=258475508]
+[node name="@MeshInstance3D@621" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=762338632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_bjrng")
 
-[node name="@MeshInstance3D@622" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=190210854]
+[node name="@MeshInstance3D@622" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=36109792]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_6ev5b")
 
-[node name="@MeshInstance3D@623" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=1868042833]
+[node name="@MeshInstance3D@623" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=1742525848]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_e7m31")
 
-[node name="@MeshInstance3D@624" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=421671231]
+[node name="@MeshInstance3D@624" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=1507925932]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_cjbk7")
 
-[node name="@MeshInstance3D@625" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=1607988138]
+[node name="@MeshInstance3D@625" type="MeshInstance3D" parent="Foliage/@Node3D@619" unique_id=891603791]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_swfn2")
 
-[node name="@Node3D@626" type="Node3D" parent="Foliage" unique_id=863871185]
+[node name="@Node3D@626" type="Node3D" parent="Foliage" unique_id=270526083]
 transform = Transform3D(0.15118931, 0, -1.0895604, 0, 1.1, 0, 1.0895604, 0, 0.15118931, -15.5, 0, -14.8)
 
-[node name="@MeshInstance3D@627" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=2128535934]
+[node name="@MeshInstance3D@627" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=97946880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_hotjt")
 
-[node name="@MeshInstance3D@628" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=1863176270]
+[node name="@MeshInstance3D@628" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=118020595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_edkia")
 
-[node name="@MeshInstance3D@629" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=345941095]
+[node name="@MeshInstance3D@629" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=2063633767]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_20jvq")
 
-[node name="@MeshInstance3D@630" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=550578872]
+[node name="@MeshInstance3D@630" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=1618315677]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_csjah")
 
-[node name="@MeshInstance3D@631" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=210861332]
+[node name="@MeshInstance3D@631" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=913117157]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_wvybf")
 
-[node name="@MeshInstance3D@632" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=1616329705]
+[node name="@MeshInstance3D@632" type="MeshInstance3D" parent="Foliage/@Node3D@626" unique_id=2080879240]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_mwu2a")
 
-[node name="@Node3D@633" type="Node3D" parent="Foliage" unique_id=98376438]
+[node name="@Node3D@633" type="Node3D" parent="Foliage" unique_id=2050868389]
 transform = Transform3D(-1.0811616, 0, -0.64706224, 0, 1.26, 0, 0.64706224, 0, -1.0811616, 15.5, 0, -14.8)
 
-[node name="@MeshInstance3D@634" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=1207428953]
+[node name="@MeshInstance3D@634" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=1923258381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_5831k")
 
-[node name="@MeshInstance3D@635" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=825824444]
+[node name="@MeshInstance3D@635" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=2109620759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_7iyro")
 
-[node name="@MeshInstance3D@636" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=1257750898]
+[node name="@MeshInstance3D@636" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=8178782]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_xrdlx")
 
-[node name="@MeshInstance3D@637" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=1951231684]
+[node name="@MeshInstance3D@637" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=610874418]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_2kowm")
 
-[node name="@MeshInstance3D@638" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=518400734]
+[node name="@MeshInstance3D@638" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=2117081824]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_qoi51")
 
-[node name="@MeshInstance3D@639" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=548384820]
+[node name="@MeshInstance3D@639" type="MeshInstance3D" parent="Foliage/@Node3D@633" unique_id=1571082985]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_wxhn7")
 
-[node name="@Node3D@640" type="Node3D" parent="Foliage" unique_id=1938728990]
+[node name="@Node3D@640" type="Node3D" parent="Foliage" unique_id=912879000]
 transform = Transform3D(0.82214284, 0, -0.45572048, 0, 0.94, 0, 0.45572048, 0, 0.82214284, -9.4, 0, 19.6)
 
-[node name="@MeshInstance3D@641" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=1424994948]
+[node name="@MeshInstance3D@641" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=974916767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_q3cjd")
 
-[node name="@MeshInstance3D@642" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=2102847833]
+[node name="@MeshInstance3D@642" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=407617238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_rcvs8")
 
-[node name="@MeshInstance3D@643" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=646458849]
+[node name="@MeshInstance3D@643" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=160091370]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_islg8")
 
-[node name="@MeshInstance3D@644" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=339707632]
+[node name="@MeshInstance3D@644" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=1416674430]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_7wgaf")
 
-[node name="@MeshInstance3D@645" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=1802107235]
+[node name="@MeshInstance3D@645" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=1501114445]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_d6in3")
 
-[node name="@MeshInstance3D@646" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=71063288]
+[node name="@MeshInstance3D@646" type="MeshInstance3D" parent="Foliage/@Node3D@640" unique_id=1744974943]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_l8sgq")
 
-[node name="@Node3D@647" type="Node3D" parent="Foliage" unique_id=1046422702]
+[node name="@Node3D@647" type="Node3D" parent="Foliage" unique_id=385884405]
 transform = Transform3D(0.6558475, 0, -0.88309914, 0, 1.1, 0, 0.88309914, 0, 0.6558475, 9.4, 0, 19.6)
 
-[node name="@MeshInstance3D@648" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1653767183]
+[node name="@MeshInstance3D@648" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=628372888]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 mesh = SubResource("CylinderMesh_l7ncf")
 
-[node name="@MeshInstance3D@649" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1594652931]
+[node name="@MeshInstance3D@649" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1726125394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("CylinderMesh_nbc77")
 
-[node name="@MeshInstance3D@650" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1811782487]
+[node name="@MeshInstance3D@650" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=2011993708]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0, 1.98, 0)
 mesh = SubResource("CylinderMesh_dqxvi")
 
-[node name="@MeshInstance3D@651" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1693358250]
+[node name="@MeshInstance3D@651" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=810171050]
 transform = Transform3D(0.5591929, 0, 0.82903755, 0, 1, 0, -0.82903755, 0, 0.5591929, 0, 2.68, 0)
 mesh = SubResource("CylinderMesh_ejk3x")
 
-[node name="@MeshInstance3D@652" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1373275894]
+[node name="@MeshInstance3D@652" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1396528887]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0, 3.32, 0)
 mesh = SubResource("CylinderMesh_4b35m")
 
-[node name="@MeshInstance3D@653" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=1209887625]
+[node name="@MeshInstance3D@653" type="MeshInstance3D" parent="Foliage/@Node3D@647" unique_id=892602398]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, 0, 3.88, 0)
 mesh = SubResource("CylinderMesh_6nvjc")
 
-[node name="@Sprite3D@658" type="Sprite3D" parent="Foliage" unique_id=420737737]
+[node name="@Sprite3D@658" type="Sprite3D" parent="Foliage" unique_id=1705578632]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -5.5, 0, 12)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3604,7 +3606,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@659" type="Sprite3D" parent="Foliage" unique_id=773785513]
+[node name="@Sprite3D@659" type="Sprite3D" parent="Foliage" unique_id=342152659]
 transform = Transform3D(1.04, 0, 0, 0, 1.04, 0, 0, 0, 1.04, 5.8, 0, 12.5)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3614,7 +3616,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@660" type="Sprite3D" parent="Foliage" unique_id=832755647]
+[node name="@Sprite3D@660" type="Sprite3D" parent="Foliage" unique_id=820124153]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, -11.2, 0, 10.5)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3625,7 +3627,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@661" type="Sprite3D" parent="Foliage" unique_id=1686871644]
+[node name="@Sprite3D@661" type="Sprite3D" parent="Foliage" unique_id=1694875997]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 10.8, 0, 10.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3635,7 +3637,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@662" type="Sprite3D" parent="Foliage" unique_id=9136618]
+[node name="@Sprite3D@662" type="Sprite3D" parent="Foliage" unique_id=1820415229]
 transform = Transform3D(1.04, 0, 0, 0, 1.04, 0, 0, 0, 1.04, -5.5, 0, -4.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3646,7 +3648,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@663" type="Sprite3D" parent="Foliage" unique_id=674125493]
+[node name="@Sprite3D@663" type="Sprite3D" parent="Foliage" unique_id=1793531033]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 5.5, 0, -4.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3656,7 +3658,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@664" type="Sprite3D" parent="Foliage" unique_id=515171247]
+[node name="@Sprite3D@664" type="Sprite3D" parent="Foliage" unique_id=1287286621]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -8.6, 0, -14.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3667,7 +3669,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@665" type="Sprite3D" parent="Foliage" unique_id=1356682921]
+[node name="@Sprite3D@665" type="Sprite3D" parent="Foliage" unique_id=1264731257]
 transform = Transform3D(1.04, 0, 0, 0, 1.04, 0, 0, 0, 1.04, 8.6, 0, -14.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3677,7 +3679,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@666" type="Sprite3D" parent="Foliage" unique_id=2031286625]
+[node name="@Sprite3D@666" type="Sprite3D" parent="Foliage" unique_id=126856945]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, -10.2, 0, -11.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3688,7 +3690,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@667" type="Sprite3D" parent="Foliage" unique_id=1145211641]
+[node name="@Sprite3D@667" type="Sprite3D" parent="Foliage" unique_id=132253494]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 10.2, 0, -11.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3698,7 +3700,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("27_f27sn")
 
-[node name="@Sprite3D@668" type="Sprite3D" parent="Foliage" unique_id=239318014]
+[node name="@Sprite3D@668" type="Sprite3D" parent="Foliage" unique_id=192601311]
 transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -19.8, 0.02, 8.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3708,7 +3710,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@669" type="Sprite3D" parent="Foliage" unique_id=571659760]
+[node name="@Sprite3D@669" type="Sprite3D" parent="Foliage" unique_id=357730980]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -17.2, 0.02, 4.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3719,7 +3721,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@670" type="Sprite3D" parent="Foliage" unique_id=96271353]
+[node name="@Sprite3D@670" type="Sprite3D" parent="Foliage" unique_id=182771282]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -8.5, 0.02, 8.6)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3729,7 +3731,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@671" type="Sprite3D" parent="Foliage" unique_id=1516545685]
+[node name="@Sprite3D@671" type="Sprite3D" parent="Foliage" unique_id=1367197277]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -4.4, 0.02, 4.1)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3740,7 +3742,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@672" type="Sprite3D" parent="Foliage" unique_id=141607610]
+[node name="@Sprite3D@672" type="Sprite3D" parent="Foliage" unique_id=1515360172]
 transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 4.6, 0.02, 4.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3750,7 +3752,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@673" type="Sprite3D" parent="Foliage" unique_id=230526436]
+[node name="@Sprite3D@673" type="Sprite3D" parent="Foliage" unique_id=1942973053]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 10.4, 0.02, 8.8)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3761,7 +3763,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@674" type="Sprite3D" parent="Foliage" unique_id=110918329]
+[node name="@Sprite3D@674" type="Sprite3D" parent="Foliage" unique_id=703363872]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 16.8, 0.02, 4.1)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3771,7 +3773,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@675" type="Sprite3D" parent="Foliage" unique_id=2054171719]
+[node name="@Sprite3D@675" type="Sprite3D" parent="Foliage" unique_id=1426190576]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -9.2, 0.02, -4.6)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3781,7 +3783,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@676" type="Sprite3D" parent="Foliage" unique_id=1945454451]
+[node name="@Sprite3D@676" type="Sprite3D" parent="Foliage" unique_id=1142979719]
 transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 9.4, 0.02, -4.5)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3792,7 +3794,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@677" type="Sprite3D" parent="Foliage" unique_id=432057929]
+[node name="@Sprite3D@677" type="Sprite3D" parent="Foliage" unique_id=862617636]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -7.4, 0.02, -16.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3802,7 +3804,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@678" type="Sprite3D" parent="Foliage" unique_id=1131331544]
+[node name="@Sprite3D@678" type="Sprite3D" parent="Foliage" unique_id=1511007751]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 7.4, 0.02, -16.2)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3813,7 +3815,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@679" type="Sprite3D" parent="Foliage" unique_id=1860743467]
+[node name="@Sprite3D@679" type="Sprite3D" parent="Foliage" unique_id=899828157]
 transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -11.5, 0.02, -16.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3824,7 +3826,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@680" type="Sprite3D" parent="Foliage" unique_id=449916705]
+[node name="@Sprite3D@680" type="Sprite3D" parent="Foliage" unique_id=1189767765]
 transform = Transform3D(1.22, 0, 0, 0, 1.22, 0, 0, 0, 1.22, 11.5, 0.02, -16.4)
 cast_shadow = 0
 offset = Vector2(0, 24)
@@ -3834,7 +3836,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("22_7c6hf")
 
-[node name="@Sprite3D@681" type="Sprite3D" parent="Foliage" unique_id=469518045]
+[node name="@Sprite3D@681" type="Sprite3D" parent="Foliage" unique_id=2005980590]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -3.8, 0.02, 11.2)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3844,7 +3846,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@682" type="Sprite3D" parent="Foliage" unique_id=1206082579]
+[node name="@Sprite3D@682" type="Sprite3D" parent="Foliage" unique_id=1919852485]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 4.2, 0.02, 10.8)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3855,7 +3857,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@683" type="Sprite3D" parent="Foliage" unique_id=794871367]
+[node name="@Sprite3D@683" type="Sprite3D" parent="Foliage" unique_id=228995802]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -6.2, 0.02, 3.6)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3865,7 +3867,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@684" type="Sprite3D" parent="Foliage" unique_id=2004392633]
+[node name="@Sprite3D@684" type="Sprite3D" parent="Foliage" unique_id=1755053457]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 6.4, 0.02, 3.8)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3876,7 +3878,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@685" type="Sprite3D" parent="Foliage" unique_id=1962557270]
+[node name="@Sprite3D@685" type="Sprite3D" parent="Foliage" unique_id=1766719345]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, -4.2, 0.02, -3.6)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3886,7 +3888,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@686" type="Sprite3D" parent="Foliage" unique_id=181353091]
+[node name="@Sprite3D@686" type="Sprite3D" parent="Foliage" unique_id=295706240]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 4.4, 0.02, -3.5)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3897,7 +3899,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@687" type="Sprite3D" parent="Foliage" unique_id=463936767]
+[node name="@Sprite3D@687" type="Sprite3D" parent="Foliage" unique_id=1971387839]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, -8.8, 0.02, -13.2)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3907,7 +3909,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@688" type="Sprite3D" parent="Foliage" unique_id=1149720504]
+[node name="@Sprite3D@688" type="Sprite3D" parent="Foliage" unique_id=1305410377]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 8.8, 0.02, -13.2)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3918,7 +3920,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@689" type="Sprite3D" parent="Foliage" unique_id=1204368176]
+[node name="@Sprite3D@689" type="Sprite3D" parent="Foliage" unique_id=1696863291]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -6.6, 0.02, -17.2)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3929,7 +3931,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@690" type="Sprite3D" parent="Foliage" unique_id=1540918904]
+[node name="@Sprite3D@690" type="Sprite3D" parent="Foliage" unique_id=360514706]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 6.6, 0.02, -17.2)
 cast_shadow = 0
 offset = Vector2(0, 21)
@@ -3939,7 +3941,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("28_v01m1")
 
-[node name="@Sprite3D@691" type="Sprite3D" parent="Foliage" unique_id=322901431]
+[node name="@Sprite3D@691" type="Sprite3D" parent="Foliage" unique_id=1559259588]
 transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, -4.6, 0.02, 16.8)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -3949,7 +3951,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("29_drcoh")
 
-[node name="@Sprite3D@692" type="Sprite3D" parent="Foliage" unique_id=560921937]
+[node name="@Sprite3D@692" type="Sprite3D" parent="Foliage" unique_id=659939777]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 4.6, 0.02, 17.8)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -3960,7 +3962,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("29_drcoh")
 
-[node name="@Sprite3D@693" type="Sprite3D" parent="Foliage" unique_id=253877209]
+[node name="@Sprite3D@693" type="Sprite3D" parent="Foliage" unique_id=835133492]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, -5.8, 0.02, 15.2)
 cast_shadow = 0
 offset = Vector2(0, 28)
@@ -3971,7 +3973,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("29_drcoh")
 
-[node name="@Sprite3D@694" type="Sprite3D" parent="Foliage" unique_id=1740250710]
+[node name="@Sprite3D@694" type="Sprite3D" parent="Foliage" unique_id=235451887]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, -4.8, 0.02, -15.4)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -3981,7 +3983,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("30_hm8l5")
 
-[node name="@Sprite3D@695" type="Sprite3D" parent="Foliage" unique_id=1319198290]
+[node name="@Sprite3D@695" type="Sprite3D" parent="Foliage" unique_id=246838870]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 4.8, 0.02, -15.4)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -3992,7 +3994,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("30_hm8l5")
 
-[node name="@Sprite3D@696" type="Sprite3D" parent="Foliage" unique_id=416942606]
+[node name="@Sprite3D@696" type="Sprite3D" parent="Foliage" unique_id=638234148]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, -6.6, 0.02, 1.4)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -4002,7 +4004,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("30_hm8l5")
 
-[node name="@Sprite3D@697" type="Sprite3D" parent="Foliage" unique_id=39038248]
+[node name="@Sprite3D@697" type="Sprite3D" parent="Foliage" unique_id=1615292411]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 6.6, 0.02, 1.4)
 cast_shadow = 0
 offset = Vector2(0, 36)
@@ -4013,31 +4015,31 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("30_hm8l5")
 
-[node name="Vistas" type="Node3D" parent="." unique_id=1216404568]
+[node name="Vistas" type="Node3D" parent="." unique_id=515645750]
 
-[node name="Layer2CanopyVista" type="Area3D" parent="Vistas" unique_id=422616731]
+[node name="Layer2CanopyVista" type="Area3D" parent="Vistas" unique_id=130009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -17.4)
 script = ExtResource("31_wp6h0")
 vista_offset = Vector3(0, 10.8, 15.8)
 vista_look_offset = Vector3(0, -3.8, -11)
 
-[node name="@CollisionShape3D@698" type="CollisionShape3D" parent="Vistas/Layer2CanopyVista" unique_id=702691384]
+[node name="@CollisionShape3D@698" type="CollisionShape3D" parent="Vistas/Layer2CanopyVista" unique_id=1577556896]
 shape = SubResource("BoxShape3D_7pelg")
 
-[node name="Spawns" type="Node3D" parent="." unique_id=1929197296]
+[node name="Spawns" type="Node3D" parent="." unique_id=1426886836]
 
-[node name="surface_lift" type="Marker3D" parent="Spawns" unique_id=151701203]
+[node name="surface_lift" type="Marker3D" parent="Spawns" unique_id=1342411328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 15.2)
 
-[node name="layer2_return" type="Marker3D" parent="Spawns" unique_id=1900884227]
+[node name="layer2_return" type="Marker3D" parent="Spawns" unique_id=1489650554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -15.8)
 
-[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=554963339]
+[node name="campfire_respawn" type="Marker3D" parent="Spawns" unique_id=2085166655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.1, 15.2)
 
-[node name="Interactables" type="Node3D" parent="." unique_id=1142452064]
+[node name="Interactables" type="Node3D" parent="." unique_id=60264575]
 
-[node name="AbyssCampfire" type="Node3D" parent="Interactables" unique_id=96898894]
+[node name="AbyssCampfire" type="Node3D" parent="Interactables" unique_id=1258384760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.02, 16)
 script = ExtResource("18_h0n6a")
 kind = 1
@@ -4045,7 +4047,7 @@ interact_id = "abyss_campfire"
 anim_fps = 7.5
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssCampfire" unique_id=225670126]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssCampfire" unique_id=1535741763]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -4054,7 +4056,7 @@ texture_filter = 0
 texture = ExtResource("32_uhgfg")
 hframes = 4
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssCampfire" unique_id=723585865]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssCampfire" unique_id=1562802938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -4063,17 +4065,18 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssCampfire" unique_id=796307633]
+[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssCampfire" unique_id=1893457655]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@699" type="CollisionShape3D" parent="Interactables/AbyssCampfire/TriggerArea" unique_id=1321253509]
+[node name="@CollisionShape3D@699" type="CollisionShape3D" parent="Interactables/AbyssCampfire/TriggerArea" unique_id=762404907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_i5bmp")
 
-[node name="CampfireLight" type="OmniLight3D" parent="Interactables/AbyssCampfire" unique_id=1414440576]
+[node name="CampfireLight" type="OmniLight3D" parent="Interactables/AbyssCampfire" unique_id=434780338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.15)
 light_color = Color(1, 0.64, 0.26, 1)
 light_energy = 3.8
@@ -4081,21 +4084,21 @@ omni_range = 12.0
 script = ExtResource("20_0qcmm")
 base_energy = 3.8
 
-[node name="EmberParticles" type="GPUParticles3D" parent="Interactables/AbyssCampfire" unique_id=775822919]
+[node name="EmberParticles" type="GPUParticles3D" parent="Interactables/AbyssCampfire" unique_id=979358664]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 amount = 16
 lifetime = 2.2
 process_material = SubResource("ParticleProcessMaterial_i82hi")
 draw_pass_1 = SubResource("QuadMesh_tcsk1")
 
-[node name="AbyssReturnLift" type="Node3D" parent="Interactables" unique_id=128173905]
+[node name="AbyssReturnLift" type="Node3D" parent="Interactables" unique_id=1400854757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 18.2)
 script = ExtResource("18_h0n6a")
 interact_id = "abyss_return_lift"
 anim_fps = 3.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssReturnLift" unique_id=1159050977]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssReturnLift" unique_id=1833202599]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -4105,7 +4108,7 @@ texture_filter = 0
 texture = ExtResource("34_jmhnh")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssReturnLift" unique_id=2136568553]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssReturnLift" unique_id=924027989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.145, 0)
 visible = false
 cast_shadow = 0
@@ -4114,33 +4117,35 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssReturnLift" unique_id=623348560]
+[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssReturnLift" unique_id=488383129]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@700" type="CollisionShape3D" parent="Interactables/AbyssReturnLift/TriggerArea" unique_id=1333954673]
+[node name="@CollisionShape3D@700" type="CollisionShape3D" parent="Interactables/AbyssReturnLift/TriggerArea" unique_id=672881602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_p06qh")
 
-[node name="@Label3D@701" type="Label3D" parent="Interactables/AbyssReturnLift" unique_id=1028693938]
+[node name="@Label3D@701" type="Label3D" parent="Interactables/AbyssReturnLift" unique_id=1785790852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 billboard = 1
 no_depth_test = true
+render_priority = 10
 modulate = Color(1, 0.92, 0.56, 1)
 text = "↑ 乘坐吊台返回森林绝壁"
 font_size = 26
 outline_size = 8
 
-[node name="AbyssPrayerStele" type="Node3D" parent="Interactables" unique_id=2064684418]
+[node name="AbyssPrayerStele" type="Node3D" parent="Interactables" unique_id=1625262352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.02, 13.5)
 script = ExtResource("18_h0n6a")
 interact_id = "abyss_stele"
 dialogue = SubResource("Resource_yc405")
 anim_fps = 5.5
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssPrayerStele" unique_id=1679184835]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssPrayerStele" unique_id=459693823]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4148,7 +4153,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("36_t8tkw")
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssPrayerStele" unique_id=1266485227]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssPrayerStele" unique_id=856930803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -4157,23 +4162,24 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssPrayerStele" unique_id=1264542171]
+[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssPrayerStele" unique_id=1256009924]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@702" type="CollisionShape3D" parent="Interactables/AbyssPrayerStele/TriggerArea" unique_id=218214121]
+[node name="@CollisionShape3D@702" type="CollisionShape3D" parent="Interactables/AbyssPrayerStele/TriggerArea" unique_id=811858915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_npt1x")
 
-[node name="ResetAltar" type="Node3D" parent="Interactables" unique_id=1780593835]
+[node name="ResetAltar" type="Node3D" parent="Interactables" unique_id=1920043205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, 1.22, 1)
 script = ExtResource("18_h0n6a")
 interact_id = "abyss_reset_altar"
 anim_fps = 5.5
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/ResetAltar" unique_id=728698520]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/ResetAltar" unique_id=1030884340]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4181,7 +4187,7 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("36_t8tkw")
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/ResetAltar" unique_id=899352659]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/ResetAltar" unique_id=1903983249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -4190,17 +4196,18 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/ResetAltar" unique_id=1243605405]
+[node name="TriggerArea" type="Area3D" parent="Interactables/ResetAltar" unique_id=1430392098]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@703" type="CollisionShape3D" parent="Interactables/ResetAltar/TriggerArea" unique_id=799923282]
+[node name="@CollisionShape3D@703" type="CollisionShape3D" parent="Interactables/ResetAltar/TriggerArea" unique_id=121196370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_ugvc1")
 
-[node name="AbyssSecretChest" type="Node3D" parent="Interactables" unique_id=960125278]
+[node name="AbyssSecretChest" type="Node3D" parent="Interactables" unique_id=526914762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1.22, 1.2)
 script = ExtResource("18_h0n6a")
 kind = 2
@@ -4209,7 +4216,7 @@ chest_item_1 = ExtResource("37_7k3d8")
 chest_item_2 = ExtResource("38_wexwd")
 chest_count_2 = 2
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssSecretChest" unique_id=1633689691]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssSecretChest" unique_id=359185924]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4218,7 +4225,7 @@ texture_filter = 0
 texture = ExtResource("39_8hev3")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssSecretChest" unique_id=50203731]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssSecretChest" unique_id=490704706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -4227,24 +4234,25 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssSecretChest" unique_id=1849813669]
+[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssSecretChest" unique_id=247070906]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@704" type="CollisionShape3D" parent="Interactables/AbyssSecretChest/TriggerArea" unique_id=1138778956]
+[node name="@CollisionShape3D@704" type="CollisionShape3D" parent="Interactables/AbyssSecretChest/TriggerArea" unique_id=554125729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_8kbgl")
 
-[node name="AbyssalWardenBoss" type="Node3D" parent="Interactables" unique_id=265748999]
+[node name="AbyssalWardenBoss" type="Node3D" parent="Interactables" unique_id=879728212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -11.4)
 script = ExtResource("18_h0n6a")
 interact_id = "boss_abyss_warden_npc"
 anim_fps = 5.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssalWardenBoss" unique_id=1675983171]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssalWardenBoss" unique_id=1253048759]
 transform = Transform3D(1.38, 0, 0, 0, 1.38, 0, 0, 0, 1.38, 0, 0, 0)
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -4254,7 +4262,7 @@ texture_filter = 0
 texture = ExtResource("40_i4r1o")
 hframes = 8
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssalWardenBoss" unique_id=1392516422]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssalWardenBoss" unique_id=953961435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.691, 0)
 visible = false
 cast_shadow = 0
@@ -4263,30 +4271,31 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssalWardenBoss" unique_id=960630218]
+[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssalWardenBoss" unique_id=1828877733]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@705" type="CollisionShape3D" parent="Interactables/AbyssalWardenBoss/TriggerArea" unique_id=1990514339]
+[node name="@CollisionShape3D@705" type="CollisionShape3D" parent="Interactables/AbyssalWardenBoss/TriggerArea" unique_id=1001511813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_uggua")
 
-[node name="@OmniLight3D@706" type="OmniLight3D" parent="Interactables/AbyssalWardenBoss" unique_id=1065467495]
+[node name="@OmniLight3D@706" type="OmniLight3D" parent="Interactables/AbyssalWardenBoss" unique_id=1481721764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.3)
 light_color = Color(0.42, 0.98, 0.78, 1)
 light_energy = 2.4
 omni_range = 7.0
 
-[node name="AbyssLayer2Lift" type="Node3D" parent="Interactables" unique_id=2128074196]
+[node name="AbyssLayer2Lift" type="Node3D" parent="Interactables" unique_id=888945307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -18.4)
 script = ExtResource("18_h0n6a")
 interact_id = "abyss_layer2_lift"
 anim_fps = 3.0
 animate_sprite = true
 
-[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssLayer2Lift" unique_id=222522717]
+[node name="Sprite3D" type="Sprite3D" parent="Interactables/AbyssLayer2Lift" unique_id=1643657957]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -4296,7 +4305,7 @@ texture_filter = 0
 texture = ExtResource("41_kaakb")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssLayer2Lift" unique_id=1254043101]
+[node name="PromptIcon" type="Sprite3D" parent="Interactables/AbyssLayer2Lift" unique_id=741285722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4375, 0)
 visible = false
 cast_shadow = 0
@@ -4305,40 +4314,42 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssLayer2Lift" unique_id=894826649]
+[node name="TriggerArea" type="Area3D" parent="Interactables/AbyssLayer2Lift" unique_id=1907155103]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@707" type="CollisionShape3D" parent="Interactables/AbyssLayer2Lift/TriggerArea" unique_id=2138344147]
+[node name="@CollisionShape3D@707" type="CollisionShape3D" parent="Interactables/AbyssLayer2Lift/TriggerArea" unique_id=1693698724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_oyb6u")
 
-[node name="@Label3D@708" type="Label3D" parent="Interactables/AbyssLayer2Lift" unique_id=381924743]
+[node name="@Label3D@708" type="Label3D" parent="Interactables/AbyssLayer2Lift" unique_id=2008747609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
 billboard = 1
 no_depth_test = true
+render_priority = 10
 modulate = Color(0.84, 0.62, 1, 1)
 text = "↓ 乘索道下潜 · 深界二层「诱惑之森」"
 font_size = 28
 outline_size = 8
 
-[node name="Puzzles" type="Node3D" parent="." unique_id=49079617]
+[node name="Puzzles" type="Node3D" parent="." unique_id=1508871634]
 
-[node name="RunePushBlock" type="StaticBody3D" parent="Puzzles" unique_id=1956077208]
+[node name="RunePushBlock" type="StaticBody3D" parent="Puzzles" unique_id=809885669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 1.21, 1)
 script = ExtResource("42_lev26")
 
-[node name="@MeshInstance3D@709" type="MeshInstance3D" parent="Puzzles/RunePushBlock" unique_id=1687437117]
+[node name="@MeshInstance3D@709" type="MeshInstance3D" parent="Puzzles/RunePushBlock" unique_id=464613083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
 mesh = SubResource("BoxMesh_yryo7")
 
-[node name="@CollisionShape3D@710" type="CollisionShape3D" parent="Puzzles/RunePushBlock" unique_id=1072573685]
+[node name="@CollisionShape3D@710" type="CollisionShape3D" parent="Puzzles/RunePushBlock" unique_id=2116229665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
 shape = SubResource("BoxShape3D_7lvn1")
 
-[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RunePushBlock" unique_id=944571318]
+[node name="PromptIcon" type="Sprite3D" parent="Puzzles/RunePushBlock" unique_id=1458218726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 visible = false
 cast_shadow = 0
@@ -4347,35 +4358,36 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Puzzles/RunePushBlock" unique_id=2064915027]
+[node name="TriggerArea" type="Area3D" parent="Puzzles/RunePushBlock" unique_id=918435605]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@711" type="CollisionShape3D" parent="Puzzles/RunePushBlock/TriggerArea" unique_id=1782590090]
+[node name="@CollisionShape3D@711" type="CollisionShape3D" parent="Puzzles/RunePushBlock/TriggerArea" unique_id=1935903020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_3g5tl")
 
-[node name="WestPressurePlate" type="Node3D" parent="Puzzles" unique_id=192548624]
+[node name="WestPressurePlate" type="Node3D" parent="Puzzles" unique_id=832711029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 1.25, -2)
 script = ExtResource("44_o51y1")
 
-[node name="PadMesh" type="MeshInstance3D" parent="Puzzles/WestPressurePlate" unique_id=50622440]
+[node name="PadMesh" type="MeshInstance3D" parent="Puzzles/WestPressurePlate" unique_id=887697985]
 mesh = SubResource("BoxMesh_0j80l")
 
-[node name="GlowLight" type="OmniLight3D" parent="Puzzles/WestPressurePlate" unique_id=1118696938]
+[node name="GlowLight" type="OmniLight3D" parent="Puzzles/WestPressurePlate" unique_id=1219236631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 visible = false
 light_color = Color(0.32, 1, 0.84, 1)
 light_energy = 2.4
 
-[node name="EastCrystalSwitch" type="Node3D" parent="Puzzles" unique_id=18775998]
+[node name="EastCrystalSwitch" type="Node3D" parent="Puzzles" unique_id=674033588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 1.22, -1)
 script = ExtResource("45_lwuya")
 interact_id = "abyss_crystal_east"
 
-[node name="Sprite3D" type="Sprite3D" parent="Puzzles/EastCrystalSwitch" unique_id=882572962]
+[node name="Sprite3D" type="Sprite3D" parent="Puzzles/EastCrystalSwitch" unique_id=1203583321]
 cast_shadow = 0
 offset = Vector2(0, 26)
 pixel_size = 0.025
@@ -4384,7 +4396,7 @@ texture_filter = 0
 texture = ExtResource("34_jmhnh")
 hframes = 2
 
-[node name="PromptIcon" type="Sprite3D" parent="Puzzles/EastCrystalSwitch" unique_id=524926616]
+[node name="PromptIcon" type="Sprite3D" parent="Puzzles/EastCrystalSwitch" unique_id=1197504032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 visible = false
 cast_shadow = 0
@@ -4393,50 +4405,51 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("33_h61la")
 
-[node name="TriggerArea" type="Area3D" parent="Puzzles/EastCrystalSwitch" unique_id=611466530]
+[node name="TriggerArea" type="Area3D" parent="Puzzles/EastCrystalSwitch" unique_id=630931242]
 collision_layer = 2
 collision_mask = 0
 
-[node name="@CollisionShape3D@712" type="CollisionShape3D" parent="Puzzles/EastCrystalSwitch/TriggerArea" unique_id=216530973]
+[node name="@CollisionShape3D@712" type="CollisionShape3D" parent="Puzzles/EastCrystalSwitch/TriggerArea" unique_id=1137938671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 shape = SubResource("SphereShape3D_3254u")
 
-[node name="GlowLight" type="OmniLight3D" parent="Puzzles/EastCrystalSwitch" unique_id=1551546889]
+[node name="GlowLight" type="OmniLight3D" parent="Puzzles/EastCrystalSwitch" unique_id=2088911527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.2)
 visible = false
 light_color = Color(0.35, 1, 0.88, 1)
 light_energy = 2.6
 omni_range = 6.5
 
-[node name="BossBarrierGate" type="StaticBody3D" parent="Puzzles" unique_id=1869991580]
+[node name="BossBarrierGate" type="StaticBody3D" parent="Puzzles" unique_id=1200964394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -6.2)
 script = ExtResource("46_61afm")
 required_flags = PackedStringArray("abyss1_plate_lit", "abyss1_crystal_lit")
 
-[node name="Mesh" type="MeshInstance3D" parent="Puzzles/BossBarrierGate" unique_id=1732929115]
+[node name="Mesh" type="MeshInstance3D" parent="Puzzles/BossBarrierGate" unique_id=129913571]
 mesh = SubResource("BoxMesh_vcuo7")
 
-[node name="Collision" type="CollisionShape3D" parent="Puzzles/BossBarrierGate" unique_id=1215664219]
+[node name="Collision" type="CollisionShape3D" parent="Puzzles/BossBarrierGate" unique_id=23202008]
 shape = SubResource("BoxShape3D_36786")
 
-[node name="Portals" type="Node3D" parent="." unique_id=1661142779]
+[node name="Portals" type="Node3D" parent="." unique_id=1066728780]
 
-[node name="Enemies" type="Node3D" parent="." unique_id=440557659]
+[node name="Enemies" type="Node3D" parent="." unique_id=759010741]
 
-[node name="SilkfangEnemy" type="CharacterBody3D" parent="Enemies" unique_id=533755265]
+[node name="SilkfangEnemy" type="CharacterBody3D" parent="Enemies" unique_id=1266809980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 0.1, 11.6)
 script = ExtResource("47_r2ri1")
 enemy_id = "enemy_abyss_silkfang_01"
 encounter = ExtResource("48_jmwak")
 patrol_offsets = Array[Vector3]([Vector3(-2.6, 0, 0.8), Vector3(2.6, 0, -0.8)])
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/SilkfangEnemy" unique_id=1101856116]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/SilkfangEnemy" unique_id=1757894712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("CapsuleShape3D_fo3rv")
 
-[node name="Sprite3D" type="Sprite3D" parent="Enemies/SilkfangEnemy" unique_id=1893539254]
+[node name="Sprite3D" type="Sprite3D" parent="Enemies/SilkfangEnemy" unique_id=959416478]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4445,7 +4458,7 @@ texture_filter = 0
 texture = ExtResource("49_4tcii")
 hframes = 4
 
-[node name="AlertIcon" type="Sprite3D" parent="Enemies/SilkfangEnemy" unique_id=63023463]
+[node name="AlertIcon" type="Sprite3D" parent="Enemies/SilkfangEnemy" unique_id=1273510783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 visible = false
 cast_shadow = 0
@@ -4454,26 +4467,27 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("50_5kxrc")
 
-[node name="TriggerArea" type="Area3D" parent="Enemies/SilkfangEnemy" unique_id=1496799041]
+[node name="TriggerArea" type="Area3D" parent="Enemies/SilkfangEnemy" unique_id=1274916819]
 
-[node name="@CollisionShape3D@713" type="CollisionShape3D" parent="Enemies/SilkfangEnemy/TriggerArea" unique_id=303812456]
+[node name="@CollisionShape3D@713" type="CollisionShape3D" parent="Enemies/SilkfangEnemy/TriggerArea" unique_id=495027750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_2kwww")
 
-[node name="HammerbeakEnemy" type="CharacterBody3D" parent="Enemies" unique_id=2067687196]
+[node name="HammerbeakEnemy" type="CharacterBody3D" parent="Enemies" unique_id=856265287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.1, -1.8)
 script = ExtResource("47_r2ri1")
 enemy_id = "enemy_abyss_hammerbeak_01"
 encounter = ExtResource("51_iq52u")
 patrol_offsets = Array[Vector3]([Vector3(-2.4, 0, -1.4), Vector3(2.4, 0, 1.4)])
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/HammerbeakEnemy" unique_id=841784256]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemies/HammerbeakEnemy" unique_id=1448228003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 shape = SubResource("CapsuleShape3D_6r5dg")
 
-[node name="Sprite3D" type="Sprite3D" parent="Enemies/HammerbeakEnemy" unique_id=91059456]
+[node name="Sprite3D" type="Sprite3D" parent="Enemies/HammerbeakEnemy" unique_id=492235159]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4482,7 +4496,7 @@ texture_filter = 0
 texture = ExtResource("52_61ef7")
 hframes = 4
 
-[node name="AlertIcon" type="Sprite3D" parent="Enemies/HammerbeakEnemy" unique_id=1179915687]
+[node name="AlertIcon" type="Sprite3D" parent="Enemies/HammerbeakEnemy" unique_id=1984862463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
 visible = false
 cast_shadow = 0
@@ -4491,24 +4505,25 @@ billboard = 1
 no_depth_test = true
 alpha_cut = 1
 texture_filter = 0
+render_priority = 10
 texture = ExtResource("50_5kxrc")
 
-[node name="TriggerArea" type="Area3D" parent="Enemies/HammerbeakEnemy" unique_id=1113438962]
+[node name="TriggerArea" type="Area3D" parent="Enemies/HammerbeakEnemy" unique_id=1639943408]
 
-[node name="@CollisionShape3D@714" type="CollisionShape3D" parent="Enemies/HammerbeakEnemy/TriggerArea" unique_id=1991990047]
+[node name="@CollisionShape3D@714" type="CollisionShape3D" parent="Enemies/HammerbeakEnemy/TriggerArea" unique_id=2103961262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_dxkbw")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=831938480]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=390579242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 15.2)
 floor_max_angle = 0.83775806
 script = ExtResource("53_piqak")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=921774097]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=299822776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_arf33")
 
-[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=360753036]
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=426420990]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4518,25 +4533,25 @@ texture = ExtResource("54_hatyg")
 hframes = 8
 vframes = 4
 
-[node name="OccludedSilhouette" type="MeshInstance3D" parent="Player" unique_id=49159586]
+[node name="OccludedSilhouette" type="MeshInstance3D" parent="Player" unique_id=372274325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.02)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_k4dcy")
 
-[node name="InteractArea" type="Area3D" parent="Player" unique_id=510301867]
+[node name="InteractArea" type="Area3D" parent="Player" unique_id=898769266]
 collision_layer = 0
 collision_mask = 2
 
-[node name="@CollisionShape3D@715" type="CollisionShape3D" parent="Player/InteractArea" unique_id=205741301]
+[node name="@CollisionShape3D@715" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1499037030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("SphereShape3D_8jlm7")
 
-[node name="CompanionFollower" type="Node3D" parent="." unique_id=169360594]
+[node name="CompanionFollower" type="Node3D" parent="." unique_id=348558186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.1, 16)
 visible = false
 script = ExtResource("56_lol3f")
 
-[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=1659247027]
+[node name="Sprite3D" type="Sprite3D" parent="CompanionFollower" unique_id=1882441033]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 shaded = true
@@ -4546,7 +4561,7 @@ texture = ExtResource("57_c7dsk")
 hframes = 8
 vframes = 4
 
-[node name="OverworldCamera" type="Camera3D" parent="." unique_id=687008844]
+[node name="OverworldCamera" type="Camera3D" parent="." unique_id=1031828529]
 attributes = SubResource("CameraAttributesPractical_b8ss1")
 current = true
 fov = 29.0
@@ -4555,7 +4570,7 @@ target_path = NodePath("../Player")
 min_bounds = Vector2(-19, -18)
 max_bounds = Vector2(19, 18)
 
-[node name="DepthDofQuad" type="MeshInstance3D" parent="OverworldCamera" unique_id=877395405]
+[node name="DepthDofQuad" type="MeshInstance3D" parent="OverworldCamera" unique_id=1581547296]
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_7m5o6")

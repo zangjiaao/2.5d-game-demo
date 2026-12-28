@@ -39,6 +39,7 @@ func play(emote_key: String, duration: float = 1.45) -> void:
 	_label.modulate = style["color"]
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.no_depth_test = true
+	_label.render_priority = 12
 	_label.scale = Vector3(0.15, 0.15, 0.15)
 	add_child(_label)
 

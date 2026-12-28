@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://scripts/battle/DamagePopup.gd" id="1_76vfp"]
 
-[node name="DamagePopup" type="Label3D" unique_id=203342578]
+[node name="DamagePopup" type="Label3D" unique_id=163413003]
 script = ExtResource("1_76vfp")

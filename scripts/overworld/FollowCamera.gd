@@ -40,7 +40,7 @@ func _ready() -> void:
 		_sync_dof_focus()
 
 
-func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 2.6, far_margin: float = 4.8, halo_col: Color = Color(1.0, 0.84, 0.56, 1.0), halo_str: float = 0.30, flare_str: float = 0.85) -> void:
+func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 2.6, far_margin: float = 4.8, bloom_tint: Color = Color(1.0, 0.90, 0.72, 1.0), bloom_str: float = 0.52, hi_boost: float = 2.8) -> void:
 	if _dof_mat == null:
 		return
 	_dof_mat.set_shader_parameter("far_haze_color", haze_col)
@@ -50,9 +50,9 @@ func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_
 	_dof_mat.set_shader_parameter("vignette_color", vig_col)
 	_dof_mat.set_shader_parameter("focus_near_margin", near_margin)
 	_dof_mat.set_shader_parameter("focus_far_margin", far_margin)
-	_dof_mat.set_shader_parameter("sun_halo_color", halo_col)
-	_dof_mat.set_shader_parameter("sun_halo_strength", halo_str)
-	_dof_mat.set_shader_parameter("lens_flare_strength", flare_str)
+	_dof_mat.set_shader_parameter("bokeh_bloom_tint", bloom_tint)
+	_dof_mat.set_shader_parameter("bokeh_bloom_strength", bloom_str)
+	_dof_mat.set_shader_parameter("bokeh_highlight_boost", hi_boost)
 
 
 func set_dof_enabled(enabled: bool) -> void:
@@ -65,9 +65,6 @@ func _sync_dof_focus() -> void:
 		return
 	var dist := global_position.distance_to(_target.global_position + Vector3(0.0, 0.7, 0.0))
 	_dof_mat.set_shader_parameter("focus_distance", dist)
-	# Subtle photographic parallax: lens flare sun anchor drifts gently as camera pans horizontally!
-	var sun_u := clampf(0.48 - global_position.x * 0.0045, 0.34, 0.62)
-	_dof_mat.set_shader_parameter("sun_screen_uv", Vector2(sun_u, 0.03))
 
 
 func enter_vista(vista_cam_offset: Vector3, v_look: Vector3, v_fov: float) -> void:

@@ -22,6 +22,7 @@ var _anim_t: float = 0.0
 
 func _ready() -> void:
 	if prompt_icon != null:
+		prompt_icon.render_priority = 10
 		prompt_icon.visible = false
 
 

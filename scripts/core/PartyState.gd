@@ -156,7 +156,11 @@ var speed: int:
 	set(v):
 		if members.size() > 0: members[0].speed = v
 var skills: Array[SkillData]:
-	get: return members[0].skills if members.size() > 0 else []
+	get:
+		if members.size() > 0:
+			return members[0].skills
+		var empty: Array[SkillData] = []
+		return empty
 
 
 func initialize_from_hero(data: CombatantData) -> void:

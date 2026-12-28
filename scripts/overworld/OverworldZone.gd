@@ -242,7 +242,9 @@ func find_actor_node(actor_id: String) -> Node3D:
 	if actor_id.is_empty() or actor_id == "player":
 		return player
 	if actor_id == "companion":
-		return follower if (follower != null and follower.visible) else player
+		if follower != null and follower.visible:
+			return follower
+		return player
 	if interactables_root != null:
 		for child in interactables_root.get_children():
 			if child is OverworldInteractable and (child as OverworldInteractable).interact_id == actor_id:

@@ -16,6 +16,7 @@ var _moving: bool = false
 func _ready() -> void:
 	start_position = global_position
 	if prompt_icon != null:
+		prompt_icon.render_priority = 10
 		prompt_icon.visible = false
 
 

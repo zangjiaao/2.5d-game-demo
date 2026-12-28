@@ -109,7 +109,7 @@ func _make_water_shader_mat(tint: Color, emission_col: Color, emission_str: floa
 	return smat
 
 
-func _make_emissive_window_mat(col: Color = Color(1.0, 0.84, 0.44), energy: float = 1.65) -> StandardMaterial3D:
+func _make_emissive_window_mat(col: Color = Color(1.0, 0.72, 0.34), energy: float = 1.15) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = col
 	mat.roughness = 0.25
@@ -161,7 +161,7 @@ func _add_storybook_building(parent: Node3D, node_name: String, base_pos: Vector
 		_add_box_static(house, "Chimney", Vector3(0.68, roof_h + 0.95, 0.68), Vector3(w * 0.28, plinth_h + h + roof_h * 0.55, -d * 0.18), mat_plinth, Vector3.ZERO, false)
 		_add_box_static(house, "ChimneyCap", Vector3(0.86, 0.16, 0.86), Vector3(w * 0.28, plinth_h + h + roof_h + 0.45, -d * 0.18), mat_wood, Vector3.ZERO, false)
 
-	# 6. Warm Glowing Mullioned Windows on South Facade
+	# 6. Warm Glowing Mullioned Windows on South Facade (with 3D cross-mullions for crisp Octopath detail!)
 	var mat_win := _make_emissive_window_mat()
 	var win_offsets: Array = [-w * 0.28, w * 0.28] if has_door else [-w * 0.26, 0.0, w * 0.26]
 	for widx in range(win_offsets.size()):
@@ -170,6 +170,8 @@ func _add_storybook_building(parent: Node3D, node_name: String, base_pos: Vector
 		var wz := d * 0.5 + 0.03
 		_add_box_static(house, "WinFrame_%d" % widx, Vector3(0.92, 0.98, 0.12), Vector3(wx, wy, wz), mat_wood, Vector3.ZERO, false)
 		_add_box_static(house, "WinGlass_%d" % widx, Vector3(0.72, 0.78, 0.14), Vector3(wx, wy, wz + 0.01), mat_win, Vector3.ZERO, false)
+		_add_box_static(house, "WinMullionV_%d" % widx, Vector3(0.08, 0.82, 0.06), Vector3(wx, wy, wz + 0.08), mat_wood, Vector3.ZERO, false)
+		_add_box_static(house, "WinMullionH_%d" % widx, Vector3(0.76, 0.08, 0.06), Vector3(wx, wy, wz + 0.08), mat_wood, Vector3.ZERO, false)
 		_add_box_static(house, "WinSill_%d" % widx, Vector3(1.06, 0.12, 0.24), Vector3(wx, wy - 0.52, wz + 0.06), mat_wood, Vector3.ZERO, false)
 
 	# 7. Cozy Timber Doorway, Awning Porch & Plaque
@@ -200,6 +202,7 @@ func _add_storybook_building(parent: Node3D, node_name: String, base_pos: Vector
 		lbl.modulate = Color(1.0, 0.93, 0.64)
 		lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		lbl.no_depth_test = true
+		lbl.render_priority = 10
 		house.add_child(lbl)
 	return house
 
@@ -655,9 +658,9 @@ func _make_world_env(top: Color, horizon: Color, ambient: Color, ambient_e: floa
 	env.ambient_light_energy = ambient_e
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.glow_enabled = true
-	env.glow_intensity = 0.92
-	env.glow_bloom = 0.28
-	env.glow_hdr_threshold = 0.78
+	env.glow_intensity = 0.62
+	env.glow_bloom = 0.16
+	env.glow_hdr_threshold = 0.90
 	env.fog_enabled = true
 	env.fog_light_color = fog_col
 	env.fog_density = fog_dens
@@ -1111,6 +1114,7 @@ func _make_prompt_icon(height_y: float = 1.95) -> Sprite3D:
 	icon.position = Vector3(0.0, height_y, 0.0)
 	icon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	icon.no_depth_test = true
+	icon.render_priority = 10
 	icon.visible = false
 	return icon
 
@@ -1270,6 +1274,7 @@ func _add_player_and_follower(root: Node3D, spawn_pos: Vector3, min_b: Vector2, 
 	qm.size = Vector2(2.0, 2.0)
 	var dmat := ShaderMaterial.new()
 	dmat.shader = load("res://assets/shaders/hd2d_depth_dof.gdshader")
+	dmat.render_priority = -10
 	qm.material = dmat
 	dof_quad.mesh = qm
 	dof_quad.extra_cull_margin = 16384.0
@@ -1303,6 +1308,7 @@ func _add_portal(parent: Node3D, node_name: String, pos: Vector3, size: Vector3,
 		lbl.modulate = glow_col
 		lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		lbl.no_depth_test = true
+		lbl.render_priority = 10
 		p.add_child(lbl)
 
 
@@ -1373,6 +1379,7 @@ func _make_overworld_enemy(node_name: String, eid: String, enc_path: String, tex
 	alert.position = Vector3(0.0, 1.85, 0.0)
 	alert.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	alert.no_depth_test = true
+	alert.render_priority = 10
 	alert.visible = false
 	enemy.add_child(alert)
 
@@ -3029,6 +3036,7 @@ func _build_forest_zone() -> void:
 	lift_lbl.modulate = Color(0.42, 0.98, 0.92)
 	lift_lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	lift_lbl.no_depth_test = true
+	lift_lbl.render_priority = 10
 	lift.add_child(lift_lbl)
 
 	# 2 Treasure Chests (Hidden West Grove + East Shrine)
@@ -3491,6 +3499,7 @@ func _build_abyss_layer1_zone() -> void:
 	rlbl.modulate = Color(1.0, 0.92, 0.56)
 	rlbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	rlbl.no_depth_test = true
+	rlbl.render_priority = 10
 	rlift.add_child(rlbl)
 
 	var clue := _make_npc(inter, "AbyssPrayerStele", "abyss_stele", "res://assets/sprites/props/signpost.png", Vector3(-3.0, 0.02, 13.5), 1, 1)
@@ -3523,6 +3532,7 @@ func _build_abyss_layer1_zone() -> void:
 	l2lbl.modulate = Color(0.84, 0.62, 1.0)
 	l2lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	l2lbl.no_depth_test = true
+	l2lbl.render_priority = 10
 	lift2.add_child(l2lbl)
 
 	# Puzzles (West Ruin PushBlock + Plate, East Ruin Crystal, North Open-Air BossBarrierGate)
@@ -3846,6 +3856,7 @@ func _build_abyss_layer2_zone() -> void:
 	rlbl2.modulate = Color(0.84, 0.72, 1.0)
 	rlbl2.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	rlbl2.no_depth_test = true
+	rlbl2.render_priority = 10
 	rlift2.add_child(rlbl2)
 
 	var sign2 := _make_npc(inter, "SeekerCampSign", "abyss2_sign", "res://assets/sprites/props/signpost.png", Vector3(-4.5, 0.02, 12.5), 1, 1)
@@ -3879,6 +3890,7 @@ func _build_abyss_layer2_zone() -> void:
 	m3lbl.modulate = Color(1.0, 0.86, 0.52)
 	m3lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	m3lbl.no_depth_test = true
+	m3lbl.render_priority = 10
 	mon3.add_child(m3lbl)
 
 	# Puzzles: 3 Hanging Relic Beacons + MiasmaBarrierGate!

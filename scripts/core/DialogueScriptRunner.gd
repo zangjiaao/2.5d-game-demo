@@ -95,7 +95,7 @@ func execute_current_node_actions() -> Array[Dictionary]:
 
 
 func advance_after_lines() -> Dictionary:
-	"""Advance when current node has NO choices. Returns {finished: bool, deferred_actions: Array}."""
+	# Advance when current node has NO choices. Returns {finished: bool, deferred_actions: Array}.
 	var node := get_current_node()
 	var next_id := String(node.get("next", ""))
 	var nodes: Dictionary = _data.get("nodes", {})
@@ -107,7 +107,7 @@ func advance_after_lines() -> Dictionary:
 
 
 func select_choice(choice_index: int) -> Dictionary:
-	"""Select one of the currently visible choices. Applies its actions & transitions to its next node."""
+	# Select one of the currently visible choices. Applies its actions & transitions to its next node.
 	var choices := get_visible_choices()
 	if choice_index < 0 or choice_index >= choices.size():
 		_current_node_id = ""
@@ -153,7 +153,7 @@ static func evaluate_condition(cond: Dictionary, party: PartyState) -> bool:
 
 
 static func apply_actions(actions: Array, party: PartyState, item_catalog: Dictionary = {}) -> Array[Dictionary]:
-	"""Apply immediate state mutations (flags, quests, gold, items, notes) and return engine/UI actions for GameRoot."""
+	# Apply immediate state mutations (flags, quests, gold, items, notes) and return engine/UI actions for GameRoot.
 	var deferred: Array[Dictionary] = []
 	for act in actions:
 		if not (act is Dictionary):
