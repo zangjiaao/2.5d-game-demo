@@ -32,6 +32,7 @@ const ZONE_SCENES := {
 @onready var game_over_panel: PanelContainer = $UiLayer/GameOverPanel
 @onready var respawn_btn: Button = $UiLayer/GameOverPanel/VBox/RespawnBtn
 @onready var transition: TransitionOverlay = $TransitionOverlay
+@onready var diorama_rect: ColorRect = get_node_or_null("DioramaPostLayer/TiltShiftRect") as ColorRect
 
 var party: PartyState = PartyState.new()
 var state: State = State.EXPLORING
@@ -158,6 +159,52 @@ func _set_state(next: State) -> void:
 		current_zone.set_active_exploration(state == State.EXPLORING)
 	if overworld_hud != null:
 		overworld_hud.visible = (state == State.EXPLORING)
+	if diorama_rect != null:
+		diorama_rect.visible = (state != State.TITLE)
+
+
+func _apply_diorama_grade(zone_id: String) -> void:
+	if diorama_rect == null or diorama_rect.material == null:
+		return
+	var smat := diorama_rect.material as ShaderMaterial
+	if smat == null:
+		return
+	match zone_id:
+		"town":
+			# Warm golden sunset Orth diorama (top+bottom tilt-shift blur + golden atmospheric horizon haze)
+			smat.set_shader_parameter("top_haze_color", Color(0.98, 0.72, 0.46, 1.0))
+			smat.set_shader_parameter("top_haze_strength", 0.19)
+			smat.set_shader_parameter("max_blur_px", 3.9)
+			smat.set_shader_parameter("vignette_strength", 0.34)
+			smat.set_shader_parameter("vignette_color", Color(0.09, 0.05, 0.07))
+		"forest":
+			smat.set_shader_parameter("top_haze_color", Color(0.40, 0.56, 0.78, 1.0))
+			smat.set_shader_parameter("top_haze_strength", 0.20)
+			smat.set_shader_parameter("max_blur_px", 3.8)
+			smat.set_shader_parameter("vignette_strength", 0.38)
+			smat.set_shader_parameter("vignette_color", Color(0.03, 0.05, 0.10))
+		"abyss_1":
+			smat.set_shader_parameter("top_haze_color", Color(0.90, 0.96, 0.98, 1.0))
+			smat.set_shader_parameter("top_haze_strength", 0.22)
+			smat.set_shader_parameter("max_blur_px", 3.9)
+			smat.set_shader_parameter("vignette_strength", 0.26)
+			smat.set_shader_parameter("vignette_color", Color(0.06, 0.09, 0.08))
+		"abyss_2":
+			smat.set_shader_parameter("top_haze_color", Color(0.54, 0.40, 0.80, 1.0))
+			smat.set_shader_parameter("top_haze_strength", 0.22)
+			smat.set_shader_parameter("max_blur_px", 3.9)
+			smat.set_shader_parameter("vignette_strength", 0.38)
+			smat.set_shader_parameter("vignette_color", Color(0.06, 0.03, 0.12))
+		"orphanage", "tavern":
+			smat.set_shader_parameter("top_haze_color", Color(0.96, 0.82, 0.60, 1.0))
+			smat.set_shader_parameter("top_haze_strength", 0.04)
+			smat.set_shader_parameter("max_blur_px", 2.0)
+			smat.set_shader_parameter("vignette_strength", 0.28)
+			smat.set_shader_parameter("vignette_color", Color(0.08, 0.05, 0.06))
+		_:
+			smat.set_shader_parameter("top_haze_strength", 0.15)
+			smat.set_shader_parameter("max_blur_px", 3.6)
+			smat.set_shader_parameter("vignette_strength", 0.32)
 
 
 func _mount_zone(zone_id: String, spawn_id: String) -> void:
@@ -182,6 +229,7 @@ func _mount_zone(zone_id: String, spawn_id: String) -> void:
 
 	current_zone.place_party_at_spawn(spawn_id, party)
 	current_zone.sync_world_from_party(party, false)
+	_apply_diorama_grade(zone_id)
 	if state == State.TITLE:
 		AudioManager.play_bgm("sunlit_abyss", -10.5)
 	else:

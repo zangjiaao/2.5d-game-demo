@@ -6,19 +6,19 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 
 ## Screenshots
 
-| Orth 3-Tier Cliffside City — Overview | Lower Market — Fountain & 3-Tier Stairways | Upper Tier — Orphanage Clocktower & Abyss | Middle Tier — Wharf Cranes, Guild & Tavern |
+| Orth Sunset Diorama — Tilt-Shift & 3-Tier Stairs | Orphanage Courtyard — Warm Dusk & 3D Fence | Moonlit Forest — 3D Pines, Fences & Lanterns | Layer 1 — Sunlit Diorama & Animated River |
 |---|---|---|---|
-| ![Orth 3-Tier Overview](docs/screenshots/m11_orth_overview.png) | ![Lower Market Fountain & Stairs](docs/screenshots/m11_orth_lower_market.png) | ![Upper Orphanage Clocktower](docs/screenshots/m11_orth_upper_orphanage.png) | ![Wharf Cranes & Guild HQ](docs/screenshots/m11_orth_wharf_guild.png) |
+| ![Orth Sunset Diorama](docs/screenshots/m12_diorama_town_sunset.png) | ![Orphanage Dusk Diorama](docs/screenshots/m12_diorama_town_orphanage.png) | ![Forest Moonlit Diorama](docs/screenshots/m12_diorama_forest_night.png) | ![Layer 1 Sunlit Diorama](docs/screenshots/m12_diorama_layer1_sunlit.png) |
 
-| Morning Star Orphanage (Enterable Interior) | Delver's Tavern (Enterable Interior) | Layer 1 — Animated Water Shader & Bridge | Layer 2 — Inverted Forest & Seeker Camp |
+| Orth 3-Tier Cliffside City — Overview | Morning Star Orphanage (Enterable Interior) | Delver's Tavern (Enterable Interior) | Layer 2 — Inverted Forest & Seeker Camp |
 |---|---|---|---|
-| ![Morning Star Orphanage Interior](docs/screenshots/m10_orphanage_interior.png) | ![Delver's Tavern Interior](docs/screenshots/m10_tavern_interior.png) | ![Layer 1 Flowing Water Shader](docs/screenshots/m10_layer1_water_shader.png) | ![Layer 2 Inverted Forest](docs/screenshots/m7_layer2_inverted.png) |
+| ![Orth 3-Tier Overview](docs/screenshots/m11_orth_overview.png) | ![Morning Star Orphanage Interior](docs/screenshots/m10_orphanage_interior.png) | ![Delver's Tavern Interior](docs/screenshots/m10_tavern_interior.png) | ![Layer 2 Inverted Forest](docs/screenshots/m7_layer2_inverted.png) |
 
 ## Chapter 1 Story & Dual-Layer Open-World Abyss Features
 
-- **Commercial-Grade HD-2D Environment Art, PBR Relief & Full Audio/Art Overhaul:**
-  - **Seamless Octopath-Style Pixel Tilemaps + Baked PBR Normal & Roughness Maps** across sunlit grass, weathered canyon cliffs, sparkling waterfalls, cobblestones, medieval masonry, terracotta roofs, timber planks, and twilight bioluminescent moss & bark (`tools/bake_hd2d_environment.py`).
-  - **Multi-Scale Environmental Storytelling Props** (mossy boulders, delver supply crates, stone trail lanterns/cairns, wildflower patches, towering pixel windmill, pine trees, bioluminescent giant mushrooms, and cascading inverted-forest vines).
+- **Octopath-Style HD-2D Miniature Diorama Rendering, True 3D Pixel Props & Full Audio/Art Overhaul:**
+  - **Lightweight Tilt-Shift Diorama Post-Process (`hd2d_tilt_shift.gdshader`)**: Mounted on `DioramaPostLayer` (`layer = 1`, cleanly beneath all UI layers) using explicit hardware mipmaps + 8-tap bokeh disc (`< 0.15ms`, 100% Intel Mac AMD Radeon Pro 5300M safe) for authentic top+bottom miniature blur, crisp center character focus, atmospheric horizon haze, and soft corner vignetting — automatically color-graded per zone (Warm Golden Sunset in Orth, Moonlit Blue-Grey Mist in Forest, Sunlit Alpine Haze in Layer 1, Violet Twilight in Layer 2).
+  - **True 3D Pixel-Textured World Props & Matte PBR Relief**: 5-tier 3D alpine pixel spruces, 3D wrought-iron glowing street lanterns, handcrafted 3D wooden picket fences, matte low-specular stone & timber (`specular = 0.12`, boosted normal-map relief), dramatic low-ambient / high-key directional shadows, and `fog_aerial_perspective` depth separation — keeping characters, NPCs, signposts & small flora crisp 2D sprites.
   - **2K Key Art Title Screen (`TitleOverlay`)**, **3 Fullscreen Painterly Story CGs**, and **Dialogue Character Bust Portraits** (Hero, Mechanical Girl Eira, Black-Whistle Watcher Will).
   - **6 Original Looping Orchestral & Battle BGM Tracks** (`AudioManager`) automatically cross-switching across Town, Night Forest, Sunlit Layer 1, Twilight Layer 2, Normal Battles, and Boss Battles.
   - **100% Upgraded HD-2D Pixel Sprites** across all characters, townsfolk NPCs, Made-in-Abyss fauna, and Layer 1/2 Bosses.

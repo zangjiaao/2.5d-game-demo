@@ -66,8 +66,9 @@ func _make_pixel_mat(tex_path: String, uv_scale: Vector3 = Vector3(1, 1, 1), tri
 		if ResourceLoader.exists(norm_path):
 			mat.normal_enabled = true
 			mat.normal_texture = load(norm_path)
-			mat.normal_scale = normal_scale
-	mat.roughness = roughness
+			mat.normal_scale = clampf(normal_scale * 1.32, 0.2, 2.0)
+	mat.roughness = maxf(roughness, 0.90)
+	mat.metallic_specular = 0.12
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	mat.uv1_triplanar = triplanar
 	mat.uv1_scale = uv_scale
@@ -655,14 +656,129 @@ func _make_world_env(top: Color, horizon: Color, ambient: Color, ambient_e: floa
 	env.ambient_light_energy = ambient_e
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.glow_enabled = true
-	env.glow_intensity = 0.7
-	env.glow_bloom = 0.16
-	env.glow_hdr_threshold = 0.90
+	env.glow_intensity = 0.80
+	env.glow_bloom = 0.20
+	env.glow_hdr_threshold = 0.84
 	env.fog_enabled = true
 	env.fog_light_color = fog_col
 	env.fog_density = fog_dens
+	env.fog_aerial_perspective = 0.58
+	env.fog_sky_affect = 0.30
+	env.fog_sun_scatter = 0.22
 	we.environment = env
 	return we
+
+
+func _add_3d_pixel_pine(parent: Node3D, pos: Vector3, scale_f: float = 1.0, tint: Color = Color(0.84, 0.96, 0.82), cast_shadow: bool = true) -> Node3D:
+	"""True 3D HD-2D tiered pixel pine tree (Octopath diorama style: staggered faceted foliage clusters + textured trunk, NEVER a flat 2D sticker!)."""
+	var tree := Node3D.new()
+	tree.position = pos
+	tree.scale = Vector3(scale_f, scale_f, scale_f)
+	tree.rotation_degrees.y = fmod(absf(pos.x * 37.0 + pos.z * 53.0), 360.0)
+	parent.add_child(tree)
+
+	var mat_trunk := _make_pixel_mat("res://assets/textures/inverted_bark.png", Vector3(0.7, 0.7, 0.7), true, 0.96, 1.1)
+	mat_trunk.albedo_color = Color(0.72, 0.58, 0.46)
+	var mat_fol := _make_pixel_mat("res://assets/textures/grass_night.png", Vector3(0.85, 0.85, 0.85), true, 0.96, 1.15)
+	mat_fol.albedo_color = tint
+
+	# 3D bark trunk
+	var trunk_mi := MeshInstance3D.new()
+	var tr_c := CylinderMesh.new()
+	tr_c.top_radius = 0.14
+	tr_c.bottom_radius = 0.24
+	tr_c.height = 1.45
+	tr_c.radial_segments = 6
+	tr_c.material = mat_trunk
+	trunk_mi.mesh = tr_c
+	trunk_mi.position = Vector3(0.0, 0.72, 0.0)
+	trunk_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tree.add_child(trunk_mi)
+
+	# 5 staggered, slender Octopath alpine spruce tiers creating rich layered foliage silhouettes!
+	var tiers := [
+		[1.12, 0.24, 1.05, 1.25, 0.0],
+		[0.96, 0.20, 1.02, 1.98, 28.0],
+		[0.78, 0.16, 0.96, 2.68, 56.0],
+		[0.58, 0.11, 0.88, 3.32, 14.0],
+		[0.36, 0.03, 0.78, 3.88, 42.0],
+	]
+	for tdef in tiers:
+		var mi := MeshInstance3D.new()
+		var cone := CylinderMesh.new()
+		cone.bottom_radius = float(tdef[0])
+		cone.top_radius = float(tdef[1])
+		cone.height = float(tdef[2])
+		cone.radial_segments = 6
+		cone.material = mat_fol
+		mi.mesh = cone
+		mi.position = Vector3(0.0, float(tdef[3]), 0.0)
+		mi.rotation_degrees.y = float(tdef[4])
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tree.add_child(mi)
+	return tree
+
+
+func _add_3d_street_lantern(parent: Node3D, pos: Vector3, light_col: Color = Color(1.0, 0.70, 0.30), energy: float = 2.6, range_m: float = 9.0) -> Node3D:
+	"""True 3D HD-2D wrought-iron & timber glowing street lantern casting warm golden pools onto matte cobblestones."""
+	var lamp := Node3D.new()
+	lamp.position = pos
+	parent.add_child(lamp)
+
+	var mat_iron := StandardMaterial3D.new()
+	mat_iron.albedo_color = Color(0.16, 0.14, 0.16)
+	mat_iron.roughness = 0.78
+	var mat_stone := _make_pixel_mat("res://assets/textures/stone_wall.png", Vector3(0.6, 0.6, 0.6), true, 0.95, 1.0)
+	var mat_glass := _make_emissive_window_mat(light_col, 2.2)
+
+	_add_box_static(lamp, "Plinth", Vector3(0.36, 0.32, 0.36), Vector3(0.0, 0.16, 0.0), mat_stone, Vector3.ZERO, false)
+	_add_box_static(lamp, "Post", Vector3(0.11, 2.05, 0.11), Vector3(0.0, 1.32, 0.0), mat_iron, Vector3.ZERO, false)
+	_add_box_static(lamp, "Arm", Vector3(0.46, 0.09, 0.09), Vector3(0.18, 2.28, 0.0), mat_iron, Vector3.ZERO, false)
+	_add_box_static(lamp, "LanternCap", Vector3(0.34, 0.12, 0.34), Vector3(0.34, 2.16, 0.0), mat_iron, Vector3.ZERO, false)
+	_add_box_static(lamp, "LanternGlow", Vector3(0.24, 0.34, 0.24), Vector3(0.34, 1.94, 0.0), mat_glass, Vector3.ZERO, false)
+
+	var ll := OmniLight3D.new()
+	ll.position = Vector3(0.34, 1.85, 0.05)
+	ll.light_color = light_col
+	ll.light_energy = energy
+	ll.omni_range = range_m
+	ll.shadow_enabled = false
+	lamp.add_child(ll)
+	return lamp
+
+
+func _add_3d_picket_fence(parent: Node3D, node_name: String, start_p: Vector3, end_p: Vector3, mat_wood: Material, with_collision: bool = false) -> Node3D:
+	"""Octopath-style handcrafted 3D wooden picket fence with organic picket height variation & twin rails."""
+	var fence := Node3D.new()
+	fence.name = node_name
+	parent.add_child(fence)
+	var span := end_p - start_p
+	var length := span.length()
+	if length < 0.3:
+		return fence
+	var mid := (start_p + end_p) * 0.5
+	var yaw := atan2(span.x, span.z)
+	fence.position = mid
+	fence.rotation.y = yaw
+
+	# Twin horizontal timber rails along local Z
+	_add_box_static(fence, "RailTop", Vector3(0.10, 0.10, length), Vector3(0.0, 0.70, 0.0), mat_wood, Vector3.ZERO, false)
+	_add_box_static(fence, "RailBot", Vector3(0.10, 0.10, length), Vector3(0.0, 0.32, 0.0), mat_wood, Vector3.ZERO, false)
+	var count := maxi(2, int(round(length / 0.48)) + 1)
+	for i in range(count):
+		var t := float(i) / float(count - 1) - 0.5
+		var ph := 0.92 + float((i * 7) % 3) * 0.05
+		_add_box_static(fence, "Picket_%d" % i, Vector3(0.12, ph, 0.12), Vector3(0.0, ph * 0.5, t * length), mat_wood, Vector3.ZERO, false)
+	if with_collision:
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = Vector3(0.28, 1.2, length)
+		cs.shape = bs
+		cs.position = Vector3(0.0, 0.6, 0.0)
+		sb.add_child(cs)
+		fence.add_child(sb)
+	return fence
 
 
 func _make_dof_attributes(far_dist: float = 28.0, far_amt: float = 0.06) -> CameraAttributesPractical:
@@ -1903,15 +2019,15 @@ func _build_town_zone() -> void:
 	root.set("display_name", "环渊之城 · 欧尔特兰")
 	root.set("battle_theme", "forest")
 
-	# Warm golden-rose sunset Orth sky over the colossal caldera & southern sea
-	root.add_child(_make_world_env(Color(0.14, 0.16, 0.30), Color(0.54, 0.36, 0.28), Color(0.58, 0.48, 0.42), 0.74, Color(0.28, 0.25, 0.32), 0.0042))
+	# Dramatic Warm Golden Sunset Orth Atmosphere (Octopath HD-2D contrast: deep moody dusk shadows + blazing amber sun + blue-gold aerial haze!)
+	root.add_child(_make_world_env(Color(0.10, 0.10, 0.24), Color(0.84, 0.46, 0.24), Color(0.42, 0.34, 0.48), 0.38, Color(0.42, 0.32, 0.40), 0.0085))
 
 	var dusk_sun := DirectionalLight3D.new()
 	dusk_sun.name = "DuskSun"
-	dusk_sun.rotation_degrees = Vector3(-38, -36, 0)
-	dusk_sun.light_color = Color(1.0, 0.80, 0.56)
-	dusk_sun.light_energy = 0.88
-	_configure_dir_light_shadows(dusk_sun, 58.0)
+	dusk_sun.rotation_degrees = Vector3(-28, -42, 0)
+	dusk_sun.light_color = Color(1.0, 0.72, 0.40)
+	dusk_sun.light_energy = 1.42
+	_configure_dir_light_shadows(dusk_sun, 62.0)
 	root.add_child(dusk_sun)
 
 	var geo := Node3D.new()
@@ -2199,37 +2315,40 @@ func _build_town_zone() -> void:
 		geo.add_child(wb)
 
 	# -----------------------------------------------------------------------
-	# 8. Warm Street Lanterns & Multi-Tier Environmental Props (Crates, Flowers, Cairns, Pines!)
+	# 8. True 3D Glowing Street Lanterns, 3D Pixel Pines, 3D Picket Fences & Foreground Diorama Framing!
 	# -----------------------------------------------------------------------
 	for lpos in [
-		Vector3(-12.5, 4.82, -1.8), Vector3(-19.5, 4.82, -2.5),
-		Vector3(-5.2, 2.42, -13.0), Vector3(5.2, 2.42, -13.0),
-		Vector3(10.8, 2.42, -4.6), Vector3(15.8, 2.42, -0.5),
-		Vector3(-4.2, 0.02, 5.8), Vector3(5.8, 0.02, 6.2),
-		Vector3(21.4, 0.02, 6.8), Vector3(21.4, 0.02, 10.8),
+		Vector3(-12.5, 4.80, -1.8), Vector3(-19.5, 4.80, -2.5),
+		Vector3(-5.2, 2.40, -13.0), Vector3(5.2, 2.40, -13.0),
+		Vector3(10.8, 2.40, -4.6), Vector3(15.8, 2.40, -0.5),
+		Vector3(-4.2, 0.00, 5.8), Vector3(5.8, 0.00, 6.2),
+		Vector3(21.4, 0.00, 6.8), Vector3(21.4, 0.00, 10.8),
 	]:
-		var lp := _make_sprite3d("res://assets/sprites/props/lantern_post.png", 1, 1, PIXEL_SIZE, 26.0, false)
-		lp.position = lpos
-		geo.add_child(lp)
-		var ll := OmniLight3D.new()
-		ll.position = lpos + Vector3(0.0, 1.35, 0.1)
-		ll.light_color = Color(1.0, 0.72, 0.34)
-		ll.light_energy = 1.65
-		ll.omni_range = 7.5
-		geo.add_child(ll)
+		_add_3d_street_lantern(geo, lpos, Color(1.0, 0.68, 0.28), 2.8, 9.2)
+
+	# Handcrafted 3D Wooden Picket Fences framing cliff gardens & alley edges (Octopath miniature vibe!)
+	_add_3d_picket_fence(geo, "FenceOrphanageGarden", Vector3(-20.2, 4.80, 1.8), Vector3(-12.4, 4.80, 1.8), mat_wood, false)
+	_add_3d_picket_fence(geo, "FenceApothGarden", Vector3(-19.2, 0.00, 3.2), Vector3(-12.4, 0.00, 3.2), mat_wood, false)
+	_add_3d_picket_fence(geo, "FenceEastCliff", Vector3(16.6, 0.00, 13.4), Vector3(23.0, 0.00, 13.4), mat_wood, false)
 
 	var foliage := Node3D.new()
 	foliage.name = "Foliage"
 	root.add_child(foliage)
+	# True 3D tiered pixel pines across all 3 elevations + south foreground cliff framing for bottom tilt-shift parallax!
 	for tdef in [
-		[Vector3(-23.2, 4.82, 0.6), 1.05, false],
-		[Vector3(-19.4, 0.02, 4.2), 0.95, true],
-		[Vector3(-18.2, 0.02, 12.6), 1.02, false],
-		[Vector3(16.8, 0.02, 12.8), 1.08, true],
-		[Vector3(23.5, 2.42, -0.6), 0.94, false],
-		[Vector3(-8.8, 2.42, -12.6), 0.92, true],
+		[Vector3(-23.2, 4.80, 0.6), 1.08, Color(0.76, 0.90, 0.72), true],
+		[Vector3(-19.4, 0.00, 4.2), 0.96, Color(0.74, 0.88, 0.70), true],
+		[Vector3(-18.2, 0.00, 12.6), 1.05, Color(0.72, 0.86, 0.68), true],
+		[Vector3(16.8, 0.00, 12.8), 1.10, Color(0.74, 0.88, 0.70), true],
+		[Vector3(23.5, 2.40, -0.6), 0.94, Color(0.78, 0.92, 0.74), true],
+		[Vector3(-8.8, 2.40, -12.6), 0.92, Color(0.76, 0.90, 0.72), true],
+		# Foreground blurred miniature framing pines perched along the southern coastal cliff lip!
+		[Vector3(-15.8, -1.8, 15.8), 1.25, Color(0.56, 0.68, 0.56), false],
+		[Vector3(-7.6, -2.0, 16.2), 1.15, Color(0.54, 0.66, 0.54), false],
+		[Vector3(8.2, -2.0, 16.0), 1.20, Color(0.56, 0.68, 0.56), false],
+		[Vector3(19.6, -1.8, 15.6), 1.28, Color(0.54, 0.66, 0.54), false],
 	]:
-		_add_prop_sprite(foliage, "res://assets/sprites/props/pine_tree.png", tdef[0], 0.028, 60.0, tdef[1], tdef[2], true)
+		_add_3d_pixel_pine(foliage, tdef[0], float(tdef[1]), tdef[2], bool(tdef[3]))
 	for cdef in [
 		[Vector3(-4.4, 2.44, -16.8), 0.95, false],
 		[Vector3(4.5, 2.44, -16.6), 0.90, true],
@@ -2618,14 +2737,14 @@ func _build_forest_zone() -> void:
 	root.set("display_name", "镇外广阔森林 · 深渊大崖口")
 	root.set("battle_theme", "forest")
 
-	root.add_child(_make_world_env(Color(0.04, 0.06, 0.14), Color(0.11, 0.17, 0.29), Color(0.25, 0.34, 0.52), 0.58, Color(0.11, 0.18, 0.30), 0.0075))
+	root.add_child(_make_world_env(Color(0.03, 0.05, 0.12), Color(0.11, 0.18, 0.32), Color(0.22, 0.32, 0.50), 0.36, Color(0.14, 0.22, 0.36), 0.011))
 
 	var moon := DirectionalLight3D.new()
 	moon.name = "MoonLight"
-	moon.rotation_degrees = Vector3(-46, -28, 0)
-	moon.light_color = Color(0.56, 0.74, 1.0)
-	moon.light_energy = 0.58
-	_configure_dir_light_shadows(moon, 48.0)
+	moon.rotation_degrees = Vector3(-38, -30, 0)
+	moon.light_color = Color(0.62, 0.78, 1.0)
+	moon.light_energy = 0.94
+	_configure_dir_light_shadows(moon, 50.0)
 	root.add_child(moon)
 
 	var geo := Node3D.new()
@@ -2728,9 +2847,16 @@ func _build_forest_zone() -> void:
 		Vector3(5.2, 0, -6.5), Vector3(6.5, 0, -11.5), Vector3(13.5, 0, -14.5), Vector3(-13.5, 0, -14.5),
 		Vector3(-22.0, 0, 10.5), Vector3(-22.5, 0, 3.0), Vector3(-21.8, 0, -5.5), Vector3(-16.5, 0, -9.5),
 		Vector3(16.5, 0, 13.5), Vector3(21.5, 0, 11.5), Vector3(-12.5, 0, 13.2),
+		# Foreground framing pines near South Camp entry
+		Vector3(-6.8, 0, 21.8), Vector3(6.8, 0, 21.8),
 	]
 	for idx in range(forest_trees.size()):
-		_add_prop_sprite(foliage, "res://assets/sprites/props/pine_tree.png", forest_trees[idx], 0.030, 60.0, 0.88 + float(idx % 3) * 0.14, idx % 2 == 1, true)
+		_add_3d_pixel_pine(foliage, forest_trees[idx], 0.92 + float(idx % 3) * 0.16, Color(0.62, 0.80, 0.72), true)
+	# Octopath-style 3D wooden picket fences & warm trail lanterns framing South Camp!
+	_add_3d_picket_fence(geo, "CampFenceL", Vector3(-5.6, 0.0, 19.2), Vector3(-5.6, 0.0, 13.0), mat_wood, false)
+	_add_3d_picket_fence(geo, "CampFenceR", Vector3(5.6, 0.0, 19.2), Vector3(5.6, 0.0, 13.0), mat_wood, false)
+	_add_3d_street_lantern(geo, Vector3(-3.2, 0.0, 14.5), Color(1.0, 0.68, 0.30), 2.5, 9.0)
+	_add_3d_street_lantern(geo, Vector3(3.2, 0.0, 10.2), Color(1.0, 0.68, 0.30), 2.2, 8.5)
 	var forest_bushes := [
 		Vector3(-4.2, 0, 14.2), Vector3(4.4, 0, 14.0), Vector3(-10.5, 0, 8.8),
 		Vector3(-12.2, 0, 1.2), Vector3(-3.4, 0, -6.2), Vector3(3.6, 0, -8.5),
@@ -2905,15 +3031,15 @@ func _build_abyss_layer1_zone() -> void:
 	root.set("display_name", "深界一层 · 阿比斯之渊 (0~1350m)")
 	root.set("battle_theme", "abyss_sunlit")
 
-	# Rich Ghibli-like sunlit azure sky & warm contrast lighting (vivid emerald greens + crisp shadows!)
-	root.add_child(_make_world_env(Color(0.18, 0.48, 0.86), Color(0.56, 0.80, 0.92), Color(0.58, 0.72, 0.66), 0.52, Color(0.54, 0.78, 0.88), 0.0028))
+	# Rich Octopath sunlit alpine contrast (crisp shadows, golden directional sun & luminous misty horizon!)
+	root.add_child(_make_world_env(Color(0.16, 0.44, 0.82), Color(0.68, 0.86, 0.94), Color(0.50, 0.64, 0.62), 0.40, Color(0.66, 0.84, 0.90), 0.0065))
 
 	var sun := DirectionalLight3D.new()
 	sun.name = "AbyssSunLight"
-	sun.rotation_degrees = Vector3(-42, -32, 0)
-	sun.light_color = Color(1.0, 0.91, 0.72)
-	sun.light_energy = 0.92
-	_configure_dir_light_shadows(sun, 48.0)
+	sun.rotation_degrees = Vector3(-34, -36, 0)
+	sun.light_color = Color(1.0, 0.88, 0.66)
+	sun.light_energy = 1.34
+	_configure_dir_light_shadows(sun, 54.0)
 	root.add_child(sun)
 
 	var geo := Node3D.new()
@@ -3217,9 +3343,16 @@ func _build_abyss_layer1_zone() -> void:
 		Vector3(-14.5, 0, 16.5), Vector3(-18.5, 0, 12.2), Vector3(13.5, 0, 16.2), Vector3(18.5, 0, 11.8),
 		Vector3(-19.5, 0, -9.5), Vector3(19.5, 0, -9.5), Vector3(-12.2, 0, -13.5), Vector3(12.2, 0, -13.5),
 		Vector3(-8.2, 0, 2.2), Vector3(8.5, 0, 2.4), Vector3(-15.5, 0, -14.8), Vector3(15.5, 0, -14.8),
+		# Foreground framing sunlit pines near Gondola Landing Deck
+		Vector3(-9.4, 0, 19.6), Vector3(9.4, 0, 19.6),
 	]
 	for idx in range(l1_trees.size()):
-		_add_prop_sprite(foliage, "res://assets/sprites/props/pine_tree.png", l1_trees[idx], 0.030, 60.0, 0.88 + float(idx % 3) * 0.14, idx % 2 == 1, true)
+		_add_3d_pixel_pine(foliage, l1_trees[idx], 0.94 + float(idx % 3) * 0.16, Color(0.84, 1.0, 0.78), true)
+	# 3D wooden trail fences framing the sunlit highland valley & landing deck
+	_add_3d_picket_fence(geo, "L1FenceW", Vector3(-10.5, 0.0, 9.6), Vector3(-4.0, 0.0, 9.6), mat_wood, false)
+	_add_3d_picket_fence(geo, "L1FenceE", Vector3(4.0, 0.0, 9.6), Vector3(11.5, 0.0, 9.6), mat_wood, false)
+	_add_3d_street_lantern(geo, Vector3(-3.8, 0.0, 13.8), Color(1.0, 0.74, 0.34), 2.4, 8.5)
+	_add_3d_street_lantern(geo, Vector3(3.8, 0.0, 13.8), Color(1.0, 0.74, 0.34), 2.4, 8.5)
 	var l1_bushes := [
 		Vector3(-5.5, 0, 12.0), Vector3(5.8, 0, 12.5), Vector3(-11.2, 0, 10.5),
 		Vector3(10.8, 0, 10.2), Vector3(-5.5, 0, -4.2), Vector3(5.5, 0, -4.2),
@@ -3455,15 +3588,15 @@ func _build_abyss_layer2_zone() -> void:
 	root.set("display_name", "深界二层 · 诱惑之森 / 逆之森 (1350~2600m)")
 	root.set("battle_theme", "abyss_inverted")
 
-	# Surreal deep violet-indigo twilight sky & eerie bioluminescent mist fog!
-	root.add_child(_make_world_env(Color(0.07, 0.04, 0.16), Color(0.24, 0.13, 0.38), Color(0.32, 0.24, 0.52), 0.78, Color(0.18, 0.12, 0.30), 0.0095))
+	# Surreal deep violet-indigo twilight sky & dramatic bioluminescent mist contrast!
+	root.add_child(_make_world_env(Color(0.06, 0.03, 0.14), Color(0.26, 0.14, 0.42), Color(0.28, 0.22, 0.46), 0.44, Color(0.20, 0.13, 0.34), 0.013))
 
 	var canopy_light := DirectionalLight3D.new()
 	canopy_light.name = "InvertedForestLight"
-	canopy_light.rotation_degrees = Vector3(-48, 24, 0)
-	canopy_light.light_color = Color(0.76, 0.58, 1.0)
-	canopy_light.light_energy = 0.72
-	_configure_dir_light_shadows(canopy_light, 48.0)
+	canopy_light.rotation_degrees = Vector3(-40, 28, 0)
+	canopy_light.light_color = Color(0.80, 0.62, 1.0)
+	canopy_light.light_energy = 1.06
+	_configure_dir_light_shadows(canopy_light, 50.0)
 	root.add_child(canopy_light)
 
 	var geo := Node3D.new()
@@ -3761,6 +3894,20 @@ func _build_game_root() -> void:
 	var bholder := Node.new()
 	bholder.name = "BattleHolder"
 	root.add_child(bholder)
+
+	# Octopath-style HD-2D Miniature Diorama Tilt-Shift Post-Process Layer (layer=1: above 3D world, cleanly BELOW UiLayer=5!)
+	var diorama_layer := CanvasLayer.new()
+	diorama_layer.name = "DioramaPostLayer"
+	diorama_layer.layer = 1
+	root.add_child(diorama_layer)
+	var ts_rect := ColorRect.new()
+	ts_rect.name = "TiltShiftRect"
+	ts_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ts_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ts_mat := ShaderMaterial.new()
+	ts_mat.shader = load("res://assets/shaders/hd2d_tilt_shift.gdshader")
+	ts_rect.material = ts_mat
+	diorama_layer.add_child(ts_rect)
 
 	var ui_layer := CanvasLayer.new()
 	ui_layer.name = "UiLayer"
