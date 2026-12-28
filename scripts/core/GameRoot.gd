@@ -32,7 +32,6 @@ const ZONE_SCENES := {
 @onready var game_over_panel: PanelContainer = $UiLayer/GameOverPanel
 @onready var respawn_btn: Button = $UiLayer/GameOverPanel/VBox/RespawnBtn
 @onready var transition: TransitionOverlay = $TransitionOverlay
-@onready var diorama_rect: ColorRect = get_node_or_null("DioramaPostLayer/TiltShiftRect") as ColorRect
 
 var party: PartyState = PartyState.new()
 var state: State = State.EXPLORING
@@ -159,52 +158,26 @@ func _set_state(next: State) -> void:
 		current_zone.set_active_exploration(state == State.EXPLORING)
 	if overworld_hud != null:
 		overworld_hud.visible = (state == State.EXPLORING)
-	if diorama_rect != null:
-		diorama_rect.visible = (state != State.TITLE)
 
 
 func _apply_diorama_grade(zone_id: String) -> void:
-	if diorama_rect == null or diorama_rect.material == null:
+	if current_zone == null or current_zone.overworld_camera == null:
 		return
-	var smat := diorama_rect.material as ShaderMaterial
-	if smat == null:
-		return
+	var cam := current_zone.overworld_camera
 	match zone_id:
 		"town":
-			# Warm golden sunset Orth diorama (top+bottom tilt-shift blur + golden atmospheric horizon haze)
-			smat.set_shader_parameter("top_haze_color", Color(0.98, 0.72, 0.46, 1.0))
-			smat.set_shader_parameter("top_haze_strength", 0.19)
-			smat.set_shader_parameter("max_blur_px", 3.9)
-			smat.set_shader_parameter("vignette_strength", 0.34)
-			smat.set_shader_parameter("vignette_color", Color(0.09, 0.05, 0.07))
+			# Warm golden sunset Orth: true 3D optical defocus (foreground & far cliff blur, focal buildings razor-sharp!)
+			cam.configure_dof_grade(Color(0.98, 0.72, 0.46, 1.0), 0.22, 4.6, 0.30, Color(0.09, 0.05, 0.07), 3.6, 7.2)
 		"forest":
-			smat.set_shader_parameter("top_haze_color", Color(0.40, 0.56, 0.78, 1.0))
-			smat.set_shader_parameter("top_haze_strength", 0.20)
-			smat.set_shader_parameter("max_blur_px", 3.8)
-			smat.set_shader_parameter("vignette_strength", 0.38)
-			smat.set_shader_parameter("vignette_color", Color(0.03, 0.05, 0.10))
+			cam.configure_dof_grade(Color(0.40, 0.56, 0.78, 1.0), 0.24, 4.4, 0.34, Color(0.03, 0.05, 0.10), 3.6, 6.8)
 		"abyss_1":
-			smat.set_shader_parameter("top_haze_color", Color(0.90, 0.96, 0.98, 1.0))
-			smat.set_shader_parameter("top_haze_strength", 0.22)
-			smat.set_shader_parameter("max_blur_px", 3.9)
-			smat.set_shader_parameter("vignette_strength", 0.26)
-			smat.set_shader_parameter("vignette_color", Color(0.06, 0.09, 0.08))
+			cam.configure_dof_grade(Color(0.90, 0.96, 0.98, 1.0), 0.24, 4.5, 0.24, Color(0.06, 0.09, 0.08), 3.8, 7.2)
 		"abyss_2":
-			smat.set_shader_parameter("top_haze_color", Color(0.54, 0.40, 0.80, 1.0))
-			smat.set_shader_parameter("top_haze_strength", 0.22)
-			smat.set_shader_parameter("max_blur_px", 3.9)
-			smat.set_shader_parameter("vignette_strength", 0.38)
-			smat.set_shader_parameter("vignette_color", Color(0.06, 0.03, 0.12))
+			cam.configure_dof_grade(Color(0.54, 0.40, 0.80, 1.0), 0.24, 4.6, 0.36, Color(0.06, 0.03, 0.12), 3.6, 6.8)
 		"orphanage", "tavern":
-			smat.set_shader_parameter("top_haze_color", Color(0.96, 0.82, 0.60, 1.0))
-			smat.set_shader_parameter("top_haze_strength", 0.04)
-			smat.set_shader_parameter("max_blur_px", 2.0)
-			smat.set_shader_parameter("vignette_strength", 0.28)
-			smat.set_shader_parameter("vignette_color", Color(0.08, 0.05, 0.06))
+			cam.configure_dof_grade(Color(0.96, 0.82, 0.60, 1.0), 0.04, 1.8, 0.24, Color(0.08, 0.05, 0.06), 4.0, 9.5)
 		_:
-			smat.set_shader_parameter("top_haze_strength", 0.15)
-			smat.set_shader_parameter("max_blur_px", 3.6)
-			smat.set_shader_parameter("vignette_strength", 0.32)
+			cam.configure_dof_grade(Color(0.90, 0.86, 0.80, 1.0), 0.16, 4.0, 0.28, Color(0.07, 0.05, 0.07), 3.8, 6.5)
 
 
 func _mount_zone(zone_id: String, spawn_id: String) -> void:

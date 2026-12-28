@@ -6,9 +6,9 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 
 ## Screenshots
 
-| Orth Sunset Diorama — Tilt-Shift & 3-Tier Stairs | Orphanage Courtyard — Warm Dusk & 3D Fence | Moonlit Forest — 3D Pines, Fences & Lanterns | Layer 1 — Sunlit Diorama & Animated River |
+| Orth Market — 3D Optical DoF & Foreground Balustrade | Orth Middle Tier — Sharp Focal Guild & Hazy Abyss | Upper Tier — Sharp Orphanage & Near-Blur Roof | Layer 1 — Telephoto Sunlit Diorama & Optical DoF |
 |---|---|---|---|
-| ![Orth Sunset Diorama](docs/screenshots/m12_diorama_town_sunset.png) | ![Orphanage Dusk Diorama](docs/screenshots/m12_diorama_town_orphanage.png) | ![Forest Moonlit Diorama](docs/screenshots/m12_diorama_forest_night.png) | ![Layer 1 Sunlit Diorama](docs/screenshots/m12_diorama_layer1_sunlit.png) |
+| ![Orth Market Optical DoF](docs/screenshots/m13_optical_town_market.png) | ![Orth Guild Optical DoF](docs/screenshots/m13_optical_town_middle.png) | ![Orphanage Optical DoF](docs/screenshots/m13_optical_town_orphanage.png) | ![Layer 1 Optical DoF](docs/screenshots/m13_optical_layer1_bridge.png) |
 
 | Orth 3-Tier Cliffside City — Overview | Morning Star Orphanage (Enterable Interior) | Delver's Tavern (Enterable Interior) | Layer 2 — Inverted Forest & Seeker Camp |
 |---|---|---|---|
@@ -17,7 +17,7 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 ## Chapter 1 Story & Dual-Layer Open-World Abyss Features
 
 - **Octopath-Style HD-2D Miniature Diorama Rendering, True 3D Pixel Props & Full Audio/Art Overhaul:**
-  - **Lightweight Tilt-Shift Diorama Post-Process (`hd2d_tilt_shift.gdshader`)**: Mounted on `DioramaPostLayer` (`layer = 1`, cleanly beneath all UI layers) using explicit hardware mipmaps + 8-tap bokeh disc (`< 0.15ms`, 100% Intel Mac AMD Radeon Pro 5300M safe) for authentic top+bottom miniature blur, crisp center character focus, atmospheric horizon haze, and soft corner vignetting — automatically color-graded per zone (Warm Golden Sunset in Orth, Moonlit Blue-Grey Mist in Forest, Sunlit Alpine Haze in Layer 1, Violet Twilight in Layer 2).
+  - **True 3D Depth-Buffer Optical Defocus (`hd2d_depth_dof.gdshader`) + Telephoto Diorama Lens (`FollowCamera`)**: Pulled-back telephoto lens (`offset=(0, 10.6, 22.0)`, `FOV=29°`) captures bustling multi-tier streetscapes while a Reverse-Z depth-buffer spatial shader dynamically auto-focuses on the player's exact 3D distance (`< 0.20ms`, Intel Mac AMD GPU safe) — keeping tall buildings in the player's focal plane 100% razor-sharp up to their rooftops while naturally defocusing nearer foreground balustrades/bushes and farther background cliffs/alleys.
   - **True 3D Pixel-Textured World Props & Matte PBR Relief**: 5-tier 3D alpine pixel spruces, 3D wrought-iron glowing street lanterns, handcrafted 3D wooden picket fences, matte low-specular stone & timber (`specular = 0.12`, boosted normal-map relief), dramatic low-ambient / high-key directional shadows, and `fog_aerial_perspective` depth separation — keeping characters, NPCs, signposts & small flora crisp 2D sprites.
   - **2K Key Art Title Screen (`TitleOverlay`)**, **3 Fullscreen Painterly Story CGs**, and **Dialogue Character Bust Portraits** (Hero, Mechanical Girl Eira, Black-Whistle Watcher Will).
   - **6 Original Looping Orchestral & Battle BGM Tracks** (`AudioManager`) automatically cross-switching across Town, Night Forest, Sunlit Layer 1, Twilight Layer 2, Normal Battles, and Boss Battles.

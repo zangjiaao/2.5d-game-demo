@@ -1191,7 +1191,7 @@ func _make_chest(parent: Node3D, node_name: String, cid: String, pos: Vector3, i
 	chest.add_child(_make_interact_trigger(1.55))
 
 
-func _add_player_and_follower(root: Node3D, spawn_pos: Vector3, min_b: Vector2, max_b: Vector2) -> void:
+func _add_player_and_follower(root: Node3D, spawn_pos: Vector3, min_b: Vector2, max_b: Vector2, cam_offset: Vector3 = Vector3(0.0, 10.6, 22.0), cam_fov: float = 29.0) -> void:
 	var player := CharacterBody3D.new()
 	player.name = "Player"
 	player.position = spawn_pos
@@ -1237,14 +1237,29 @@ func _add_player_and_follower(root: Node3D, spawn_pos: Vector3, min_b: Vector2, 
 
 	var cam := Camera3D.new()
 	cam.name = "OverworldCamera"
-	cam.fov = 35.0
+	cam.fov = cam_fov
 	cam.current = true
 	cam.attributes = _make_dof_attributes(32.0, 0.05)
 	cam.set_script(load("res://scripts/overworld/FollowCamera.gd"))
 	cam.set("target_path", NodePath("../Player"))
+	cam.set("offset", cam_offset)
+	cam.set("base_fov", cam_fov)
 	cam.set("min_bounds", min_b)
 	cam.set("max_bounds", max_b)
 	root.add_child(cam)
+
+	# True 3D Depth-Buffer Optical Defocus Post-Process Quad (focuses dynamically on Player 3D depth!)
+	var dof_quad := MeshInstance3D.new()
+	dof_quad.name = "DepthDofQuad"
+	var qm := QuadMesh.new()
+	qm.size = Vector2(2.0, 2.0)
+	var dmat := ShaderMaterial.new()
+	dmat.shader = load("res://assets/shaders/hd2d_depth_dof.gdshader")
+	qm.material = dmat
+	dof_quad.mesh = qm
+	dof_quad.extra_cull_margin = 16384.0
+	dof_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cam.add_child(dof_quad)
 
 
 func _add_portal(parent: Node3D, node_name: String, pos: Vector3, size: Vector3, target_zone: String, target_spawn: String, req_flag: String = "", glow_col: Color = Color(0.4, 0.9, 1.0), label_text: String = "") -> void:
@@ -2065,10 +2080,15 @@ func _build_town_zone() -> void:
 	_add_box_static(geo, "LowerMarketFloor", Vector3(46.0, 0.5, 15.6), Vector3(2.5, -0.25, 6.4), mat_cobble, Vector3.ZERO, true)
 	# East forest exit stone approach deck (x: +20 .. +27, z: +6.2 .. +11.4)
 	_add_box_static(geo, "EastGateApproach", Vector3(6.5, 0.5, 5.4), Vector3(24.5, -0.25, 8.8), mat_stone, Vector3.ZERO, true)
-	# South coastal stone seawall parapet overlooking the southern cliffs & ocean!
+	# South coastal carved stone balustrade & foreground diorama framing (pillars, urns & bushes caught in 3D near-defocus!)
 	_add_box_static(geo, "SouthSeawallL", Vector3(18.0, 0.85, 0.55), Vector3(-11.0, 0.42, 13.85), mat_wall, Vector3.ZERO, true)
-	_add_box_static(geo, "SouthSeawallC", Vector3(11.0, 0.72, 0.55), Vector3(3.5, 0.36, 13.85), mat_wall, Vector3.ZERO, true)
+	_add_box_static(geo, "SouthSeawallC", Vector3(11.0, 0.78, 0.55), Vector3(3.5, 0.39, 13.85), mat_wall, Vector3.ZERO, true)
 	_add_box_static(geo, "SouthSeawallR", Vector3(15.5, 0.85, 0.55), Vector3(16.75, 0.42, 13.85), mat_wall, Vector3.ZERO, true)
+	for bpx in [-16.0, -12.0, -8.0, -4.0, 0.0, 4.0, 8.0, 12.0, 16.0, 20.0]:
+		_add_box_static(geo, "BalustradePost_%d" % int(bpx), Vector3(0.56, 1.18, 0.68), Vector3(float(bpx), 0.59, 13.85), mat_stone, Vector3.ZERO, false)
+	# Foreground lower-cliff framing bushes perched along the open central stone balustrade (Octopath near-field defocus framing!)
+	_add_prop_sprite(geo, "res://assets/sprites/props/bush.png", Vector3(1.2, 0.45, 14.2), 0.036, 22.0, 1.35, false, true, Color(0.86, 0.94, 0.78), false)
+	_add_prop_sprite(geo, "res://assets/sprites/props/bush.png", Vector3(-4.8, 0.45, 14.2), 0.032, 22.0, 1.15, true, true, Color(0.84, 0.92, 0.76), false)
 
 	# Iconic Octagonal Stone Fountain in the Lower Market Square (NOT a flat empty courtyard!)
 	var ftn := Node3D.new()
@@ -2219,17 +2239,17 @@ func _build_town_zone() -> void:
 	apoth.rotation_degrees.y = 18.0
 	var slum_e := _add_storybook_building(geo, "EastCliffShanty", Vector3(22.4, 2.4, -10.8), Vector3(3.8, 2.5, 3.2), mat_wood, mat_house, mat_roof_red, mat_wood, "", false, true)
 	slum_e.rotation_degrees.y = -24.0
-	var cot_sw := _add_storybook_building(geo, "HarborCottageSW", Vector3(-12.5, 0.0, 12.6), Vector3(4.6, 2.6, 3.4), mat_wall, mat_house, mat_roof_red, mat_wood, "", false, true)
+	var cot_sw := _add_storybook_building(geo, "HarborCottageSW", Vector3(-14.6, 0.0, 12.6), Vector3(4.6, 2.6, 3.4), mat_wall, mat_house, mat_roof_red, mat_wood, "", false, true)
 	cot_sw.rotation_degrees.y = -15.0
-	var cot_s := _add_storybook_building(geo, "RelicAppraiserS", Vector3(-4.2, 0.0, 12.8), Vector3(4.2, 2.4, 3.2), mat_wall, mat_house, mat_roof_slate, mat_wood, "", false, false)
-	cot_s.rotation_degrees.y = 8.0
-	var cot_se := _add_storybook_building(geo, "DelverInnSE", Vector3(11.2, 0.0, 12.6), Vector3(4.8, 2.8, 3.6), mat_wall, mat_house, mat_roof_moss, mat_wood, "", false, true)
+	var cot_s := _add_storybook_building(geo, "RelicAppraiserS", Vector3(-8.8, 0.0, 12.8), Vector3(4.2, 2.4, 3.2), mat_wall, mat_house, mat_roof_slate, mat_wood, "", false, false)
+	cot_s.rotation_degrees.y = -8.0
+	var cot_se := _add_storybook_building(geo, "DelverInnSE", Vector3(11.4, 0.0, 12.6), Vector3(4.8, 2.8, 3.6), mat_wall, mat_house, mat_roof_moss, mat_wood, "", false, true)
 	cot_se.rotation_degrees.y = 16.0
 
 	# Lower Market Colorful Cloth Awning Stalls + Campfire Benches!
 	for mdef in [
-		[Vector3(-12.2, 0.0, 10.6), 14.0, mat_roof_red],
-		[Vector3(-1.4, 0.0, 11.4), -8.0, mat_roof_moss],
+		[Vector3(-12.2, 0.0, 10.2), 14.0, mat_roof_red],
+		[Vector3(-5.2, 0.0, 11.4), -10.0, mat_roof_moss],
 		[Vector3(7.6, 0.0, 11.2), 12.0, mat_roof_slate],
 	]:
 		var stall := Node3D.new()
@@ -2428,6 +2448,21 @@ func _build_town_zone() -> void:
 	sd.lines = PackedStringArray(["→ 东出石拱门：前往镇外广阔森林与大深渊绝壁崖口", "↑ 登东酒馆石阶：中层探窟酒馆 & 探窟公会总部", "↖ 登西北高地：上层晨星孤儿院钟楼"])
 	sign.set("dialogue", sd)
 
+	# Extra lively street-level market urns, merchant crates & chatting townsfolk (Octopath town density!)
+	for udef in [Vector3(-3.4, 0.0, 3.8), Vector3(3.4, 0.0, 3.8), Vector3(-4.2, 2.4, -3.6), Vector3(10.6, 2.4, -6.2)]:
+		_add_pillar(geo, "FlowerUrn_%d_%d" % [int(udef.x * 10), int(udef.z * 10)], udef, 0.85, mat_stone, 0.36)
+		_add_prop_sprite(foliage, "res://assets/sprites/props/prop_flowers.png", udef + Vector3(0.0, 0.82, 0.0), 0.020, 18.0, 0.85, udef.x > 0.0, true, Color.WHITE, false)
+	for extra_v in [
+		["TownsfolkFountainA", "townsfolk_fountain_a", Vector3(5.8, 0.02, 8.6), "晚风吹起的时候，环渊之城三层灯火一层一层亮起来，真是百看不厌啊！"],
+		["TownsfolkGuildA", "townsfolk_guild_a", Vector3(2.2, 2.42, -5.8), "听说今天有黑笛探窟家刚从深界带回珍贵遗物，工会和酒馆里全都挤满人了！"],
+		["TownsfolkUpperA", "townsfolk_upper_a", Vector3(-13.2, 4.82, -2.4), "从孤儿院钟楼高台往下望，连下层市集的八角喷泉和东边悬崖风车都尽收眼底呢。"],
+	]:
+		var ev := _make_npc(inter, extra_v[0], extra_v[1], "res://assets/sprites/characters/npc_villager.png", extra_v[2])
+		var evd := DialogueData.new()
+		evd.speaker_name = "环渊镇民"
+		evd.lines = PackedStringArray([extra_v[3]])
+		ev.set("dialogue", evd)
+
 	# Portals (Upper Orphanage Door, Middle L-Tavern Door, Lower East Forest Gate!)
 	var portals := Node3D.new()
 	portals.name = "Portals"
@@ -2587,7 +2622,7 @@ func _build_orphanage_interior_zone() -> void:
 	puzzles.name = "Puzzles"
 	root.add_child(puzzles)
 
-	_add_player_and_follower(root, Vector3(-3.6, 0.1, -1.8), Vector2(-4.5, -2.5), Vector2(4.5, 3.5))
+	_add_player_and_follower(root, Vector3(-3.6, 0.1, -1.8), Vector2(-4.5, -2.5), Vector2(4.5, 3.5), Vector3(0.0, 8.0, 12.2), 34.0)
 	_save_scene(root, "res://scenes/overworld/OrphanageInterior.tscn")
 
 
@@ -2721,7 +2756,7 @@ func _build_tavern_interior_zone() -> void:
 	puzzles.name = "Puzzles"
 	root.add_child(puzzles)
 
-	_add_player_and_follower(root, Vector3(0.0, 0.1, 3.8), Vector2(-4.5, -2.5), Vector2(4.5, 3.5))
+	_add_player_and_follower(root, Vector3(0.0, 0.1, 3.8), Vector2(-4.5, -2.5), Vector2(4.5, 3.5), Vector3(0.0, 8.0, 12.2), 34.0)
 	_save_scene(root, "res://scenes/overworld/DelverTavernInterior.tscn")
 
 
@@ -3894,20 +3929,6 @@ func _build_game_root() -> void:
 	var bholder := Node.new()
 	bholder.name = "BattleHolder"
 	root.add_child(bholder)
-
-	# Octopath-style HD-2D Miniature Diorama Tilt-Shift Post-Process Layer (layer=1: above 3D world, cleanly BELOW UiLayer=5!)
-	var diorama_layer := CanvasLayer.new()
-	diorama_layer.name = "DioramaPostLayer"
-	diorama_layer.layer = 1
-	root.add_child(diorama_layer)
-	var ts_rect := ColorRect.new()
-	ts_rect.name = "TiltShiftRect"
-	ts_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ts_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ts_mat := ShaderMaterial.new()
-	ts_mat.shader = load("res://assets/shaders/hd2d_tilt_shift.gdshader")
-	ts_rect.material = ts_mat
-	diorama_layer.add_child(ts_rect)
 
 	var ui_layer := CanvasLayer.new()
 	ui_layer.name = "UiLayer"

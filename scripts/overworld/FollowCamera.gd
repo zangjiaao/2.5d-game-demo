@@ -2,8 +2,8 @@ class_name FollowCamera
 extends Camera3D
 
 @export var target_path: NodePath
-@export var offset: Vector3 = Vector3(0.0, 8.2, 11.2)
-@export var base_fov: float = 35.0
+@export var offset: Vector3 = Vector3(0.0, 10.6, 22.0)
+@export var base_fov: float = 29.0
 @export var smooth_speed: float = 6.5
 @export var min_bounds: Vector2 = Vector2(-22.0, -22.0)
 @export var max_bounds: Vector2 = Vector2(22.0, 22.0)
@@ -12,24 +12,56 @@ extends Camera3D
 
 var _target: Node3D
 var _faded_meshes: Dictionary = {}
+var _dof_mat: ShaderMaterial = null
 
 # Dynamic Panoramic Vista Override (for Abyss Overlook & Great Rim!)
 var _in_vista: bool = false
-var _vista_offset: Vector3 = Vector3(0.0, 10.6, 15.6)
+var _vista_offset: Vector3 = Vector3(0.0, 12.2, 24.0)
 var _vista_look_offset: Vector3 = Vector3(0.0, -2.2, -7.2)
 var _vista_fov: float = 46.0
-var _cur_offset: Vector3 = Vector3(0.0, 8.2, 11.2)
+var _cur_offset: Vector3 = Vector3(0.0, 10.6, 22.0)
 var _cur_look_offset: Vector3 = Vector3(0.0, 0.7, 0.0)
 
 
 func _ready() -> void:
 	_cur_offset = offset
 	fov = base_fov
+	var dof_quad := get_node_or_null("DepthDofQuad") as MeshInstance3D
+	if dof_quad != null and dof_quad.mesh != null:
+		var m := dof_quad.get_active_material(0)
+		if m is ShaderMaterial:
+			_dof_mat = m.duplicate() as ShaderMaterial
+			dof_quad.set_surface_override_material(0, _dof_mat)
 	if not target_path.is_empty():
 		_target = get_node_or_null(target_path) as Node3D
 	if _target != null:
 		global_position = _desired_pos()
 		look_at(_target.global_position + _cur_look_offset, Vector3.UP)
+		_sync_dof_focus()
+
+
+func configure_dof_grade(haze_col: Color, haze_str: float, max_blur: float, vig_str: float, vig_col: Color, near_margin: float = 3.8, far_margin: float = 6.4) -> void:
+	if _dof_mat == null:
+		return
+	_dof_mat.set_shader_parameter("far_haze_color", haze_col)
+	_dof_mat.set_shader_parameter("far_haze_strength", haze_str)
+	_dof_mat.set_shader_parameter("max_blur_px", max_blur)
+	_dof_mat.set_shader_parameter("vignette_strength", vig_str)
+	_dof_mat.set_shader_parameter("vignette_color", vig_col)
+	_dof_mat.set_shader_parameter("focus_near_margin", near_margin)
+	_dof_mat.set_shader_parameter("focus_far_margin", far_margin)
+
+
+func set_dof_enabled(enabled: bool) -> void:
+	if _dof_mat != null:
+		_dof_mat.set_shader_parameter("dof_enabled", 1.0 if enabled else 0.0)
+
+
+func _sync_dof_focus() -> void:
+	if _dof_mat == null or _target == null:
+		return
+	var dist := global_position.distance_to(_target.global_position + Vector3(0.0, 0.7, 0.0))
+	_dof_mat.set_shader_parameter("focus_distance", dist)
 
 
 func enter_vista(vista_cam_offset: Vector3, v_look: Vector3, v_fov: float) -> void:
@@ -61,6 +93,7 @@ func _process(delta: float) -> void:
 	var desired := _desired_pos()
 	global_position = global_position.lerp(desired, 1.0 - exp(-smooth_speed * delta))
 	look_at(_target.global_position + _cur_look_offset, Vector3.UP)
+	_sync_dof_focus()
 	_update_occlusion_fade(delta)
 
 
