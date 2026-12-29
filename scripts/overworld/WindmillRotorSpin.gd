@@ -10,16 +10,25 @@ extends Node3D
 var _cur_rad_per_sec: float = 0.0
 var _phase: float = 0.0
 var _time: float = 0.0
+var _rotor_target: Node3D = null
 
 
 func _ready() -> void:
+	# Guard: if mistakenly attached to a whole Windmill container instead of Windmill_Rotor,
+	# spin ONLY the child Windmill_Rotor around its hub pivot — never cartwheel the whole tower!
+	if name == "Windmill_Rotor":
+		_rotor_target = self
+	else:
+		_rotor_target = find_child("Windmill_Rotor", true, false) as Node3D
+		if _rotor_target == null:
+			_rotor_target = self
 	# Deterministic phase offset from world position so neighboring windmills don't spin identically
-	_phase = fmod(absf(global_position.x * 0.73 + global_position.z * 0.41), TAU)
-	rotation.z += _phase
+	_phase = fmod(absf(_rotor_target.global_position.x * 0.73 + _rotor_target.global_position.z * 0.41), TAU)
+	_rotor_target.rotation.z += _phase
 
 
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint():
+	if Engine.is_editor_hint() or _rotor_target == null:
 		return
 	_time += delta
 	var wind_str: float = clampf(Hd2dWeatherController.live_wind_strength, 0.0, 1.5)
@@ -34,4 +43,4 @@ func _process(delta: float) -> void:
 
 	# Heavy wooden windmill wheel inertia (accelerates & coasts naturally!)
 	_cur_rad_per_sec = lerpf(_cur_rad_per_sec, target_rad, 1.0 - exp(-inertia * delta))
-	rotation.z += _cur_rad_per_sec * delta
+	_rotor_target.rotation.z += _cur_rad_per_sec * delta

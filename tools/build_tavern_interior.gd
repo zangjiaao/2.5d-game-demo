@@ -322,16 +322,12 @@ func _build_interior() -> void:
 	root.add_child(_make_dust(Vector3(-0.4, 2.2, 0.0)))
 
 	# =========================================================================
-	# 3. EXTERIOR EAST BALCONY VISTA (Swaying Pine, Spinning Windmill & Rain!)
+	# 3. EXTERIOR EAST BALCONY ATMOSPHERE (Balcony Rain Only — Clean Octopath Cutaway Void!)
 	# =========================================================================
 	var vista := Node3D.new()
 	vista.name = "ExteriorVista"
 	root.add_child(vista)
-	_add_glb(vista, "OutsidePine1", "res://assets/models/kits/shared/SM_Shared_PineTree.glb", Vector3(12.2, -0.4, 0.4), 18.0, 1.18)
-	_add_glb(vista, "OutsidePine2", "res://assets/models/kits/shared/SM_Shared_PineTree.glb", Vector3(11.6, 0.0, -3.8), -32.0, 1.05)
-	var wm := _add_glb(vista, "OutsideWindmill", "res://assets/models/kits/orth/SM_Orth_Windmill.glb", Vector3(14.0, -0.8, -4.6), -26.0, 0.78)
-	wm.set_script(load("res://scripts/overworld/WindmillRotorSpin.gd"))
-	vista.add_child(_make_balcony_rain(Vector3(10.8, F2_Y + 4.8, 1.8)))
+	vista.add_child(_make_balcony_rain(Vector3(10.4, F2_Y + 4.6, 1.8)))
 
 	# =========================================================================
 	# 4. GPU-SAFE LAYERED PRACTICAL LIGHTING (Only Active Floor Casts Omni Shadow!)
@@ -402,7 +398,6 @@ func _build_interior() -> void:
 		["EastRoomLamp",        Vector3( 1.25, F2_Y + 1.65, -3.25), Color(1.0, 0.72, 0.36), 2.50, 7.6, true,  0.14],
 		["StairLandingLamp",    Vector3( 5.85, F2_Y + 2.05, -2.55), Color(1.0, 0.76, 0.42), 1.85, 6.2, false, 0.0],
 		["BalconyLanternLight", Vector3( 8.35, F2_Y + 2.05,  2.85), Color(1.0, 0.68, 0.28), 3.15, 7.8, true,  0.22],
-		["BalconyVistaRim",     Vector3(11.60, F2_Y + 2.40, -1.00), Color(0.54, 0.70, 1.00), 2.85, 11.5, false, 0.0],
 	]:
 		var l2 := OmniLight3D.new()
 		l2.name = ldef2[0]

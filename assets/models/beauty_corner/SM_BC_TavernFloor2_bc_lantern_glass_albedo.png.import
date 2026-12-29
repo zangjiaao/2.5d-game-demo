@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://uqr4wm2qc5xq"
-path="res://.godot/imported/SM_BC_TavernFloor2_bc_lantern_glass_albedo.png-fb99865d45f8ec7a2f0fe1a5dc930b38.ctex"
+path.s3tc="res://.godot/imported/SM_BC_TavernFloor2_bc_lantern_glass_albedo.png-fb99865d45f8ec7a2f0fe1a5dc930b38.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9647e88cc15d9d955b48095d37e51202"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/beauty_corner/SM_BC_TavernFloor2_bc_lantern_glass_albedo.png"
-dest_files=["res://.godot/imported/SM_BC_TavernFloor2_bc_lantern_glass_albedo.png-fb99865d45f8ec7a2f0fe1a5dc930b38.ctex"]
+dest_files=["res://.godot/imported/SM_BC_TavernFloor2_bc_lantern_glass_albedo.png-fb99865d45f8ec7a2f0fe1a5dc930b38.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
