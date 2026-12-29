@@ -1,0 +1,25 @@
+{
+  "id": "tavern_barkeep",
+  "default_node": "welcome",
+  "nodes": {
+    "welcome": {
+      "speaker": "酒馆老板",
+      "lines": ["先把靴子上的泥蹭一蹭。你看，壁炉边那个大嗓门又把我的老木桌拍响了。"],
+      "choices": [
+        {"label": "巴克大叔回来了？", "next": "letter", "when": {"not_flag": "bark_letter_seen"}},
+        {"label": "托比在哪儿？", "next": "toby", "when": {"quest_stage_eq": 0}},
+        {"label": "去哪里救米拉？", "next": "rescue", "when": {"quest_stage_eq": 1}},
+        {"label": "有办法给诺亚充能吗？", "next": "medicine", "when": {"quest_stage_eq": 2}},
+        {"label": "材料凑齐了。", "next": "return", "when": {"quest_stage_eq": 3}},
+        {"label": "楼上有空床吗？", "next": "room"},
+        {"label": "我去暖暖手。"}
+      ]
+    },
+    "letter": {"speaker":"酒馆老板","lines":["就在东边炉火旁。他护着那只油布包穿过整场暴雨，说要亲手交给你。"]},
+    "toby": {"speaker":"酒馆老板","lines":["往东门去。托比一个人从林子里跑回来，急着找你。"]},
+    "rescue": {"speaker":"酒馆老板","lines":["从东门出镇，直奔森林东边的神庙高台。西客房窗下的补给箱里有药，赶快拿上！"]},
+    "medicine": {"speaker":"酒馆老板","lines":["东侧楼梯上去，沿走廊向西，药师在西客房。她能配导能药液。微光晶核得去森林西边找夜光史莱姆。"]},
+    "return": {"speaker":"酒馆老板","lines":["快回晨星孤儿院的工坊吧。别让班长等急了。"]},
+    "room": {"speaker":"酒馆老板","lines":["从东侧楼梯上去，两间房的床都能睡。今晚算我请客。西客房窗下的箱子里还留了些补给。"]}
+  }
+}

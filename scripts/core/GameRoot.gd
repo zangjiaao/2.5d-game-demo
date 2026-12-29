@@ -5,7 +5,7 @@ enum State { TITLE, EXPLORING, DIALOGUE, PAUSED, SHOP, TRANSITION, BATTLE, GAME_
 
 const ZONE_SCENES := {
 	"orphanage": "res://scenes/overworld/OrphanageInterior.tscn",
-	"tavern": "res://scenes/overworld/DelverTavernInterior.tscn",
+	"tavern": "res://scenes/overworld/TavernRPG.tscn",
 	"town": "res://scenes/overworld/AbyssEdgeTown.tscn",
 	"forest": "res://scenes/overworld/RuinsCampOverworld.tscn",
 	"abyss_1": "res://scenes/overworld/AbyssLayer1.tscn",
@@ -33,6 +33,7 @@ const ZONE_SCENES := {
 @onready var respawn_btn: Button = $UiLayer/GameOverPanel/VBox/RespawnBtn
 @onready var transition: TransitionOverlay = $TransitionOverlay
 
+var save_path := SaveManager.DEFAULT_PATH
 var party: PartyState = PartyState.new()
 var state: State = State.EXPLORING
 var current_zone: OverworldZone = null
@@ -97,7 +98,7 @@ func _ready() -> void:
 	_mount_zone(party.current_zone_id, party.current_spawn_id)
 	if title_overlay != null:
 		_set_state(State.TITLE)
-		title_overlay.open_title(SaveManager.has_save())
+		title_overlay.open_title(SaveManager.has_save(save_path))
 	else:
 		_set_state(State.EXPLORING)
 	_refresh_hud()
@@ -212,7 +213,13 @@ func _mount_zone(zone_id: String, spawn_id: String) -> void:
 
 func _transition_to_zone(target_zone: String, target_spawn: String, post_dialogue_speaker: String = "", post_dialogue_lines: PackedStringArray = PackedStringArray(), post_cg_id: String = "") -> void:
 	_set_state(State.TRANSITION)
-	AudioManager.play_sfx("step", -8.0, 0.85)
+	if target_zone == "tavern" or party.current_zone_id == "tavern":
+		AudioManager.play_sfx("door", -8.0)
+		var weather := current_zone.get_node_or_null("WeatherController") as Hd2dWeatherController
+		if weather:
+			weather.ambience.leaving = true
+	else:
+		AudioManager.play_sfx("step", -8.0, 0.85)
 	await transition.fade_to_black(0.24)
 	_mount_zone(target_zone, target_spawn)
 	await transition.fade_from_black(0.24)
@@ -251,7 +258,8 @@ func _on_interactable_activated(target: Node) -> void:
 	AudioManager.play_sfx("ui_confirm", -8.0)
 
 	# Data-driven JSON branching dialogue scripts take priority whenever res://data/scripts/<interact_id>.json exists!
-	if not inter.interact_id.is_empty() and _try_run_dialogue_script(inter.interact_id):
+	var script_id := "inn_bed" if inter.interact_id == "inn_bed_west" else inter.interact_id
+	if not script_id.is_empty() and _try_run_dialogue_script(script_id):
 		return
 
 	# Story & special interactables by interact_id
@@ -328,7 +336,7 @@ func _on_interactable_activated(target: Node) -> void:
 	# Standard Campfire (heal + save)
 	if inter.kind == OverworldInteractable.Kind.CAMPFIRE:
 		party.full_restore()
-		SaveManager.save_game(party)
+		SaveManager.save_game(party, save_path)
 		AudioManager.play_sfx("heal", -7.0)
 		_start_dialogue("篝火营地", PackedStringArray([
 			"你在温暖跃动的篝火旁歇息片刻，全队生命值与魔力值已完全恢复！",
@@ -429,6 +437,17 @@ func _handle_friend_b_dialogue() -> void:
 		]))
 
 
+func _rest_at_inn() -> void:
+	party.full_restore()
+	party.current_spawn_id = "inn"
+	var saved := SaveManager.save_game(party, save_path)
+	AudioManager.play_sfx("heal", -7.0)
+	_start_dialogue("探窟旅店", PackedStringArray([
+		"醒来时，床头多了一杯热茶。全队生命值与魔力已恢复。",
+		"进度已保存，下次将从二楼客房继续。" if saved else "存档写入失败，请检查存储空间。"
+	]))
+
+
 func _handle_apothecary_interact() -> void:
 	if party.quest_stage == 2 and not party.get_flag("has_conductive_solution"):
 		party.set_flag("has_conductive_solution", true)
@@ -472,7 +491,7 @@ func _handle_eira_recharge() -> void:
 	party.set_flag("eira_awakened", true)
 	party.recruit_companion(eira_data)
 	party.set_quest_stage(4)
-	SaveManager.save_game(party)
+	SaveManager.save_game(party, save_path)
 	if current_zone != null:
 		current_zone.sync_world_from_party(party)
 	_start_dialogue("机械少年 · 诺亚", PackedStringArray([
@@ -602,8 +621,12 @@ func _on_script_actions(actions: Array) -> void:
 				AudioManager.play_sfx(String(act.get("sfx", "ui_confirm")), -7.0)
 			"emote":
 				_on_emote_requested(String(act.get("emote", "!")), String(act.get("target", "player")))
+			"inn_rest":
+				_post_dialogue_callback = _rest_at_inn
+			"apothecary":
+				_post_dialogue_callback = _handle_apothecary_interact
 			"save_game":
-				SaveManager.save_game(party)
+				SaveManager.save_game(party, save_path)
 			"sync_world":
 				if current_zone != null:
 					current_zone.sync_world_from_party(party, true)
@@ -699,12 +722,12 @@ func _on_battle_finished(result: Dictionary) -> void:
 			party.set_flag("has_luminous_core", true)
 		party.full_restore()
 		_mount_zone("orphanage", "from_town")
-		SaveManager.save_game(party)
+		SaveManager.save_game(party, save_path)
 		await transition.fade_from_black(0.30)
 		_start_dialogue("神秘机械少年 · 诺亚", PackedStringArray([
 			"千钧一发之际，一名戴着青铜双耳冠盔的机械少年自高空疾落，一记耀眼的【星骸火葬炮】轰退了恐怖的绯红裂颚兽！",
 			"你们把耗尽能量昏迷的少年偷偷搬回了晨星孤儿院东侧的秘密工坊，米拉也平安脱险了。",
-			"班长艾德文低声说道：『看在他救了米拉的份上先替你们保密。想唤醒他，去向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧——对了，黑笛巴克大叔正在镇南探窟酒馆里找你！』"
+			"班长艾德文低声说道：『看在他救了米拉的份上先替你们保密。想唤醒他，去向药师取「导能药液」，再去森林西侧古林击败夜光史莱姆取得「微光晶核」吧——对了，黑笛巴克大叔正在西侧高台的探窟酒馆里找你！』"
 		]), "eira_rescue", "noa")
 		return
 
@@ -728,7 +751,7 @@ func _on_battle_finished(result: Dictionary) -> void:
 		elif _pending_enemy_id == "boss_abyss_warden":
 			party.set_flag("boss_warden_defeated", true)
 			party.set_quest_stage(6)
-			SaveManager.save_game(party)
+			SaveManager.save_game(party, save_path)
 			post_speaker = "机械少年 · 诺亚"
 			post_lines = PackedStringArray([
 				"浅渊守望者化作金色光尘消散，北侧悬崖通往【深界二层 · 逆风迷林】的下降索道随之亮起！",
@@ -737,7 +760,7 @@ func _on_battle_finished(result: Dictionary) -> void:
 		elif _pending_enemy_id == "boss_corpse_sovereign":
 			party.set_flag("boss_sovereign_defeated", true)
 			party.set_quest_stage(7)
-			SaveManager.save_game(party)
+			SaveManager.save_game(party, save_path)
 			post_speaker = "机械少年 · 诺亚"
 			post_lines = PackedStringArray([
 				"伴随着最后一声凄厉悲鸣，霸占逆风迷林的【逆森泣尸巨枭】彻底倒下了！",
@@ -768,15 +791,16 @@ func _on_battle_finished(result: Dictionary) -> void:
 
 
 func _on_load_save_requested() -> void:
-	if not SaveManager.has_save():
+	if not SaveManager.has_save(save_path):
 		_set_state(State.EXPLORING)
 		return
 	_set_state(State.TRANSITION)
 	await transition.fade_to_black(0.25)
-	if SaveManager.load_game(party, _combatant_catalog(), _item_catalog()):
+	var loaded := SaveManager.load_game(party, _combatant_catalog(), _item_catalog(), save_path)
+	if loaded:
 		_mount_zone(party.current_zone_id, party.current_spawn_id)
 	await transition.fade_from_black(0.25)
-	_start_dialogue("读取存档", PackedStringArray(["已成功读取上次篝火存档，欢迎回来！"]))
+	_start_dialogue("读取存档", PackedStringArray(["已成功读取上次存档，欢迎回来！" if loaded else "读取失败，请检查存档。"]))
 
 
 func _on_respawn_pressed() -> void:

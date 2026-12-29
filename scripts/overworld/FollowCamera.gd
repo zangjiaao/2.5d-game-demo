@@ -48,6 +48,10 @@ func _ready() -> void:
 			dof_quad.set_surface_override_material(0, _dof_mat)
 	if not target_path.is_empty():
 		_target = get_node_or_null(target_path) as Node3D
+	snap_to_target()
+
+
+func snap_to_target() -> void:
 	if _target != null:
 		global_position = _desired_pos()
 		look_at(_look_target() + _cur_look_offset, Vector3.UP)

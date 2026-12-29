@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/overworld/OverworldZone.gd" id="1_v1tq4"]
+[ext_resource type="Script" path="res://scripts/overworld/Hd2dWeatherController.gd" id="town_weather"]
+[ext_resource type="PackedScene" path="res://generated/town/home.gltf" id="town_home"]
+[ext_resource type="Script" path="res://scripts/overworld/TownZone.gd" id="1_v1tq4"]
 [ext_resource type="Texture2D" path="res://assets/textures/canyon_cliff.png" id="2_c530m"]
 [ext_resource type="Texture2D" path="res://assets/textures/canyon_cliff_roughness.png" id="3_mvcxo"]
 [ext_resource type="Texture2D" path="res://assets/textures/abyss_wall.png" id="4_3n2fg"]
@@ -14,24 +16,24 @@
 [ext_resource type="Texture2D" path="res://assets/textures/sunlit_grass.png" id="12_d3bai"]
 [ext_resource type="Texture2D" path="res://assets/textures/sunlit_grass_normal.png" id="13_kxu1f"]
 [ext_resource type="Texture2D" path="res://assets/textures/sunlit_grass_roughness.png" id="14_ns0el"]
-[ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_cobble_albedo.png" id="15_q5s0x"]
-[ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_cobble_normal.png" id="16_hsqqi"]
-[ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_cobble_roughness.png" id="17_0kpeh"]
-[ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_stone_wall_albedo.png" id="18_l07va"]
-[ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_stone_wall_normal.png" id="19_3aqrw"]
-[ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_stone_wall_roughness.png" id="20_0o1ky"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_cobble_calm_albedo.png" id="15_q5s0x"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_cobble_calm_normal.png" id="16_hsqqi"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_cobble_calm_roughness.png" id="17_0kpeh"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_stone_calm_albedo.png" id="18_l07va"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_stone_calm_normal.png" id="19_3aqrw"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_stone_calm_roughness.png" id="20_0o1ky"]
 [ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_wood_albedo.png" id="21_rlc2w"]
 [ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_wood_normal.png" id="22_i7uep"]
 [ext_resource type="Texture2D" path="res://assets/textures/hd2d_pbr/hd2d_wood_roughness.png" id="23_86ecy"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Orphanage.glb" id="24_vuyl7"]
+[ext_resource type="PackedScene" path="res://generated/town/haven.gltf" id="24_vuyl7"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Clocktower.glb" id="25_7oxwc"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_GuildHall.glb" id="26_8jhuw"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_WharfCrane.glb" id="27_ggcpq"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_ArchBridge.glb" id="28_gu88y"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Tavern.glb" id="29_0uutf"]
+[ext_resource type="PackedScene" path="res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb" id="29_0uutf"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Windmill.glb" id="30_tygly"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Forge.glb" id="31_subxu"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_ShopHouse.glb" id="32_qgikd"]
+[ext_resource type="PackedScene" path="res://generated/town/forge.gltf" id="31_subxu"]
+[ext_resource type="PackedScene" path="res://generated/town/market.gltf" id="32_qgikd"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Fountain.glb" id="33_2qt8l"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_TownGate.glb" id="34_4je1h"]
 [ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_MarketStall.glb" id="35_2rtoe"]
@@ -83,11 +85,11 @@ sky_material = SubResource("ProceduralSkyMaterial_ik767")
 background_mode = 2
 sky = SubResource("Sky_2epps")
 ambient_light_source = 2
-ambient_light_color = Color(0.52, 0.48, 0.52, 1)
-ambient_light_energy = 0.56
+ambient_light_color = Color(0.37, 0.46, 0.69, 1)
+ambient_light_energy = 0.92
 tonemap_mode = 3
 ssao_enabled = true
-ssao_radius = 0.9
+ssao_radius = 0.7
 ssao_intensity = 1.55
 ssao_power = 1.45
 glow_enabled = true
@@ -1229,10 +1231,7 @@ material = SubResource("StandardMaterial3D_esftf")
 size = Vector3(0.5, 0.2, 7.9998446)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e0e1c"]
-size = Vector3(9.3, 6, 5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_l8xfe"]
-size = Vector3(3.3, 6, 1.4)
+size = Vector3(7.78, 6, 5.67)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_njky0"]
 size = Vector3(3.2, 10, 3.2)
@@ -1265,10 +1264,10 @@ size = Vector3(6.6, 4, 0.48)
 size = Vector3(6.6, 4, 0.48)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iy0b0"]
-size = Vector3(6.2, 6, 4.5)
+size = Vector3(6.22, 6, 4.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6gr2i"]
-size = Vector3(2.5, 5, 3)
+size = Vector3(1.25, 1, 0.75)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_0vlbi"]
 height = 4.0
@@ -1279,16 +1278,16 @@ height = 4.0
 radius = 1.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x81fw"]
-size = Vector3(5.6, 4.5, 3.8)
+size = Vector3(5.12, 4.5, 3.84)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_adr0w"]
-size = Vector3(4.6, 5, 3.6)
+size = Vector3(4.91, 5, 3.15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xb6lb"]
-size = Vector3(4.9, 5, 3.8)
+size = Vector3(4.83, 5, 3.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_top7c"]
-size = Vector3(4.6, 5, 3.6)
+size = Vector3(4.55, 5, 3.25)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hnwor"]
 height = 1.8
@@ -3733,19 +3732,13 @@ mesh = SubResource("BoxMesh_qexy3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 7.2, -19.2)
 
 [node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/MorningStarOrphanage" unique_id=811305599 instance=ExtResource("24_vuyl7")]
-transform = Transform3D(0.86, 0, 0, 0, 0.86, 0, 0, 0, 0.86, 0, 0, 0)
+transform = Transform3D(0.81, 0, 0, 0, 0.81, 0, 0, 0, 0.81, 0, 0, -0.24)
 
 [node name="BoxCol_0" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/MorningStarOrphanage" unique_id=581491194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.24)
 
 [node name="@CollisionShape3D@50" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/MorningStarOrphanage/BoxCol_0" unique_id=350811816]
 shape = SubResource("BoxShape3D_e0e1c")
-
-[node name="BoxCol_1" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/MorningStarOrphanage" unique_id=519957221]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.24, 3, 3.15)
-
-[node name="@CollisionShape3D@51" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/MorningStarOrphanage/BoxCol_1" unique_id=1089062590]
-shape = SubResource("BoxShape3D_l8xfe")
 
 [node name="BuildingPlaque" type="Label3D" parent="OrthThreeTierCity/OrthModularKits/MorningStarOrphanage" unique_id=1232200077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2, 0.4)
@@ -3860,19 +3853,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 1.68)
 shape = SubResource("BoxShape3D_yvcda")
 
 [node name="DelverTavern" type="Node3D" parent="OrthThreeTierCity/OrthModularKits" unique_id=1351555739]
-transform = Transform3D(0.9612617, 0, 0.27563736, 0, 1, 0, -0.27563736, 0, 0.9612617, -20.4, 3.6, -4.6)
+transform = Transform3D(0.9612617, 0, 0.27563736, 0, 1, 0, -0.27563736, 0, 0.9612617, -21.55, 3.6, -4.6)
 
 [node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/DelverTavern" unique_id=1237595917 instance=ExtResource("29_0uutf")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 0, -0.05)
 
 [node name="BoxCol_0" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/DelverTavern" unique_id=1518539927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 3, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.05)
 
 [node name="@CollisionShape3D@62" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/DelverTavern/BoxCol_0" unique_id=746402417]
 shape = SubResource("BoxShape3D_iy0b0")
 
 [node name="BoxCol_1" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/DelverTavern" unique_id=1479386339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, 1.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.53, 0.5, 2.16)
 
 [node name="@CollisionShape3D@63" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/DelverTavern/BoxCol_1" unique_id=1455051419]
 shape = SubResource("BoxShape3D_6gr2i")
@@ -3915,10 +3908,10 @@ shape = SubResource("CylinderShape3D_dueq5")
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -19.2, 0, 13)
 
 [node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/BlacksmithForge" unique_id=1936636829 instance=ExtResource("31_subxu")]
-transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 0, 0)
+transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 0, 0, -0.22)
 
 [node name="BoxCol_0" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/BlacksmithForge" unique_id=1449020051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -0.22)
 
 [node name="@CollisionShape3D@66" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/BlacksmithForge/BoxCol_0" unique_id=726528395]
 shape = SubResource("BoxShape3D_x81fw")
@@ -3937,10 +3930,10 @@ outline_size = 10
 transform = Transform3D(0.66913056, 0, 0.74314487, 0, 1, 0, -0.74314487, 0, 0.66913056, -22.2, 0, 7.2)
 
 [node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/ApothecaryShop" unique_id=1547193926 instance=ExtResource("32_qgikd")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+transform = Transform3D(0.63, 0, 0, 0, 0.63, 0, 0, 0, 0.63, 0, 0, 0.1)
 
 [node name="BoxCol_0" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/ApothecaryShop" unique_id=1104400311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.1)
 
 [node name="@CollisionShape3D@67" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/ApothecaryShop/BoxCol_0" unique_id=143888006]
 shape = SubResource("BoxShape3D_adr0w")
@@ -3958,11 +3951,11 @@ outline_size = 10
 [node name="MidEastShopHouse" type="Node3D" parent="OrthThreeTierCity/OrthModularKits" unique_id=1029111557]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 1.4, 0, 4.4)
 
-[node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/MidEastShopHouse" unique_id=1637645331 instance=ExtResource("32_qgikd")]
-transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 0, 0)
+[node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/MidEastShopHouse" unique_id=1637645331 instance=ExtResource("town_home")]
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0.1)
 
 [node name="BoxCol_0" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/MidEastShopHouse" unique_id=1517370810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.1)
 
 [node name="@CollisionShape3D@68" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/MidEastShopHouse/BoxCol_0" unique_id=1678253802]
 shape = SubResource("BoxShape3D_xb6lb")
@@ -3970,11 +3963,11 @@ shape = SubResource("BoxShape3D_xb6lb")
 [node name="SouthMarketHouse" type="Node3D" parent="OrthThreeTierCity/OrthModularKits" unique_id=1504363742]
 transform = Transform3D(-0.9702957, 0, 0.24192186, 0, 1, 0, -0.24192186, 0, -0.9702957, -6.6, 0, 16.8)
 
-[node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/SouthMarketHouse" unique_id=986700068 instance=ExtResource("32_qgikd")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+[node name="VisualGLB" type="Node3D" parent="OrthThreeTierCity/OrthModularKits/SouthMarketHouse" unique_id=986700068 instance=ExtResource("town_home")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0.1)
 
 [node name="BoxCol_0" type="StaticBody3D" parent="OrthThreeTierCity/OrthModularKits/SouthMarketHouse" unique_id=1828073324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.1)
 
 [node name="@CollisionShape3D@69" type="CollisionShape3D" parent="OrthThreeTierCity/OrthModularKits/SouthMarketHouse/BoxCol_0" unique_id=1712703489]
 shape = SubResource("BoxShape3D_top7c")
@@ -5249,7 +5242,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 7.32, -14.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 7.32, -14.4)
 
 [node name="from_tavern" type="Marker3D" parent="Spawns" unique_id=602052722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 3.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.3, 3.72, 0)
 
 [node name="town_hearth" type="Marker3D" parent="Spawns" unique_id=588146582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0.12, 10.2)
@@ -5734,7 +5727,7 @@ font_size = 28
 outline_size = 8
 
 [node name="TavernDoorPortal" type="Area3D" parent="Portals" unique_id=1086937329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.6, 4.3, -1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 4.3, -1.6)
 script = ExtResource("62_5bbe5")
 target_zone_id = "tavern"
 target_spawn_id = "from_town"
@@ -5833,3 +5826,8 @@ max_bounds = Vector2(18, 22)
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_uhfar")
+
+[node name="WeatherController" type="Node3D" parent="."]
+script = ExtResource("town_weather")
+show_hud_hint = false
+follow_player = true

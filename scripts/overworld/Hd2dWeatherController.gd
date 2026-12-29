@@ -25,6 +25,7 @@ enum Preset {
 @export_range(10, 3600) var cycle_seconds := 240.0
 @onready var ambience := preload("res://scripts/overworld/CornerAmbience.gd").new()
 var _last_phase := -1
+@export var follow_player := false
 @export var is_indoor: bool = false
 @export var building_label := "探窟酒馆"
 
@@ -97,6 +98,10 @@ func _ready() -> void:
 	ambience.setup(root, is_indoor)
 	if not is_indoor:
 		_build_weather_particles()
+		if follow_player:
+			for particles in [_rain_particles, _leaf_particles, _splash_particles]:
+				particles.local_coords = false
+				particles.visibility_aabb = AABB(Vector3(-20, -14, -18), Vector3(40, 28, 36))
 	if show_hud_hint:
 		_build_hud_hint()
 	var init_preset: Preset = (persisted_preset as Preset) if has_persisted_preset else current_preset
@@ -104,6 +109,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not ambience.player.control_enabled:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var kc := (event as InputEventKey).keycode
 		if kc == KEY_T:
@@ -151,6 +158,8 @@ func set_weather_preset(preset: Preset, immediate: bool = false) -> void:
 
 
 func _process(delta: float) -> void:
+	if follow_player and not is_indoor:
+		global_position = ambience.player.global_position
 	CornerClock.advance(delta, cycle_seconds)
 	var nearest := roundi(CornerClock.phase) % 4
 	if nearest != _last_phase:

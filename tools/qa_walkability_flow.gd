@@ -22,6 +22,8 @@ func _run() -> void:
 	ok_all = (await _audit_tavern_interior()) and ok_all
 	ok_all = (await _audit_beauty_corner_outdoor()) and ok_all
 	ok_all = (await _audit_modular_street()) and ok_all
+	ok_all = (await _audit_town_route()) and ok_all
+	ok_all = (await _audit_tavern_interior("TavernRPG")) and ok_all
 	print("=== Flow QA Final Status: %s ===" % ("PASS" if ok_all else "FAIL"))
 	quit(0 if ok_all else 1)
 
@@ -51,7 +53,7 @@ func _walk_to(p: CharacterBody3D, target: Vector3, max_steps: int = 360) -> Dict
 				if absf(n.y) < 0.5:
 					var obj := col.get_collider()
 					if obj is Node:
-						last_collider = (obj as Node).name
+						last_collider = str((obj as Node).get_path())
 		min_y = minf(min_y, p.global_position.y)
 		max_fall_v = minf(max_fall_v, p.velocity.y)
 		await physics_frame
@@ -170,9 +172,9 @@ func _sample_floor_map(space: PhysicsDirectSpaceState3D, floor_y: float, x_min: 
 	return {"ok": all_reached and unreachable_cells == 0, "pois": poi_results, "ascii": lines, "reachable_cells": queue.size(), "unreachable_cells": unreachable_cells}
 
 
-func _audit_tavern_interior() -> bool:
-	print("\n-- [1] BeautyCornerTavernInterior Dual-Floor Flow Audit --")
-	var room := (load("res://scenes/overworld/BeautyCornerTavernInterior.tscn") as PackedScene).instantiate() as Node3D
+func _audit_tavern_interior(scene := "BeautyCornerTavernInterior") -> bool:
+	print("\n-- [1] %s Dual-Floor Flow Audit --" % scene)
+	var room := (load("res://scenes/overworld/%s.tscn" % scene) as PackedScene).instantiate() as Node3D
 	root.add_child(room)
 	var p := room.get_node("Player") as CharacterBody3D
 	p.set("control_enabled", false)
@@ -337,3 +339,36 @@ func _audit_modular_street() -> bool:
 	street.queue_free()
 	await process_frame
 	return ok and home.ok
+
+
+func _audit_town_route() -> bool:
+	print("-- [4] Orphanage to tavern via guild bridge and back --")
+	var town := (load("res://scenes/overworld/AbyssEdgeTown.tscn") as PackedScene).instantiate()
+	root.add_child(town)
+	town.place_party_at_spawn("from_orphanage", null)
+	var p := town.get_node("Player") as CharacterBody3D
+	p.set_physics_process(false)
+	await physics_frame
+	await physics_frame
+	var route := [
+		Vector3(-14.8, 7.2, -14.4), Vector3(-13.5, 7.2, -15.45), Vector3(-7.2, 7.2, -15.45),
+		Vector3(-7.2, 3.6, -3.8), Vector3(-16.2, 3.6, -3.8),
+		Vector3(-16.3, 3.6, -1.7), Vector3(-17.25, 3.6, -0.15), Vector3(-20.3, 3.6, -0.15)
+	]
+	var ok := true
+	var door := Vector3(-20.75, 3.6, -1.4)
+	var back := route.duplicate()
+	back.reverse()
+	for destination in route + [door] + back:
+		var step := await _walk_to(p, destination)
+		if not step.ok or step.min_y < 3.45:
+			print("  FAIL: ", destination, " ", step)
+			ok = false
+			break
+		if destination == door:
+			await physics_frame
+			ok = town.get_node("Portals/TavernDoorPortal").overlaps_body(p)
+	town.queue_free()
+	await process_frame
+	print("  Town round trip: ", ok)
+	return ok

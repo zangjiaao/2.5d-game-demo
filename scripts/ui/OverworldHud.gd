@@ -7,6 +7,8 @@ extends Control
 @onready var zone_label: Label = get_node_or_null("QuestPanel/VBox/ZoneLabel") as Label
 @onready var quest_label: Label = get_node_or_null("QuestPanel/VBox/QuestLabel") as Label
 @onready var hint_panel: PanelContainer = $HintPanel
+@onready var hint_label := hint_panel.get_child(0) as Label
+@onready var default_hint := hint_label.text
 
 
 func _ready() -> void:
@@ -21,6 +23,7 @@ func _ready() -> void:
 func update_from_party(party: PartyState, zone_title: String = "") -> void:
 	if party == null:
 		return
+	hint_label.text = "WASD 移动 · E 交互 · 1–3 天气 · T 时段 · Esc 背包" if party.current_zone_id in ["town", "tavern"] else default_hint
 	if members_vbox != null:
 		for c in members_vbox.get_children():
 			c.queue_free()

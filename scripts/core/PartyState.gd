@@ -472,9 +472,9 @@ func get_quest_objective_text() -> String:
 			var has_core := get_flag("has_luminous_core")
 			var has_sol := get_flag("has_conductive_solution")
 			if not has_core and not has_sol:
-				return "【唤醒诺亚】向集市药师取「导能药液」，并击败森林西侧古林史莱姆取得「微光晶核」"
+				return "【唤醒诺亚】向集市或酒馆二楼药师取「导能药液」，并击败森林西侧古林史莱姆取得「微光晶核」"
 			elif not has_sol:
-				return "【唤醒诺亚】找环渊之城集市药师取得「导能药液」"
+				return "【唤醒诺亚】找集市或酒馆二楼药师取得「导能药液」"
 			elif not has_core:
 				return "【唤醒诺亚】前往森林西侧微光古林击败夜光史莱姆取得「微光晶核」"
 			return "【唤醒诺亚】带齐材料返回西侧高台，为休眠中的机械少年充能唤醒！"

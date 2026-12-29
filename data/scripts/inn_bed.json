@@ -1,0 +1,14 @@
+{
+  "id":"inn_bed",
+  "default_node":"rest",
+  "nodes":{
+    "rest":{
+      "speaker":"探窟旅店",
+      "lines":["楼下的谈笑声隔着木地板传来。要在这里睡一觉吗？"],
+      "choices":[
+        {"label":"免费休息并覆盖当前存档", "actions":[{"type":"inn_rest"}]},
+        {"label":"先不休息"}
+      ]
+    }
+  }
+}

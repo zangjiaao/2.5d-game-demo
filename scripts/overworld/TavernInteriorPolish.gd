@@ -16,31 +16,36 @@ var _fire_sprite: Sprite3D = null
 var _fire_timer: float = 0.0
 
 
+# The standalone demo owns its scene, while GameRoot supplies the inherited zone.
+var zone_root: Node3D
+
+
 func _ready() -> void:
-	if not Engine.is_editor_hint():
+	var room := zone_root if zone_root != null else self
+	if zone_root == null and not Engine.is_editor_hint():
 		BeautyCornerDoorLink.apply_pending_spawn(self)
-	var dof_quad := get_node_or_null("OverworldCamera/DepthDofQuad") as MeshInstance3D
+	var dof_quad := room.get_node_or_null("OverworldCamera/DepthDofQuad") as MeshInstance3D
 	if dof_quad != null:
 		dof_quad.visible = not Engine.is_editor_hint()
-	_fire_sprite = get_node_or_null("Architecture/Floor1/HearthFlameSprite") as Sprite3D
+	_fire_sprite = room.get_node_or_null("Architecture/Floor1/HearthFlameSprite") as Sprite3D
 
-	var f1 := get_node_or_null("Architecture/Floor1")
+	var f1 := room.get_node_or_null("Architecture/Floor1")
 	if f1 != null:
 		_polish_standard_tree(f1)
-	var st := get_node_or_null("Architecture/Staircase")
+	var st := room.get_node_or_null("Architecture/Staircase")
 	if st != null:
 		_polish_standard_tree(st)
 
-	var f2 := get_node_or_null("Architecture/Floor2")
+	var f2 := room.get_node_or_null("Architecture/Floor2")
 	if f2 != null:
 		_upgrade_floor2_tree(f2, false)
 
-	var vista := get_node_or_null("ExteriorVista")
+	var vista := room.get_node_or_null("ExteriorVista")
 	if vista != null:
 		_polish_standard_tree(vista)
 
 	if not Engine.is_editor_hint():
-		var fvc := get_node_or_null("FloorVisibilityController") as FloorVisibilityController
+		var fvc := room.get_node_or_null("FloorVisibilityController") as FloorVisibilityController
 		if fvc != null:
 			fvc.refresh_bindings()
 	_sync_window_weather()
