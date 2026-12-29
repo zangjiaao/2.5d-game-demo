@@ -21,6 +21,7 @@ func _run() -> void:
 	print("=== HD-2D Circulation & Walkability Flow QA ===")
 	ok_all = (await _audit_tavern_interior()) and ok_all
 	ok_all = (await _audit_beauty_corner_outdoor()) and ok_all
+	ok_all = (await _audit_town_terrain()) and ok_all
 	print("=== Flow QA Final Status: %s ===" % ("PASS" if ok_all else "FAIL"))
 	quit(0 if ok_all else 1)
 
@@ -162,6 +163,7 @@ func _sample_floor_map(space: PhysicsDirectSpaceState3D, floor_y: float, x_min: 
 				else:
 					line += "X"
 					unreachable_cells += 1
+					print("ISOLATED ", Vector3(wx,floor_y,wz))
 			else:
 				line += "#"
 		lines.append(line)
@@ -283,5 +285,70 @@ func _audit_beauty_corner_outdoor() -> bool:
 			break
 
 	demo.queue_free()
+	await process_frame
+	return ok
+
+
+func _audit_town_terrain() -> bool:
+	var town := (load("res://scenes/overworld/AbyssEdgeTownV2.tscn") as PackedScene).instantiate()
+	root.add_child(town)
+	var p := town.get_node("Player") as CharacterBody3D
+	p.set_physics_process(false)
+	await physics_frame
+	await physics_frame
+	var ok := true
+	var space := p.get_world_3d().direct_space_state
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_TAB
+	toggle.pressed = true
+	town._unhandled_key_input(toggle)
+	ok = town.get_node("Overview").current
+	town._unhandled_key_input(toggle)
+	ok = ok and town.get_node("Camera").current
+	var landings := {
+		"Lower": Vector3(-10, 0, 12), "West": Vector3(-19, 4.6, 1),
+		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(3.08, 6.6, -12),
+		"Upper": Vector3(-7.85, 10.2, -14)
+	}
+	for id in landings:
+		var plate := town.find_child("Plateau_" + id, true, false) as MeshInstance3D
+		if not plate:
+			town.queue_free()
+			return false
+		var bounds := plate.get_aabb()
+		var center: Vector3 = landings[id]
+		var start := Vector2(center.x, center.z)
+		var audit := _sample_floor_map(space, center.y, bounds.position.x, bounds.end.x,
+			bounds.position.z, bounds.end.z, start, {"landing": start}, p.get_rid())
+		print("Terrain ", center.y, " m: ", audit.reachable_cells, " reachable, ", audit.unreachable_cells, " isolated")
+		ok = ok and audit.ok
+	var route := [
+		Vector3(-19, 0, 12), Vector3(-19, 2.3, 7.15), Vector3(-19, 4.6, 1), Vector3(-22, 4.6, -7),
+		Vector3(-19, 4.6, 1), Vector3(-19, 0, 12), Vector3(-4, 0, 10),
+		Vector3(-4, 5.2, -2), Vector3(3.08, 5.2, -5.5), Vector3(3.08, 6.6, -13),
+		Vector3(3.08, 5.2, -5.5), Vector3(-4, 5.2, -2), Vector3(-7.85, 5.2, -2),
+		Vector3(-7.85, 10.2, -14), Vector3(-18, 10.2, -17),
+		Vector3(-7.85, 10.2, -14), Vector3(-7.85, 5.2, -2), Vector3(-4, 5.2, -2),
+		Vector3(-4, 0, 10), Vector3(8, 0, 10), Vector3(-10, 0, 12)]
+	for point: Vector3 in route:
+		var step := await _walk_to(p, point)
+		if is_equal_approx(point.y, 2.3) and step.ok:
+			var sideways := await _walk_to(p, Vector3(-16, 2.3, 7.15), 45)
+			if sideways.ok or p.position.x > -18 or p.position.y < 1.9:
+				print("West ramp guard failed: ", sideways)
+				ok = false
+			continue
+		if not step.ok or absf(p.position.y-point.y) > 0.1:
+			print("Terrain failed at ", point, " ", step)
+			ok = false
+			break
+	# Walk into the south cliff guard from the spawn side without teleporting.
+	if ok:
+		var edge := await _walk_to(p, Vector3(-10, 0, 23), 150)
+		ok = not edge.ok and p.position.z > 19 and edge.min_y >= -0.05 and p.is_on_floor()
+		if not ok:
+			print("South guard failed: ", edge)
+	print("Terrain continuous loop and edge guard: ", ok)
+	town.queue_free()
 	await process_frame
 	return ok
