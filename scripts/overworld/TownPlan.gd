@@ -28,12 +28,12 @@ func _ready() -> void:
 	var terrain := get_parent()
 	if terrain.temporary_crossings:
 		for i in terrain.CROSSINGS.size():
-			var c: Vector4 = terrain.CROSSINGS[i]
+			var c: Array = terrain.CROSSINGS[i]
 			var pair: Array = data.crossings[i]
 			var low := "base_%d" % i
 			var high := "lip_%d" % i
-			_point(low, Vector3(c.x, terrain._base_height(c), c.z+c.w))
-			_point(high, Vector3(c.x, c.y, c.z))
+			_point(low, c[1])
+			_point(high, c[0])
 			_road(pair[0], low, 2.0)
 			_road(high, pair[1], 2.0)
 			_link(low, high)
@@ -125,7 +125,7 @@ func _process(_delta: float) -> void:
 	$Legend/Key.visible = overview
 	for label in labels:
 		label.no_depth_test = overview
-		label.pixel_size = 0.046 if overview else 0.016
+		label.pixel_size = 0.039 if overview else 0.016
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

@@ -8,7 +8,7 @@ signal puzzle_flag_triggered(flag_id: String, message: String)
 signal puzzle_feedback(message: String)
 
 @export var zone_id: String = "forest"
-@export var display_name: String = "镇外森林与神庙"
+@export var display_name: String = "浅渊森林与神庙"
 @export var battle_theme: String = "forest"
 
 @onready var player: PlayerController = $Player

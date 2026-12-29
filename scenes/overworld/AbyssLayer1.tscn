@@ -2064,7 +2064,7 @@ size = Vector2(2, 2)
 [node name="AbyssLayer1" type="Node3D" unique_id=255774190]
 script = ExtResource("1_qsgb3")
 zone_id = "abyss_1"
-display_name = "深界一层 · 阿比斯之渊 (0~1350m)"
+display_name = "深界一层下部 · 晨曦绿谷"
 battle_theme = "abyss_sunlit"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1278134947]

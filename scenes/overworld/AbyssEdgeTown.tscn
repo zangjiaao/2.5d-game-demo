@@ -2131,7 +2131,7 @@ radius = 1.65
 [sub_resource type="Resource" id="Resource_f6paw"]
 script = ExtResource("59_d3qag")
 speaker_name = "西南城门路牌"
-lines = PackedStringArray("↓ 穿过西南大石门：前往镇外广阔森林与大深渊绝壁旧吊台", "↑ 登中央石阶：中层玫瑰窗公会大厅、石拱桥酒馆 & 东侧官方主吊台", "↖ 登顶层高台：晨星孤儿院与哥特钟楼")
+lines = PackedStringArray("↓ 穿过西南大石门：前往浅渊森林与大深渊绝壁旧吊台", "↑ 登中央石阶：中层玫瑰窗公会大厅、石拱桥酒馆 & 东侧官方主吊台", "↖ 登顶层高台：晨星孤儿院与哥特钟楼")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_c358a"]
 radius = 1.65
@@ -4014,7 +4014,7 @@ billboard = 1
 no_depth_test = true
 render_priority = 10
 modulate = Color(1, 0.93, 0.64, 1)
-text = "↓ 镇外森林城门（出镇入口）"
+text = "↓ 浅渊森林下降口"
 font_size = 42
 outline_size = 10
 
@@ -5765,7 +5765,7 @@ billboard = 1
 no_depth_test = true
 render_priority = 10
 modulate = Color(1, 0.88, 0.55, 1)
-text = "↓ 穿过城门前往镇外森林"
+text = "↓ 沿崖下行至浅渊森林"
 font_size = 28
 outline_size = 8
 

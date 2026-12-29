@@ -232,7 +232,7 @@ func _on_puzzle_flag_triggered(flag_id: String, message: String) -> void:
 	party.set_flag(flag_id, true)
 	if flag_id == "forest_shrine_solved":
 		party.set_quest_stage(5)
-		message = "三座星象火盆共鸣齐亮！一道青蓝星光直冲北方悬崖——「深渊升降机启钥」已激活！\n快前往森林最北端的「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深渊第一层吧！"
+		message = "三座星象火盆共鸣齐亮！一道青蓝星光直冲北方悬崖——「深渊升降机启钥」已激活！\n快前往森林最北端的「大深渊绝壁崖口」，乘坐探窟升降吊台下潜至一层下部的晨曦绿谷吧！"
 	if party.get_flag("abyss1_plate_lit") and party.get_flag("abyss1_crystal_lit") and not party.get_flag("abyss1_gate_open"):
 		party.set_flag("abyss1_gate_open", true)
 		message += "\n★ 东西两座高崖遗迹均已共鸣！北侧露天祈祷祭坛的封印屏障开启了！"
@@ -365,7 +365,7 @@ func _handle_elder_dialogue() -> void:
 		0:
 			party.set_flag("talked_elder_start", true)
 			_start_dialogue("守火老学者", PackedStringArray([
-				"哦，你醒了啊！今天也麻烦你和凯恩、米拉帮我去镇外森林收集些遗迹素材了。",
+				"哦，你醒了啊！今天也麻烦你和凯恩、米拉帮我去浅渊森林收集些遗迹素材了。",
 				"凯恩和米拉一大早就先出发去了森林深处……咦？你快看镇北口，凯恩怎么气喘吁吁地跑回来了？",
 				"快去问问凯恩出了什么事！"
 			]))
@@ -375,7 +375,7 @@ func _handle_elder_dialogue() -> void:
 			_start_dialogue("守火老学者", PackedStringArray([
 				"这名救下你们的机械少女，浑身构造都是来自深渊极深处的古代遗物技术……",
 				"她的核心能源彻底耗尽了。要唤醒她，需要两样东西：",
-				"一是找镇上的药师拿一瓶「导能药液」；二是去镇外森林击败夜光史莱姆，取得「高纯微光晶核」。集齐后去工坊旁为她充电吧！"
+				"一是找镇上的药师拿一瓶「导能药液」；二是去浅渊森林击败夜光史莱姆，取得「高纯微光晶核」。集齐后去工坊旁为她充电吧！"
 			]))
 		4:
 			_start_dialogue("守火老学者", PackedStringArray([
@@ -403,7 +403,7 @@ func _handle_friend_a_dialogue() -> void:
 			current_zone.sync_world_from_party(party)
 		_start_dialogue("好友 · 凯恩", PackedStringArray([
 			"呼、呼……太好了终于找到你了！出大事了！！",
-			"我和米拉按老学者的嘱托去镇外森林神庙收集素材，结果突然冲出一只前所未见的恐怖深渊怪物！",
+			"我和米拉按老学者的嘱托去浅渊森林神庙收集素材，结果突然冲出一只前所未见的恐怖深渊怪物！",
 			"米拉为了掩护我逃出来，现在还被困在森林神庙高台上！我们必须立刻冲过去救她！我跟你一起上！"
 		]))
 	elif party.quest_stage <= 3:
