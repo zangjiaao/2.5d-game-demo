@@ -53,6 +53,61 @@ func _add_box_col(parent: Node3D, node_name: String, size: Vector3, pos: Vector3
 	parent.add_child(sb)
 
 
+func _add_stone_infill(geo: Node3D) -> void:
+	# The rotated tavern overhangs its raised sidewalk. Bed the plinth and steps down
+	# into the plaza, and bridge the 70 cm opening between the upper coping sections.
+	var stone := StandardMaterial3D.new()
+	stone.albedo_texture = load("res://assets/textures/beauty_corner/bc_stone_calm_albedo.png")
+	stone.albedo_color = Color(0.68, 0.64, 0.60)
+	stone.uv1_triplanar = true
+	stone.uv1_scale = Vector3.ONE / 3.2
+	stone.roughness = 0.92
+	for block in [
+		["EastShopBase", Vector3(11.0, -5.14, -3.0), Vector3(7.6, 7.92, 7.2), -38.0],
+		["WestShopBase", Vector3(-11.6, -4.15, -3.0), Vector3(7.6, 7.96, 7.0), 20.0],
+		["UpperShopBase", Vector3(5.35, -0.7, -9.65), Vector3(6.4, 6.67, 5.6), -22.0],
+		["SouthCliffBase", Vector3(-2.2, -5.7, 7.53), Vector3(16.8, 6.92, 4.3), 0.0],
+		["WestCliffBase", Vector3(-11.05, -4.22, 1.85), Vector3(5.0, 7.52, 8.1), 6.0],
+		["EastPlanter", Vector3(6.94, -1.42, 5.94), Vector3(1.88, 2.02, 1.75), 0.0],
+		["WestPlanter", Vector3(-7.4, -1.26, 6.53), Vector3(1.88, 2.12, 1.75), 0.0],
+		["LowerPlanter", Vector3(-3.85, -2.0, 7.6), Vector3(1.48, 0.8, 1.45), -12.0],
+		["PlinthBase", Vector3(-2.6, 0.06, -2.85), Vector3(7.49, 0.18, 5.18), 7.0],
+		["PorchBase", Vector3(-2.22, 0.06, 0.22), Vector3(2.30, 0.18, 1.31), 7.0],
+		["CopingJoint", Vector3(-2.05, 2.99, -4.68), Vector3(0.81, 0.72, 0.42), 0.0],
+		["NorthCoping", Vector3(-1.8, 3.0, -10.88), Vector3(16.2, 0.75, 0.4), 0.0],
+		["EastCoping", Vector3(6.04, 3.0, -7.66), Vector3(0.40, 0.76, 6.18), 0.0],
+	]:
+		var mesh := BoxMesh.new()
+		mesh.size = block[2]
+		mesh.material = stone
+		var section := MeshInstance3D.new()
+		section.name = block[0]
+		section.position = block[1]
+		section.rotation_degrees.y = block[3]
+		section.mesh = mesh
+		geo.add_child(section)
+
+
+func _add_stair_ramp(cols: Node3D) -> void:
+	# Continuous solid wedge. Extend under the first tread and overlap the upper
+	# floor with a level landing so a capsule cannot catch either end face.
+	var ramp := StaticBody3D.new()
+	ramp.name = "StairRampCol"
+	var collision := CollisionShape3D.new()
+	var hull := ConvexPolygonShape3D.new()
+	var points := PackedVector3Array()
+	for x in [2.4, 4.9]:
+		points.append(Vector3(x, -0.15, 0.52))
+		points.append(Vector3(x, 0.0, 0.52))
+		points.append(Vector3(x, 2.66, -4.43))
+		points.append(Vector3(x, 2.66, -4.95))
+		points.append(Vector3(x, -0.15, -4.95))
+	hull.points = points
+	collision.shape = hull
+	ramp.add_child(collision)
+	cols.add_child(ramp)
+
+
 func _make_sprite3d(tex_path: String, hframes: int, vframes: int, shaded: bool = true) -> Sprite3D:
 	var sp := Sprite3D.new()
 	if ResourceLoader.exists(tex_path):
@@ -132,38 +187,27 @@ func _make_dust_motes(pos: Vector3, extents: Vector3, count: int, tint: Color) -
 	return gp
 
 
-func _make_chimney_smoke(pos: Vector3) -> GPUParticles3D:
-	var gp := GPUParticles3D.new()
-	gp.name = "ChimneySmoke"
-	gp.position = pos
-	gp.amount = 18
-	gp.lifetime = 4.6
-	gp.preprocess = 3.0
-	gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func _make_chimney_smoke(tavern: Node3D) -> GPUParticles3D:
+	# Local centre of the two flue rims in SM_BC_OctopathTavern (Blender +Y -> -Z).
+	var mesh := tavern.get_node("MeshGLB") as Node3D
+	var smoke := GPUParticles3D.new()
+	smoke.name = "ChimneySmoke"
+	smoke.transform = mesh.transform * Transform3D(Basis.IDENTITY, Vector3(2.65, 10.25, -1.25))
+	smoke.amount = 96
+	smoke.lifetime = 4.6
+	smoke.preprocess = smoke.lifetime
+	smoke.visibility_aabb = AABB(Vector3(-11, -1, -11), Vector3(22, 9, 22))
+	smoke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
-	var pm := ParticleProcessMaterial.new()
-	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	pm.emission_sphere_radius = 0.22
-	pm.direction = Vector3(0.42, 1.0, -0.18)
-	pm.spread = 16.0
-	pm.initial_velocity_min = 0.45
-	pm.initial_velocity_max = 0.82
-	pm.gravity = Vector3(0.08, 0.10, 0.0)
-	pm.scale_min = 0.75
-	pm.scale_max = 2.40
-	pm.color = Color(0.96, 0.88, 0.78, 0.32)
-	gp.process_material = pm
-
-	var qm := QuadMesh.new()
-	qm.size = Vector2(0.65, 0.65)
-	var smat := ShaderMaterial.new()
-	smat.shader = load("res://assets/shaders/soft_particle.gdshader")
-	smat.set_shader_parameter("base_color", Color(0.95, 0.86, 0.76, 0.34))
-	smat.set_shader_parameter("core_brightness", 0.92)
-	smat.set_shader_parameter("softness", 1.8)
-	qm.material = smat
-	gp.draw_pass_1 = qm
-	return gp
+	var motion := ShaderMaterial.new()
+	motion.shader = load("res://assets/shaders/chimney_motion.gdshader")
+	smoke.process_material = motion
+	var quad := QuadMesh.new()
+	var vapour := ShaderMaterial.new()
+	vapour.shader = load("res://assets/shaders/chimney_smoke.gdshader")
+	quad.material = vapour
+	smoke.draw_pass_1 = quad
+	return smoke
 
 
 func _build_beauty_corner() -> void:
@@ -192,9 +236,9 @@ func _build_beauty_corner() -> void:
 
 	# Crisp COOL twilight blue-indigo shadow fill -> unmistakable Octopath II warm-vs-cool depth!
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.22, 0.34, 0.62)
-	env.ambient_light_energy = 0.56
-	env.ambient_light_sky_contribution = 0.20
+	env.ambient_light_color = Color(0.37, 0.46, 0.69)
+	env.ambient_light_energy = 0.92
+	env.ambient_light_sky_contribution = 0.08
 
 	# Filmic ACES tonemapping + tactile miniature SSAO + warm lantern bloom
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
@@ -212,20 +256,20 @@ func _build_beauty_corner() -> void:
 
 	# Dreamy dusty lavender-gold twilight aerial haze (separates distant upper skyline cleanly!)
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.82, 0.66, 0.58)
+	env.fog_light_color = Color(0.42, 0.48, 0.65)
 	env.fog_light_energy = 0.80
 	env.fog_sun_scatter = 0.28
-	env.fog_density = 0.0062
-	env.fog_aerial_perspective = 0.65
+	env.fog_density = 0.004
+	env.fog_aerial_perspective = 0.20
 	we.environment = env
 	root.add_child(we)
 
 	# Clean low-angle golden sunlight (warm honey-gold, letting cool blue ambient paint the shadows!)
 	var sun := DirectionalLight3D.new()
 	sun.name = "OctopathGoldenSun"
-	sun.rotation_degrees = Vector3(-26.0, -48.0, 0.0)
-	sun.light_color = Color(1.0, 0.86, 0.64)
-	sun.light_energy = 1.62
+	sun.rotation_degrees = Vector3(-36.0, -50.0, 0.0)
+	sun.light_color = Color(1.0, 0.91, 0.73)
+	sun.light_energy = 1.4
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 52.0
@@ -245,26 +289,40 @@ func _build_beauty_corner() -> void:
 	_add_glb(geo, "DioramaTerrace", "res://assets/models/beauty_corner/SM_BC_DioramaTerrace.glb",
 		Vector3.ZERO, 0.0, 1.0)
 
+	_add_stone_infill(geo)
+
 	# Hero Octopath Jettying Tavern placed cleanly on the raised sidewalk (slight 7 deg turn for dynamic 3/4 depth!)
 	# Note: Blender +Y = Godot -Z, so Blender Y=+2.55 sidewalk center -> Godot Z=-2.55!
-	_add_glb(geo, "OctopathHeroTavern", "res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb",
+	var tavern := _add_glb(geo, "OctopathHeroTavern", "res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb",
 		Vector3(-2.6, 0.14, -2.85), 7.0, 0.96)
 
 	# Background stepped rooftops, windmill & distant atmospheric silhouette framing the upper skyline!
 	_add_glb(geo, "UpperBgHouse", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
-		Vector3(-6.2, 2.64, -8.2), 14.0, 0.84)
+		Vector3(-6.1, 2.66, -9.4), 14.0, 0.84)
 	_add_glb(geo, "UpperBgWindmill", "res://assets/models/kits/orth/SM_Orth_Windmill.glb",
-		Vector3(1.8, 2.64, -9.0), -22.0, 0.88)
+		Vector3(-0.45, 2.66, -9.4), -22.0, 0.88)
 	_add_glb(geo, "UpperBgCargo", "res://assets/models/kits/shared/SM_Shared_CargoCluster.glb",
-		Vector3(-1.4, 2.64, -6.4), 18.0, 0.95)
+		Vector3(-3.05, 2.66, -8.05), 18.0, 0.95)
 	_add_glb(geo, "UpperBgLamp", "res://assets/models/kits/shared/SM_Shared_LampPost.glb",
-		Vector3(2.4, 2.64, -5.2), -20.0, 0.95)
+		Vector3(1.8, 2.66, -5.12), -20.0, 0.95)
 	var upper_lamp_l := OmniLight3D.new()
-	upper_lamp_l.position = Vector3(2.4, 5.4, -5.2)
+	upper_lamp_l.position = Vector3(1.8, 5.4, -5.12)
 	upper_lamp_l.light_color = Color(1.0, 0.66, 0.28)
 	upper_lamp_l.light_energy = 2.0
 	upper_lamp_l.omni_range = 7.0
 	geo.add_child(upper_lamp_l)
+
+	# Frame the lane with stepped roofs, leaving a view between the mill and east shop.
+	_add_glb(geo, "WestShopHouse", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
+		Vector3(-11.6, -0.2, -3.0), 20.0, 0.96)
+	_add_glb(geo, "UpperShopHouse", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
+		Vector3(5.35, 2.66, -9.65), -22.0, 0.96)
+	_add_glb(geo, "EastShopHouse", "res://assets/models/kits/orth/SM_Orth_ShopHouse.glb",
+		Vector3(11.0, -1.2, -3.0), -38.0, 1.09)
+	_add_glb(geo, "BenchCargo", "res://assets/models/kits/shared/SM_Shared_CargoCluster.glb",
+		Vector3(-7.05, 0.0, 1.05), 12.0, 0.8)
+	_add_glb(geo, "TavernCargo", "res://assets/models/kits/shared/SM_Shared_CargoCluster.glb",
+		Vector3(1.4, 0.02, 0.05), -23.0, 0.7)
 
 	# Warm sunset cloud sea drifting gently below the East & South-East Abyss cliff drop-off!
 	var cloud_mi := MeshInstance3D.new()
@@ -295,9 +353,9 @@ func _build_beauty_corner() -> void:
 
 	# Foreground Framing Trees (closer to camera -> creates lush creamy dark-green bokeh edges!)
 	_add_glb(fol, "FgTree_SW", "res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb",
-		Vector3(-7.4, 0.0, 5.4), 25.0, 1.15)
+		Vector3(-7.4, -0.28, 6.53), 60.0, 1.15)
 	_add_glb(fol, "FgTree_SE", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
-		Vector3(5.6, 0.0, 5.2), -18.0, 1.05)
+		Vector3(6.86, -0.48, 5.94), -18.0, 1.05)
 
 	# Midground & Upper Background Trees framing the Tavern & Cliff Stairs
 	_add_glb(fol, "MidTree_W", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
@@ -305,12 +363,43 @@ func _build_beauty_corner() -> void:
 	_add_glb(fol, "UpperTree_NW", "res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb",
 		Vector3(-9.0, 2.64, -6.2), 12.0, 1.18)
 	_add_glb(fol, "UpperTree_NE", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
-		Vector3(5.4, 2.64, -6.8), -32.0, 1.14)
+		Vector3(6.05, 2.55, -6.3), -32.0, 1.14)
 	_add_glb(fol, "UpperCypress_C", "res://assets/models/kits/shared/SM_Shared_Cypress.glb",
-		Vector3(-2.6, 2.64, -7.8), 10.0, 1.08)
+		Vector3(-2.8, 2.66, -9.7), 10.0, 1.08)
+
+	# Break up the side silhouettes and frame the bottom corners below the playable floor.
+	for tree in [
+		["WestGardenTree", Vector3(-12.8, -0.46, 2.75), -14.0, 1.8],
+		["WestSlopeTree", Vector3(-11.4, -0.48, 4.32), -38.0, 1.42],
+		["WestTree", Vector3(-8.75, 0.1, 2.0), 45.0, 1.2],
+		["EastTree", Vector3(8.9, -0.5, 1.0), 13.0, 1.48],
+		["LowerTree_SW", Vector3(-3.85, -1.65, 7.6), 57.0, 1.2],
+	]:
+		_add_glb(fol, tree[0], "res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb",
+			tree[1], tree[2], tree[3])
+	# Overlap the roofline with distant trees beyond the retaining wall.
+	for pine in [
+		["WestSlopePine", Vector3(-10.6, -0.48, 1.2), 1.36],
+		["BackPineW", Vector3(-11.7, -1.5, -14.3), 1.96],
+		["BackPineC", Vector3(-5.2, -1.9, -15.0), 1.88],
+		["BackPineE", Vector3(0.5, -2.4, -15.8), 2.2],
+		["RidgePine", Vector3(9.3, -1.4, -10.8), 1.8],
+	]:
+		_add_glb(fol, pine[0], "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+			pine[1], 15.0 * pine[2], pine[2])
+	_add_glb(fol, "EastPine", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+		Vector3(7.28, -0.7, -2.0), 22.0, 1.54)
+	_add_glb(fol, "LowerPine_SE", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+		Vector3(7.65, -1.8, 6.8), -45.0, 1.02)
 
 	# Wall-Base Grass, Ferns, Flowering Bushes & Hanging Ivy (eliminates 100% of hard 90-deg seams!)
 	for bdef in [
+		["Bush_Porch", "res://assets/models/kits/shared/SM_Shared_FlowerBush.glb", Vector3(-3.62, 0.0, 0.45), 4.0, 0.74],
+		["Bush_Rail", "res://assets/models/kits/shared/SM_Shared_FlowerBush.glb", Vector3(5.18, 0.0, 0.86), 20.0, 1.33],
+		["WallGrass_Cargo", "res://assets/models/kits/shared/SM_Shared_WallGrass.glb", Vector3(1.28, 0.02, 0.66), -12.0, 0.60],
+		["WallGrass_Bench", "res://assets/models/kits/shared/SM_Shared_WallGrass.glb", Vector3(-5.54, 0.02, 1.9), 0.0, 0.74],
+		["Ivy_SouthW", "res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(-4, 1.18, 6.23), 0.0, 1.15],
+		["Ivy_SouthE", "res://assets/models/kits/shared/SM_Shared_HangingIvy.glb", Vector3(3.1, 1.08, 6.23), 0.0, 1.26],
 		["Bush_FgSW", "res://assets/models/kits/shared/SM_Shared_FlowerBush.glb", Vector3(-4.2, 0.0, 5.0), 15.0, 1.02],
 		["Bush_FgSE", "res://assets/models/kits/shared/SM_Shared_FlowerBush.glb", Vector3(3.4, 0.0, 5.1), -24.0, 0.96],
 		["Bush_StairBase", "res://assets/models/kits/shared/SM_Shared_FlowerBush.glb", Vector3(1.6, 0.0, -0.6), 40.0, 0.86],
@@ -339,8 +428,8 @@ func _build_beauty_corner() -> void:
 	lamp_light.name = "StreetlampPool"
 	lamp_light.position = Vector3(1.07, 2.78, 1.65)
 	lamp_light.light_color = Color(1.0, 0.62, 0.22)
-	lamp_light.light_energy = 3.8
-	lamp_light.omni_range = 8.8
+	lamp_light.light_energy = 2.4
+	lamp_light.omni_range = 5.0
 	lamp_light.omni_attenuation = 1.45
 	lamp_light.shadow_enabled = true
 	lamp_light.shadow_blur = 1.6
@@ -352,8 +441,8 @@ func _build_beauty_corner() -> void:
 	porch_light.name = "TavernPorchGlow"
 	porch_light.position = Vector3(-2.2, 2.25, 0.45)
 	porch_light.light_color = Color(1.0, 0.56, 0.18)
-	porch_light.light_energy = 2.9
-	porch_light.omni_range = 6.8
+	porch_light.light_energy = 2.1
+	porch_light.omni_range = 4.6
 	porch_light.omni_attenuation = 1.5
 	porch_light.set_script(load("res://scripts/overworld/FlickerLight.gd"))
 	lights.add_child(porch_light)
@@ -363,7 +452,7 @@ func _build_beauty_corner() -> void:
 	win_light.name = "TavernWindowSpill"
 	win_light.position = Vector3(-3.8, 3.8, 0.25)
 	win_light.light_color = Color(1.0, 0.66, 0.26)
-	win_light.light_energy = 1.65
+	win_light.light_energy = 1.05
 	win_light.omni_range = 6.5
 	lights.add_child(win_light)
 
@@ -372,13 +461,33 @@ func _build_beauty_corner() -> void:
 	abyss_rim.name = "AbyssSunsetBounce"
 	abyss_rim.position = Vector3(8.5, 2.2, -1.5)
 	abyss_rim.light_color = Color(1.0, 0.70, 0.36)
-	abyss_rim.light_energy = 1.45
+	abyss_rim.light_energy = 0.35
 	abyss_rim.omni_range = 14.5
 	lights.add_child(abyss_rim)
 
+	# A pale shaft of light across the walking lane and a quieter accent at the landing.
+	var lane := SpotLight3D.new()
+	lane.name = "LaneLight"
+	lane.position = Vector3(-1.3, 5.0, 4.0)
+	lane.basis = Basis.looking_at(Vector3(-0.85, 0.0, 2.25) - lane.position)
+	lane.spot_angle = 38.0
+	lane.spot_range = 9.0
+	lane.spot_attenuation = 1.6
+	lane.light_color = Color(1.0, 0.94, 0.8)
+	lane.light_energy = 16.0
+	lights.add_child(lane)
+
+	var stairs := OmniLight3D.new()
+	stairs.name = "StairBounce"
+	stairs.position = Vector3(3.8, 3.0, -2.3)
+	stairs.light_color = Color(1.0, 0.8, 0.52)
+	stairs.light_energy = 1.7
+	stairs.omni_range = 4.6
+	lights.add_child(stairs)
+
 	# Atmospheric floating warm dust motes + cozy tavern chimney smoke + Global Wind/Rain Weather Controller!
 	root.add_child(_make_dust_motes(Vector3(-0.8, 2.2, 0.8), Vector3(6.8, 2.2, 5.2), 38, Color(1.0, 0.86, 0.56, 0.62)))
-	root.add_child(_make_chimney_smoke(Vector3(0.05, 10.1, -3.9)))
+	tavern.add_child(_make_chimney_smoke(tavern))
 
 	var weather := Node3D.new()
 	weather.name = "WeatherController"
@@ -395,24 +504,31 @@ func _build_beauty_corner() -> void:
 	_add_box_col(cols, "FloorCobble", Vector3(15.4, 0.44, 11.4), Vector3(-1.4, -0.22, 0.8))
 	# Tavern sidewalk pad (top at Y=0.14)
 	_add_box_col(cols, "FloorSidewalk", Vector3(9.8, 0.14, 4.4), Vector3(-2.6, 0.07, -2.55))
-	# Upper terrace floor (top at Y=2.66)
-	_add_box_col(cols, "FloorUpper", Vector3(16.2, 0.40, 6.4), Vector3(-1.8, 2.46, -7.9))
-	# Smooth walkable ramp over East stone stairs (Godot Z from +0.15 to -4.65, Y 0.0 -> 2.60)
-	var stair_sb := StaticBody3D.new()
-	stair_sb.name = "StairRampCol"
-	stair_sb.position = Vector3(3.65, 1.25, -2.25)
-	stair_sb.rotation_degrees = Vector3(28.4, 0.0, 0.0)
-	var scs := CollisionShape3D.new()
-	var sbs := BoxShape3D.new()
-	sbs.size = Vector3(2.50, 0.30, 5.45)
-	scs.shape = sbs
-	stair_sb.add_child(scs)
-	cols.add_child(stair_sb)
-	# Tavern footprint + perimeter safety walls
-	_add_box_col(cols, "TavernFootprint", Vector3(7.4, 5.0, 5.0), Vector3(-2.6, 2.6, -2.85), 7.0)
-	_add_box_col(cols, "WallEastCliff", Vector3(0.5, 4.0, 12.0), Vector3(6.1, 2.0, 0.8))
-	_add_box_col(cols, "WallWest", Vector3(0.5, 4.0, 12.0), Vector3(-8.8, 2.0, 0.8))
+	# The retaining wall is solid down to the lower plaza. A thin floor here let
+	# the player walk underneath it and fall off the back of FloorCobble.
+	_add_box_col(cols, "FloorUpper", Vector3(16.2, 2.8, 6.5), Vector3(-1.8, 1.26, -7.85))
+	_add_stair_ramp(cols)
+	# Both storeys share a closed perimeter. Only the stairs connect the levels.
+	_add_box_col(cols, "WallEastCliff", Vector3(0.5, 5.0, 16.8), Vector3(6.1, 2.3, -2.7))
+	_add_box_col(cols, "WallWest", Vector3(0.5, 5.0, 16.8), Vector3(-8.8, 2.3, -2.7))
 	_add_box_col(cols, "WallSouth", Vector3(16.0, 4.0, 0.5), Vector3(-1.4, 2.0, 5.6))
+	_add_box_col(cols, "WallNorth", Vector3(16.2, 2.5, 0.5), Vector3(-1.8, 3.75, -10.9))
+	_add_box_col(cols, "UpperParapetW", Vector3(11.2, 2.5, 0.42), Vector3(-3.25, 3.75, -4.68))
+	_add_box_col(cols, "UpperParapetE", Vector3(1.5, 2.5, 0.42), Vector3(5.65, 3.75, -4.68))
+	_add_box_col(cols, "StairCheekW", Vector3(0.38, 5.0, 5.1), Vector3(2.23, 2.3, -2.14))
+	_add_box_col(cols, "StairCheekE", Vector3(0.38, 5.0, 5.1), Vector3(5.07, 2.3, -2.14))
+
+	# Match the rotated buildings and street furniture without blocking the lane.
+	_add_box_col(cols, "TavernFootprint", Vector3(7.5, 5.0, 5.2), Vector3(-2.6, 2.6, -2.85), 7.0)
+	_add_box_col(cols, "PorchSteps", Vector3(2.34, 0.5, 1.34), Vector3(-2.22, 0.25, 0.22), 7.0)
+	_add_box_col(cols, "Bench", Vector3(1.86, 1.0, 0.56), Vector3(-5.5, 0.5, 1.6), 14.0)
+	_add_box_col(cols, "BenchCargo", Vector3(1.35, 1.2, 1.08), Vector3(-7.05, 0.6, 1.15), 12.0)
+	_add_box_col(cols, "TavernCargo", Vector3(1.12, 1.0, 0.91), Vector3(1.4, 0.5, 0.13), -23.0)
+	_add_box_col(cols, "UpperLamp", Vector3(0.5, 2.5, 0.5), Vector3(1.8, 3.91, -5.12))
+	_add_box_col(cols, "UpperHouse", Vector3(5.0, 4.0, 4.1), Vector3(-6.1, 4.66, -9.4), 14.0)
+	_add_box_col(cols, "UpperShop", Vector3(5.8, 4.0, 4.64), Vector3(5.35, 4.66, -9.65), -22.0)
+	_add_box_col(cols, "WindmillBase", Vector3(2.8, 4.0, 2.8), Vector3(-0.45, 4.66, -9.4))
+	_add_box_col(cols, "UpperCargo", Vector3(1.6, 1.4, 1.3), Vector3(-3.05, 3.36, -7.94), 18.0)
 
 	# =========================================================================
 	# 6. PIXEL HERO LINO (PLAYABLE!) + COMPANION NOA + UNCLE BARK FOR TRUE SCALE
@@ -455,7 +571,7 @@ func _build_beauty_corner() -> void:
 	hero_fill.name = "HeroReadabilityFill"
 	hero_fill.position = Vector3(0.15, 1.05, 0.75)
 	hero_fill.light_color = Color(1.0, 0.88, 0.72)
-	hero_fill.light_energy = 0.24
+	hero_fill.light_energy = 0.42
 	hero_fill.omni_range = 2.4
 	hero_fill.shadow_enabled = false
 	player.add_child(hero_fill)
@@ -488,7 +604,7 @@ func _build_beauty_corner() -> void:
 	var bark_fill := OmniLight3D.new()
 	bark_fill.position = Vector3(0.0, 0.95, 0.65)
 	bark_fill.light_color = Color(1.0, 0.86, 0.66)
-	bark_fill.light_energy = 0.42
+	bark_fill.light_energy = 0.68
 	bark_fill.omni_range = 2.2
 	bark.add_child(bark_fill)
 
@@ -501,12 +617,16 @@ func _build_beauty_corner() -> void:
 	cam.current = true
 	cam.set_script(load("res://scripts/overworld/FollowCamera.gd"))
 	cam.set("target_path", NodePath("../Player"))
-	# Golden-ratio telephoto framing: captures FULL swayed terracotta roof + dormer + chimney + square + bokeh frame!
-	cam.set("offset", Vector3(3.6, 8.8, 22.4))
-	cam.set("default_look_offset", Vector3(-0.7, 2.55, -1.4))
+	# 26.8° down and 20.8° off-axis, keeping the square and east steps in view.
+	cam.set("offset", Vector3(6.6, 11.1, 17.8))
+	cam.set("default_look_offset", Vector3(-0.35, 1.25, -0.45))
 	cam.set("base_fov", 28.0)
-	cam.set("min_bounds", Vector2(-4.0, -4.0))
-	cam.set("max_bounds", Vector2(4.0, 4.0))
+	cam.set("occlusion_depth_margin", 0.16)
+	cam.set("occlusion_inner_radius_1080p", 92.0)
+	cam.set("occlusion_outer_radius_1080p", 150.0)
+	cam.set("clamp_look_target", true)
+	cam.set("min_bounds", Vector2(-2.8, -4.0))
+	cam.set("max_bounds", Vector2(1.55, 2.4))
 	root.add_child(cam)
 
 	var dof_quad := MeshInstance3D.new()
@@ -518,9 +638,9 @@ func _build_beauty_corner() -> void:
 	dmat.render_priority = -10
 	# Calibrated Octopath II miniature tilt-shift grading (generous sharp hero stage, creamy foreground/background bokeh!)
 	dmat.set_shader_parameter("focus_near_margin", 2.6)
-	dmat.set_shader_parameter("focus_far_margin", 6.2)
+	dmat.set_shader_parameter("focus_far_margin", 3.2)
 	dmat.set_shader_parameter("near_transition", 4.2)
-	dmat.set_shader_parameter("far_transition", 10.0)
+	dmat.set_shader_parameter("far_transition", 7.2)
 	dmat.set_shader_parameter("max_blur_px", 6.8)
 	dmat.set_shader_parameter("max_lod", 2.1)
 	dmat.set_shader_parameter("highlight_threshold", 0.56)
@@ -531,10 +651,10 @@ func _build_beauty_corner() -> void:
 	dmat.set_shader_parameter("far_haze_strength", 0.18)
 	dmat.set_shader_parameter("haze_start_offset", 7.0)
 	dmat.set_shader_parameter("haze_range", 26.0)
-	dmat.set_shader_parameter("saturation", 0.95)
+	dmat.set_shader_parameter("saturation", 0.82)
 	dmat.set_shader_parameter("contrast_boost", 1.06)
 	dmat.set_shader_parameter("vignette_color", Color(0.05, 0.06, 0.12))
-	dmat.set_shader_parameter("vignette_strength", 0.28)
+	dmat.set_shader_parameter("vignette_strength", 0.55)
 	qm.material = dmat
 	dof_quad.mesh = qm
 	dof_quad.extra_cull_margin = 16384.0

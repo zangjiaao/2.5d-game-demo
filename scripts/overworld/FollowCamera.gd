@@ -8,6 +8,8 @@ extends Camera3D
 @export var smooth_speed: float = 6.5
 @export var min_bounds: Vector2 = Vector2(-22.0, -22.0)
 @export var max_bounds: Vector2 = Vector2(22.0, 22.0)
+## Small dioramas can also constrain the aim point to keep the set edges off screen.
+@export var clamp_look_target: bool = false
 @export var occluder_transparency: float = 0.74
 @export var fade_speed: float = 10.0
 
@@ -48,7 +50,7 @@ func _ready() -> void:
 		_target = get_node_or_null(target_path) as Node3D
 	if _target != null:
 		global_position = _desired_pos()
-		look_at(_target.global_position + _cur_look_offset, Vector3.UP)
+		look_at(_look_target() + _cur_look_offset, Vector3.UP)
 		_sync_dof_focus()
 		_update_bayer_occlusion_globals(1.0)
 
@@ -197,16 +199,24 @@ func _process(delta: float) -> void:
 
 	var desired := _desired_pos()
 	global_position = global_position.lerp(desired, 1.0 - exp(-smooth_speed * delta))
-	look_at(_target.global_position + _cur_look_offset, Vector3.UP)
+	look_at(_look_target() + _cur_look_offset, Vector3.UP)
 	_sync_dof_focus()
 	_update_bayer_occlusion_globals(delta)
 	_update_occlusion_fade(delta)
 
 
+func _look_target() -> Vector3:
+	return _bounded_target() if clamp_look_target else _target.global_position
+
+
 func _desired_pos() -> Vector3:
+	return _bounded_target() + _cur_offset
+
+
+func _bounded_target() -> Vector3:
 	var tx := clampf(_target.global_position.x, min_bounds.x, max_bounds.x)
 	var tz := clampf(_target.global_position.z, min_bounds.y, max_bounds.y)
-	return Vector3(tx, _target.global_position.y, tz) + _cur_offset
+	return Vector3(tx, _target.global_position.y, tz)
 
 
 func _update_occlusion_fade(delta: float) -> void:
