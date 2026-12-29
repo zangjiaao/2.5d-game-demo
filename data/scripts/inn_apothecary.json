@@ -1,0 +1,17 @@
+{
+  "id":"inn_apothecary",
+  "routes":[{"when":{"quest_stage_eq":2,"not_flag":"has_conductive_solution"},"node":"solution"}],
+  "default_node":"shop",
+  "nodes":{
+    "solution":{
+      "speaker":"旅居药师",
+      "lines":["是艾德文托你来的吧？药液刚刚沉清。把这瓶带给诺亚，别摇晃。"],
+      "choices":[{"label":"领取导能药液","actions":[{"type":"apothecary"}]},{"label":"稍后再来"}]
+    },
+    "shop":{
+      "speaker":"旅居药师",
+      "lines":["我把药瓶都按颜色排好了。红瓶治伤，蓝瓶补充魔力。"],
+      "choices":[{"label":"购买补给","actions":[{"type":"apothecary"}]},{"label":"不打扰了"}]
+    }
+  }
+}

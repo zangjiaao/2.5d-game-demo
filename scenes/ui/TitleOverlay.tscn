@@ -80,4 +80,4 @@ text = "✦  开始全新探窟冒险"
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
-text = "◈  继续上次篝火存档"
+text = "◈  继续上次存档"

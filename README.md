@@ -4,6 +4,16 @@
 
 An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** built with **Godot 4.8** (`Forward Plus` + `Jolt Physics`), inspired by *Made in Abyss*, *Octopath Traveler*, and *Sea of Stars*.
 
+## Play the tavern route
+
+Run the project with F5. Leave the orphanage, descend the stairs and cross the stone bridge west to the tavern. Walk into the doorway. Use E to interact, including at the south exit. Take the east stairs to the guest rooms. In town and the tavern, keys 1–3 change weather and T advances time.
+
+| West terrace | Upstairs apothecary |
+|---|---|
+| ![Tavern](docs/screenshots/town_rpg_tavern.png) | ![Guest rooms](docs/screenshots/town_rpg_inn.png) |
+
+Run `godot --headless --fixed-fps 60 tests/test_tavern_rpg.tscn` for the interaction and save/load checks. The test uses a separate save file.
+
 ## Screenshots
 
 | Orth Sunset Market — Rich 3D Optical Bokeh & Wispy Mist | Orth Middle Tier — Sharp Guild Roof & Deep Abyss | Moonlit Forest — Wispy Uneven Mist & 3D Pines | Solid Architecture + Occluded Player X-Ray Silhouette |
@@ -25,7 +35,7 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 
 - **6 Connected HD-2D Open-World & Enterable Indoor Zones with Distinct Biomes, Skies & Dynamic Panoramic Camera (`CameraVistaZone`):**
   1. **环渊之城 · 晨星孤儿院（室内）(`OrphanageInterior.tscn`)** — New Game starting room! Honey-oak paneling, sunlit mullioned windows, 7-Layer Abyss classroom chalkboard, Lino's cozy bed, Edwin's study desk, Mila, and the east curtained Secret Recharging Workshop where Sleeping Noa rests.
-  2. **环渊之城 · 探窟酒馆（室内）(`DelverTavernInterior.tscn`)** — Roaring stone fireplace with embers, framed hearth rug, low oak bar counter with bar stools, tavern tables, Tavern Keeper, and Black Whistle Uncle Bark carrying Mother Serena's Sealed Letter.
+  2. **环渊之城 · 探窟酒馆（室内）(`TavernRPG.tscn`)** — Speak to the keeper for quest hints and Uncle Bark for the sealed letter. Upstairs, collect supplies, visit the apothecary for the prologue quest or shop, and confirm a free stay to restore the party and overwrite the save.
   3. **环渊之城 / 欧尔特兰 (`AbyssEdgeTown` — Anime-Grounded 3-Tier Semicircular Orth Cliffside City)** — Built from scratch around a colossal 84m-wide caldera Abyss surrounded by deep southern ocean (no flat box plaza!): **Upper Tier (`+4.8m`)** Morning Star Orphanage with a soaring 9.5m Gothic clocktower, cliffside catwalk & skybridge lookout; **Middle Tier (`+2.4m`)** cantilevered wooden Wharf gondola crane deck, 4-column Cave Raider Guild HQ, L-shaped corner Delver's Tavern & updraft windmills; **Lower Tier (`0.0m`)** winding market street, sparkling turquoise octagonal fountain, open-air Blacksmith Forge, and 4 smooth Jolt stone stairways linking every elevation. Opposite-rim miniature Orth city silhouettes & 3 monumental aerial cables span the chasm.
   4. **镇外广阔森林 · 深渊大崖口 (`RuinsCampOverworld`, `54m × 48m`)** — Multi-branch night wilderness leading to the **West Luminous Grove**, **East Starlight Forest Shrine** (scripted crisis rescue with Mechanical Boy **Noa** + 3-brazier rune puzzle unlocking the Abyss Lift Key), and the **North Great Abyss Rim** overhanging wooden **Delver Gondola Lift**.
   5. **深界一层 · 阿比斯之渊 (`AbyssLayer1`, `56m × 48m`, 0–1,350m)** — **Open-air sunlit highland canyon** with clear azure daylight, golden sunbeams, cliffside waterfall & animated turquoise flowing river (`water_flow.gdshader`) spanned by a **Wooden Suspension Rope Bridge**, Delver Windmill, open-air mossy East/West highland ruin terraces (**Push-Block + Pressure Plate + Crystal Switch**), Made-in-Abyss fauna (**丝牙蛇 Silkfang** & **锤喙鸟 Hammerbeak**), open-air Burial Altar Boss **「浅渊守望者」**, and a **North Cliff Overlook** gazing directly down into Layer 2's violet forest canopy.

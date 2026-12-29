@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/overworld/BeautyCornerTavernInterior.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/overworld/TavernZone.gd" id="2"]
+
+[node name="TavernRPG" instance=ExtResource("1")]
+script = ExtResource("2")
+zone_id = "tavern"
+display_name = "探窟酒馆"
+battle_theme = "town"
+
+[node name="WeatherController" parent="."]
+show_hud_hint = false
+
+[node name="TavernExitDoorPortal" parent="."]
+script = null
+monitoring = false
+monitorable = false
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="from_town" type="Marker3D" parent="Spawns"]
+position = Vector3(0, 0.02, 3.65)
+
+[node name="inn" type="Marker3D" parent="Spawns"]
+position = Vector3(0.6, 3.22, -2.7)
+
+[node name="campfire_respawn" type="Marker3D" parent="Spawns"]
+position = Vector3(0, 0.02, 2.2)
+
+[node name="Interactables" type="Node3D" parent="."]

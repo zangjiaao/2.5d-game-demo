@@ -48,6 +48,10 @@ func _ready() -> void:
 			if child is CameraVistaZone:
 				child.bind_camera(overworld_camera)
 	_wire_puzzles()
+	_setup_visuals()
+
+
+func _setup_visuals() -> void:
 	# Apply Scheme D unified screen-space depth-aware Bayer occlusion to all town/overworld occluders!
 	Hd2dOcclusionSetup.apply_to_scene(self)
 
@@ -113,6 +117,7 @@ func place_party_at_spawn(spawn_id: String, party: PartyState) -> void:
 				p.arm_cooldown(0.9)
 	if overworld_camera != null:
 		overworld_camera.current = true
+		overworld_camera.snap_to_target()
 
 
 func set_active_exploration(active: bool) -> void:

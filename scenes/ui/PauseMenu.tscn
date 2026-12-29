@@ -88,7 +88,7 @@ theme_override_constants/separation = 14
 [node name="LoadSaveBtn" type="Button" parent="CenterPanel/VBox/ButtonsRow" unique_id=2141215734]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "读取上次篝火存档"
+text = "读取上次存档"
 
 [node name="ResumeBtn" type="Button" parent="CenterPanel/VBox/ButtonsRow" unique_id=404678604]
 layout_mode = 2
