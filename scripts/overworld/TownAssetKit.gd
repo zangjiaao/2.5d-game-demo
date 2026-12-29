@@ -19,6 +19,9 @@ func create(id: String) -> Node3D:
 		marker.position = Vector3(point[0], point[1], point[2])
 		model.add_child(marker)
 	for part in model.find_children("*", "MeshInstance3D", true, false):
+		if entry.get("vegetation", false):
+			Hd2dOcclusionSetup.equip_plant(part, entry.bounds[4] > 1.5 and not entry.sockets.has("Cliff"))
+			continue
 		for i in part.mesh.get_surface_count():
 			var mat := part.mesh.surface_get_material(i) as StandardMaterial3D
 			if mat:

@@ -52,4 +52,4 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 44.0
 offset_top = -62.0
-text = "← →  切换组件      1–4  分类      拖动旋转      滚轮缩放      R  复位"
+text = "← →  切换组件      1–4  分类      5  树木对照      拖动旋转      滚轮缩放      R  复位"
