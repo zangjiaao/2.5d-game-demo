@@ -55,7 +55,7 @@ func _process(_delta: float) -> void:
 	elif _stage == 1:
 		if _frames == 2:
 			# Halfway up the East wooden staircase: Floor 2 Bayer-dithers in while Floor 1 stays visible below!
-			_set_shot(Vector3(6.38, 1.68, 0.68), Hd2dWeatherController.Preset.SUNNY_BREEZE, 2, Vector3(0.8, 8.2, 14.5), Vector3(-1.4, 0.8, -0.4))
+			_set_shot(Vector3(6.38, 1.68, -0.15), Hd2dWeatherController.Preset.SUNNY_BREEZE, 2, Vector3(0.8, 8.2, 14.5), Vector3(-1.4, 0.8, -0.4))
 		elif _frames >= 32:
 			_save_shot("bc_interior_stairs_mid.png")
 			_stage = 2

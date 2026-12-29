@@ -397,7 +397,7 @@ func _build_interior() -> void:
 		["WestSuiteLamp",       Vector3(-4.25, F2_Y + 1.65, -3.25), Color(1.0, 0.74, 0.38), 2.55, 7.6, true,  0.14],
 		["EastRoomLamp",        Vector3( 1.25, F2_Y + 1.65, -3.25), Color(1.0, 0.72, 0.36), 2.50, 7.6, true,  0.14],
 		["StairLandingLamp",    Vector3( 5.85, F2_Y + 2.05, -2.55), Color(1.0, 0.76, 0.42), 1.85, 6.2, false, 0.0],
-		["BalconyLanternLight", Vector3( 8.45, F2_Y + 2.25,  3.25), Color(1.0, 0.70, 0.30), 3.45, 8.2, true,  0.20],
+		["BalconyLanternLight", Vector3( 8.20, F2_Y + 2.20,  2.85), Color(1.0, 0.72, 0.34), 3.60, 8.6, true,  0.18],
 	]:
 		var l2 := OmniLight3D.new()
 		l2.name = ldef2[0]
@@ -464,39 +464,42 @@ func _build_interior() -> void:
 	_add_box_col(cols, "F1_ColTableW",       Vector3(2.50, 1.5, 2.10), Vector3(-4.35, 0.75,  1.95),  6.0)
 	_add_box_col(cols, "F1_ColTableE",       Vector3(2.50, 1.5, 2.10), Vector3( 2.25, 0.75,  2.05), -7.0)
 	_add_box_col(cols, "F1_ColCornerSW",     Vector3(2.10, 1.5, 1.40), Vector3(-6.25, 0.75,  4.30))
-	_add_box_col(cols, "F1_ColUnderLanding", Vector3(2.05, 2.7, 3.25), Vector3( 6.45, 1.35, -3.55))
+	_add_box_col(cols, "F1_ColUnderLanding", Vector3(2.05, 2.7, 2.35), Vector3( 6.45, 1.35, -4.00))
+	# Solid under-stair wooden closet enclosure beneath the upper half of the ramp (eliminates hollow unreachable pocket!)
+	_add_box_col(cols, "F1_ColUnderStair",   Vector3(1.90, 1.35, 2.65), Vector3( 6.45, 0.675, -1.55))
 
-	# --- Continuous Smooth Convex Stair Ramp (1F Y=0.0, Z=+3.50 -> 2F Y=3.20, Z=-1.90, 31.6 deg!) ---
-	_add_convex_ramp_col(cols, "StairRampCol", 5.56, 7.28, 3.45, 0.0, -1.88, F2_Y, 0.45)
+	# --- Continuous Smooth Convex Stair Ramp (1F Y=0.0, Z=+2.55 -> 2F Y=3.20, Z=-2.78, 31.6 deg!) ---
+	_add_convex_ramp_col(cols, "StairRampCol", 5.56, 7.28, 2.55, 0.0, -2.78, F2_Y, 0.45)
 	# Unified West Stairwell Rail Wall: guards 1F side, Stair West edge AND 2F Stairwell West Banister!
-	_add_box_col(cols, "StairwellWestRail", Vector3(0.24, 4.40, 5.45), Vector3(5.46, 2.20, 0.78))
+	_add_box_col(cols, "StairwellWestRail", Vector3(0.24, 4.40, 5.40), Vector3(5.46, 2.20, -0.14))
 	# Floor 2 South Stairwell Guard Banister (OPEN underneath on 1F for entering stairs; SOLID waist rail on 2F!)
-	_add_box_col(cols, "F2_WellRailS",      Vector3(2.05, 1.55, 0.24), Vector3(6.45, F2_Y + 0.70, 3.44))
+	_add_box_col(cols, "F2_WellRailS",      Vector3(2.05, 1.55, 0.24), Vector3(6.45, F2_Y + 0.70, 2.50))
 
 	# --- Floor 2 Walkable Floor Deck Slabs (Top at EXACT Y = 3.20, leaving Stairwell Hole OPEN!) ---
 	_add_box_col(cols, "F2_DeckMain",        Vector3(12.90, 0.24, 10.20), Vector3(-0.95, F2_Y - 0.12,  0.00))
-	_add_box_col(cols, "F2_DeckNorthLand",   Vector3( 1.98, 0.24,  3.35), Vector3( 6.46, F2_Y - 0.12, -3.50))
-	_add_box_col(cols, "F2_DeckSouthBridge", Vector3( 2.10, 0.24,  1.72), Vector3( 6.50, F2_Y - 0.12,  4.26))
+	_add_box_col(cols, "F2_DeckNorthLand",   Vector3( 1.98, 0.24,  2.45), Vector3( 6.46, F2_Y - 0.12, -3.95))
+	_add_box_col(cols, "F2_DeckSouthBridge", Vector3( 2.10, 0.24,  2.66), Vector3( 6.50, F2_Y - 0.12,  3.79))
 	_add_box_col(cols, "F2_BalconyDeck",     Vector3( 2.95, 0.24,  5.70), Vector3( 8.82, F2_Y - 0.12,  2.12))
 
 	# --- Floor 2 Outer Perimeter Walls & Airtight East Balcony Railings (Y = 3.20 .. 6.80) ---
 	_add_box_col(cols, "F2_BoundN",      Vector3(16.0, 3.6, 0.7),  Vector3( 0.00, F2_Y + 1.80, -5.25))
 	_add_box_col(cols, "F2_BoundW",      Vector3(0.7,  3.6, 12.0), Vector3(-7.45, F2_Y + 1.80,  0.00))
 	_add_box_col(cols, "F2_BoundS",      Vector3(16.0, 3.6, 0.7),  Vector3( 0.00, F2_Y + 1.80,  5.25))
-	# East wall leaves South-East Balcony Doorway (Z in [+3.40 .. +4.95]) WIDE OPEN!
-	_add_box_col(cols, "F2_BoundE_Main", Vector3(0.7,  3.6, 8.55), Vector3( 7.45, F2_Y + 1.80, -0.92))
+	# East wall leaves WIDE 1.80m Balcony Doorway (Z in [+2.75 .. +4.55]) COMPLETELY OPEN in plain sight!
+	_add_box_col(cols, "F2_BoundE_Main",  Vector3(0.7,  3.6, 7.90), Vector3( 7.45, F2_Y + 1.80, -1.20))
+	_add_box_col(cols, "F2_BoundE_South", Vector3(0.7,  3.6, 0.65), Vector3( 7.45, F2_Y + 1.80,  4.88))
 	# Airtight East Balcony Perimeter Railings (prevents falling off 2F balcony!)
 	_add_box_col(cols, "F2_BalcRailE",   Vector3(0.30, 2.2, 5.90), Vector3(10.22, F2_Y + 1.10,  2.12))
 	_add_box_col(cols, "F2_BalcRailN",   Vector3(3.05, 2.2, 0.30), Vector3( 8.82, F2_Y + 1.10, -0.72))
 	_add_box_col(cols, "F2_BalcRailS",   Vector3(3.05, 2.2, 0.30), Vector3( 8.82, F2_Y + 1.10,  4.98))
 	_add_box_col(cols, "F2_BalcBarrel",  Vector3(1.65, 1.2, 0.90), Vector3( 8.70, F2_Y + 0.60, -0.05))
 
-	# --- Floor 2 Guest Room Partitions (with wide 1.75m open doorways!) & Furniture Colliders ---
+	# --- Floor 2 Guest Room Partitions (with wide 1.75m open doorways & 1.65m East Gallery!) ---
 	_add_box_col(cols, "F2_PartCenter",  Vector3(0.32, 2.2, 3.85), Vector3(-1.55, F2_Y + 1.10, -3.15))
-	_add_box_col(cols, "F2_PartEast",    Vector3(0.32, 2.2, 3.85), Vector3( 4.05, F2_Y + 1.10, -3.15))
+	_add_box_col(cols, "F2_PartEast",    Vector3(0.32, 2.2, 3.85), Vector3( 3.75, F2_Y + 1.10, -3.15))
 	_add_box_col(cols, "F2_PartS_1",     Vector3(2.45, 2.2, 0.32), Vector3(-6.16, F2_Y + 1.10, -1.25))
 	_add_box_col(cols, "F2_PartS_2",     Vector3(3.65, 2.2, 0.32), Vector3(-1.38, F2_Y + 1.10, -1.25))
-	_add_box_col(cols, "F2_PartS_3",     Vector3(1.98, 2.2, 0.32), Vector3( 3.19, F2_Y + 1.10, -1.25))
+	_add_box_col(cols, "F2_PartS_3",     Vector3(1.68, 2.2, 0.32), Vector3( 3.04, F2_Y + 1.10, -1.25))
 	# Furniture colliders on Floor 2
 	_add_box_col(cols, "F2_ColWestBed",  Vector3(1.75, 1.4, 2.30), Vector3(-5.95, F2_Y + 0.70, -3.72))
 	_add_box_col(cols, "F2_ColWestDesk", Vector3(1.55, 1.4, 1.25), Vector3(-2.68, F2_Y + 0.70, -4.25))
@@ -504,10 +507,10 @@ func _build_interior() -> void:
 	_add_box_col(cols, "F2_ColEastBed",  Vector3(1.75, 1.4, 2.30), Vector3(-0.56, F2_Y + 0.70, -3.72))
 	_add_box_col(cols, "F2_ColChimney",  Vector3(2.25, 3.4, 1.18), Vector3( 2.85, F2_Y + 1.70, -4.52))
 	_add_box_col(cols, "F2_ColShelf",    Vector3(1.36, 2.1, 0.56), Vector3( 1.04, F2_Y + 1.05, -4.82))
-	_add_box_col(cols, "F2_ColEastStand",Vector3(0.68, 1.2, 0.72), Vector3( 3.52, F2_Y + 0.60, -2.55))
+	_add_box_col(cols, "F2_ColEastStand",Vector3(0.66, 1.2, 0.70), Vector3( 3.26, F2_Y + 0.60, -2.55))
 	_add_box_col(cols, "F2_ColBench",    Vector3(1.95, 1.2, 0.72), Vector3(-1.35, F2_Y + 0.60, -0.68))
-	_add_box_col(cols, "F2_ColLuggage",  Vector3(1.05, 1.0, 0.68), Vector3( 3.15, F2_Y + 0.50, -0.68))
-	_add_box_col(cols, "F2_ColSideTbl",  Vector3(0.82, 1.2, 0.82), Vector3( 4.55, F2_Y + 0.60,  2.55))
+	_add_box_col(cols, "F2_ColLuggage",  Vector3(1.05, 1.0, 0.68), Vector3( 2.95, F2_Y + 0.50, -0.68))
+	_add_box_col(cols, "F2_ColSideTbl",  Vector3(0.76, 1.2, 0.76), Vector3( 6.72, F2_Y + 0.60, -4.48))
 
 	# =========================================================================
 	# 6. PLAYABLE LINO + SOUTH EXIT DOOR PORTAL BACK TO STREETSCAPE

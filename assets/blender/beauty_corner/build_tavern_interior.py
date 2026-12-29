@@ -676,10 +676,11 @@ def build_staircase():
     M = create_palette()
 
     # Ascends South -> North along East Wall: X in [5.58..7.22] (center 6.40, width 1.64m)
-    # Y from -3.35 (Z=0.0) to +1.85 (Z=3.20m): run=5.20m, rise=3.20m -> gentle 31.6 deg slope!
+    # Shifted 0.90m North (Y from -2.45 [Z=0.0] to +2.75 [Z=3.20m], 5.20m run, gentle 31.6 deg slope)
+    # so Floor 2 opens a bright, wide 2.5m South-East Balcony Hallway in plain sight of the player!
     st_x = 6.40
     st_w = 1.64
-    y0, y1 = -3.35, 1.85
+    y0, y1 = -2.45, 2.75
     n_steps = 15
     dy = (y1 - y0) / n_steps
     dz = F2_Z / n_steps
@@ -702,10 +703,10 @@ def build_staircase():
     # Chunky bottom & top newel posts
     add_box(col, "St_NewelBot", (st_x - st_w * 0.5 + 0.06, y0 - 0.08, 0.58), (0.16, 0.16, 1.16), M["wood_dark"], bevel=0.02)
     add_box(col, "St_NewelTop", (st_x - st_w * 0.5 + 0.06, y1 + 0.06, F2_Z + 0.54), (0.16, 0.16, 1.08), M["wood_dark"], bevel=0.02)
-    # Cozy under-stair barrel & crates tucked neatly beneath the north-east landing (X=6.4, Y=+2.7..+4.4, Z=0)
-    add_oak_barrel(col, M, "St_UnderBarrel1", (6.55, 3.35, 0.0), scale=0.92)
-    add_oak_barrel(col, M, "St_UnderBarrel2", (6.55, 4.30, 0.0), scale=0.84)
-    add_box(col, "St_UnderCrate", (5.65, 4.35, 0.34), (0.72, 0.72, 0.68), M["wood"], (0, 0, 8), bevel=0.02)
+    # Cozy under-stair barrel & crate tucked neatly beneath the north-east landing (Y=+3.6..+4.5, Z=0)
+    add_oak_barrel(col, M, "St_UnderBarrel1", (6.55, 3.65, 0.0), scale=0.90)
+    add_oak_barrel(col, M, "St_UnderBarrel2", (6.55, 4.50, 0.0), scale=0.82)
+    add_box(col, "St_UnderCrate", (5.68, 4.45, 0.34), (0.70, 0.70, 0.68), M["wood"], (0, 0, 8), bevel=0.02)
 
     return finalize_and_export(col, "SM_BC_TavernStaircase", floor_base_z=0.0)
 
@@ -721,51 +722,53 @@ def build_floor2():
     deck_z = Z0 - deck_t * 0.5
 
     # -------------------------------------------------------------------------
-    # 2F OAK FLOOR DECK WITH EXACT OPEN STAIRWELL CUTOUT (X: +5.50..+7.40, Y: -3.40..+1.85)
+    # 2F OAK FLOOR DECK WITH OPEN STAIRWELL CUTOUT (X: +5.50..+7.40, Y: -2.48..+2.75)
+    # Leaves a huge, completely visible 2.6m-wide South-East Balcony Hallway (Y: -5.10..-2.48)!
     # -------------------------------------------------------------------------
     # (1) Main Western & Central Deck: X in [-7.40 .. +5.50], Y in [-5.10 .. +5.10]
     add_box(col, "F2_DeckMain", (-0.95, 0.0, deck_z), (12.90, D + 0.10, deck_t), M["floor"], bevel=0.015)
-    # (2) North-East Top Stair Landing: X in [+5.50 .. +7.40], Y in [+1.85 .. +5.10]
-    add_box(col, "F2_DeckNorthLand", (6.45, 3.475, deck_z), (1.92, 3.30, deck_t), M["floor"], bevel=0.015)
-    # (3) South-East Hallway Bridge to Exterior Balcony: X in [+5.50 .. +7.40], Y in [-5.10 .. -3.40]
-    add_box(col, "F2_DeckSouthBridge", (6.45, -4.25, deck_z), (1.92, 1.72, deck_t), M["floor"], bevel=0.015)
+    # (2) North-East Top Stair Landing: X in [+5.50 .. +7.40], Y in [+2.75 .. +5.10]
+    add_box(col, "F2_DeckNorthLand", (6.45, 3.925, deck_z), (1.92, 2.40, deck_t), M["floor"], bevel=0.015)
+    # (3) Wide Sunlit South-East Balcony Foyer: X in [+5.50 .. +7.40], Y in [-5.10 .. -2.48]
+    add_box(col, "F2_DeckSouthBridge", (6.45, -3.79, deck_z), (1.92, 2.64, deck_t), M["floor"], bevel=0.015)
 
     # Stairwell Overlook Guard Banister (look straight down into Floor 1's tavern hall & fireplace!)
-    add_box(col, "F2_WellCurbW", (5.48, -0.78, Z0 + 0.06), (0.16, 5.40, 0.12), M["wood_dark"], bevel=0.015)
-    add_box(col, "F2_WellRailW", (5.48, -0.78, Z0 + 0.94), (0.14, 5.40, 0.12), M["wood_dark"], bevel=0.015)
-    for py in (-3.42, -2.40, -1.35, -0.30, 0.75, 1.85):
+    add_box(col, "F2_WellCurbW", (5.48, 0.135, Z0 + 0.06), (0.16, 5.36, 0.12), M["wood_dark"], bevel=0.015)
+    add_box(col, "F2_WellRailW", (5.48, 0.135, Z0 + 0.94), (0.14, 5.36, 0.12), M["wood_dark"], bevel=0.015)
+    for py in (-2.48, -1.44, -0.40, 0.64, 1.68, 2.75):
         add_box(col, f"F2_WellPostW_{py}", (5.48, py, Z0 + 0.48), (0.10, 0.10, 0.94), M["wood_dark"])
-    add_box(col, "F2_WellCurbS", (6.44, -3.44, Z0 + 0.06), (1.96, 0.16, 0.12), M["wood_dark"], bevel=0.015)
-    add_box(col, "F2_WellRailS", (6.44, -3.44, Z0 + 0.94), (1.96, 0.14, 0.12), M["wood_dark"], bevel=0.015)
+    add_box(col, "F2_WellCurbS", (6.44, -2.50, Z0 + 0.06), (1.96, 0.16, 0.12), M["wood_dark"], bevel=0.015)
+    add_box(col, "F2_WellRailS", (6.44, -2.50, Z0 + 0.94), (1.96, 0.14, 0.12), M["wood_dark"], bevel=0.015)
     for px in (6.10, 6.78):
-        add_box(col, f"F2_WellPostS_{px}", (px, -3.44, Z0 + 0.48), (0.10, 0.10, 0.94), M["wood_dark"])
+        add_box(col, f"F2_WellPostS_{px}", (px, -2.50, Z0 + 0.48), (0.10, 0.10, 0.94), M["wood_dark"])
 
     # -------------------------------------------------------------------------
     # 2F PERIMETER WALLS (WORLD-HEIGHT UV LOCKED TO [Z0, Z0+H] -> ZERO SEAM/SCALE MISMATCH!)
     # -------------------------------------------------------------------------
     add_box(col, "F2_WallN", (0, D * 0.5 + TH * 0.5, Z0 + H * 0.5), (W + TH * 2, TH, H), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
     add_box(col, "F2_WallW", (-W * 0.5 - TH * 0.5, 0, Z0 + H * 0.5), (TH, D, H), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
-    # East Wall split cleanly at Balcony Doorway (Y in [-5.10 .. -3.35], height 2.35m) — both pieces use IDENTICAL world-height UV!
-    add_box(col, "F2_WallE_Main", (W * 0.5 + TH * 0.5, 0.875, Z0 + H * 0.5), (TH, 8.45, H), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
-    add_box(col, "F2_WallE_Lint", (W * 0.5 + TH * 0.5, -4.225, Z0 + 2.35 + (H - 2.35) * 0.5), (TH, 1.75, H - 2.35), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
+    # East Wall split around wide 1.80m Balcony Doorway in PLAIN SIGHT (Y in [-4.55 .. -2.75], center -3.65!)
+    add_box(col, "F2_WallE_Main",  (W * 0.5 + TH * 0.5,  1.175, Z0 + H * 0.5), (TH, 7.85, H), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
+    add_box(col, "F2_WallE_South", (W * 0.5 + TH * 0.5, -4.825, Z0 + H * 0.5), (TH, 0.55, H), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
+    add_box(col, "F2_WallE_Lint",  (W * 0.5 + TH * 0.5, -3.650, Z0 + 2.35 + (H - 2.35) * 0.5), (TH, 1.80, H - 2.35), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
     # Symmetrical dark-oak doorframe casing wrapping cleanly around both inner & outer faces of the East wall!
-    add_box(col, "F2_BalcDoorPostN", (W * 0.5 + TH * 0.5, -3.36, Z0 + 1.18), (TH + 0.10, 0.20, 2.36), M["wood_dark"], bevel=0.02)
-    add_box(col, "F2_BalcDoorPostS", (W * 0.5 + TH * 0.5, -4.92, Z0 + 1.18), (TH + 0.10, 0.20, 2.36), M["wood_dark"], bevel=0.02)
-    add_box(col, "F2_BalcDoorHead",  (W * 0.5 + TH * 0.5, -4.14, Z0 + 2.38), (TH + 0.12, 1.78, 0.20), M["wood_dark"], bevel=0.02)
+    add_box(col, "F2_BalcDoorPostN", (W * 0.5 + TH * 0.5, -2.76, Z0 + 1.18), (TH + 0.10, 0.20, 2.36), M["wood_dark"], bevel=0.02)
+    add_box(col, "F2_BalcDoorPostS", (W * 0.5 + TH * 0.5, -4.54, Z0 + 1.18), (TH + 0.10, 0.20, 2.36), M["wood_dark"], bevel=0.02)
+    add_box(col, "F2_BalcDoorHead",  (W * 0.5 + TH * 0.5, -3.65, Z0 + 2.38), (TH + 0.12, 1.98, 0.20), M["wood_dark"], bevel=0.02)
 
-    # Low South Cutaway Wall (Z = 3.20 .. 4.16m) mapped with world-height UV (shows authentic bottom wainscoting only!)
-    add_box(col, "F2_WallS", (0, -D * 0.5 - TH * 0.5, Z0 + 0.48), (W + TH * 2, TH, 0.96), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
+    # Low South Cutaway Curb (0.52m high so 2F South hallway & Balcony Doorway stay 100% visible from camera!)
+    add_box(col, "F2_WallS", (0, -D * 0.5 - TH * 0.5, Z0 + 0.26), (W + TH * 2, TH, 0.52), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
     for wx in (-4.20, 0.0, 4.10):
-        add_box(col, f"F2_FrontWinSill_{wx}", (wx, -D * 0.5 - 0.10, Z0 + 0.94), (1.75, 0.42, 0.14), M["wood_dark"], bevel=0.02)
+        add_box(col, f"F2_FrontWinSill_{wx}", (wx, -D * 0.5 - 0.10, Z0 + 0.54), (1.75, 0.42, 0.12), M["wood_dark"], bevel=0.02)
 
     # Dark Octopath cutaway stage caps on all 2F outer walls
     add_box(col, "F2_CapN", (0, D * 0.5 + TH * 0.5, Z0 + H + 0.08), (W + TH * 2 + 0.12, TH + 0.12, 0.16), M["cutaway"])
     add_box(col, "F2_CapW", (-W * 0.5 - TH * 0.5, 0, Z0 + H + 0.08), (TH + 0.12, D + TH * 2 + 0.12, 0.16), M["cutaway"])
     add_box(col, "F2_CapE", ( W * 0.5 + TH * 0.5, 0, Z0 + H + 0.08), (TH + 0.12, D + TH * 2 + 0.12, 0.16), M["cutaway"])
-    add_box(col, "F2_CapS", (0, -D * 0.5 - TH * 0.5, Z0 + 1.02), (W + TH * 2 + 0.12, TH + 0.10, 0.12), M["cutaway"])
+    add_box(col, "F2_CapS", (0, -D * 0.5 - TH * 0.5, Z0 + 0.58), (W + TH * 2 + 0.12, TH + 0.10, 0.10), M["cutaway"])
 
     # Heavy 2F Wall Pilasters aligned to corners & partition wall (100% clear of all 2F West/North windows!)
-    for px in (-7.22, -1.55, 4.05, 7.22):
+    for px in (-7.22, -1.55, 3.75, 7.22):
         add_box(col, f"F2_PilN_{px}", (px, D * 0.5 - 0.10, Z0 + H * 0.5), (0.30, 0.24, H), M["wood_dark"], bevel=0.02)
     for py in (-4.88, 1.25, 4.88):
         add_box(col, f"F2_PilW_{py}", (-W * 0.5 + 0.10, py, Z0 + H * 0.5), (0.24, 0.30, H), M["wood_dark"], bevel=0.02)
@@ -787,15 +790,15 @@ def build_floor2():
     # Center Divider between West Guest Suite & East Chimney Guest Room (world-height UV -> crisp wainscoting!)
     add_box(col, "F2_PartCenter", (-1.55, 3.15, Z0 + ph * 0.5), (pt, 3.85, ph), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
     add_box(col, "F2_PartCenterCap", (-1.55, 3.15, Z0 + ph + 0.05), (pt + 0.08, 3.90, 0.10), M["wood_dark"], bevel=0.015)
-    # East Divider between East Guest Room & Stair Landing Hallway
-    add_box(col, "F2_PartEast", (4.05, 3.15, Z0 + ph * 0.5), (pt, 3.85, ph), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
-    add_box(col, "F2_PartEastCap", (4.05, 3.15, Z0 + ph + 0.05), (pt + 0.08, 3.90, 0.10), M["wood_dark"], bevel=0.015)
+    # East Divider shifted to X = +3.75 so Stair-to-Corridor East Gallery is a wide 1.65m (ZERO pinch-point!)
+    add_box(col, "F2_PartEast", (3.75, 3.15, Z0 + ph * 0.5), (pt, 3.85, ph), M["wainscot"], uv_mode="wainscot_wall", wall_z0=Z0, wall_h=H)
+    add_box(col, "F2_PartEastCap", (3.75, 3.15, Z0 + ph + 0.05), (pt + 0.08, 3.90, 0.10), M["wood_dark"], bevel=0.015)
 
     # South Corridor Partition Wall (Y = +1.25) with 2 wide 1.75m open doorways!
     for seg_name, x0, x1 in [
         ("PartS_1", -7.38, -4.95),
         ("PartS_2", -3.20,  0.45),
-        ("PartS_3",  2.20,  4.18),
+        ("PartS_3",  2.20,  3.88),
     ]:
         cx = (x0 + x1) * 0.5
         cw = x1 - x0
@@ -834,25 +837,27 @@ def build_floor2():
     add_guest_bed(col, M, "F2_EastBed", (-0.56, 3.72, Z0), M["quilt_crimson"])
     # Bookshelf flush against North wall facing South (X in [+0.42..+1.66], 100% clear of bed, chimney & East wall!)
     add_box(col, "F2_EastBookshelf", (1.04, 4.82, Z0 + 0.98), (1.24, 0.44, 1.96), M["bookshelf"], (0, 0, 0), bevel=0.02, uv_mode="fit_front")
-    add_box(col, "F2_EastNightstand", (3.52, 2.55, Z0 + 0.34), (0.58, 0.62, 0.68), M["wood_dark"], bevel=0.02)
-    add_cyl(col, "F2_EastCandle", (3.52, 2.55, Z0 + 0.80), 0.045, 0.04, 0.22, 8, M["candle"])
-    add_box(col, "F2_EastRug", (1.28, 2.65, Z0 + 0.015), (2.65, 1.88, 0.03), M["rug"], uv_mode="fit_top")
+    add_box(col, "F2_EastNightstand", (3.26, 2.55, Z0 + 0.34), (0.56, 0.60, 0.68), M["wood_dark"], bevel=0.02)
+    add_cyl(col, "F2_EastCandle", (3.26, 2.55, Z0 + 0.80), 0.045, 0.04, 0.22, 8, M["candle"])
+    add_box(col, "F2_EastRug", (1.18, 2.65, Z0 + 0.015), (2.55, 1.88, 0.03), M["rug"], uv_mode="fit_top")
 
     # -------------------------------------------------------------------------
-    # 2F SUNLIT WOODEN CORRIDOR & LANDING FURNISHINGS
+    # 2F SUNLIT WOODEN CORRIDOR & WIDE BALCONY FOYER FURNISHINGS
     # -------------------------------------------------------------------------
-    # Dedicated 4:1 woven crimson hallway runner (zero UV stretching, 3 crisp square-pixel medallions!)
+    # Dedicated 4:1 woven crimson hallway runner guiding the eye cleanly toward the Balcony Foyer!
     add_box(col, "F2_CorrRunner", (-0.95, -1.65, Z0 + 0.015), (7.40, 1.85, 0.03), M["runner"], uv_mode="fit_top")
-    # Oak Waiting Bench + Traveler's Luggage Trunks + Grounded West Wall Planter (parallel to West wall!)
+    # Welcoming woven crimson doormat right at the wide Balcony Doorway visually signaling the exit to the balcony!
+    add_box(col, "F2_BalcDoormat", (6.35, -3.65, Z0 + 0.015), (1.65, 1.15, 0.03), M["rug"], uv_mode="fit_top")
+    # Oak Waiting Bench + Traveler's Luggage Trunks + Grounded West Wall Planter
     add_box(col, "F2_CorrBenchSeat", (-1.35, 0.68, Z0 + 0.46), (1.85, 0.52, 0.09), M["wood"], bevel=0.02)
     for sx in (-0.75, 0.75):
         add_box(col, f"F2_CorrBenchLeg_{sx}", (-1.35 + sx, 0.68, Z0 + 0.23), (0.12, 0.44, 0.46), M["wood_dark"])
     add_box(col, "F2_CorrBenchBack", (-1.35, 0.90, Z0 + 0.80), (1.82, 0.09, 0.42), M["wood"], bevel=0.015)
-    add_box(col, "F2_Luggage1", (3.15, 0.68, Z0 + 0.26), (0.96, 0.56, 0.52), M["chest"], (0, 0, -6), bevel=0.02, uv_mode="fit_front")
+    add_box(col, "F2_Luggage1", (2.95, 0.68, Z0 + 0.26), (0.96, 0.56, 0.52), M["chest"], (0, 0, -6), bevel=0.02, uv_mode="fit_front")
     add_wooden_planter(col, M, "F2_WestPlanter", (-7.14, -1.95, Z0), length_y=1.24, depth_x=0.34, height=0.40)
-    # Small Corridor Side Table with candle beside Stairwell Overlook
-    add_cyl(col, "F2_OverlookTbl", (4.55, -2.55, Z0 + 0.38), 0.36, 0.36, 0.76, 10, M["wood_dark"])
-    add_cyl(col, "F2_OverlookCand", (4.55, -2.55, Z0 + 0.88), 0.045, 0.04, 0.22, 8, M["candle"])
+    # Cozy Candle Side Table tucked warmly in the North-East Top Landing corner (ZERO corridor obstruction!)
+    add_cyl(col, "F2_OverlookTbl", (6.72, 4.48, Z0 + 0.38), 0.34, 0.34, 0.76, 10, M["wood_dark"])
+    add_cyl(col, "F2_OverlookCand", (6.72, 4.48, Z0 + 0.88), 0.045, 0.04, 0.22, 8, M["candle"])
 
     return finalize_and_export(col, "SM_BC_TavernFloor2", floor_base_z=Z0)
 
@@ -877,14 +882,15 @@ def build_east_balcony():
         add_box(col, f"Balc_Strut_{sy}", (bx0 + 0.95, sy, Z0 - 0.72), (1.85, 0.22, 0.24), M["wood_dark"], (0, -34, 0), bevel=0.02)
         add_box(col, f"Balc_Joist_{sy}", (bcx, sy, Z0 - 0.26), (bw, 0.20, 0.20), M["wood_dark"])
 
-    # Exterior half-timber facade: BOTH right wall & doorway lintel share EXACT same top Z (Z0 + H2) & unified world-height UV!
-    # Constructed via parametric add_timber_bay() with posts at every bay edge & corner-to-corner knee braces (ZERO floating sticks!)
-    add_box(col, "Balc_ExtFacadeN", (bx0 + 0.56, -1.27, Z0 + H2 * 0.5), (0.08, 4.02, H2), M["wainscot"], uv_mode="wainscot_upper", wall_z0=Z0, wall_h=H2)
-    add_box(col, "Balc_ExtLint",    (bx0 + 0.56, -4.16, Z0 + 2.46 + (H2 - 2.46) * 0.5), (0.08, 1.76, H2 - 2.46), M["wainscot"], uv_mode="wainscot_upper", wall_z0=Z0, wall_h=H2)
-    # Two structured half-timber bays from doorway post (Y=-3.28) to North balcony corner (Y=+0.72), plus clean top plate across doorway!
-    add_timber_bay(col, M, "Balc_BayS", bx0 + 0.61, -3.28, -1.28, Z0, Z0 + H2, include_braces=True, add_mid_rail=True)
-    add_timber_bay(col, M, "Balc_BayN", bx0 + 0.61, -1.28,  0.72, Z0, Z0 + H2, include_braces=True, add_mid_rail=True)
-    add_box(col, "Balc_DoorTopPlate", (bx0 + 0.61, -4.16, Z0 + H2 - 0.10), (0.12, 1.80, 0.20), M["wood_dark"], bevel=0.015)
+    # Exterior half-timber facade aligned to the shifted wide Balcony Doorway (Y in [-4.56 .. -2.66])!
+    # Constructed via parametric add_timber_bay() with exact world-height UV across all 3 wall pieces!
+    add_box(col, "Balc_ExtFacadeN", (bx0 + 0.56, -0.97, Z0 + H2 * 0.5), (0.08, 3.38, H2), M["wainscot"], uv_mode="wainscot_upper", wall_z0=Z0, wall_h=H2)
+    add_box(col, "Balc_ExtLint",    (bx0 + 0.56, -3.61, Z0 + 2.46 + (H2 - 2.46) * 0.5), (0.08, 1.90, H2 - 2.46), M["wainscot"], uv_mode="wainscot_upper", wall_z0=Z0, wall_h=H2)
+    add_box(col, "Balc_ExtSouthP",  (bx0 + 0.56, -4.81, Z0 + H2 * 0.5), (0.08, 0.50, H2), M["wainscot"], uv_mode="wainscot_upper", wall_z0=Z0, wall_h=H2)
+    # Two symmetric 1.69m half-timber bays from North doorway post (Y=-2.66) to North balcony corner (Y=+0.72)!
+    add_timber_bay(col, M, "Balc_BayS", bx0 + 0.61, -2.66, -0.97, Z0, Z0 + H2, include_braces=True, add_mid_rail=True)
+    add_timber_bay(col, M, "Balc_BayN", bx0 + 0.61, -0.97,  0.72, Z0, Z0 + H2, include_braces=True, add_mid_rail=True)
+    add_box(col, "Balc_DoorTopPlate", (bx0 + 0.61, -3.86, Z0 + H2 - 0.10), (0.12, 2.42, 0.20), M["wood_dark"], bevel=0.015)
     add_box(col, "Balc_SouthCornerPost", (bx0 + 0.61, -4.98, Z0 + H2 * 0.5), (0.14, 0.16, H2), M["wood_dark"], bevel=0.015)
     # Terracotta timber eave awning protecting the balcony doorway & wall!
     add_box(col, "Balc_EaveRoof", (bx0 + 1.06, bcy, Z0 + 3.52), (1.65, bd + 0.45, 0.18), M["roof"], (0, 22, 0), bevel=0.02)
@@ -907,8 +913,8 @@ def build_east_balcony():
     # Cozy Balcony Details: 3D Oak Planters with lush foliage tops aligned parallel inside East railing (zero stretch/clip!)
     for fidx, fy in enumerate((-2.35, -0.75)):
         add_wooden_planter(col, M, f"Balc_Planter_{fidx}", (bx1 - 0.38, fy, Z0), length_y=1.18, depth_x=0.34, height=0.40)
-    # Hanging wall lantern mounted cleanly on the exterior wall beside the balcony doorway!
-    lx, ly, lz = bx0 + 0.64, -3.02, Z0 + 2.18
+    # Hanging wall lantern mounted cleanly on the exterior wall beside the wide balcony doorway!
+    lx, ly, lz = bx0 + 0.64, -2.42, Z0 + 2.18
     add_box(col, "Balc_LanArm", (lx + 0.18, ly, lz + 0.22), (0.48, 0.07, 0.07), M["iron"])
     add_cyl(col, "Balc_LanCap", (lx + 0.36, ly, lz + 0.12), 0.19, 0.05, 0.12, 6, M["iron"])
     add_box(col, "Balc_LanGlass", (lx + 0.36, ly, lz - 0.06), (0.22, 0.22, 0.28), M["candle"], uv_mode="fit_front")

@@ -121,7 +121,7 @@ func _test_beauty_corner_tavern_interior() -> void:
 		_assert(safe, "Interior %s stays grounded & bounded (pos=%s)" % [route[0], pos])
 
 	# 2. Continuous zero-cutscene climb UP East staircase (Y=0.0 -> Y=3.20) + dynamic Floor 2 reveal!
-	player.position = Vector3(6.38, 0.02, 3.85)
+	player.position = Vector3(6.38, 0.02, 3.05)
 	player.velocity = Vector3.ZERO
 	await get_tree().physics_frame
 	Input.action_press("move_up")
@@ -133,11 +133,11 @@ func _test_beauty_corner_tavern_interior() -> void:
 			break
 	Input.action_release("move_up")
 	floor_vis.force_sync_now()
-	_assert(climb_ok and player.position.y >= 3.12 and player.position.z < -2.0, "Player climbs continuously from 1F to 2F top landing (pos=%s)" % player.position)
+	_assert(climb_ok and player.position.y >= 3.12 and player.position.z < -2.9, "Player climbs continuously from 1F to 2F top landing (pos=%s)" % player.position)
 	_assert(floor_vis.current_floor2_opacity >= 0.98 and f2_root.visible, "Floor 2 smoothly becomes fully visible upstairs (op=%.2f)" % floor_vis.current_floor2_opacity)
 
 	# 3. Mid-staircase turnaround: walk halfway down stairs and continue down to 1F -> Floor 2 hides cleanly!
-	player.position = Vector3(6.38, 1.65, 0.78)
+	player.position = Vector3(6.38, 1.65, -0.15)
 	player.velocity = Vector3.ZERO
 	await get_tree().physics_frame
 	floor_vis.force_sync_now()
@@ -154,12 +154,12 @@ func _test_beauty_corner_tavern_interior() -> void:
 	floor_vis.force_sync_now()
 	_assert(desc_ok and player.position.y < 0.15 and floor_vis.current_floor2_opacity <= 0.05 and not f2_root.visible, "Turning back down stairs returns to 1F and hides Floor 2 (pos=%s)" % player.position)
 
-	# 4. Floor 2 Guest Rooms (West Suite & East Chimney Room), Stairwell Overlook Guard & Exterior East Balcony!
+	# 4. Floor 2 Guest Rooms, Stairwell Guard & ZERO-TELEPORT Walk from Corridor through Wide Balcony Foyer onto East Balcony!
 	for f2_test in [
 		["2F Enter West Guest Suite",     Vector3(-4.05, 3.22, -0.40), "move_up",    65, -1.80, -7.25, 7.25, "z_lt"],
 		["2F Enter East Chimney Room",    Vector3( 1.32, 3.22, -0.40), "move_up",    65, -1.80, -7.25, 7.25, "z_lt"],
 		["2F Stairwell Banister Guard",   Vector3( 4.65, 3.22,  0.50), "move_right", 65,  5.35, -7.25, 5.45, "x_lt"],
-		["2F Walk Out onto East Balcony", Vector3( 5.80, 3.22,  4.15), "move_right", 85,  8.20,  5.50, 10.15, "x_gt"],
+		["2F Walk Corridor->East Balcony",Vector3( 4.20, 3.22,  3.65), "move_right",110,  8.60,  4.00, 10.15, "x_gt"],
 		["2F East Balcony Rail Guard",    Vector3( 8.60, 3.22,  2.20), "move_right", 75, 10.15,  7.30, 10.15, "x_lt"],
 		["2F Balcony North Rail Guard",   Vector3( 8.80, 3.22,  1.20), "move_up",    75, -0.75,  7.30, 10.15, "z_gt"],
 	]:
