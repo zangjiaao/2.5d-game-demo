@@ -608,6 +608,23 @@ func _build_beauty_corner() -> void:
 	bark_fill.omni_range = 2.2
 	bark.add_child(bark_fill)
 
+	# Seamless Door Portal outside the Hero Tavern Porch -> BeautyCornerTavernInterior.tscn!
+	var tavern_door := Area3D.new()
+	tavern_door.name = "TavernDoorPortal"
+	tavern_door.position = Vector3(-2.15, 0.02, 1.25)
+	tavern_door.set_script(load("res://scripts/overworld/BeautyCornerDoorLink.gd"))
+	tavern_door.set("target_scene_path", "res://scenes/overworld/BeautyCornerTavernInterior.tscn")
+	tavern_door.set("target_spawn_pos", Vector3(0.0, 0.02, 3.65))
+	tavern_door.set("target_facing_row", 2)
+	tavern_door.set("prompt_text", "[E] 推门进入酒馆")
+	var tdcs := CollisionShape3D.new()
+	var tdbs := BoxShape3D.new()
+	tdbs.size = Vector3(2.4, 2.2, 1.4)
+	tdcs.shape = tdbs
+	tdcs.position = Vector3(0.0, 1.0, 0.0)
+	tavern_door.add_child(tdcs)
+	root.add_child(tavern_door)
+
 	# =========================================================================
 	# 7. TELEPHOTO OBLIQUE OCTOPATH II CAMERA + CALIBRATED OPTICAL DOF
 	# =========================================================================

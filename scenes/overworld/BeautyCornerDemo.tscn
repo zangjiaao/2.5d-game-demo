@@ -1,35 +1,36 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/overworld/BeautyCornerPolish.gd" id="1_u48ka"]
-[ext_resource type="PackedScene" path="res://assets/models/beauty_corner/SM_BC_DioramaTerrace.glb" id="2_5crnb"]
-[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_stone_calm_albedo.png" id="3_0mhom"]
-[ext_resource type="PackedScene" path="res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb" id="3_uedts"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_ShopHouse.glb" id="4_0mhom"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Windmill.glb" id="5_ypvak"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_CargoCluster.glb" id="6_3wt5s"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_LampPost.glb" id="7_j7u6y"]
-[ext_resource type="Shader" path="res://assets/shaders/abyss_cloud_sea.gdshader" id="8_q80lj"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb" id="9_fmetn"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_PineTree.glb" id="10_my7ht"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_Cypress.glb" id="11_5k76h"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_FlowerBush.glb" id="12_f0uhr"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_WallGrass.glb" id="14_8t2kt"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_HangingIvy.glb" id="15_1sfuu"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_FernRock.glb" id="13_urpi8"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_BalconyIvy.glb" id="16_i5ss0"]
-[ext_resource type="Script" path="res://scripts/overworld/FlickerLight.gd" id="17_ynthw"]
-[ext_resource type="Shader" path="res://assets/shaders/soft_particle.gdshader" id="18_ql4ww"]
-[ext_resource type="Script" path="res://scripts/overworld/Hd2dWeatherController.gd" id="19_h1cj1"]
-[ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="20_o4ull"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/hero_walk.png" id="21_wejvo"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/eira_walk.png" id="22_bdrje"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_bark.png" id="23_lcem6"]
-[ext_resource type="Script" path="res://scripts/overworld/FollowCamera.gd" id="24_osa2q"]
-[ext_resource type="Shader" path="res://assets/shaders/hd2d_depth_dof.gdshader" id="25_v3end"]
-[ext_resource type="Shader" path="res://assets/shaders/chimney_motion.gdshader" id="5_q80lj"]
-[ext_resource type="Shader" path="res://assets/shaders/chimney_smoke.gdshader" id="6_fmetn"]
+[ext_resource type="Script" path="res://scripts/overworld/BeautyCornerPolish.gd" id="1_ypvak"]
+[ext_resource type="PackedScene" path="res://assets/models/beauty_corner/SM_BC_DioramaTerrace.glb" id="2_3wt5s"]
+[ext_resource type="Texture2D" path="res://assets/textures/beauty_corner/bc_stone_calm_albedo.png" id="3_j7u6y"]
+[ext_resource type="PackedScene" path="res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb" id="4_q80lj"]
+[ext_resource type="Shader" path="res://assets/shaders/chimney_motion.gdshader" id="5_fmetn"]
+[ext_resource type="Shader" path="res://assets/shaders/chimney_smoke.gdshader" id="6_my7ht"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_ShopHouse.glb" id="7_5k76h"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/orth/SM_Orth_Windmill.glb" id="8_f0uhr"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_CargoCluster.glb" id="9_urpi8"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_LampPost.glb" id="10_8t2kt"]
+[ext_resource type="Shader" path="res://assets/shaders/abyss_cloud_sea.gdshader" id="11_1sfuu"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb" id="12_i5ss0"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_PineTree.glb" id="13_ynthw"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_Cypress.glb" id="14_ql4ww"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_FlowerBush.glb" id="15_h1cj1"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_WallGrass.glb" id="16_o4ull"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_HangingIvy.glb" id="17_wejvo"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_FernRock.glb" id="18_bdrje"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_BalconyIvy.glb" id="19_lcem6"]
+[ext_resource type="Script" path="res://scripts/overworld/FlickerLight.gd" id="20_osa2q"]
+[ext_resource type="Shader" path="res://assets/shaders/soft_particle.gdshader" id="21_v3end"]
+[ext_resource type="Script" path="res://scripts/overworld/Hd2dWeatherController.gd" id="22_mfix6"]
+[ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="23_mqjcd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/hero_walk.png" id="24_p18tr"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/eira_walk.png" id="25_o3e6u"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_bark.png" id="26_gjax6"]
+[ext_resource type="Script" path="res://scripts/overworld/BeautyCornerDoorLink.gd" id="27_fmixr"]
+[ext_resource type="Script" path="res://scripts/overworld/FollowCamera.gd" id="28_7bfe5"]
+[ext_resource type="Shader" path="res://assets/shaders/hd2d_depth_dof.gdshader" id="29_db0xw"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mfix6"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjnno"]
 sky_top_color = Color(0.09, 0.15, 0.32, 1)
 sky_horizon_color = Color(0.88, 0.58, 0.38, 1)
 ground_bottom_color = Color(0.11, 0.13, 0.22, 1)
@@ -37,12 +38,12 @@ ground_horizon_color = Color(0.62, 0.46, 0.42, 1)
 sun_angle_max = 22.0
 sun_curve = 0.2
 
-[sub_resource type="Sky" id="Sky_mqjcd"]
-sky_material = SubResource("ProceduralSkyMaterial_mfix6")
+[sub_resource type="Sky" id="Sky_kysql"]
+sky_material = SubResource("ProceduralSkyMaterial_jjnno")
 
-[sub_resource type="Environment" id="Environment_p18tr"]
+[sub_resource type="Environment" id="Environment_dgoqw"]
 background_mode = 2
-sky = SubResource("Sky_mqjcd")
+sky = SubResource("Sky_kysql")
 ambient_light_source = 2
 ambient_light_color = Color(0.37, 0.46, 0.69, 1)
 ambient_light_sky_contribution = 0.08
@@ -65,68 +66,79 @@ fog_sun_scatter = 0.28
 fog_density = 0.004
 fog_aerial_perspective = 0.2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fmixr"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y1tpu"]
 albedo_color = Color(0.68, 0.64, 0.6, 1)
-albedo_texture = ExtResource("3_0mhom")
+albedo_texture = ExtResource("3_j7u6y")
 roughness = 0.92
 uv1_scale = Vector3(0.3125, 0.3125, 0.3125)
 uv1_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_7bfe5"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_xlxrd"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(7.6, 7.92, 7.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_db0xw"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_w1fte"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(7.6, 7.96, 7)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jjnno"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_283jg"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(6.4, 6.67, 5.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_kysql"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_1e8qe"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(16.8, 6.92, 4.3)
 
-[sub_resource type="BoxMesh" id="BoxMesh_dgoqw"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_msww3"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(5, 7.52, 8.1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_y1tpu"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_j4vkh"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(1.88, 2.02, 1.75)
 
-[sub_resource type="BoxMesh" id="BoxMesh_xlxrd"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_eqg3l"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(1.88, 2.12, 1.75)
 
-[sub_resource type="BoxMesh" id="BoxMesh_w1fte"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_pov27"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(1.48, 0.8, 1.45)
 
-[sub_resource type="BoxMesh" id="BoxMesh_283jg"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_d6qn5"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(7.49, 0.18, 5.18)
 
-[sub_resource type="BoxMesh" id="BoxMesh_1e8qe"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_c7baj"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(2.3, 0.18, 1.31)
 
-[sub_resource type="BoxMesh" id="BoxMesh_msww3"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_drxyw"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(0.81, 0.72, 0.42)
 
-[sub_resource type="BoxMesh" id="BoxMesh_j4vkh"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_3a500"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(16.2, 0.75, 0.4)
 
-[sub_resource type="BoxMesh" id="BoxMesh_eqg3l"]
-material = SubResource("StandardMaterial3D_fmixr")
+[sub_resource type="BoxMesh" id="BoxMesh_m0bu6"]
+material = SubResource("StandardMaterial3D_y1tpu")
 size = Vector3(0.4, 0.76, 6.18)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_o3e6u"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fsp50"]
+shader = ExtResource("5_fmetn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o2dim"]
 render_priority = 0
-shader = ExtResource("8_q80lj")
+shader = ExtResource("6_my7ht")
+shader_parameter/density = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_d1red"]
+material = SubResource("ShaderMaterial_o2dim")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qmqdx"]
+render_priority = 0
+shader = ExtResource("11_1sfuu")
 shader_parameter/crest_color = Color(0.98, 0.72, 0.44, 1)
 shader_parameter/valley_color = Color(0.32, 0.3, 0.44, 1)
 shader_parameter/cloud_opacity = 0.86
@@ -136,11 +148,11 @@ shader_parameter/phase_offset = 0.2
 shader_parameter/edge_fade_start = 0.42
 shader_parameter/depth_softness = null
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_gjax6"]
-material = SubResource("ShaderMaterial_o3e6u")
+[sub_resource type="PlaneMesh" id="PlaneMesh_lut8x"]
+material = SubResource("ShaderMaterial_qmqdx")
 size = Vector2(90, 90)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fmixr"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mk3d7"]
 emission_shape = 3
 emission_box_extents = Vector3(6.8, 2.2, 5.2)
 direction = Vector3(0.35, 0.22, -0.15)
@@ -152,98 +164,87 @@ scale_min = 0.65
 scale_max = 1.45
 color = Color(1, 0.86, 0.56, 0.62)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7bfe5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j64ow"]
 render_priority = 0
-shader = ExtResource("18_ql4ww")
+shader = ExtResource("21_v3end")
 shader_parameter/glow_boost = null
 shader_parameter/core_sharpness = null
 
-[sub_resource type="QuadMesh" id="QuadMesh_db0xw"]
-material = SubResource("ShaderMaterial_7bfe5")
+[sub_resource type="QuadMesh" id="QuadMesh_y5hyl"]
+material = SubResource("ShaderMaterial_j64ow")
 size = Vector2(0.085, 0.085)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3a500"]
-shader = ExtResource("5_q80lj")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0bu6"]
-render_priority = 0
-shader = ExtResource("6_fmetn")
-shader_parameter/density = null
-
-[sub_resource type="QuadMesh" id="QuadMesh_fsp50"]
-material = SubResource("ShaderMaterial_m0bu6")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_y1tpu"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_d868y"]
 size = Vector3(15.4, 0.44, 11.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xlxrd"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ojkvm"]
 size = Vector3(9.8, 0.14, 4.4)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_w1fte"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdk8k"]
 size = Vector3(16.2, 2.8, 6.5)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mk3d7"]
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yiyrn"]
 points = PackedVector3Array(2.4, -0.15, 0.52, 2.4, 0, 0.52, 2.4, 2.66, -4.43, 2.4, 2.66, -4.95, 2.4, -0.15, -4.95, 4.9, -0.15, 0.52, 4.9, 0, 0.52, 4.9, 2.66, -4.43, 4.9, 2.66, -4.95, 4.9, -0.15, -4.95)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_msww3"]
-size = Vector3(0.5, 5, 16.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_j4vkh"]
-size = Vector3(0.5, 5, 16.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_eqg3l"]
-size = Vector3(16, 4, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ojkvm"]
-size = Vector3(16.2, 2.5, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wdk8k"]
-size = Vector3(11.2, 2.5, 0.42)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_yiyrn"]
-size = Vector3(1.5, 2.5, 0.42)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_xlhea"]
-size = Vector3(0.38, 5, 5.1)
+size = Vector3(0.5, 5, 16.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_efdkq"]
-size = Vector3(0.38, 5, 5.1)
+size = Vector3(0.5, 5, 16.8)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1e8qe"]
-size = Vector3(7.5, 5, 5.2)
+[sub_resource type="BoxShape3D" id="BoxShape3D_t8ws4"]
+size = Vector3(16, 4, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rhrce"]
-size = Vector3(2.34, 0.5, 1.34)
+size = Vector3(16.2, 2.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0126"]
-size = Vector3(1.86, 1, 0.56)
+size = Vector3(11.2, 2.5, 0.42)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dr5v4"]
-size = Vector3(1.35, 1.2, 1.08)
+size = Vector3(1.5, 2.5, 0.42)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2n3q5"]
-size = Vector3(1.12, 1, 0.91)
+size = Vector3(0.38, 5, 5.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jxh8l"]
-size = Vector3(0.5, 2.5, 0.5)
+size = Vector3(0.38, 5, 5.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7xax6"]
-size = Vector3(5, 4, 4.1)
+size = Vector3(7.5, 5, 5.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y7lfb"]
-size = Vector3(5.8, 4, 4.64)
+size = Vector3(2.34, 0.5, 1.34)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1fcyg"]
-size = Vector3(2.8, 4, 2.8)
+size = Vector3(1.86, 1, 0.56)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_b70vo"]
+size = Vector3(1.35, 1.2, 1.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bu3lb"]
+size = Vector3(1.12, 1, 0.91)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vspjc"]
+size = Vector3(0.5, 2.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4tmsy"]
+size = Vector3(5, 4, 4.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ldvff"]
+size = Vector3(5.8, 4, 4.64)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m1xk8"]
+size = Vector3(2.8, 4, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i0frf"]
 size = Vector3(1.6, 1.4, 1.3)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pov27"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lo2ef"]
 radius = 0.32
 height = 1.2
 
-[sub_resource type="Shader" id="Shader_d6qn5"]
+[sub_resource type="Shader" id="Shader_1dw76"]
 code = "
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
@@ -256,19 +257,19 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7baj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwwhp"]
 render_priority = 0
-shader = SubResource("Shader_d6qn5")
+shader = SubResource("Shader_1dw76")
 
-[sub_resource type="QuadMesh" id="QuadMesh_drxyw"]
-material = SubResource("ShaderMaterial_c7baj")
+[sub_resource type="QuadMesh" id="QuadMesh_1vkpt"]
+material = SubResource("ShaderMaterial_lwwhp")
 size = Vector2(0.92, 0.6)
 orientation = 1
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_3a500"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_vuk4y"]
 radius = 1.0
 
-[sub_resource type="Shader" id="Shader_m0bu6"]
+[sub_resource type="Shader" id="Shader_62jt8"]
 code = "
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
@@ -281,16 +282,16 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fsp50"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ttt0"]
 render_priority = 0
-shader = SubResource("Shader_m0bu6")
+shader = SubResource("Shader_62jt8")
 
-[sub_resource type="QuadMesh" id="QuadMesh_o2dim"]
-material = SubResource("ShaderMaterial_fsp50")
+[sub_resource type="QuadMesh" id="QuadMesh_2w8nb"]
+material = SubResource("ShaderMaterial_1ttt0")
 size = Vector2(0.88, 0.56)
 orientation = 1
 
-[sub_resource type="Shader" id="Shader_d1red"]
+[sub_resource type="Shader" id="Shader_xgeja"]
 code = "
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
@@ -303,18 +304,21 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qmqdx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h8qg7"]
 render_priority = 0
-shader = SubResource("Shader_d1red")
+shader = SubResource("Shader_xgeja")
 
-[sub_resource type="QuadMesh" id="QuadMesh_lut8x"]
-material = SubResource("ShaderMaterial_qmqdx")
+[sub_resource type="QuadMesh" id="QuadMesh_camaj"]
+material = SubResource("ShaderMaterial_h8qg7")
 size = Vector2(0.96, 0.6)
 orientation = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mk3d7"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_oea2f"]
+size = Vector3(2.4, 2.2, 1.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4vy0m"]
 render_priority = -10
-shader = ExtResource("25_v3end")
+shader = ExtResource("29_db0xw")
 shader_parameter/focus_distance = null
 shader_parameter/focus_near_margin = 2.6
 shader_parameter/focus_far_margin = 3.2
@@ -336,17 +340,17 @@ shader_parameter/contrast_boost = 1.06
 shader_parameter/vignette_color = Color(0.05, 0.06, 0.12, 1)
 shader_parameter/vignette_strength = 0.55
 
-[sub_resource type="QuadMesh" id="QuadMesh_j64ow"]
-material = SubResource("ShaderMaterial_mk3d7")
+[sub_resource type="QuadMesh" id="QuadMesh_7w3ka"]
+material = SubResource("ShaderMaterial_4vy0m")
 size = Vector2(2, 2)
 
-[node name="BeautyCornerDemo" type="Node3D" unique_id=870589270]
-script = ExtResource("1_u48ka")
+[node name="BeautyCornerDemo" type="Node3D" unique_id=2080794595]
+script = ExtResource("1_ypvak")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=717564270]
-environment = SubResource("Environment_p18tr")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1974013408]
+environment = SubResource("Environment_dgoqw")
 
-[node name="OctopathGoldenSun" type="DirectionalLight3D" parent="." unique_id=1626385030]
+[node name="OctopathGoldenSun" type="DirectionalLight3D" parent="." unique_id=763433533]
 transform = Transform3D(0.64278764, 0.4502696, -0.619743, 0, 0.809017, 0.58778524, 0.76604444, -0.3778211, 0.52002615, 0, 0, 0)
 light_color = Color(1, 0.91, 0.73, 1)
 light_energy = 1.4
@@ -357,394 +361,394 @@ directional_shadow_mode = 1
 directional_shadow_fade_start = 0.84
 directional_shadow_max_distance = 52.0
 
-[node name="DioramaWorld" type="Node3D" parent="." unique_id=856996496]
+[node name="DioramaWorld" type="Node3D" parent="." unique_id=690137282]
 
-[node name="DioramaTerrace" type="Node3D" parent="DioramaWorld" unique_id=81485274]
+[node name="DioramaTerrace" type="Node3D" parent="DioramaWorld" unique_id=1886193764]
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/DioramaTerrace" unique_id=873106209 instance=ExtResource("2_5crnb")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/DioramaTerrace" unique_id=873106209 instance=ExtResource("2_3wt5s")]
 
-[node name="EastShopBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1931983867]
+[node name="EastShopBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=482331734]
 transform = Transform3D(0.7880108, 0, -0.6156615, 0, 1, 0, 0.6156615, 0, 0.7880108, 11, -5.14, -3)
-mesh = SubResource("BoxMesh_7bfe5")
-
-[node name="WestShopBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=600148453]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -11.6, -4.15, -3)
-mesh = SubResource("BoxMesh_db0xw")
-
-[node name="UpperShopBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1568783296]
-transform = Transform3D(0.92718387, 0, -0.3746066, 0, 1, 0, 0.3746066, 0, 0.92718387, 5.35, -0.7, -9.65)
-mesh = SubResource("BoxMesh_jjnno")
-
-[node name="SouthCliffBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1555357322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -5.7, 7.53)
-mesh = SubResource("BoxMesh_kysql")
-
-[node name="WestCliffBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1294485388]
-transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, -11.05, -4.22, 1.85)
-mesh = SubResource("BoxMesh_dgoqw")
-
-[node name="EastPlanter" type="MeshInstance3D" parent="DioramaWorld" unique_id=1320297407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.94, -1.42, 5.94)
-mesh = SubResource("BoxMesh_y1tpu")
-
-[node name="WestPlanter" type="MeshInstance3D" parent="DioramaWorld" unique_id=1219913714]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, -1.26, 6.53)
 mesh = SubResource("BoxMesh_xlxrd")
 
-[node name="LowerPlanter" type="MeshInstance3D" parent="DioramaWorld" unique_id=667107308]
-transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -3.85, -2, 7.6)
+[node name="WestShopBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1431640630]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -11.6, -4.15, -3)
 mesh = SubResource("BoxMesh_w1fte")
 
-[node name="PlinthBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=490985248]
-transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.6, 0.06, -2.85)
+[node name="UpperShopBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1879609845]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 5.35, -0.7, -9.65)
 mesh = SubResource("BoxMesh_283jg")
 
-[node name="PorchBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=918958826]
-transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.22, 0.06, 0.22)
+[node name="SouthCliffBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=2044281647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -5.7, 7.53)
 mesh = SubResource("BoxMesh_1e8qe")
 
-[node name="CopingJoint" type="MeshInstance3D" parent="DioramaWorld" unique_id=1959227876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 2.99, -4.68)
+[node name="WestCliffBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=830357065]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, -11.05, -4.22, 1.85)
 mesh = SubResource("BoxMesh_msww3")
 
-[node name="NorthCoping" type="MeshInstance3D" parent="DioramaWorld" unique_id=427312636]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3, -10.88)
+[node name="EastPlanter" type="MeshInstance3D" parent="DioramaWorld" unique_id=1544336487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.94, -1.42, 5.94)
 mesh = SubResource("BoxMesh_j4vkh")
 
-[node name="EastCoping" type="MeshInstance3D" parent="DioramaWorld" unique_id=948333517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.04, 3, -7.66)
+[node name="WestPlanter" type="MeshInstance3D" parent="DioramaWorld" unique_id=1256519883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, -1.26, 6.53)
 mesh = SubResource("BoxMesh_eqg3l")
 
-[node name="OctopathHeroTavern" type="Node3D" parent="DioramaWorld" unique_id=1516511004]
+[node name="LowerPlanter" type="MeshInstance3D" parent="DioramaWorld" unique_id=894859085]
+transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -3.85, -2, 7.6)
+mesh = SubResource("BoxMesh_pov27")
+
+[node name="PlinthBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=1562667116]
+transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.6, 0.06, -2.85)
+mesh = SubResource("BoxMesh_d6qn5")
+
+[node name="PorchBase" type="MeshInstance3D" parent="DioramaWorld" unique_id=777010342]
+transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.22, 0.06, 0.22)
+mesh = SubResource("BoxMesh_c7baj")
+
+[node name="CopingJoint" type="MeshInstance3D" parent="DioramaWorld" unique_id=82645148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 2.99, -4.68)
+mesh = SubResource("BoxMesh_drxyw")
+
+[node name="NorthCoping" type="MeshInstance3D" parent="DioramaWorld" unique_id=489229385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3, -10.88)
+mesh = SubResource("BoxMesh_3a500")
+
+[node name="EastCoping" type="MeshInstance3D" parent="DioramaWorld" unique_id=1911931484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.04, 3, -7.66)
+mesh = SubResource("BoxMesh_m0bu6")
+
+[node name="OctopathHeroTavern" type="Node3D" parent="DioramaWorld" unique_id=1164973664]
 transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.6, 0.14, -2.85)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/OctopathHeroTavern" unique_id=300488778 instance=ExtResource("3_uedts")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/OctopathHeroTavern" unique_id=300488778 instance=ExtResource("4_q80lj")]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)
 
-[node name="ChimneySmoke" type="GPUParticles3D" parent="DioramaWorld/OctopathHeroTavern" unique_id=1965726327]
+[node name="ChimneySmoke" type="GPUParticles3D" parent="DioramaWorld/OctopathHeroTavern" unique_id=1874601548]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 2.5440001, 9.84, -1.1999999)
 cast_shadow = 0
 amount = 96
 lifetime = 4.6
 preprocess = 4.6
 visibility_aabb = AABB(-11, -1, -11, 22, 9, 22)
-process_material = SubResource("ShaderMaterial_3a500")
-draw_pass_1 = SubResource("QuadMesh_fsp50")
+process_material = SubResource("ShaderMaterial_fsp50")
+draw_pass_1 = SubResource("QuadMesh_d1red")
 
-[node name="UpperBgHouse" type="Node3D" parent="DioramaWorld" unique_id=1427570663]
+[node name="UpperBgHouse" type="Node3D" parent="DioramaWorld" unique_id=1594075661]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -6.1, 2.66, -9.4)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgHouse" unique_id=286285491 instance=ExtResource("4_0mhom")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgHouse" unique_id=286285491 instance=ExtResource("7_5k76h")]
 transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 0.84, 0, 0, 0)
 
-[node name="UpperBgWindmill" type="Node3D" parent="DioramaWorld" unique_id=383834471]
-transform = Transform3D(0.92718387, 0, -0.3746066, 0, 1, 0, 0.3746066, 0, 0.92718387, -0.45, 2.66, -9.4)
+[node name="UpperBgWindmill" type="Node3D" parent="DioramaWorld" unique_id=409350902]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, -0.45, 2.66, -9.4)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgWindmill" unique_id=1951990786 instance=ExtResource("5_ypvak")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgWindmill" unique_id=1358855959 instance=ExtResource("8_f0uhr")]
 transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 0, 0, 0)
 
-[node name="UpperBgCargo" type="Node3D" parent="DioramaWorld" unique_id=1520795173]
+[node name="UpperBgCargo" type="Node3D" parent="DioramaWorld" unique_id=1161836329]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -3.05, 2.66, -8.05)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgCargo" unique_id=1497068990 instance=ExtResource("6_3wt5s")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgCargo" unique_id=1497068990 instance=ExtResource("9_urpi8")]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
 
-[node name="UpperBgLamp" type="Node3D" parent="DioramaWorld" unique_id=1801279274]
+[node name="UpperBgLamp" type="Node3D" parent="DioramaWorld" unique_id=673211877]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 1.8, 2.66, -5.12)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgLamp" unique_id=683775207 instance=ExtResource("7_j7u6y")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgLamp" unique_id=683775207 instance=ExtResource("10_8t2kt")]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
 
-[node name="@OmniLight3D@2" type="OmniLight3D" parent="DioramaWorld" unique_id=1544849537]
+[node name="@OmniLight3D@2" type="OmniLight3D" parent="DioramaWorld" unique_id=165241847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 5.4, -5.12)
 light_color = Color(1, 0.66, 0.28, 1)
 light_energy = 2.0
 omni_range = 7.0
 
-[node name="WestShopHouse" type="Node3D" parent="DioramaWorld" unique_id=1404185414]
+[node name="WestShopHouse" type="Node3D" parent="DioramaWorld" unique_id=1800529653]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -11.6, -0.2, -3)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/WestShopHouse" unique_id=1504076949 instance=ExtResource("4_0mhom")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/WestShopHouse" unique_id=1154841425 instance=ExtResource("7_5k76h")]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)
 
-[node name="UpperShopHouse" type="Node3D" parent="DioramaWorld" unique_id=1590776501]
-transform = Transform3D(0.92718387, 0, -0.3746066, 0, 1, 0, 0.3746066, 0, 0.92718387, 5.35, 2.66, -9.65)
+[node name="UpperShopHouse" type="Node3D" parent="DioramaWorld" unique_id=2016231106]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 5.35, 2.66, -9.65)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperShopHouse" unique_id=1131830862 instance=ExtResource("4_0mhom")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperShopHouse" unique_id=48272246 instance=ExtResource("7_5k76h")]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)
 
-[node name="EastShopHouse" type="Node3D" parent="DioramaWorld" unique_id=1457758089]
+[node name="EastShopHouse" type="Node3D" parent="DioramaWorld" unique_id=495529125]
 transform = Transform3D(0.7880108, 0, -0.6156615, 0, 1, 0, 0.6156615, 0, 0.7880108, 11, -1.2, -3)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/EastShopHouse" unique_id=1173434722 instance=ExtResource("4_0mhom")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/EastShopHouse" unique_id=702726499 instance=ExtResource("7_5k76h")]
 transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, 0, 0, 0)
 
-[node name="BenchCargo" type="Node3D" parent="DioramaWorld" unique_id=802519904]
+[node name="BenchCargo" type="Node3D" parent="DioramaWorld" unique_id=1208938186]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -7.05, 0, 1.05)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/BenchCargo" unique_id=397831355 instance=ExtResource("6_3wt5s")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/BenchCargo" unique_id=1890771756 instance=ExtResource("9_urpi8")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 
-[node name="TavernCargo" type="Node3D" parent="DioramaWorld" unique_id=253169201]
+[node name="TavernCargo" type="Node3D" parent="DioramaWorld" unique_id=436038694]
 transform = Transform3D(0.92050487, 0, -0.39073113, 0, 1, 0, 0.39073113, 0, 0.92050487, 1.4, 0.02, 0.05)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/TavernCargo" unique_id=449477524 instance=ExtResource("6_3wt5s")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/TavernCargo" unique_id=2034150184 instance=ExtResource("9_urpi8")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
 
-[node name="AbyssSunsetCloudSea" type="MeshInstance3D" parent="DioramaWorld" unique_id=992585166]
+[node name="AbyssSunsetCloudSea" type="MeshInstance3D" parent="DioramaWorld" unique_id=1482327085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -5.2, -4)
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_gjax6")
+mesh = SubResource("PlaneMesh_lut8x")
 
-[node name="PixelFoliage" type="Node3D" parent="DioramaWorld" unique_id=243544067]
+[node name="PixelFoliage" type="Node3D" parent="DioramaWorld" unique_id=644279813]
 
-[node name="FgTree_SW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=859392976]
+[node name="FgTree_SW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1414524095]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -7.4, -0.28, 6.53)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/FgTree_SW" unique_id=1803158147 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/FgTree_SW" unique_id=1803158147 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
 
-[node name="FgTree_SE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=79037181]
+[node name="FgTree_SE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=735964316]
 transform = Transform3D(0.95105654, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.95105654, 6.86, -0.48, 5.94)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/FgTree_SE" unique_id=1309295518 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/FgTree_SE" unique_id=1309295518 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 
-[node name="MidTree_W" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=327349364]
+[node name="MidTree_W" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1085639003]
 transform = Transform3D(0.7431448, 0, 0.6691306, 0, 1, 0, -0.6691306, 0, 0.7431448, -7.6, 0.14, -2.6)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/MidTree_W" unique_id=936476673 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/MidTree_W" unique_id=1868442788 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 0, 0, 0)
 
-[node name="UpperTree_NW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1129379371]
+[node name="UpperTree_NW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=431339050]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -9, 2.64, -6.2)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/UpperTree_NW" unique_id=136377998 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/UpperTree_NW" unique_id=1475969418 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 0, 0, 0)
 
-[node name="UpperTree_NE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1920065021]
+[node name="UpperTree_NE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1429512601]
 transform = Transform3D(0.8480481, 0, -0.52991927, 0, 1, 0, 0.52991927, 0, 0.8480481, 6.05, 2.55, -6.3)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/UpperTree_NE" unique_id=701115134 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/UpperTree_NE" unique_id=1065795475 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.14, 0, 0, 0, 1.14, 0, 0, 0, 1.14, 0, 0, 0)
 
-[node name="UpperCypress_C" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1302634860]
+[node name="UpperCypress_C" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=727202817]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -2.8, 2.66, -9.7)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/UpperCypress_C" unique_id=1649894783 instance=ExtResource("11_5k76h")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/UpperCypress_C" unique_id=1649894783 instance=ExtResource("14_ql4ww")]
 transform = Transform3D(1.08, 0, 0, 0, 1.08, 0, 0, 0, 1.08, 0, 0, 0)
 
-[node name="WestGardenTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=292811414]
+[node name="WestGardenTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1090597200]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -12.8, -0.46, 2.75)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestGardenTree" unique_id=102122690 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestGardenTree" unique_id=546098686 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
 
-[node name="WestSlopeTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1854909419]
+[node name="WestSlopeTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1364874680]
 transform = Transform3D(0.7880108, 0, -0.6156615, 0, 1, 0, 0.6156615, 0, 0.7880108, -11.4, -0.48, 4.32)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestSlopeTree" unique_id=290372996 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestSlopeTree" unique_id=2070542613 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.42, 0, 0, 0, 1.42, 0, 0, 0, 1.42, 0, 0, 0)
 
-[node name="WestTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=274958611]
+[node name="WestTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1923997448]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -8.75, 0.1, 2)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestTree" unique_id=207041729 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestTree" unique_id=2061930122 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="EastTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=949688365]
-transform = Transform3D(0.97437006, 0, 0.22495106, 0, 1, 0, -0.22495106, 0, 0.97437006, 8.9, -0.5, 1)
+[node name="EastTree" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1834223068]
+transform = Transform3D(0.97437006, 0, 0.22495104, 0, 1, 0, -0.22495104, 0, 0.97437006, 8.9, -0.5, 1)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/EastTree" unique_id=1909197080 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/EastTree" unique_id=1040824636 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.48, 0, 0, 0, 1.48, 0, 0, 0, 1.48, 0, 0, 0)
 
-[node name="LowerTree_SW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=73770892]
+[node name="LowerTree_SW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=438795799]
 transform = Transform3D(0.54463905, 0, 0.83867055, 0, 1, 0, -0.83867055, 0, 0.54463905, -3.85, -1.65, 7.6)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/LowerTree_SW" unique_id=1798105840 instance=ExtResource("9_fmetn")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/LowerTree_SW" unique_id=1945177562 instance=ExtResource("12_i5ss0")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
-[node name="WestSlopePine" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1111890835]
+[node name="WestSlopePine" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=349975849]
 transform = Transform3D(0.93728197, 0, 0.34857205, 0, 1, 0, -0.34857205, 0, 0.93728197, -10.6, -0.48, 1.2)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestSlopePine" unique_id=1411039943 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WestSlopePine" unique_id=1833660478 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.36, 0, 0, 0, 1.36, 0, 0, 0, 1.36, 0, 0, 0)
 
-[node name="BackPineW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=2002851076]
+[node name="BackPineW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=872628997]
 transform = Transform3D(0.8712138, 0, 0.49090374, 0, 1, 0, -0.49090374, 0, 0.8712138, -11.7, -1.5, -14.3)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/BackPineW" unique_id=622681871 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/BackPineW" unique_id=1882358628 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.96, 0, 0, 0, 1.96, 0, 0, 0, 1.96, 0, 0, 0)
 
-[node name="BackPineC" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=230890585]
+[node name="BackPineC" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=510805611]
 transform = Transform3D(0.8813034, 0, 0.47255078, 0, 1, 0, -0.47255078, 0, 0.8813034, -5.2, -1.9, -15)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/BackPineC" unique_id=1297842835 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/BackPineC" unique_id=1736873784 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.88, 0, 0, 0, 1.88, 0, 0, 0, 1.88, 0, 0, 0)
 
-[node name="BackPineE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1936731418]
+[node name="BackPineE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=880953454]
 transform = Transform3D(0.83867055, 0, 0.54463905, 0, 1, 0, -0.54463905, 0, 0.83867055, 0.5, -2.4, -15.8)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/BackPineE" unique_id=101274372 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/BackPineE" unique_id=1383510313 instance=ExtResource("13_ynthw")]
 transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
 
-[node name="RidgePine" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1880252723]
+[node name="RidgePine" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1331552083]
 transform = Transform3D(0.8910065, 0, 0.4539905, 0, 1, 0, -0.4539905, 0, 0.8910065, 9.3, -1.4, -10.8)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/RidgePine" unique_id=2035342880 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/RidgePine" unique_id=443446366 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
 
-[node name="EastPine" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1932095731]
-transform = Transform3D(0.92718387, 0, 0.3746066, 0, 1, 0, -0.3746066, 0, 0.92718387, 7.28, -0.7, -2)
+[node name="EastPine" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=971906040]
+transform = Transform3D(0.92718387, 0, 0.37460658, 0, 1, 0, -0.37460658, 0, 0.92718387, 7.28, -0.7, -2)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/EastPine" unique_id=1541432397 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/EastPine" unique_id=914683083 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.54, 0, 0, 0, 1.54, 0, 0, 0, 1.54, 0, 0, 0)
 
-[node name="LowerPine_SE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1478720652]
+[node name="LowerPine_SE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=399919862]
 transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 7.65, -1.8, 6.8)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/LowerPine_SE" unique_id=2115528605 instance=ExtResource("10_my7ht")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/LowerPine_SE" unique_id=1919523785 instance=ExtResource("13_ynthw")]
 transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 0, 0, 0)
 
-[node name="Bush_Porch" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=79277683]
+[node name="Bush_Porch" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=713472115]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -3.62, 0, 0.45)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_Porch" unique_id=608102118 instance=ExtResource("12_f0uhr")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_Porch" unique_id=1407269271 instance=ExtResource("15_h1cj1")]
 transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, 0, 0, 0)
 
-[node name="Bush_Rail" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=373767042]
+[node name="Bush_Rail" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=311192687]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 5.18, 0, 0.86)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_Rail" unique_id=112112311 instance=ExtResource("12_f0uhr")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_Rail" unique_id=1419309403 instance=ExtResource("15_h1cj1")]
 transform = Transform3D(1.33, 0, 0, 0, 1.33, 0, 0, 0, 1.33, 0, 0, 0)
 
-[node name="WallGrass_Cargo" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=669983514]
+[node name="WallGrass_Cargo" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1077425882]
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 1.28, 0.02, 0.66)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_Cargo" unique_id=1229449375 instance=ExtResource("14_8t2kt")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_Cargo" unique_id=289253771 instance=ExtResource("16_o4ull")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
-[node name="WallGrass_Bench" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=836415565]
+[node name="WallGrass_Bench" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=838406706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.54, 0.02, 1.9)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_Bench" unique_id=1580697199 instance=ExtResource("14_8t2kt")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_Bench" unique_id=666408815 instance=ExtResource("16_o4ull")]
 transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, 0, 0, 0)
 
-[node name="Ivy_SouthW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1910548698]
+[node name="Ivy_SouthW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=955420186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.18, 6.23)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_SouthW" unique_id=1625599458 instance=ExtResource("15_1sfuu")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_SouthW" unique_id=1481270931 instance=ExtResource("17_wejvo")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
 
-[node name="Ivy_SouthE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=127999109]
+[node name="Ivy_SouthE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=411185379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1.08, 6.23)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_SouthE" unique_id=1117811345 instance=ExtResource("15_1sfuu")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_SouthE" unique_id=304153435 instance=ExtResource("17_wejvo")]
 transform = Transform3D(1.26, 0, 0, 0, 1.26, 0, 0, 0, 1.26, 0, 0, 0)
 
-[node name="Bush_FgSW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=574042936]
+[node name="Bush_FgSW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=514897555]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -4.2, 0, 5)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_FgSW" unique_id=1407269271 instance=ExtResource("12_f0uhr")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_FgSW" unique_id=172978648 instance=ExtResource("15_h1cj1")]
 transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 0, 0, 0)
 
-[node name="Bush_FgSE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=65464397]
+[node name="Bush_FgSE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=451363785]
 transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 3.4, 0, 5.1)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_FgSE" unique_id=1445011448 instance=ExtResource("12_f0uhr")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_FgSE" unique_id=1771558873 instance=ExtResource("15_h1cj1")]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)
 
-[node name="Bush_StairBase" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=717914668]
+[node name="Bush_StairBase" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1272870633]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 1.6, 0, -0.6)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_StairBase" unique_id=1827345348 instance=ExtResource("12_f0uhr")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_StairBase" unique_id=214914117 instance=ExtResource("15_h1cj1")]
 transform = Transform3D(0.86, 0, 0, 0, 0.86, 0, 0, 0, 0.86, 0, 0, 0)
 
-[node name="Bush_TavernW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=628238029]
+[node name="Bush_TavernW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=284645574]
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, -7, 0.14, -0.4)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_TavernW" unique_id=1126349616 instance=ExtResource("12_f0uhr")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Bush_TavernW" unique_id=35842983 instance=ExtResource("15_h1cj1")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 
-[node name="Fern_CliffE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=479404301]
+[node name="Fern_CliffE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=875134293]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, 5.3, 0, 2.2)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Fern_CliffE" unique_id=2012635025 instance=ExtResource("13_urpi8")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Fern_CliffE" unique_id=2012635025 instance=ExtResource("18_bdrje")]
 
-[node name="Fern_StairE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1285319314]
+[node name="Fern_StairE" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1512497275]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 5.2, 0, -2)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Fern_StairE" unique_id=1807666479 instance=ExtResource("13_urpi8")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Fern_StairE" unique_id=128929225 instance=ExtResource("18_bdrje")]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, 0, 0)
 
-[node name="WallGrass_1" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=737390098]
+[node name="WallGrass_1" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1109933037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.14, -0.35)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_1" unique_id=289253771 instance=ExtResource("14_8t2kt")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_1" unique_id=824150745 instance=ExtResource("16_o4ull")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 
-[node name="WallGrass_2" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1370984104]
+[node name="WallGrass_2" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1281104231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -4.35)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_2" unique_id=1766026503 instance=ExtResource("14_8t2kt")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_2" unique_id=628180284 instance=ExtResource("16_o4ull")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
 
-[node name="WallGrass_3" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=163645532]
+[node name="WallGrass_3" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=672979565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 5.35)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_3" unique_id=450370748 instance=ExtResource("14_8t2kt")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/WallGrass_3" unique_id=1657576757 instance=ExtResource("16_o4ull")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 
-[node name="Ivy_RetainW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1609155025]
+[node name="Ivy_RetainW" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=261086299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 2.65, -4.45)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_RetainW" unique_id=1481270931 instance=ExtResource("15_1sfuu")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_RetainW" unique_id=1035596732 instance=ExtResource("17_wejvo")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
 
-[node name="Ivy_RetainC" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=634729399]
+[node name="Ivy_RetainC" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1785361984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2.65, -4.45)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_RetainC" unique_id=1476598620 instance=ExtResource("16_i5ss0")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_RetainC" unique_id=1476598620 instance=ExtResource("19_lcem6")]
 transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 0, 0, 0)
 
-[node name="Ivy_StairWall" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=1597500381]
+[node name="Ivy_StairWall" type="Node3D" parent="DioramaWorld/PixelFoliage" unique_id=178101913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 2.5, -4.45)
 
-[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_StairWall" unique_id=2090263397 instance=ExtResource("15_1sfuu")]
+[node name="MeshGLB" type="Node3D" parent="DioramaWorld/PixelFoliage/Ivy_StairWall" unique_id=1096029479 instance=ExtResource("17_wejvo")]
 transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 
-[node name="PracticalLights" type="Node3D" parent="." unique_id=1782885546]
+[node name="PracticalLights" type="Node3D" parent="." unique_id=226565515]
 
-[node name="StreetlampPool" type="OmniLight3D" parent="PracticalLights" unique_id=656765630]
+[node name="StreetlampPool" type="OmniLight3D" parent="PracticalLights" unique_id=1260847358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.07, 2.78, 1.65)
 light_color = Color(1, 0.62, 0.22, 1)
 light_energy = 2.4
 shadow_enabled = true
 shadow_blur = 1.6
 omni_attenuation = 1.45
-script = ExtResource("17_ynthw")
+script = ExtResource("20_osa2q")
 
-[node name="TavernPorchGlow" type="OmniLight3D" parent="PracticalLights" unique_id=200675280]
+[node name="TavernPorchGlow" type="OmniLight3D" parent="PracticalLights" unique_id=110460064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.25, 0.45)
 light_color = Color(1, 0.56, 0.18, 1)
 light_energy = 2.1
 omni_range = 4.6
 omni_attenuation = 1.5
-script = ExtResource("17_ynthw")
+script = ExtResource("20_osa2q")
 
-[node name="TavernWindowSpill" type="OmniLight3D" parent="PracticalLights" unique_id=227388525]
+[node name="TavernWindowSpill" type="OmniLight3D" parent="PracticalLights" unique_id=652010131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 3.8, 0.25)
 light_color = Color(1, 0.66, 0.26, 1)
 light_energy = 1.05
 omni_range = 6.5
 
-[node name="AbyssSunsetBounce" type="OmniLight3D" parent="PracticalLights" unique_id=1319422455]
+[node name="AbyssSunsetBounce" type="OmniLight3D" parent="PracticalLights" unique_id=725062808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.2, -1.5)
 light_color = Color(1, 0.7, 0.36, 1)
 light_energy = 0.35
 omni_range = 14.5
 
-[node name="LaneLight" type="SpotLight3D" parent="PracticalLights" unique_id=498845757]
+[node name="LaneLight" type="SpotLight3D" parent="PracticalLights" unique_id=335131446]
 transform = Transform3D(0.9684929, 0.23421587, -0.084642395, 0, 0.3398733, 0.9404712, 0.24904099, -0.9108397, 0.32916492, -1.3, 5, 4)
 light_color = Color(1, 0.94, 0.8, 1)
 light_energy = 16.0
@@ -752,249 +756,260 @@ spot_range = 9.0
 spot_attenuation = 1.6
 spot_angle = 38.0
 
-[node name="StairBounce" type="OmniLight3D" parent="PracticalLights" unique_id=138299968]
+[node name="StairBounce" type="OmniLight3D" parent="PracticalLights" unique_id=792310022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 3, -2.3)
 light_color = Color(1, 0.8, 0.52, 1)
 light_energy = 1.7
 omni_range = 4.6
 
-[node name="WarmDustMotes" type="GPUParticles3D" parent="." unique_id=1334354591]
+[node name="WarmDustMotes" type="GPUParticles3D" parent="." unique_id=1278328808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.2, 0.8)
 cast_shadow = 0
 amount = 38
 lifetime = 5.5
 preprocess = 3.5
-process_material = SubResource("ParticleProcessMaterial_fmixr")
-draw_pass_1 = SubResource("QuadMesh_db0xw")
+process_material = SubResource("ParticleProcessMaterial_mk3d7")
+draw_pass_1 = SubResource("QuadMesh_y5hyl")
 
-[node name="WeatherController" type="Node3D" parent="." unique_id=1095673050]
-script = ExtResource("19_h1cj1")
+[node name="WeatherController" type="Node3D" parent="." unique_id=6098112]
+script = ExtResource("22_mfix6")
 
-[node name="PlayableCollisions" type="Node3D" parent="." unique_id=3594600]
+[node name="PlayableCollisions" type="Node3D" parent="." unique_id=1621067539]
 
-[node name="FloorCobble" type="StaticBody3D" parent="PlayableCollisions" unique_id=1518115905]
+[node name="FloorCobble" type="StaticBody3D" parent="PlayableCollisions" unique_id=744245943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -0.22, 0.8)
 
-[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="PlayableCollisions/FloorCobble" unique_id=179093898]
-shape = SubResource("BoxShape3D_y1tpu")
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="PlayableCollisions/FloorCobble" unique_id=646906969]
+shape = SubResource("BoxShape3D_d868y")
 
-[node name="FloorSidewalk" type="StaticBody3D" parent="PlayableCollisions" unique_id=2022673132]
+[node name="FloorSidewalk" type="StaticBody3D" parent="PlayableCollisions" unique_id=215638276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.07, -2.55)
 
-[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="PlayableCollisions/FloorSidewalk" unique_id=1911712165]
-shape = SubResource("BoxShape3D_xlxrd")
-
-[node name="FloorUpper" type="StaticBody3D" parent="PlayableCollisions" unique_id=1300714379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.26, -7.85)
-
-[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="PlayableCollisions/FloorUpper" unique_id=2027103523]
-shape = SubResource("BoxShape3D_w1fte")
-
-[node name="StairRampCol" type="StaticBody3D" parent="PlayableCollisions" unique_id=1147163454]
-
-[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="PlayableCollisions/StairRampCol" unique_id=2066329227]
-shape = SubResource("ConvexPolygonShape3D_mk3d7")
-
-[node name="WallEastCliff" type="StaticBody3D" parent="PlayableCollisions" unique_id=2003661979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 2.3, -2.7)
-
-[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="PlayableCollisions/WallEastCliff" unique_id=183612666]
-shape = SubResource("BoxShape3D_msww3")
-
-[node name="WallWest" type="StaticBody3D" parent="PlayableCollisions" unique_id=834310096]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.3, -2.7)
-
-[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="PlayableCollisions/WallWest" unique_id=1475577708]
-shape = SubResource("BoxShape3D_j4vkh")
-
-[node name="WallSouth" type="StaticBody3D" parent="PlayableCollisions" unique_id=305937154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2, 5.6)
-
-[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="PlayableCollisions/WallSouth" unique_id=55701376]
-shape = SubResource("BoxShape3D_eqg3l")
-
-[node name="WallNorth" type="StaticBody3D" parent="PlayableCollisions" unique_id=1754124562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.75, -10.9)
-
-[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="PlayableCollisions/WallNorth" unique_id=1390361250]
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="PlayableCollisions/FloorSidewalk" unique_id=1513076928]
 shape = SubResource("BoxShape3D_ojkvm")
 
-[node name="UpperParapetW" type="StaticBody3D" parent="PlayableCollisions" unique_id=1736912513]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 3.75, -4.68)
+[node name="FloorUpper" type="StaticBody3D" parent="PlayableCollisions" unique_id=1700447763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.26, -7.85)
 
-[node name="@CollisionShape3D@11" type="CollisionShape3D" parent="PlayableCollisions/UpperParapetW" unique_id=876096902]
+[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="PlayableCollisions/FloorUpper" unique_id=1111359361]
 shape = SubResource("BoxShape3D_wdk8k")
 
-[node name="UpperParapetE" type="StaticBody3D" parent="PlayableCollisions" unique_id=1796285022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 3.75, -4.68)
+[node name="StairRampCol" type="StaticBody3D" parent="PlayableCollisions" unique_id=415629370]
 
-[node name="@CollisionShape3D@12" type="CollisionShape3D" parent="PlayableCollisions/UpperParapetE" unique_id=796664685]
-shape = SubResource("BoxShape3D_yiyrn")
+[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="PlayableCollisions/StairRampCol" unique_id=540614332]
+shape = SubResource("ConvexPolygonShape3D_yiyrn")
 
-[node name="StairCheekW" type="StaticBody3D" parent="PlayableCollisions" unique_id=1972846715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.23, 2.3, -2.14)
+[node name="WallEastCliff" type="StaticBody3D" parent="PlayableCollisions" unique_id=738238846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 2.3, -2.7)
 
-[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="PlayableCollisions/StairCheekW" unique_id=908378862]
+[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="PlayableCollisions/WallEastCliff" unique_id=1849894539]
 shape = SubResource("BoxShape3D_xlhea")
 
-[node name="StairCheekE" type="StaticBody3D" parent="PlayableCollisions" unique_id=1756268692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.07, 2.3, -2.14)
+[node name="WallWest" type="StaticBody3D" parent="PlayableCollisions" unique_id=1143228976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.3, -2.7)
 
-[node name="@CollisionShape3D@14" type="CollisionShape3D" parent="PlayableCollisions/StairCheekE" unique_id=571911568]
+[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="PlayableCollisions/WallWest" unique_id=1824544425]
 shape = SubResource("BoxShape3D_efdkq")
 
-[node name="TavernFootprint" type="StaticBody3D" parent="PlayableCollisions" unique_id=2123874687]
-transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.6, 2.6, -2.85)
+[node name="WallSouth" type="StaticBody3D" parent="PlayableCollisions" unique_id=1300882382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2, 5.6)
 
-[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="PlayableCollisions/TavernFootprint" unique_id=2001751262]
-shape = SubResource("BoxShape3D_1e8qe")
+[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="PlayableCollisions/WallSouth" unique_id=1307591840]
+shape = SubResource("BoxShape3D_t8ws4")
 
-[node name="PorchSteps" type="StaticBody3D" parent="PlayableCollisions" unique_id=568697438]
-transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.22, 0.25, 0.22)
+[node name="WallNorth" type="StaticBody3D" parent="PlayableCollisions" unique_id=586908664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 3.75, -10.9)
 
-[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="PlayableCollisions/PorchSteps" unique_id=2118700523]
+[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="PlayableCollisions/WallNorth" unique_id=865863653]
 shape = SubResource("BoxShape3D_rhrce")
 
-[node name="Bench" type="StaticBody3D" parent="PlayableCollisions" unique_id=1158221228]
-transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -5.5, 0.5, 1.6)
+[node name="UpperParapetW" type="StaticBody3D" parent="PlayableCollisions" unique_id=138100221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 3.75, -4.68)
 
-[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="PlayableCollisions/Bench" unique_id=1252686213]
+[node name="@CollisionShape3D@11" type="CollisionShape3D" parent="PlayableCollisions/UpperParapetW" unique_id=301619393]
 shape = SubResource("BoxShape3D_n0126")
 
-[node name="BenchCargo" type="StaticBody3D" parent="PlayableCollisions" unique_id=377651916]
-transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -7.05, 0.6, 1.15)
+[node name="UpperParapetE" type="StaticBody3D" parent="PlayableCollisions" unique_id=1697563740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 3.75, -4.68)
 
-[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="PlayableCollisions/BenchCargo" unique_id=1569116771]
+[node name="@CollisionShape3D@12" type="CollisionShape3D" parent="PlayableCollisions/UpperParapetE" unique_id=1098910221]
 shape = SubResource("BoxShape3D_dr5v4")
 
-[node name="TavernCargo" type="StaticBody3D" parent="PlayableCollisions" unique_id=239751554]
-transform = Transform3D(0.92050487, 0, -0.39073113, 0, 1, 0, 0.39073113, 0, 0.92050487, 1.4, 0.5, 0.13)
+[node name="StairCheekW" type="StaticBody3D" parent="PlayableCollisions" unique_id=483224770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.23, 2.3, -2.14)
 
-[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="PlayableCollisions/TavernCargo" unique_id=1515913930]
+[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="PlayableCollisions/StairCheekW" unique_id=994831254]
 shape = SubResource("BoxShape3D_2n3q5")
 
-[node name="UpperLamp" type="StaticBody3D" parent="PlayableCollisions" unique_id=59289543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.91, -5.12)
+[node name="StairCheekE" type="StaticBody3D" parent="PlayableCollisions" unique_id=1437683644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.07, 2.3, -2.14)
 
-[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="PlayableCollisions/UpperLamp" unique_id=697839096]
+[node name="@CollisionShape3D@14" type="CollisionShape3D" parent="PlayableCollisions/StairCheekE" unique_id=754017381]
 shape = SubResource("BoxShape3D_jxh8l")
 
-[node name="UpperHouse" type="StaticBody3D" parent="PlayableCollisions" unique_id=663270211]
-transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -6.1, 4.66, -9.4)
+[node name="TavernFootprint" type="StaticBody3D" parent="PlayableCollisions" unique_id=2007327824]
+transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.6, 2.6, -2.85)
 
-[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="PlayableCollisions/UpperHouse" unique_id=61494051]
+[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="PlayableCollisions/TavernFootprint" unique_id=812384288]
 shape = SubResource("BoxShape3D_7xax6")
 
-[node name="UpperShop" type="StaticBody3D" parent="PlayableCollisions" unique_id=787299791]
-transform = Transform3D(0.92718387, 0, -0.3746066, 0, 1, 0, 0.3746066, 0, 0.92718387, 5.35, 4.66, -9.65)
+[node name="PorchSteps" type="StaticBody3D" parent="PlayableCollisions" unique_id=992377747]
+transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -2.22, 0.25, 0.22)
 
-[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="PlayableCollisions/UpperShop" unique_id=451166827]
+[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="PlayableCollisions/PorchSteps" unique_id=1760905925]
 shape = SubResource("BoxShape3D_y7lfb")
 
-[node name="WindmillBase" type="StaticBody3D" parent="PlayableCollisions" unique_id=1468387959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 4.66, -9.4)
+[node name="Bench" type="StaticBody3D" parent="PlayableCollisions" unique_id=1356937118]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -5.5, 0.5, 1.6)
 
-[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="PlayableCollisions/WindmillBase" unique_id=217589391]
+[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="PlayableCollisions/Bench" unique_id=1738026457]
 shape = SubResource("BoxShape3D_1fcyg")
 
-[node name="UpperCargo" type="StaticBody3D" parent="PlayableCollisions" unique_id=103422666]
-transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -3.05, 3.36, -7.94)
+[node name="BenchCargo" type="StaticBody3D" parent="PlayableCollisions" unique_id=438388768]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, -7.05, 0.6, 1.15)
 
-[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="PlayableCollisions/UpperCargo" unique_id=413498193]
+[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="PlayableCollisions/BenchCargo" unique_id=842964467]
 shape = SubResource("BoxShape3D_b70vo")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1706977692]
+[node name="TavernCargo" type="StaticBody3D" parent="PlayableCollisions" unique_id=2127746977]
+transform = Transform3D(0.92050487, 0, -0.39073113, 0, 1, 0, 0.39073113, 0, 0.92050487, 1.4, 0.5, 0.13)
+
+[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="PlayableCollisions/TavernCargo" unique_id=548488033]
+shape = SubResource("BoxShape3D_bu3lb")
+
+[node name="UpperLamp" type="StaticBody3D" parent="PlayableCollisions" unique_id=76593178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 3.91, -5.12)
+
+[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="PlayableCollisions/UpperLamp" unique_id=851524021]
+shape = SubResource("BoxShape3D_vspjc")
+
+[node name="UpperHouse" type="StaticBody3D" parent="PlayableCollisions" unique_id=649456410]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -6.1, 4.66, -9.4)
+
+[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="PlayableCollisions/UpperHouse" unique_id=808628603]
+shape = SubResource("BoxShape3D_4tmsy")
+
+[node name="UpperShop" type="StaticBody3D" parent="PlayableCollisions" unique_id=408145237]
+transform = Transform3D(0.92718387, 0, -0.37460658, 0, 1, 0, 0.37460658, 0, 0.92718387, 5.35, 4.66, -9.65)
+
+[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="PlayableCollisions/UpperShop" unique_id=1442258151]
+shape = SubResource("BoxShape3D_ldvff")
+
+[node name="WindmillBase" type="StaticBody3D" parent="PlayableCollisions" unique_id=1457346626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 4.66, -9.4)
+
+[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="PlayableCollisions/WindmillBase" unique_id=1943243747]
+shape = SubResource("BoxShape3D_m1xk8")
+
+[node name="UpperCargo" type="StaticBody3D" parent="PlayableCollisions" unique_id=1954949704]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -3.05, 3.36, -7.94)
+
+[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="PlayableCollisions/UpperCargo" unique_id=1813808039]
+shape = SubResource("BoxShape3D_i0frf")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=764483504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.02, 1.35)
 floor_max_angle = 0.9075712
-script = ExtResource("20_o4ull")
+script = ExtResource("23_mqjcd")
 
-[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="Player" unique_id=1373733831]
+[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="Player" unique_id=1896400387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-shape = SubResource("CapsuleShape3D_pov27")
+shape = SubResource("CapsuleShape3D_lo2ef")
 
-[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=1058709291]
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=288666856]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("21_wejvo")
+texture = ExtResource("24_p18tr")
 hframes = 8
 vframes = 4
 
-[node name="ContactShadow" type="MeshInstance3D" parent="Player" unique_id=1492389363]
+[node name="ContactShadow" type="MeshInstance3D" parent="Player" unique_id=1435275693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_drxyw")
+mesh = SubResource("QuadMesh_1vkpt")
 
-[node name="InteractArea" type="Area3D" parent="Player" unique_id=934950957]
+[node name="InteractArea" type="Area3D" parent="Player" unique_id=1639748453]
 collision_layer = 0
 collision_mask = 2
 
-[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1950985232]
+[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="Player/InteractArea" unique_id=1171889381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-shape = SubResource("SphereShape3D_3a500")
+shape = SubResource("SphereShape3D_vuk4y")
 
-[node name="HeroReadabilityFill" type="OmniLight3D" parent="Player" unique_id=1969909348]
+[node name="HeroReadabilityFill" type="OmniLight3D" parent="Player" unique_id=1976208803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.05, 0.75)
 light_color = Color(1, 0.88, 0.72, 1)
 light_energy = 0.42
 omni_range = 2.4
 
-[node name="NoaShowcase" type="Node3D" parent="." unique_id=650612864]
+[node name="NoaShowcase" type="Node3D" parent="." unique_id=1939066343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.02, 1.55)
 
-[node name="@Sprite3D@27" type="Sprite3D" parent="NoaShowcase" unique_id=970521849]
+[node name="@Sprite3D@27" type="Sprite3D" parent="NoaShowcase" unique_id=688075213]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("22_bdrje")
+texture = ExtResource("25_o3e6u")
 hframes = 8
 vframes = 4
 
-[node name="ContactShadow" type="MeshInstance3D" parent="NoaShowcase" unique_id=911566562]
+[node name="ContactShadow" type="MeshInstance3D" parent="NoaShowcase" unique_id=563302388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_o2dim")
+mesh = SubResource("QuadMesh_2w8nb")
 
-[node name="@OmniLight3D@28" type="OmniLight3D" parent="NoaShowcase" unique_id=103630572]
+[node name="@OmniLight3D@28" type="OmniLight3D" parent="NoaShowcase" unique_id=1408014622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.65)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.3
 omni_range = 2.2
 
-[node name="UncleBarkShowcase" type="Node3D" parent="." unique_id=175088760]
+[node name="UncleBarkShowcase" type="Node3D" parent="." unique_id=1832180687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 0.02, 1.05)
 
-[node name="@Sprite3D@29" type="Sprite3D" parent="UncleBarkShowcase" unique_id=234621406]
+[node name="@Sprite3D@29" type="Sprite3D" parent="UncleBarkShowcase" unique_id=1863148408]
 offset = Vector2(0, 26)
 pixel_size = 0.025
 billboard = 2
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("23_lcem6")
+texture = ExtResource("26_gjax6")
 hframes = 8
 
-[node name="ContactShadow" type="MeshInstance3D" parent="UncleBarkShowcase" unique_id=1337202349]
+[node name="ContactShadow" type="MeshInstance3D" parent="UncleBarkShowcase" unique_id=1273763351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_lut8x")
+mesh = SubResource("QuadMesh_camaj")
 
-[node name="@OmniLight3D@30" type="OmniLight3D" parent="UncleBarkShowcase" unique_id=785191631]
+[node name="@OmniLight3D@30" type="OmniLight3D" parent="UncleBarkShowcase" unique_id=399941235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.65)
 light_color = Color(1, 0.86, 0.66, 1)
 light_energy = 0.68
 omni_range = 2.2
 
-[node name="OverworldCamera" type="Camera3D" parent="." unique_id=1035800013]
+[node name="TavernDoorPortal" type="Area3D" parent="." unique_id=200188116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.02, 1.25)
+script = ExtResource("27_fmixr")
+target_scene_path = "res://scenes/overworld/BeautyCornerTavernInterior.tscn"
+target_spawn_pos = Vector3(0, 0.02, 3.65)
+target_facing_row = 2
+
+[node name="@CollisionShape3D@31" type="CollisionShape3D" parent="TavernDoorPortal" unique_id=416626201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_oea2f")
+
+[node name="OverworldCamera" type="Camera3D" parent="." unique_id=2059532144]
 current = true
 fov = 28.0
-script = ExtResource("24_osa2q")
+script = ExtResource("28_7bfe5")
 target_path = NodePath("../Player")
 offset = Vector3(6.6, 11.1, 17.8)
 default_look_offset = Vector3(-0.35, 1.25, -0.45)
@@ -1006,7 +1021,7 @@ occlusion_inner_radius_1080p = 92.0
 occlusion_outer_radius_1080p = 150.0
 occlusion_depth_margin = 0.16
 
-[node name="DepthDofQuad" type="MeshInstance3D" parent="OverworldCamera" unique_id=490654762]
+[node name="DepthDofQuad" type="MeshInstance3D" parent="OverworldCamera" unique_id=1231226573]
 cast_shadow = 0
 extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_j64ow")
+mesh = SubResource("QuadMesh_7w3ka")

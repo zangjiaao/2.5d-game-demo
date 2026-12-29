@@ -8,6 +8,8 @@ extends Node3D
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		BeautyCornerDoorLink.apply_pending_spawn(self)
 	_sync_editor_dof_visibility()
 	Hd2dOcclusionSetup.apply_to_scene(self, cobble_normal_scale, wall_normal_scale, roof_normal_scale)
 	_grade_street_materials()

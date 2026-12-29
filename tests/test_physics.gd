@@ -20,6 +20,7 @@ func _ready() -> void:
 func _run() -> void:
 	print("=== Running Dual-Layer Abyss Open-World Jolt Physics Tests ===")
 	await _test_beauty_corner()
+	await _test_beauty_corner_tavern_interior()
 	await _test_town_overlook_vista_and_elder_ramp()
 	await _test_interiors_walking_and_exit_bounds()
 	await _test_forest_shrine_ramp_and_abyss_rim_vista()
@@ -79,6 +80,115 @@ func _test_beauty_corner() -> void:
 			"Parapet": safe = safe and pos.z < -4.7
 		_assert(safe, "%s stays on the playable surface (pos=%s)" % [route[0], pos])
 	demo.queue_free()
+	await get_tree().process_frame
+
+
+func _test_beauty_corner_tavern_interior() -> void:
+	print("-- Beauty Corner Dual-Floor Tavern (Scheme C): 1F, continuous stairs, dynamic floor vis, 2F rooms & East balcony --")
+	var room := preload("res://scenes/overworld/BeautyCornerTavernInterior.tscn").instantiate()
+	add_child(room)
+	var player := room.get_node("Player") as PlayerController
+	var floor_vis := room.get_node_or_null("FloorVisibilityController") as FloorVisibilityController
+	var f2_root := room.get_node_or_null("Architecture/Floor2") as Node3D
+	await get_tree().physics_frame
+	await get_tree().process_frame
+
+	var exit_door := room.get_node_or_null("TavernExitDoorPortal") as BeautyCornerDoorLink
+	_assert(exit_door != null and exit_door.target_scene_path.ends_with("BeautyCornerDemo.tscn"), "Tavern interior links cleanly back to BeautyCornerDemo")
+	_assert(floor_vis != null and f2_root != null, "Dual-floor interior has FloorVisibilityController & Architecture/Floor2")
+	_assert(floor_vis.current_floor2_opacity <= 0.05 and not f2_root.visible, "Floor 2 is completely hidden when player is on Floor 1")
+
+	# 1. Floor 1 grounded walking routes (NW bar, NE fireplace aligned with exterior chimney, West wall, South exit)
+	for route in [
+		["1F Walk to NE Hearth", Vector3(2.5, 0.02, 0.8), "move_up", 75, 0.0],
+		["1F Walk to NW Bar",    Vector3(-2.5, 0.02, 0.4), "move_up", 70, 0.0],
+		["1F Walk to West Wall", Vector3(-1.5, 0.02, -0.5), "move_left", 130, 0.0],
+		["1F Walk to South Exit", Vector3(0.0, 0.02, 2.5), "move_down", 90, 0.0],
+	]:
+		player.position = route[1]
+		player.velocity = Vector3.ZERO
+		await get_tree().physics_frame
+		Input.action_press(route[2])
+		var safe := true
+		for _t in range(route[3]):
+			await get_tree().physics_frame
+			if player.position.y < float(route[4]) - 0.04 or player.velocity.y < -2.0:
+				safe = false
+				break
+		Input.action_release(route[2])
+		var pos := player.position
+		safe = safe and absf(pos.x) < 7.25 and pos.z > -4.95 and pos.z < 5.05
+		_assert(safe, "Interior %s stays grounded & bounded (pos=%s)" % [route[0], pos])
+
+	# 2. Continuous zero-cutscene climb UP East staircase (Y=0.0 -> Y=3.20) + dynamic Floor 2 reveal!
+	player.position = Vector3(6.38, 0.02, 3.85)
+	player.velocity = Vector3.ZERO
+	await get_tree().physics_frame
+	Input.action_press("move_up")
+	var climb_ok := true
+	for _t in range(135):
+		await get_tree().physics_frame
+		if player.velocity.y < -2.5 or player.position.y < -0.05:
+			climb_ok = false
+			break
+	Input.action_release("move_up")
+	floor_vis.force_sync_now()
+	_assert(climb_ok and player.position.y >= 3.12 and player.position.z < -2.0, "Player climbs continuously from 1F to 2F top landing (pos=%s)" % player.position)
+	_assert(floor_vis.current_floor2_opacity >= 0.98 and f2_root.visible, "Floor 2 smoothly becomes fully visible upstairs (op=%.2f)" % floor_vis.current_floor2_opacity)
+
+	# 3. Mid-staircase turnaround: walk halfway down stairs and continue down to 1F -> Floor 2 hides cleanly!
+	player.position = Vector3(6.38, 1.65, 0.78)
+	player.velocity = Vector3.ZERO
+	await get_tree().physics_frame
+	floor_vis.force_sync_now()
+	var mid_op := floor_vis.current_floor2_opacity
+	_assert(mid_op > 0.10 and mid_op < 0.90, "Mid-staircase produces partial Bayer transition opacity (op=%.2f)" % mid_op)
+	Input.action_press("move_down")
+	var desc_ok := true
+	for _t in range(95):
+		await get_tree().physics_frame
+		if player.position.y < -0.05:
+			desc_ok = false
+			break
+	Input.action_release("move_down")
+	floor_vis.force_sync_now()
+	_assert(desc_ok and player.position.y < 0.15 and floor_vis.current_floor2_opacity <= 0.05 and not f2_root.visible, "Turning back down stairs returns to 1F and hides Floor 2 (pos=%s)" % player.position)
+
+	# 4. Floor 2 Guest Rooms (West Suite & East Chimney Room), Stairwell Overlook Guard & Exterior East Balcony!
+	for f2_test in [
+		["2F Enter West Guest Suite",     Vector3(-4.05, 3.22, -0.40), "move_up",    65, -1.80, -7.25, 7.25, "z_lt"],
+		["2F Enter East Chimney Room",    Vector3( 1.32, 3.22, -0.40), "move_up",    65, -1.80, -7.25, 7.25, "z_lt"],
+		["2F Stairwell Banister Guard",   Vector3( 4.65, 3.22,  0.50), "move_right", 65,  5.35, -7.25, 5.45, "x_lt"],
+		["2F Walk Out onto East Balcony", Vector3( 5.80, 3.22,  4.15), "move_right", 85,  8.20,  5.50, 10.15, "x_gt"],
+		["2F East Balcony Rail Guard",    Vector3( 8.60, 3.22,  2.20), "move_right", 75, 10.15,  7.30, 10.15, "x_lt"],
+		["2F Balcony North Rail Guard",   Vector3( 8.80, 3.22,  1.20), "move_up",    75, -0.75,  7.30, 10.15, "z_gt"],
+	]:
+		player.position = f2_test[1]
+		player.velocity = Vector3.ZERO
+		await get_tree().physics_frame
+		Input.action_press(f2_test[2])
+		var ok := true
+		for _t in range(int(f2_test[3])):
+			await get_tree().physics_frame
+			if player.position.y < 3.10 or player.velocity.y < -2.0:
+				ok = false
+				break
+		Input.action_release(f2_test[2])
+		var pos := player.position
+		var check_mode: String = f2_test[7]
+		var target_v: float = float(f2_test[4])
+		if check_mode == "z_lt":
+			ok = ok and pos.z < target_v
+		elif check_mode == "z_gt":
+			ok = ok and pos.z > target_v
+		elif check_mode == "x_gt":
+			ok = ok and pos.x > target_v
+		elif check_mode == "x_lt":
+			ok = ok and pos.x < target_v
+		ok = ok and pos.x >= float(f2_test[5]) and pos.x <= float(f2_test[6])
+		_assert(ok, "%s stays on 2F safely (pos=%s)" % [f2_test[0], pos])
+
+	room.queue_free()
 	await get_tree().process_frame
 
 

@@ -8,6 +8,7 @@ extends OmniLight3D
 
 var _t: float = 0.0
 var _phase: float = 0.0
+var _energy_scale: float = 1.0
 
 
 func _ready() -> void:
@@ -16,7 +17,11 @@ func _ready() -> void:
 	_phase = randf() * TAU
 
 
+func set_energy_scale(scale: float) -> void:
+	_energy_scale = maxf(0.0, scale)
+
+
 func _process(delta: float) -> void:
 	_t += delta * flicker_speed
 	var wave := sin(_t + _phase) * 0.6 + sin(_t * 2.3 + _phase * 1.7) * 0.4
-	light_energy = base_energy + wave * flicker_amplitude
+	light_energy = maxf(0.0, (base_energy + wave * flicker_amplitude) * _energy_scale)

@@ -10,6 +10,8 @@ static var live_wind_speed: float = 1.55
 static var live_gust_strength: float = 0.28
 static var live_rain_intensity: float = 0.0
 static var live_wetness: float = 0.0
+static var persisted_preset: int = 0
+static var has_persisted_preset: bool = false
 
 enum Preset {
 	SUNNY_BREEZE = 0,  # [1] 晴朗微风
@@ -20,6 +22,7 @@ enum Preset {
 @export var current_preset: Preset = Preset.SUNNY_BREEZE
 @export var transition_speed: float = 2.6
 @export var show_hud_hint: bool = true
+@export var is_indoor: bool = false
 
 var _wind_dir := Vector2(0.92, 0.38)
 var _cur_wind_str := 0.28
@@ -35,6 +38,8 @@ var _target_rain := 0.0
 var _target_wetness := 0.0
 
 var _sun: DirectionalLight3D = null
+var _lane_light: SpotLight3D = null
+var _window_shafts: Array[SpotLight3D] = []
 var _env: Environment = null
 var _sky_mat: ProceduralSkyMaterial = null
 var _rain_particles: GPUParticles3D = null
@@ -42,10 +47,14 @@ var _splash_particles: GPUParticles3D = null
 var _leaf_particles: GPUParticles3D = null
 var _dust_particles: GPUParticles3D = null
 var _hint_label: Label = null
+var _floor_vis: FloorVisibilityController = null
+var _last_zone_name: String = ""
 
 # Cached dry baseline lighting so weather interpolates smoothly back and forth
 var _base_sun_energy := 1.62
 var _base_sun_col := Color(1.0, 0.86, 0.64)
+var _base_lane_energy := 16.0
+var _base_lane_col := Color(1.0, 0.94, 0.8)
 var _base_amb_col := Color(0.22, 0.34, 0.62)
 var _base_amb_energy := 0.56
 var _base_fog_col := Color(0.82, 0.66, 0.58)
@@ -60,16 +69,26 @@ func _ready() -> void:
 		_sun = root.get_node_or_null("OctopathGoldenSun") as DirectionalLight3D
 		if _sun == null:
 			_sun = root.get_node_or_null("DuskSun") as DirectionalLight3D
+		_lane_light = root.get_node_or_null("PracticalLights/LaneLight") as SpotLight3D
+		var shafts_root := root.get_node_or_null("WindowShaftLights")
+		if shafts_root != null:
+			for c in shafts_root.get_children():
+				if c is SpotLight3D:
+					_window_shafts.append(c as SpotLight3D)
 		var we := root.get_node_or_null("WorldEnvironment") as WorldEnvironment
 		if we != null and we.environment != null:
 			_env = we.environment
 			if _env.sky != null and _env.sky.sky_material is ProceduralSkyMaterial:
 				_sky_mat = _env.sky.sky_material as ProceduralSkyMaterial
 		_dust_particles = root.get_node_or_null("WarmDustMotes") as GPUParticles3D
+		_floor_vis = root.get_node_or_null("FloorVisibilityController") as FloorVisibilityController
 
 	if _sun != null:
 		_base_sun_energy = _sun.light_energy
 		_base_sun_col = _sun.light_color
+	if _lane_light != null:
+		_base_lane_energy = _lane_light.light_energy
+		_base_lane_col = _lane_light.light_color
 	if _env != null:
 		_base_amb_col = _env.ambient_light_color
 		_base_amb_energy = _env.ambient_light_energy
@@ -79,10 +98,12 @@ func _ready() -> void:
 		_base_sky_top = _sky_mat.sky_top_color
 		_base_sky_hor = _sky_mat.sky_horizon_color
 
-	_build_weather_particles()
+	if not is_indoor:
+		_build_weather_particles()
 	if show_hud_hint:
 		_build_hud_hint()
-	set_weather_preset(current_preset, true)
+	var init_preset: Preset = (persisted_preset as Preset) if has_persisted_preset else current_preset
+	set_weather_preset(init_preset, true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -98,6 +119,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func set_weather_preset(preset: Preset, immediate: bool = false) -> void:
 	current_preset = preset
+	persisted_preset = int(preset)
+	has_persisted_preset = true
 	match preset:
 		Preset.SUNNY_BREEZE:
 			_target_wind_str = 0.28
@@ -136,6 +159,9 @@ func _process(delta: float) -> void:
 	_cur_rain = lerpf(_cur_rain, _target_rain, t)
 	_cur_wetness = lerpf(_cur_wetness, _target_wetness, t)
 	_apply_globals_and_mood()
+	if _floor_vis != null and _floor_vis.current_zone_name != _last_zone_name:
+		_last_zone_name = _floor_vis.current_zone_name
+		_update_hint_text()
 
 
 func _apply_globals_and_mood() -> void:
@@ -155,10 +181,26 @@ func _apply_globals_and_mood() -> void:
 	)
 
 	var w := _cur_wetness
+	if is_indoor:
+		# Indoor sync: window light shafts shift dramatically from warm golden sunset to cool rainy cobalt-blue,
+		# while indoor fireplace & chandelier keep the room glowing warm!
+		if _sun != null:
+			_sun.light_energy = lerpf(_base_sun_energy, _base_sun_energy * 0.42, w)
+			_sun.light_color = _base_sun_col.lerp(Color(0.42, 0.64, 1.0), w)
+		for sp in _window_shafts:
+			sp.light_color = Color(1.0, 0.80, 0.42).lerp(Color(0.28, 0.62, 1.0), w)
+			sp.light_energy = lerpf(13.0, 8.8, w)
+		if _env != null:
+			_env.ambient_light_color = _base_amb_col.lerp(Color(0.18, 0.28, 0.52), w)
+		return
+
 	if _sun != null:
 		# Rainy dusk dims & cools direct sunlight so warm glowing windows & streetlamp POP dramatically!
 		_sun.light_energy = lerpf(_base_sun_energy, 0.42, w)
 		_sun.light_color = _base_sun_col.lerp(Color(0.62, 0.72, 0.92), w)
+	if _lane_light != null:
+		_lane_light.light_energy = lerpf(_base_lane_energy, _base_lane_energy * 0.24, w)
+		_lane_light.light_color = _base_lane_col.lerp(Color(0.66, 0.76, 0.96), w)
 	if _env != null:
 		_env.ambient_light_color = _base_amb_col.lerp(Color(0.16, 0.25, 0.44), w)
 		_env.ambient_light_energy = lerpf(_base_amb_energy, 0.62, w)
@@ -327,4 +369,8 @@ func _update_hint_text() -> void:
 		return
 	var names: Array[String] = ["晴朗微风", "暮色阵风", "细雨暮光"]
 	var cur: String = names[int(current_preset)]
-	_hint_label.text = "当前天气：%s  ｜  快捷键：[1] 晴朗微风  [2] 暮色阵风  [3] 细雨暮光  ｜  WASD 移动" % cur
+	if is_indoor:
+		var zone: String = _floor_vis.current_zone_name if _floor_vis != null else "1F 酒馆大厅"
+		_hint_label.text = "探窟酒馆 · %s · 窗外天气：%s  ｜  [1] 晴  [2] 风  [3] 雨  ｜  东楼梯直上二楼 / 南门按 E 出门" % [zone, cur]
+	else:
+		_hint_label.text = "当前天气：%s  ｜  [1] 晴朗微风  [2] 暮色阵风  [3] 细雨暮光  ｜  酒馆门口按 E 进门" % cur
