@@ -27,9 +27,8 @@ import bmesh
 from mathutils import Vector, Matrix, Euler
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _kit_lib import reset_kit_scene
 
-ROOT             = "/Volumes/T3/Games/demo/2.5d-game-demo"
+ROOT             = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 FOLIAGE_TEX_DIR  = os.path.join(ROOT, "assets/textures/hd2d_foliage")
 SHARED_BLEND_DIR = os.path.join(ROOT, "assets/blender/kits/shared")
 SHARED_GLB_DIR   = os.path.join(ROOT, "assets/models/kits/shared")
@@ -142,7 +141,7 @@ def make_foliage_mat(name: str, tex_file: str, roughness: float = 0.92):
 # Parametric 3D Organic Wood Geometry (L0 Roots, L1 Trunk, L2 Branches)
 # =============================================================================
 
-def add_curved_tube(col, name: str, points_r_w: list, segs: int, mat, cap_start: bool = True, cap_end: bool = True):
+def add_curved_tube(col, name: str, points_r_w: list, segs: int, mat, cap_start: bool = True, cap_end: bool = True, clamp_ground: bool = True):
     """Build an organic curved tapered 3D bark tube along [(Vector(x,y,z), radius, wind_R), ...].
 
     Features:
@@ -201,7 +200,7 @@ def add_curved_tube(col, name: str, points_r_w: list, segs: int, mat, cap_start:
             offset = (n_vec * math.cos(ang) + b_vec * math.sin(ang)) * rad
             vco = p + offset
             # Clamp root/base vertices cleanly so min_z never dips below 0.0
-            if vco.z < 0.0:
+            if clamp_ground and vco.z < 0.0:
                 vco.z = 0.0
             v = bm.verts.new(vco)
             ring_verts.append((v, (s / segs) * (circum / WORLD_TILE_M), v_uv, w_r))
@@ -367,20 +366,7 @@ def add_socket_foliage_card(
 # Merge, Bake Spherical Foliage Normals, Export .blend + .glb & Measure Metadata
 # =============================================================================
 
-def finalize_hero_tree(name: str, col, crown_center: Vector, card_count: int) -> dict:
-    """Save clean .blend, merge into single GLB mesh with spherical foliage normals, and return exact metadata."""
-    bpy.context.preferences.filepaths.save_version = 0
-
-    bpath = os.path.join(SHARED_BLEND_DIR, f"{name}.blend")
-    gpath = os.path.join(SHARED_GLB_DIR, f"{name}.glb")
-
-    # Remove studio collection so .blend stays clean for QA & scene inspection
-    studio = bpy.data.collections.get("_Studio_Lights_Cam")
-    if studio:
-        for o in list(studio.objects):
-            bpy.data.objects.remove(o, do_unlink=True)
-        bpy.data.collections.remove(studio)
-
+def merge_hero_mesh(name, col, crown_center):
     # Join all objects in collection into 1 clean multi-material mesh (keeps exact active Col attribute!)
     objs = [o for o in col.objects if o.type == 'MESH' and len(o.data.polygons) > 0]
     bpy.ops.object.select_all(action='DESELECT')
@@ -419,6 +405,27 @@ def finalize_hero_tree(name: str, col, crown_center: Vector, card_count: int) ->
                 vn = mesh.vertices[v_idx].normal
                 loop_normals[li] = vn.normalized() if vn.length > 1e-4 else poly.normal
     mesh.normals_split_custom_set(loop_normals)
+
+    return merged
+
+
+def finalize_hero_tree(name: str, col, crown_center: Vector, card_count: int) -> dict:
+    """Save clean .blend, merge into single GLB mesh with spherical foliage normals, and return exact metadata."""
+    bpy.context.preferences.filepaths.save_version = 0
+
+    bpath = os.path.join(SHARED_BLEND_DIR, f"{name}.blend")
+    gpath = os.path.join(SHARED_GLB_DIR, f"{name}.glb")
+
+    # Remove studio collection so .blend stays clean for QA & scene inspection
+    studio = bpy.data.collections.get("_Studio_Lights_Cam")
+    if studio:
+        for o in list(studio.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+        bpy.data.collections.remove(studio)
+
+    merged = merge_hero_mesh(name, col, crown_center)
+    mesh = merged.data
+    col_attr = mesh.color_attributes.get("Col")
 
     # Save clean .blend (with merged mesh & exact custom normals so QA audits the exact exported asset!)
     bpy.ops.wm.save_as_mainfile(filepath=bpath)
@@ -523,6 +530,7 @@ def finalize_hero_tree(name: str, col, crown_center: Vector, card_count: int) ->
 # =============================================================================
 
 def build_hero_oak():
+    from _kit_lib import reset_kit_scene
     col, _ = reset_kit_scene("SM_Hero_OakTree")
     m_bark = make_hero_bark_mat()
     m_back = make_foliage_mat("M_Foliage_OakBack", "hero_oak_cluster_back.png")
@@ -711,6 +719,7 @@ def build_hero_oak():
 # =============================================================================
 
 def build_hero_pine():
+    from _kit_lib import reset_kit_scene
     col, _ = reset_kit_scene("SM_Hero_PineTree")
     m_bark = make_hero_bark_mat()
     m_back = make_foliage_mat("M_Foliage_PineBack", "hero_pine_bough_back.png")

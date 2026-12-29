@@ -120,6 +120,11 @@ static func _classify_mesh(mi: MeshInstance3D, root: Node) -> String:
 	return "protected"
 
 
+# Catalog models have stable semantic tags independent of node names.
+static func equip_plant(mesh: MeshInstance3D, can_occlude: bool) -> void:
+	_equip_occluder(mesh, "foliage" if can_occlude else "foliage_no_occ", 0.50, 0.58)
+
+
 static func _equip_occluder(mi: MeshInstance3D, role: String, wall_n: float, roof_n: float) -> int:
 	var scount := mi.mesh.get_surface_count()
 	var is_bridge := (role == "bridge")

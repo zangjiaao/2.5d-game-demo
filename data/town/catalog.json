@@ -364,45 +364,6 @@
       0.55
     ]
   },
-  "fir": {
-    "label": "冷杉",
-    "group": "自然",
-    "sockets": {},
-    "scene": "res://assets/models/town_kit/fir.gltf",
-    "bounds": [
-      -1.24086,
-      -1.26,
-      1.24086,
-      1.18401,
-      5.085
-    ]
-  },
-  "sapling": {
-    "label": "幼杉",
-    "group": "自然",
-    "sockets": {},
-    "scene": "res://assets/models/town_kit/sapling.gltf",
-    "bounds": [
-      -0.68247,
-      -0.693,
-      0.68247,
-      0.65121,
-      2.79675
-    ]
-  },
-  "bush": {
-    "label": "矮灌丛",
-    "group": "自然",
-    "sockets": {},
-    "scene": "res://assets/models/town_kit/bush.gltf",
-    "bounds": [
-      -0.87,
-      -0.66,
-      0.84,
-      0.65,
-      0.7168
-    ]
-  },
   "rock": {
     "label": "碎岩",
     "group": "自然",
@@ -414,6 +375,192 @@
       0.82596,
       0.61732,
       0.56
+    ]
+  },
+  "fir": {
+    "label": "冷杉",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/fir.gltf",
+    "vegetation": true,
+    "bounds": [
+      -1.20042,
+      -1.51937,
+      1.59998,
+      1.27882,
+      5.428
+    ]
+  },
+  "sapling": {
+    "label": "幼杉",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/sapling.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.61703,
+      -0.71014,
+      0.71585,
+      0.59771,
+      2.537
+    ]
+  },
+  "snag": {
+    "label": "枯树",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/snag.gltf",
+    "vegetation": true,
+    "bounds": [
+      -1.20572,
+      -0.85368,
+      0.54575,
+      0.79524,
+      3.73967
+    ]
+  },
+  "windswept": {
+    "label": "迎风斜树",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/windswept.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.60088,
+      -1.29141,
+      2.23389,
+      1.24538,
+      4.54495
+    ]
+  },
+  "bush": {
+    "label": "矮灌丛",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/bush.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.897,
+      -0.69047,
+      0.90667,
+      0.70547,
+      0.84361
+    ]
+  },
+  "wildflowers": {
+    "label": "林间野花",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/wildflowers.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.60466,
+      -0.51644,
+      0.57644,
+      0.50483,
+      0.84016
+    ]
+  },
+  "fern": {
+    "label": "岩蕨",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/fern.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.60466,
+      -0.51644,
+      0.57644,
+      0.50483,
+      0.84016
+    ]
+  },
+  "ivy": {
+    "label": "崖壁垂藤",
+    "group": "自然",
+    "sockets": {
+      "Cliff": [
+        0,
+        2.09306,
+        0
+      ]
+    },
+    "scene": "res://assets/models/town_kit/ivy.gltf",
+    "vegetation": true,
+    "bounds": [
+      -1.25878,
+      -0.15687,
+      1.20758,
+      0.41189,
+      2.09306
+    ]
+  },
+  "cliff_bush": {
+    "label": "悬崖灌木",
+    "group": "自然",
+    "sockets": {
+      "Cliff": [
+        0,
+        0,
+        0
+      ]
+    },
+    "scene": "res://assets/models/town_kit/cliff_bush.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.897,
+      -0.34047,
+      0.90667,
+      1.05547,
+      0.84303
+    ]
+  },
+  "roots": {
+    "label": "外露树根",
+    "group": "自然",
+    "sockets": {
+      "Cliff": [
+        0,
+        1.6196,
+        0
+      ]
+    },
+    "scene": "res://assets/models/town_kit/roots.gltf",
+    "vegetation": true,
+    "bounds": [
+      -0.87537,
+      -0.12332,
+      1.18643,
+      0.3458,
+      1.74309
+    ]
+  },
+  "hero_oak": {
+    "label": "原版橡树",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/kits/shared/SM_Hero_OakTree.glb",
+    "vegetation": true,
+    "bounds": [
+      -1.65025,
+      -1.60517,
+      1.67267,
+      1.56234,
+      4.58197
+    ]
+  },
+  "hero_pine": {
+    "label": "原版松树",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
+    "vegetation": true,
+    "bounds": [
+      -1.50999,
+      -1.51962,
+      1.56707,
+      1.55745,
+      5.52264
     ]
   }
 }

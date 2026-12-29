@@ -26,21 +26,15 @@
 			"doubleSided":true,
 			"extensions":{
 				"KHR_materials_specular":{
-					"specularFactor":0.2800000011920929
+					"specularFactor":0.23999999463558197
 				}
 			},
-			"name":"M_BC_Timber",
+			"name":"M_HeroBark",
 			"normalTexture":{
 				"index":0,
-				"scale":0.5199999809265137
+				"scale":0.5
 			},
 			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.8600000143051147,
-					0.7599999904632568,
-					0.6600000262260437,
-					1
-				],
 				"baseColorTexture":{
 					"index":1
 				},
@@ -51,25 +45,63 @@
 			}
 		},
 		{
+			"alphaCutoff":0.44999998807907104,
+			"alphaMode":"MASK",
 			"doubleSided":true,
 			"extensions":{
 				"KHR_materials_specular":{
-					"specularFactor":0.2800000011920929
+					"specularFactor":0.11999999731779099
 				}
 			},
-			"name":"Needles",
+			"name":"M_Foliage_hero_pine_bough_back",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
 					"index":3
 				},
 				"metallicFactor":0,
-				"roughnessFactor":0.8799999952316284
+				"roughnessFactor":0.9200000166893005
+			}
+		},
+		{
+			"alphaCutoff":0.44999998807907104,
+			"alphaMode":"MASK",
+			"doubleSided":true,
+			"extensions":{
+				"KHR_materials_specular":{
+					"specularFactor":0.11999999731779099
+				}
+			},
+			"name":"M_Foliage_hero_pine_bough_main",
+			"pbrMetallicRoughness":{
+				"baseColorTexture":{
+					"index":4
+				},
+				"metallicFactor":0,
+				"roughnessFactor":0.9200000166893005
+			}
+		},
+		{
+			"alphaCutoff":0.44999998807907104,
+			"alphaMode":"MASK",
+			"doubleSided":true,
+			"extensions":{
+				"KHR_materials_specular":{
+					"specularFactor":0.11999999731779099
+				}
+			},
+			"name":"M_Foliage_hero_pine_bough_tip",
+			"pbrMetallicRoughness":{
+				"baseColorTexture":{
+					"index":5
+				},
+				"metallicFactor":0,
+				"roughnessFactor":0.9200000166893005
 			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"wood_Mesh.012",
+			"name":"fir_Mesh",
 			"primitives":[
 				{
 					"attributes":{
@@ -90,6 +122,26 @@
 					},
 					"indices":9,
 					"material":1
+				},
+				{
+					"attributes":{
+						"POSITION":10,
+						"NORMAL":11,
+						"TEXCOORD_0":12,
+						"COLOR_0":13
+					},
+					"indices":9,
+					"material":2
+				},
+				{
+					"attributes":{
+						"POSITION":14,
+						"NORMAL":15,
+						"TEXCOORD_0":16,
+						"COLOR_0":17
+					},
+					"indices":18,
+					"material":3
 				}
 			]
 		}
@@ -108,175 +160,323 @@
 			"source":2
 		},
 		{
-			"sampler":0,
+			"sampler":1,
 			"source":3
+		},
+		{
+			"sampler":1,
+			"source":4
+		},
+		{
+			"sampler":1,
+			"source":5
 		}
 	],
 	"images":[
 		{
 			"mimeType":"image/png",
-			"name":"hd2d_wood_normal.png",
-			"uri":"../../textures/hd2d_pbr/hd2d_wood_normal.png"
+			"name":"hero_bark_normal.png",
+			"uri":"../../textures/hd2d_foliage/hero_bark_normal.png"
 		},
 		{
 			"mimeType":"image/png",
-			"name":"hd2d_wood_albedo.png",
-			"uri":"../../textures/hd2d_pbr/hd2d_wood_albedo.png"
+			"name":"hero_bark_albedo.png",
+			"uri":"../../textures/hd2d_foliage/hero_bark_albedo.png"
 		},
 		{
 			"mimeType":"image/png",
-			"name":"hd2d_wood_roughness.png",
-			"uri":"../../textures/hd2d_pbr/hd2d_wood_roughness.png"
+			"name":"hero_bark_roughness.png",
+			"uri":"../../textures/hd2d_foliage/hero_bark_roughness.png"
 		},
 		{
 			"mimeType":"image/png",
-			"name":"sunlit_grass.png",
-			"uri":"../../textures/sunlit_grass.png"
+			"name":"hero_pine_bough_back.png",
+			"uri":"../../textures/hd2d_foliage/hero_pine_bough_back.png"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"hero_pine_bough_main.png",
+			"uri":"../../textures/hd2d_foliage/hero_pine_bough_main.png"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"hero_pine_bough_tip.png",
+			"uri":"../../textures/hd2d_foliage/hero_pine_bough_tip.png"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":60,
+			"count":939,
 			"max":[
-				0.16167961061000824,
-				3.380000114440918,
-				0.17000000178813934
+				0.8323575854301453,
+				4.603745460510254,
+				0.9253475069999695
 			],
 			"min":[
-				-0.16167961061000824,
+				-0.8420785665512085,
 				0,
-				-0.17000000178813934
+				-0.9500143527984619
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":60,
+			"count":939,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":60,
+			"count":939,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":60,
+			"count":939,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":4,
 			"componentType":5123,
-			"count":108,
+			"count":2964,
 			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":216,
+			"count":400,
 			"max":[
-				1.240857720375061,
-				5.085000038146973,
-				1.1840126514434814
+				1.5999795198440552,
+				4.372529983520508,
+				1.2763487100601196
 			],
 			"min":[
-				-1.240857720375061,
-				0.7550000548362732,
-				-1.2599999904632568
+				-1.2004201412200928,
+				0.5211272239685059,
+				-1.2650985717773438
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":216,
+			"count":400,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
 			"componentType":5126,
-			"count":216,
+			"count":400,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":8,
 			"componentType":5123,
-			"count":216,
+			"count":400,
 			"normalized":true,
 			"type":"VEC4"
 		},
 		{
 			"bufferView":9,
 			"componentType":5123,
-			"count":384,
+			"count":1536,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":10,
+			"componentType":5126,
+			"count":400,
+			"max":[
+				1.5325262546539307,
+				4.64122200012207,
+				1.2173010110855103
+			],
+			"min":[
+				-1.1503852605819702,
+				0.8101743459701538,
+				-1.5193700790405273
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":11,
+			"componentType":5126,
+			"count":400,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":12,
+			"componentType":5126,
+			"count":400,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":13,
+			"componentType":5123,
+			"count":400,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":14,
+			"componentType":5126,
+			"count":250,
+			"max":[
+				1.0067137479782104,
+				5.427999973297119,
+				1.278823971748352
+			],
+			"min":[
+				-1.140878677368164,
+				1.2047605514526367,
+				-1.1957309246063232
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":15,
+			"componentType":5126,
+			"count":250,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":16,
+			"componentType":5126,
+			"count":250,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":17,
+			"componentType":5123,
+			"count":250,
+			"normalized":true,
+			"type":"VEC4"
+		},
+		{
+			"bufferView":18,
+			"componentType":5123,
+			"count":960,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":720,
+			"byteLength":11268,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":720,
-			"byteOffset":720,
+			"byteLength":11268,
+			"byteOffset":11268,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":1440,
+			"byteLength":7512,
+			"byteOffset":22536,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":1920,
+			"byteLength":7512,
+			"byteOffset":30048,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":216,
-			"byteOffset":2400,
+			"byteLength":5928,
+			"byteOffset":37560,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":2592,
-			"byteOffset":2616,
+			"byteLength":4800,
+			"byteOffset":43488,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2592,
-			"byteOffset":5208,
+			"byteLength":4800,
+			"byteOffset":48288,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1728,
-			"byteOffset":7800,
+			"byteLength":3200,
+			"byteOffset":53088,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1728,
-			"byteOffset":9528,
+			"byteLength":3200,
+			"byteOffset":56288,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":768,
-			"byteOffset":11256,
+			"byteLength":3072,
+			"byteOffset":59488,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":4800,
+			"byteOffset":62560,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":4800,
+			"byteOffset":67360,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3200,
+			"byteOffset":72160,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3200,
+			"byteOffset":75360,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":78560,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3000,
+			"byteOffset":81560,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2000,
+			"byteOffset":84560,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":2000,
+			"byteOffset":86560,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1920,
+			"byteOffset":88560,
 			"target":34963
 		}
 	],
@@ -284,11 +484,17 @@
 		{
 			"magFilter":9728,
 			"minFilter":9984
+		},
+		{
+			"magFilter":9728,
+			"minFilter":9984,
+			"wrapS":33071,
+			"wrapT":33071
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":12024,
+			"byteLength":90480,
 			"uri":"fir.bin"
 		}
 	]

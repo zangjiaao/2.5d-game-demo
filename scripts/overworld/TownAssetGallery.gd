@@ -4,6 +4,7 @@ var kit = preload("res://scripts/overworld/TownAssetKit.gd").new()
 var ids: Array = kit.entries.keys()
 var index := 0
 var model: Node3D
+var height := 0.0
 var yaw := 0.4
 var elevation := 0.32
 var zoom := 1.0
@@ -18,6 +19,7 @@ func show_asset(id: String) -> void:
 	model = kit.create(id)
 	add_child(model)
 	var spec: Dictionary = kit.entries[id]
+	height = spec.bounds[4]
 	var size: Vector2 = kit.footprint(id).size
 	var base := BoxMesh.new()
 	base.size = Vector3(size.x, 0, size.y) + Vector3(.38, .15, .38)
@@ -26,11 +28,37 @@ func show_asset(id: String) -> void:
 	$Base.position = Vector3(center.x, -.075, center.y)
 	$Title.text = "%02d / %02d    %s   ·   %s" % [index+1, ids.size(), spec.group, spec.label]
 	$Info.text = "%s\n%.2f × %.2f m    高 %.2f m" % [id, size.x, size.y, spec.bounds[4]]
+	if spec.sockets.has("Cliff"):
+		$Info.text += "\n崖缘挂点    %.2f m" % spec.sockets.Cliff[1]
+	_frame()
+
+func compare_trees() -> void:
+	model.free()
+	model = Node3D.new()
+	add_child(model)
+	height = 0.0
+	var x := 0.0
+	var depth := 0.0
+	for id in ["hero_pine", "fir", "sapling", "windswept", "hero_oak"]:
+		var rect: Rect2 = kit.footprint(id)
+		var tree: Node3D = kit.create(id)
+		model.add_child(tree)
+		tree.position.x = x - rect.position.x
+		x += rect.size.x + .35
+		height = maxf(height, kit.entries[id].bounds[4])
+		depth = maxf(depth, maxf(absf(rect.position.y), rect.end.y)*2)
+	model.position.x = -(x-.35)/2
+	$Base.mesh.size = Vector3(x, .15, depth+.38)
+	$Base.position = Vector3(0, -.075, 0)
+	$Title.text = "同尺度对照    ·    林冠"
+	$Info.text = "原版松树     冷杉     幼杉     迎风斜树     原版橡树"
+	yaw = 0
+	elevation = .16
+	zoom = 1
 	_frame()
 
 func _frame() -> void:
-	var height: float = kit.entries[ids[index]].bounds[4]
-	var target := Vector3.UP * height * .45
+	var target := Vector3($Base.position.x, height * .45, $Base.position.z)
 	var direction := Vector3(sin(yaw)*cos(elevation), sin(elevation), cos(yaw)*cos(elevation))
 	$Camera.position = target + direction * 25
 	$Camera.look_at(target)
@@ -48,6 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					if kit.entries[id].group == group:
 						show_asset(id)
 						break
+			KEY_5:
+				compare_trees()
 			KEY_R:
 				yaw = .4
 				elevation = .32

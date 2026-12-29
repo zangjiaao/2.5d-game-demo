@@ -13,6 +13,8 @@ sys.path[:0] = [str(ROOT / "assets/blender/beauty_corner"), str(ROOT / "tools")]
 import build_octopath_beauty_corner as kit
 import build_tavern_interior as interior
 import qa_blender_assets as qa
+sys.path.insert(0, str(ROOT / "assets/blender/kits"))
+import town_foliage
 
 
 class Module:
@@ -147,9 +149,15 @@ class Module:
                     color = mesh.color_attributes.active_color.data[i]
                     r, g, b, a = color.color
                     color.color = (r*.21, g*.66, b, a)
+        self.write_model(obj, index)
+
+    def measure(self, obj):
         bpy.context.view_layer.update()
         xs, ys, zs = zip(*obj.bound_box)
         self.info["bounds"] = [round(i, 5) for i in (min(xs), -max(ys), max(xs), -min(ys), max(zs))]
+
+    def write_model(self, obj, index):
+        self.measure(obj)
         bpy.ops.export_scene.gltf(filepath=str(OUT / (self.key+".gltf")), export_format="GLTF_SEPARATE",
                                   export_keep_originals=True, use_selection=True,
                                   export_vertex_color="ACTIVE", export_animations=False)
@@ -159,7 +167,7 @@ class Module:
 bpy.ops.wm.read_factory_settings(use_empty=True)
 OUT.mkdir(parents=True, exist_ok=True)
 M = kit.create_octopath_palette()
-M["leaf"] = kit.make_pbr_mat("Needles", str(ROOT/"assets/textures/sunlit_grass.png"))
+
 plots = {p["id"]: p for p in json.loads((DATA/"terrace_plan.json").read_text())["plots"]}
 modules = {}
 for key, spec in dict(inn=(2, 2.18, [0]), haven=(2, 2.6, [-2, 2]), guild=(2, 1.65),
@@ -172,9 +180,9 @@ for key, spec in dict(inn=(2, 2.18, [0]), haven=(2, 2.6, [-2, 2]), guild=(2, 1.6
 
 for key, label in dict(inspection="检查站", watch="观测站", hoist="绞盘", scope="测距镜",
                        barrel="橡木桶", crate="货箱", lamp="街灯", bench="长凳",
-                       fir="冷杉", sapling="幼杉", bush="矮灌丛", rock="碎岩").items():
+                       rock="碎岩").items():
     group = "探窟设施" if key in ("inspection","watch","hoist","scope") else (
-        "自然" if key in ("fir","sapling","bush","rock") else "街具")
+        "自然" if key == "rock" else "街具")
     item = Module(key, label, group)
     if key in plots:
         item.info.update(plot=key, sockets={"Operate":[0, 0, plots[key]["depth"]/2]})
@@ -197,22 +205,38 @@ for key, label in dict(inspection="检查站", watch="观测站", hoist="绞盘"
             item.box("wood_dark", (x, 0, .23), (.17, .4, .46))
         for y in (-.14,.14):
             item.box("wood", (0, y, .5), (1.85, .26, .1))
-    elif key in ("fir", "sapling"):
-        s = 1 if key == "fir" else .55
-        item.drum("wood", (0, 0, 1.69*s), .17*s, .07*s, 3.38*s)
-        for i in range(4):
-            item.drum("leaf", (0, 0, (1.72+i*.8)*s), (1.26-i*.21)*s, .035*s, 1.93*s, sides=9)
-    else:
+    elif key == "rock":
         for x, y, s in [(-.39, .1, .48), (.28,.1,.56), (0,-.32,.33)]:
-            if key == "bush":
-                item.drum("leaf", (x,y,s*.36), s*.56, s, s*.72, sides=8)
-                item.drum("leaf", (x,y,s), s, s*.29, s*.56, sides=8)
-            else:
-                item.drum("cliff", (x,y,s*.5), s, s*.57, s, sides=7)
+            item.drum("cliff", (x,y,s*.5), s, s*.57, s, sides=7)
     modules[key] = item
 
 for index, item in enumerate(modules.values()):
     item.export(index)
+
+plants = town_foliage.Plant()
+for key, label in town_foliage.LABELS.items():
+    item = Module(key, label, "自然")
+    item.info["vegetation"] = True
+    item.write_model(plants.build(item), len(modules))
+    modules[key] = item
+
+# Reference the existing Hero GLBs in place, measuring their local Godot XZ bounds.
+for species, label in (("Oak","原版橡树"), ("Pine","原版松树")):
+    path = ROOT / f"assets/models/kits/shared/SM_Hero_{species}Tree.glb"
+    key = "hero_"+species.lower()
+    item = Module(key, label, "自然")
+    item.info.update(scene="res://"+path.relative_to(ROOT).as_posix(), vegetation=True)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    obj = bpy.context.selected_objects[0]
+    for collection in list(obj.users_collection):
+        collection.objects.unlink(obj)
+    item.col.objects.link(obj)
+    obj.name = key
+    item.measure(obj)
+    index = len(modules)
+    obj.location = (index%4*11, index//4*9, 0)
+    modules[key] = item
+
 (DATA/"catalog.json").write_text(json.dumps({k:v.info for k,v in modules.items()}, indent=2, ensure_ascii=False)+"\n")
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"assets/blender/TownAssets.blend"), compress=True)
@@ -222,7 +246,7 @@ if "--roundtrip" in sys.argv:
     path = Path(sys.argv[sys.argv.index("--roundtrip")+1]).resolve()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for index, key in enumerate(modules):
-        bpy.ops.import_scene.gltf(filepath=str(OUT / (key+".gltf")))
+        bpy.ops.import_scene.gltf(filepath=str(ROOT / modules[key].info["scene"][6:]))
         obj = bpy.context.selected_objects[0]
         obj.name = key
         obj.location = (index%4*11, index//4*9, 0)

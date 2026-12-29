@@ -31,6 +31,23 @@ func _run() -> void:
 		var expected: Rect2 = gallery.kit.footprint(id)
 		check(absf(actual.position.y) < .002 and absf(actual.end.y-spec.bounds[4]) < .002, id+" ground/height")
 		check(rect.position.distance_to(expected.position) < .002 and rect.end.distance_to(expected.end) < .002, id+" footprint")
+		if spec.get("vegetation", false):
+			var cards := 0
+			for part in parts:
+				for i in part.mesh.get_surface_count():
+					var mat = part.get_active_material(i)
+					check(mat is ShaderMaterial, id+" wind shader")
+					check((part.mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR) != 0, id+" wind weights")
+					if mat is ShaderMaterial and mat.shader == preload("res://assets/shaders/hd2d_bayer_occlusion_foliage.gdshader"):
+						cards += 1
+						check(mat.get_shader_parameter("albedo_tex") != null, id+" leaf texture")
+			if id not in ["roots", "snag"]:
+				check(cards > 0, id+" missing leaf cards")
+			if id in ["ivy", "roots", "cliff_bush"]:
+				var anchor = gallery.model.get_node_or_null("Cliff")
+				check(anchor is Marker3D and anchor.position.y >= 0 and anchor.position.y <= actual.end.y+.002, id+" cliff anchor")
+				if id != "cliff_bush":
+					check(actual.size.y > 1 and anchor.position.y > 1, id+" hanging depth")
 		if spec.has("plot"):
 			var plot: Dictionary = plots[spec.plot]
 			covered[spec.plot] = true
@@ -42,6 +59,9 @@ func _run() -> void:
 			for key in spec.sockets:
 				var p: Vector3 = gallery.model.get_node(key).position
 				check(absf(p.x) <= extent.x/2 and absf(p.z) <= extent.y/2, id+" socket "+key)
+	gallery.compare_trees()
+	check(gallery.model.get_child_count() == 5, "Tree comparison")
+	gallery.show_asset("fir")
 	for key in plots:
 		check(covered.has(key), "Missing plot "+key)
 	print("Town kit %d assets, %d plots, %d errors" % [gallery.ids.size(), covered.size(), failures])
