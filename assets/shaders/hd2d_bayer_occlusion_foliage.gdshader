@@ -45,15 +45,15 @@ void vertex() {
 	float gust_wave = sin(TIME * wspd * 0.58 - along * 0.22 + sin(cross_p * 0.15) * 0.6) * 0.5 + 0.5;
 	float gust = gust_wave * gust_wave * gust_amp;
 
-	// 2. Primary hierarchical sway (lean forward with gusts + elastic sway back)
-	float sway_osc = sin(TIME * wspd - along * 0.38 + phase * 0.35);
+	// 2. Primary hierarchical sway (phase scaled by flutter so flutter == 0 is 100% locked to branch tip!)
+	float sway_osc = sin(TIME * wspd - along * 0.38 + phase * 0.35 * flutter);
 	float main_disp = (sway_osc * 0.55 + 0.45 + gust * 1.15) * wstr * wind_amplitude * weight;
 
-	// 3. Outer leaf-tip high-frequency flutter
+	// 3. Outer leaf-tip high-frequency flutter (strictly 0 at flutter == 0 branch socket!)
 	float tip_osc = sin(TIME * (3.8 + wspd * 1.45) + phase + wpos.x * 1.9 + wpos.z * 1.4);
 	float tip_disp = tip_osc * (0.28 + wstr * 0.85 + gust * 0.5) * flutter_amplitude * flutter;
 
-	// 4. Independent raindrop patter jitter + subtle water-weight droop!
+	// 4. Synchronized branch-to-crown water/wind droop + flutter-only raindrop patter jitter!
 	float rain_hit = sin(TIME * 21.0 + phase * 5.0 + wpos.x * 8.3 + wpos.z * 6.1);
 	float rain_jitter = rain_hit * rain_hit * rain_hit * rain_int * 0.045 * flutter;
 	float droop_y = -(wetness * 0.11 + wstr * 0.05 + gust * 0.06) * weight - abs(rain_jitter) * 0.7;

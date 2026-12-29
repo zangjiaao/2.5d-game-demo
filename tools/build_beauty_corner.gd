@@ -352,17 +352,17 @@ func _build_beauty_corner() -> void:
 	geo.add_child(fol)
 
 	# Foreground Framing Trees (closer to camera -> creates lush creamy dark-green bokeh edges!)
-	_add_glb(fol, "FgTree_SW", "res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb",
+	_add_glb(fol, "FgTree_SW", "res://assets/models/kits/shared/SM_Hero_OakTree.glb",
 		Vector3(-7.4, -0.28, 6.53), 60.0, 1.15)
-	_add_glb(fol, "FgTree_SE", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+	_add_glb(fol, "FgTree_SE", "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
 		Vector3(6.86, -0.48, 5.94), -18.0, 1.05)
 
 	# Midground & Upper Background Trees framing the Tavern & Cliff Stairs
-	_add_glb(fol, "MidTree_W", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+	_add_glb(fol, "MidTree_W", "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
 		Vector3(-7.6, 0.14, -2.6), 42.0, 1.08)
-	_add_glb(fol, "UpperTree_NW", "res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb",
+	_add_glb(fol, "UpperTree_NW", "res://assets/models/kits/shared/SM_Hero_OakTree.glb",
 		Vector3(-9.0, 2.64, -6.2), 12.0, 1.18)
-	_add_glb(fol, "UpperTree_NE", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+	_add_glb(fol, "UpperTree_NE", "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
 		Vector3(6.05, 2.55, -6.3), -32.0, 1.14)
 	_add_glb(fol, "UpperCypress_C", "res://assets/models/kits/shared/SM_Shared_Cypress.glb",
 		Vector3(-2.8, 2.66, -9.7), 10.0, 1.08)
@@ -375,7 +375,7 @@ func _build_beauty_corner() -> void:
 		["EastTree", Vector3(8.9, -0.5, 1.0), 13.0, 1.48],
 		["LowerTree_SW", Vector3(-3.85, -1.65, 7.6), 57.0, 1.2],
 	]:
-		_add_glb(fol, tree[0], "res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb",
+		_add_glb(fol, tree[0], "res://assets/models/kits/shared/SM_Hero_OakTree.glb",
 			tree[1], tree[2], tree[3])
 	# Overlap the roofline with distant trees beyond the retaining wall.
 	for pine in [
@@ -383,13 +383,13 @@ func _build_beauty_corner() -> void:
 		["BackPineW", Vector3(-11.7, -1.5, -14.3), 1.96],
 		["BackPineC", Vector3(-5.2, -1.9, -15.0), 1.88],
 		["BackPineE", Vector3(0.5, -2.4, -15.8), 2.2],
-		["RidgePine", Vector3(9.3, -1.4, -10.8), 1.8],
+		["RidgePine", Vector3(9.9, -1.4, -11.0), 1.8],
 	]:
-		_add_glb(fol, pine[0], "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+		_add_glb(fol, pine[0], "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
 			pine[1], 15.0 * pine[2], pine[2])
-	_add_glb(fol, "EastPine", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
-		Vector3(7.28, -0.7, -2.0), 22.0, 1.54)
-	_add_glb(fol, "LowerPine_SE", "res://assets/models/kits/shared/SM_Shared_PineTree.glb",
+	_add_glb(fol, "EastPine", "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
+		Vector3(6.85, -0.7, -1.75), 22.0, 1.54)
+	_add_glb(fol, "LowerPine_SE", "res://assets/models/kits/shared/SM_Hero_PineTree.glb",
 		Vector3(7.65, -1.8, 6.8), -45.0, 1.02)
 
 	# Wall-Base Grass, Ferns, Flowering Bushes & Hanging Ivy (eliminates 100% of hard 90-deg seams!)

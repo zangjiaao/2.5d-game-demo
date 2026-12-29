@@ -37,14 +37,28 @@ varying vec3 v_world_pos;
 void vertex() {
 	if (wind_bend_scale > 0.001) {
 		vec3 wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float weight = COLOR.r;
 		vec2 wdir = hd2d_wind_params.xy;
 		float wlen = length(wdir);
 		wdir = (wlen > 0.001) ? (wdir / wlen) : vec2(1.0, 0.25);
+		float wstr = hd2d_wind_params.z;
+		float wspd = hd2d_wind_params.w;
+		float gust_amp = hd2d_rain_params.z;
+		float wetness = hd2d_rain_params.y;
+
+		// 1. Traveling spatial gust wave (100% lockstep with hd2d_bayer_occlusion_foliage.gdshader!)
 		float along = dot(wpos.xz, wdir);
-		float gust_w = sin(TIME * hd2d_wind_params.w * 0.58 - along * 0.22) * 0.5 + 0.5;
-		float sway = (sin(TIME * hd2d_wind_params.w - along * 0.38) * 0.55 + 0.45 + gust_w * gust_w * hd2d_rain_params.z)
-			* hd2d_wind_params.z * wind_bend_scale * COLOR.r;
-		VERTEX += inverse(mat3(MODEL_MATRIX)) * vec3(wdir.x * sway, 0.0, wdir.y * sway);
+		float cross_p = dot(wpos.xz, vec2(-wdir.y, wdir.x));
+		float gust_wave = sin(TIME * wspd * 0.58 - along * 0.22 + sin(cross_p * 0.15) * 0.6) * 0.5 + 0.5;
+		float gust = gust_wave * gust_wave * gust_amp;
+
+		// 2. Primary hierarchical sway + synchronized rain/wind droop (exact match at foliage flutter == 0!)
+		float sway_osc = sin(TIME * wspd - along * 0.38);
+		float main_disp = (sway_osc * 0.55 + 0.45 + gust * 1.15) * wstr * wind_bend_scale * weight;
+		float droop_y = -(wetness * 0.11 + wstr * 0.05 + gust * 0.06) * weight;
+
+		vec3 world_offset = vec3(wdir.x * main_disp, droop_y, wdir.y * main_disp);
+		VERTEX += inverse(mat3(MODEL_MATRIX)) * world_offset;
 	}
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }

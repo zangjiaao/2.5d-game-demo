@@ -37,7 +37,7 @@ const OCCLUDER_BRIDGE_KEYS: Array[String] = [
 ]
 
 const OCCLUDER_FOLIAGE_KEYS: Array[String] = [
-	"tree", "pine", "broadleaf", "cypress", "bush", "fern", "ivy"
+	"tree", "oak", "pine", "broadleaf", "cypress", "bush", "fern", "ivy"
 ]
 
 
@@ -255,6 +255,7 @@ static func _make_foliage_occ_mat(sm: StandardMaterial3D) -> ShaderMaterial:
 	sh.set_shader_parameter("roughness_val", 0.92)
 	sh.set_shader_parameter("specular_val", 0.06)
 	sh.set_shader_parameter("backlight_color", Color(0.32, 0.44, 0.18))
+	sh.set_shader_parameter("wind_amplitude", 0.34)
 	return sh
 
 
