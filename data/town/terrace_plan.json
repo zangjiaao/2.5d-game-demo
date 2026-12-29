@@ -14,13 +14,16 @@
     "bazaar":["Lower",-11.3,12.5], "central":["Lower",-4,12.5], "works":["Lower",2.5,12.5],
     "checkpoint":["Lower",9.5,12.5], "winch":["Winch",21,12.5],
     "bend_shelf":["Bend",21,1.5], "from_forest":["Grove",31.6,1.5], "east_gate":["Grove",34,1.5],
-    "inn":["West",-19,0],
+    "inn":["West",-19,0], "alley":["West",-16,0],
+    "pier_w":["West",-16,-1.45], "pier_e":["Central",-6.7,-1.45],
     "square":["Central",-4,-2], "north":["Central",-7.85,-3.95], "turn":["Central",-6.7,-3.95], "lane":["Central",-6.7,-2],
     "hall":["Central",-2,-2], "bend":["Central",0,-2], "east":["Central",0,-3.2],
     "spur":["Central",3.08,-3.2], "post":["Spur",3.08,-11.6],
     "court":["Upper",-7.85,-12.5], "school":["Upper",-16,-12.5], "ridge":["Upper",-6.8,-12.5]
   },
   "streets": [
+    {"width":1.8, "path":["inn","alley","pier_w"]},
+    {"width":1.6, "path":["pier_e","lane"]},
     {"width":2.8, "path":["west","south","bazaar","spawn","central","works"]},
     {"width":2.4, "path":["works","checkpoint"]},
     {"width":2.4, "path":["from_forest","east_gate"]},
@@ -28,8 +31,26 @@
     {"width":2.0, "path":["square","hall","bend","east","spur"]},
     {"width":1.8, "path":["school","court","ridge"]}
   ],
-  "crossings":[["west","inn"],["central","square"],["north","court"],["spur","post"],
-    ["winch","checkpoint"],["bend_shelf","winch"],["from_forest","bend_shelf"]],
+  "crossing_width":2.4,
+  "crossings":[
+    {"kind":"stone","low":[-19,0,10.9],"high":[-19,4.6,3.4],"access":["west","inn"]},
+    {"kind":"stone","low":[-4,0,8.8],"high":[-4,5.2,0.8],"access":["central","square"]},
+    {"kind":"stone","low":[-7.85,5.2,-4.8],"high":[-7.85,10.2,-11],"access":["north","court"]},
+    {"kind":"stone","low":[3.08,5.2,-6.9],"high":[3.08,6.6,-10.1],"access":["spur","post"]},
+    {"kind":"wood","low":[19,-4,12.5],"high":[12,0,12.5],"access":["winch","checkpoint"]},
+    {"kind":"wood","low":[21,-8,3.5],"high":[21,-4,10.5],"access":["bend_shelf","winch"]},
+    {"kind":"wood","low":[30,-12,1.5],"high":[23,-8,1.5],"access":["from_forest","bend_shelf"]},
+    {"kind":"arch","low":[-13.6,4.6,-1.45],"high":[-8,5.2,-1.45],"access":["pier_w","pier_e"]}
+  ],
+  "cliff_rails": [
+    {"id":"rim_north","low":[11.9,0,10.55],"high":[11.9,0,11.26]},
+    {"id":"rim_south","low":[11.9,0,13.74],"high":[11.9,0,14.42]},
+    {"id":"winch_edge","low":[22.9,-4,10.6],"high":[22.9,-4,13.94]},
+    {"id":"winch_front","low":[16,-4,15.3],"high":[21.4,-4,15.3]},
+    {"id":"bend_left","low":[17.6,-8,0.08],"high":[17.6,-8,3.94]},
+    {"id":"bend_back","low":[17.7,-8,0.04],"high":[20.5,-8,-1.28]},
+    {"id":"grove_front","low":[23.12,-12,3.91],"high":[28,-12,4.4]}
+  ],
   "plots": [
     {"id":"inspection","label":"检查站","access":"checkpoint","front":10.6,"width":2.4,"depth":1.8},
     {"id":"hoist","label":"绞盘","access":"winch","front":13.8,"width":1.5,"depth":0.7},

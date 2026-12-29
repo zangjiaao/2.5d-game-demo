@@ -332,14 +332,23 @@ func _audit_town_terrain() -> bool:
 			bounds.position.z, bounds.end.z, start, {"landing": start}, p.get_rid())
 		print("Terrain ", center.y, " m: ", audit.reachable_cells, " reachable, ", audit.unreachable_cells, " isolated")
 		ok = ok and audit.ok
+	# Reject stale Blender exports after the layout or crossing dimensions change.
+	ok = _check_infrastructure(town) and ok
+	var bridge := town.find_child("ArchBridge_pier_w", true, false) as MeshInstance3D
+	ok = ok and bridge != null and bridge.is_in_group("hd2d_occluder")
+	ok = ok and town.surface_sound(Vector3(15.5, -2, 12.5)) == "wood"
+	ok = ok and town.surface_sound(Vector3(-10.8, 4.9, -1.45)) == "stone"
+	ok = ok and town.surface_sound(Vector3(-10.8, 0, -1.45)) == "step"
 	var route := [
 		Vector3(-19, 0, 12), Vector3(-19, 2.3, 7.15), Vector3(-19, 4.6, 1), Vector3(-22, 4.6, -7),
+		Vector3(-16, 4.6, -1.45), Vector3(-6.7, 5.2, -1.45), Vector3(-16, 4.6, -1.45),
 		Vector3(-19, 4.6, 1), Vector3(-19, 0, 12), Vector3(-4, 0, 10),
 		Vector3(-4, 5.2, -2), Vector3(3.08, 5.2, -5.5), Vector3(3.08, 6.6, -13),
 		Vector3(3.08, 5.2, -5.5), Vector3(-4, 5.2, -2), Vector3(-7.85, 5.2, -2),
 		Vector3(-7.85, 10.2, -14), Vector3(-18, 10.2, -17),
 		Vector3(-7.85, 10.2, -14), Vector3(-7.85, 5.2, -2), Vector3(-4, 5.2, -2),
-		Vector3(-4, 0, 10), Vector3(8, 0, 10), Vector3(-10, 0, 12)]
+		Vector3(-4, 0, 10), Vector3(-11, 0, 6), Vector3(-11, 0, -5),
+		Vector3(-11, 0, 6), Vector3(-4, 0, 10), Vector3(8, 0, 10), Vector3(-10, 0, 12)]
 	for point: Vector3 in route:
 		var step := await _walk_to(p, point)
 		if is_equal_approx(point.y, 2.3) and step.ok:
@@ -378,16 +387,16 @@ func _audit_town_plan() -> bool:
 	toggle.keycode = KEY_P
 	toggle.pressed = true
 	plan._unhandled_key_input(toggle)
-	ok = not plan.visible and not plan.get_node("Legend").visible
+	ok = plan.visible and plan.get_node("Legend").visible
 	plan._unhandled_key_input(toggle)
-	ok = ok and plan.visible and plan.get_node("Legend").visible
+	ok = ok and not plan.visible and not plan.get_node("Legend").visible
 	var occupied: Array[Dictionary] = plan.reservations.duplicate()
 	for id in plan.lots:
 		var plot: Dictionary = plan.lots[id]
-		for c in town.CROSSINGS:
+		for c in town.crossings:
 			var a := Vector2(c[0].x, c[0].z)
 			var b := Vector2(c[1].x, c[1].z)
-			var side: Vector2 = (b-a).normalized().orthogonal() * town.HALF_WIDTH
+			var side: Vector2 = (b-a).normalized().orthogonal() * town.half_width
 			var ramp := Rect2(a-side, b-a+side*2).abs()
 			if plot.rect.grow(0.3).intersects(ramp):
 				print("Ramp conflict: ", id)
@@ -507,3 +516,33 @@ func _reach_axis(action: String, axis: int, target: float) -> bool:
 	if not ok:
 		print("Descent failed ", action, " at ", p.position)
 	return ok
+
+func _check_infrastructure(town: Node3D) -> bool:
+	var root_mesh := town.get_node("Infrastructure")
+	var roads := town.get_node("Roads") as MeshInstance3D
+	if not roads.mesh or roads.mesh.get_surface_count() != 1:
+		return false
+	var data: Dictionary = town.PLAN.data
+	for rail in data.cliff_rails:
+		if not root_mesh.find_child("Rail_" + rail.id, true, false):
+			return false
+	for i in data.crossings.size():
+		var spec: Dictionary = data.crossings[i]
+		var prefix: String = "ArchBridge" if spec.kind == "arch" else spec.kind
+		var span := root_mesh.find_child(prefix + "_" + spec.access[0], true, false) as MeshInstance3D
+		if not span:
+			return false
+		var bounds := span.global_transform * span.get_aabb()
+		var high: Vector3 = town.crossings[i][0]
+		var low: Vector3 = town.crossings[i][1]
+		var axis := Vector2(high.x-low.x, high.z-low.z).abs()
+		var expected: Vector2 = axis + axis.normalized().orthogonal().abs() * data.crossing_width
+		# The arch dressing protrudes 8 cm on each side.
+		if spec.kind == "arch":
+			expected += axis.normalized().orthogonal().abs() * 0.16
+		var center := (high+low)/2
+		var delta := bounds.get_center()-center
+		if Vector2(delta.x,delta.z).length() > 0.03 or absf(bounds.end.y-high.y-1.015) > 0.03 or Vector2(bounds.size.x,bounds.size.z).distance_to(expected) > 0.03:
+			print("Rebuild infrastructure for ", span.name, ": ", bounds)
+			return false
+	return true
