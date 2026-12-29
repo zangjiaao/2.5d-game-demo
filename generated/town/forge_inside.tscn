@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/overworld/BeautyCornerTavernInterior.tscn" id="1_room"]
+
+[node name="forge" instance=ExtResource("1_room")]
+
+[node name="TavernBarkeep" parent="Architecture/Floor1"]
+visible = true
+
+[node name="ChandelierLight" parent="PracticalLights/Floor1Lights"]
+light_color = Color(1, 0.58, 0.29, 1)
+
+[node name="WeatherController" parent="."]
+building_label = "铁匠铺"
+
+[node name="TavernExitDoorPortal" parent="."]
+target_scene_path = "res://scenes/overworld/ModularStreet.tscn"
+target_spawn_pos = Vector3(-24, 0.02, 1.55)
+prompt_text = "[E] 返回街道"

@@ -39,6 +39,10 @@ An **HD-2D Fantasy Puzzle & Turn-Based RPG (Chapter 1: The Call of the Abyss)** 
 - **Overworld:** `WASD` / Arrow Keys to move · `E` / `Enter` / `Space` to interact, push blocks, light braziers & advance dialogue · `Esc` for Party Menu / Bag / Load Save
 - **Battle:** Arrow Keys + `Enter` / `Space` to confirm · `Esc` / `Backspace` to go back · Full mouse click support
 
+## Modular street
+
+Open `scenes/overworld/ModularStreet.tscn` and press F6 to explore five buildings. See [模块化建筑与街道生成](docs/modular_street.md) for the JSON configuration, Blender generation and Godot checks.
+
 ## Running Locally
 
 ### Prerequisites

@@ -352,7 +352,7 @@ def analyze_mesh_object(obj):
     return report
 
 
-def render_bright_4view_sheet(out_png: str, title: str = ""):
+def render_bright_4view_sheet(out_png: str, title: str = "", cpu=False):
     """Render a uniform-lit (zero shadow hiding!) 2x2 Bright Studio QA Contact Sheet:
     Top-Left: South Front (3/4) | Top-Right: East Right Facade
     Bot-Left: West Left Facade  | Bot-Right: Top-Down Orthographic
@@ -379,6 +379,13 @@ def render_bright_4view_sheet(out_png: str, title: str = ""):
         scene.eevee.taa_render_samples = 16
     scene.render.resolution_x = 768
     scene.render.resolution_y = 512
+    if cpu:
+        scene.render.engine = 'CYCLES'
+        scene.cycles.samples = 3
+        scene.cycles.max_bounces = 1
+        scene.cycles.use_denoising = False
+        scene.render.resolution_x = 480
+        scene.render.resolution_y = 400
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
     scene.view_settings.view_transform = 'Standard'
@@ -416,13 +423,14 @@ def render_bright_4view_sheet(out_png: str, title: str = ""):
     ]
 
     panels = []
-    tmp_dir = "/tmp/blender_qa_views"
-    os.makedirs(tmp_dir, exist_ok=True)
+    import tempfile
+    temp = tempfile.TemporaryDirectory(prefix="blender_qa_views_")
+    tmp_dir = temp.name
     for vname, vdir, oscale in views:
         cam_obj.location = center + vdir * (radius * 3.0)
         direction = (center - cam_obj.location).normalized()
         cam_obj.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
-        cam_data.ortho_scale = max(oscale, 2.0)
+        cam_data.ortho_scale = max(oscale, ext.z * 1.65, 2.0)
         cam_data.clip_start = 0.1
         cam_data.clip_end = radius * 12.0
         tpath = os.path.join(tmp_dir, f"{vname}.png")
@@ -433,6 +441,8 @@ def render_bright_4view_sheet(out_png: str, title: str = ""):
         arr = np.array(img.pixels[:], dtype=np.float32).reshape((h, w, 4))
         panels.append(arr)
         bpy.data.images.remove(img)
+
+    temp.cleanup()
 
     # Stitch 2x2 grid (Blender pixels are bottom-to-top: top row = panels[0], panels[1]; bot row = panels[2], panels[3])
     ph, pw, _ = panels[0].shape

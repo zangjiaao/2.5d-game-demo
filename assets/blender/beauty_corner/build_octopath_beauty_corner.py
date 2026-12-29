@@ -18,7 +18,7 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix
 
-ROOT = "/Volumes/T3/Games/demo/2.5d-game-demo"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 HD2D_DIR = os.path.join(ROOT, "assets/textures/hd2d_pbr")
 BC_TEX = os.path.join(ROOT, "assets/textures/beauty_corner")
 BLEND_OUT = os.path.join(ROOT, "assets/blender/beauty_corner")
@@ -486,6 +486,18 @@ def add_octopath_window(col, M, name, pos, rot_z_deg=0.0, w=1.08, h=1.32, shutte
                 (w + 0.14, 0.28, 0.44), M["flowerbox"], (0, 0, rot_z_deg), uv_mode="fit_front")
 
 
+def add_dormer(col, M, dx, dy, dz):
+    add_box(col, "Dormer_Body", (dx, dy + 0.04, dz - 0.16), (1.42, 1.72, 1.10), M["plaster"])
+    add_box(col, "Dormer_BeamL", (dx - 0.72, dy - 0.84, dz - 0.14), (0.14, 0.14, 1.12), M["wood_dark"])
+    add_box(col, "Dormer_BeamR", (dx + 0.72, dy - 0.84, dz - 0.14), (0.14, 0.14, 1.12), M["wood_dark"])
+    add_octopath_window(col, M, "Dormer_Win", (dx, dy - 0.86, dz - 0.02), 0.0, w=0.88, h=0.94, shutters=False, flowerbox=True)
+    # Dormer pitched mini-roof (^ gable shape: left slopes down-left = -38 deg around Y, right slopes down-right = +38 deg!)
+    add_box(col, "Dormer_RoofL", (dx - 0.56, dy - 0.12, dz + 0.96), (1.30, 2.25, 0.16), M["roof"], (0, -38, 0), bevel=0.02)
+    add_box(col, "Dormer_RoofR", (dx + 0.56, dy - 0.12, dz + 0.96), (1.30, 2.25, 0.16), M["roof"], (0,  38, 0), bevel=0.02)
+    add_box(col, "Dormer_GableFill", (dx, dy - 0.82, dz + 0.68), (1.16, 0.14, 0.54), M["plaster"])
+    add_box(col, "Dormer_Ridge", (dx, dy - 0.12, dz + 1.38), (0.20, 2.34, 0.18), M["wood_dark"])
+
+
 def add_wall_lantern(col, M, name, pos, face_y=-1):
     x, y, z = pos
     add_box(col, f"{name}_WallPlate", (x, y + face_y * 0.03, z + 0.14), (0.14, 0.06, 0.42), M["iron"])
@@ -677,15 +689,7 @@ def build_octopath_tavern():
     # Cozy Pitched Roof Dormer Window overlooking the street (X = -1.65)!
     # Keep Dormer_Body strictly tucked below the pitched dormer roof slopes (zero plaster poking through roof tiles!)
     dx, dy, dz = -1.65, -D2 * 0.34, top_z + 1.12
-    add_box(col, "Dormer_Body", (dx, dy + 0.04, dz - 0.16), (1.42, 1.72, 1.10), M["plaster"])
-    add_box(col, "Dormer_BeamL", (dx - 0.72, dy - 0.84, dz - 0.14), (0.14, 0.14, 1.12), M["wood_dark"])
-    add_box(col, "Dormer_BeamR", (dx + 0.72, dy - 0.84, dz - 0.14), (0.14, 0.14, 1.12), M["wood_dark"])
-    add_octopath_window(col, M, "Dormer_Win", (dx, dy - 0.86, dz - 0.02), 0.0, w=0.88, h=0.94, shutters=False, flowerbox=True)
-    # Dormer pitched mini-roof (^ gable shape: left slopes down-left = -38 deg around Y, right slopes down-right = +38 deg!)
-    add_box(col, "Dormer_RoofL", (dx - 0.56, dy - 0.12, dz + 0.96), (1.30, 2.25, 0.16), M["roof"], (0, -38, 0), bevel=0.02)
-    add_box(col, "Dormer_RoofR", (dx + 0.56, dy - 0.12, dz + 0.96), (1.30, 2.25, 0.16), M["roof"], (0,  38, 0), bevel=0.02)
-    add_box(col, "Dormer_GableFill", (dx, dy - 0.82, dz + 0.68), (1.16, 0.14, 0.54), M["plaster"])
-    add_box(col, "Dormer_Ridge", (dx, dy - 0.12, dz + 1.38), (0.20, 2.34, 0.18), M["wood_dark"])
+    add_dormer(col, M, dx, dy, dz)
 
     # Tapered Weathered Stone Chimney on East-Back Slope with Clay Flue Pots!
     chx, chy = 2.65, 1.25

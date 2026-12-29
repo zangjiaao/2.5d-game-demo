@@ -1,0 +1,18 @@
+{
+  "seed": 427,
+  "bounds": [-32, -12, 32, 10],
+  "road": [-32, 3, 32, 6],
+  "vegetation": {
+    "WallGrass": {"radius": 0.38, "weight": 6},
+    "FlowerBush": {"radius": 0.55, "weight": 4},
+    "FernRock": {"radius": 0.64, "weight": 3},
+    "Cypress": {"radius": 0.85, "weight": 1}
+  },
+  "buildings": [
+    {"id":"forge", "kind":"blacksmith", "label":"铁匠铺", "x":-24, "width":8, "depth":6, "ridge":2.6, "dormers":0, "decor":["lamp","barrel"]},
+    {"id":"haven", "kind":"orphanage", "label":"孤儿院", "x":-12, "width":9.6, "depth":7, "ridge":3.5, "dormers":2, "decor":["lamp","flowers"]},
+    {"id":"market", "kind":"shop", "label":"杂货铺", "x":0, "width":7.8, "depth":5, "ridge":2.8, "dormers":1, "decor":["lamp","flowers","barrel"]},
+    {"id":"home", "kind":"house", "label":"民居", "x":11, "width":7, "depth":5, "ridge":2.5, "dormers":1, "decor":["flowers"]},
+    {"id":"inn", "kind":"tavern", "label":"酒馆", "x":23, "width":8.5, "depth":5.8, "ridge":3.25, "dormers":2, "decor":["lamp","flowers","barrel","sign"]}
+  ]
+}

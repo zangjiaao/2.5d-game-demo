@@ -21,6 +21,7 @@ func _run() -> void:
 	print("=== HD-2D Circulation & Walkability Flow QA ===")
 	ok_all = (await _audit_tavern_interior()) and ok_all
 	ok_all = (await _audit_beauty_corner_outdoor()) and ok_all
+	ok_all = (await _audit_modular_street()) and ok_all
 	print("=== Flow QA Final Status: %s ===" % ("PASS" if ok_all else "FAIL"))
 	quit(0 if ok_all else 1)
 
@@ -285,3 +286,54 @@ func _audit_beauty_corner_outdoor() -> bool:
 	demo.queue_free()
 	await process_frame
 	return ok
+
+
+func _audit_modular_street() -> bool:
+	print("-- [3] Modular street and two-floor return links --")
+	var path := "res://scenes/overworld/ModularStreet.tscn"
+	var street := (load(path) as PackedScene).instantiate()
+	root.add_child(street)
+	var player := street.get_node("Player") as CharacterBody3D
+	player.set_physics_process(false)
+	await physics_frame
+	await physics_frame
+	var road: Array = street.layout.road
+	var start := Vector2(player.position.x, player.position.z)
+	var targets := {}
+	for b in street.layout.buildings:
+		targets[b.id] = Vector2(b.x, 1)
+	var space := player.get_world_3d().direct_space_state
+	var flood := _sample_floor_map(space, 0, road[0], road[2], 0, road[3], start, targets, player.get_rid())
+	var ok := bool(flood.ok) and targets.size() > 0
+	print("  Street reachable=%d isolated=%d doors=%s" % [flood.reachable_cells, flood.unreachable_cells, flood.pois])
+	for b in street.layout.buildings:
+		var door: Area3D = street.doors[b.id]
+		var approach := Vector3(b.x, 0, start.y)
+		var landing := Vector3(b.x, 0, 1)
+		var reached := true
+		for point in [approach, landing]:
+			var step := await _walk_to(player, point, 1000)
+			reached = reached and step.ok and step.min_y >= -0.05
+		await physics_frame
+		reached = reached and door.overlaps_body(player)
+		# A 1m wide approach must remain clear from road to trigger.
+		var clearance := PhysicsShapeQueryParameters3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(1, CAPSULE_H, start.y - 1)
+		clearance.shape = box
+		clearance.transform.origin = (approach + landing)/2 + Vector3.UP * .65
+		clearance.exclude = [player.get_rid()]
+		reached = reached and space.intersect_shape(clearance).is_empty()
+		var room := (load(door.get("target_scene_path")) as PackedScene).instantiate()
+		var exit := room.get_node("TavernExitDoorPortal")
+		reached = reached and exit.get("target_scene_path") == path and is_equal_approx(exit.get("target_spawn_pos").x, b.x)
+		reached = reached and room.get_node("WeatherController").get("building_label") == b.label
+		room.free()
+		var back := await _walk_to(player, approach)
+		reached = reached and back.ok
+		print("  [%s] %s" % ["PASS" if reached else "FAIL", b.id])
+		ok = ok and reached
+	var home := await _walk_to(player, Vector3(start.x, 0, start.y), 1000)
+	street.queue_free()
+	await process_frame
+	return ok and home.ok

@@ -23,9 +23,10 @@ enum Preset {
 @export var transition_speed: float = 2.6
 @export var show_hud_hint: bool = true
 @export_range(10, 3600) var cycle_seconds := 240.0
-var ambience := preload("res://scripts/overworld/CornerAmbience.gd").new()
+@onready var ambience := preload("res://scripts/overworld/CornerAmbience.gd").new()
 var _last_phase := -1
 @export var is_indoor: bool = false
+@export var building_label := "探窟酒馆"
 
 var _wind_dir := Vector2(0.92, 0.38)
 var _cur_wind_str := 0.28
@@ -373,7 +374,9 @@ func _update_hint_text() -> void:
 	var cur: String = names[int(current_preset)]
 	if is_indoor:
 		var zone: String = _floor_vis.current_zone_name if _floor_vis != null else "1F 酒馆大厅"
-		_hint_label.text = "探窟酒馆 · %s · 窗外天气：%s  ｜  [1] 晴  [2] 风  [3] 雨  ｜  东楼梯直上二楼 / 南门按 E 出门" % [zone, cur]
+		if building_label != "探窟酒馆":
+			zone = zone.replace("酒馆大厅", "大厅").replace("旅店走廊", "走廊")
+		_hint_label.text = "%s · %s · 窗外天气：%s  ｜  [1] 晴  [2] 风  [3] 雨  ｜  东楼梯直上二楼 / 南门按 E 出门" % [building_label, zone, cur]
 	else:
 		_hint_label.text = "当前天气：%s  ｜  [1] 晴朗微风  [2] 强劲阵风  [3] 绵绵细雨  ｜  酒馆门口按 E 进门" % cur
 	_hint_label.text += "  ｜  %s [T] 切换时段" % CornerClock.NAMES[roundi(CornerClock.phase) % 4]

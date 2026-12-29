@@ -9,3 +9,6 @@ tools/nb3_work/
 __pycache__/
 *.pyc
 *.blend1
+
+# Rebuild with tools/town/build.py
+/generated/town/.source/
