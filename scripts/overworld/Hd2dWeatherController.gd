@@ -41,7 +41,6 @@ var _rain_particles: GPUParticles3D = null
 var _splash_particles: GPUParticles3D = null
 var _leaf_particles: GPUParticles3D = null
 var _dust_particles: GPUParticles3D = null
-var _smoke_particles: GPUParticles3D = null
 var _hint_label: Label = null
 
 # Cached dry baseline lighting so weather interpolates smoothly back and forth
@@ -67,7 +66,6 @@ func _ready() -> void:
 			if _env.sky != null and _env.sky.sky_material is ProceduralSkyMaterial:
 				_sky_mat = _env.sky.sky_material as ProceduralSkyMaterial
 		_dust_particles = root.get_node_or_null("WarmDustMotes") as GPUParticles3D
-		_smoke_particles = root.get_node_or_null("ChimneySmoke") as GPUParticles3D
 
 	if _sun != null:
 		_base_sun_energy = _sun.light_energy
@@ -188,17 +186,6 @@ func _apply_globals_and_mood() -> void:
 			dpm.direction = Vector3(_wind_dir.x * (0.4 + _cur_wind_str * 1.8), 0.18, _wind_dir.y * (0.4 + _cur_wind_str * 1.8)).normalized()
 			dpm.initial_velocity_min = 0.14 + _cur_wind_str * 1.25
 			dpm.initial_velocity_max = 0.36 + _cur_wind_str * 2.15
-	if _smoke_particles != null:
-		var spm := _smoke_particles.process_material as ParticleProcessMaterial
-		if spm != null:
-			# Calm breeze -> tall lazy vertical plume; Windy gust -> smoke whipped sharply sideways along wind_dir!
-			var h_push := _cur_wind_str * 2.8 + _cur_gust * 0.9
-			var lift := maxf(0.32, 1.0 - _cur_wind_str * 0.45 - _cur_rain * 0.28)
-			spm.direction = Vector3(_wind_dir.x * h_push, lift, _wind_dir.y * h_push).normalized()
-			spm.initial_velocity_min = 0.48 + _cur_wind_str * 1.45
-			spm.initial_velocity_max = 0.85 + _cur_wind_str * 2.35
-			spm.gravity = Vector3(_wind_dir.x * (_cur_wind_str * 2.4), 0.14 - _cur_rain * 0.22, _wind_dir.y * (_cur_wind_str * 2.4))
-			spm.spread = lerpf(14.0, 26.0, _cur_wind_str)
 
 
 func _build_weather_particles() -> void:

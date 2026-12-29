@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/npc_bark.png" id="23_lcem6"]
 [ext_resource type="Script" path="res://scripts/overworld/FollowCamera.gd" id="24_osa2q"]
 [ext_resource type="Shader" path="res://assets/shaders/hd2d_depth_dof.gdshader" id="25_v3end"]
+[ext_resource type="Shader" path="res://assets/shaders/chimney_motion.gdshader" id="5_q80lj"]
+[ext_resource type="Shader" path="res://assets/shaders/chimney_smoke.gdshader" id="6_fmetn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mfix6"]
 sky_top_color = Color(0.09, 0.15, 0.32, 1)
@@ -160,27 +162,16 @@ shader_parameter/core_sharpness = null
 material = SubResource("ShaderMaterial_7bfe5")
 size = Vector2(0.085, 0.085)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jjnno"]
-emission_shape = 1
-emission_sphere_radius = 0.22
-direction = Vector3(0.42, 1, -0.18)
-spread = 16.0
-initial_velocity_min = 0.45
-initial_velocity_max = 0.82
-gravity = Vector3(0.08, 0.1, 0)
-scale_min = 0.75
-scale_max = 2.4
-color = Color(0.96, 0.88, 0.78, 0.32)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3a500"]
+shader = ExtResource("5_q80lj")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kysql"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0bu6"]
 render_priority = 0
-shader = ExtResource("18_ql4ww")
-shader_parameter/glow_boost = null
-shader_parameter/core_sharpness = null
+shader = ExtResource("6_fmetn")
+shader_parameter/density = null
 
-[sub_resource type="QuadMesh" id="QuadMesh_dgoqw"]
-material = SubResource("ShaderMaterial_kysql")
-size = Vector2(0.65, 0.65)
+[sub_resource type="QuadMesh" id="QuadMesh_fsp50"]
+material = SubResource("ShaderMaterial_m0bu6")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y1tpu"]
 size = Vector3(15.4, 0.44, 11.4)
@@ -429,6 +420,16 @@ transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99
 
 [node name="MeshGLB" type="Node3D" parent="DioramaWorld/OctopathHeroTavern" unique_id=300488778 instance=ExtResource("3_uedts")]
 transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)
+
+[node name="ChimneySmoke" type="GPUParticles3D" parent="DioramaWorld/OctopathHeroTavern" unique_id=1965726327]
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 2.5440001, 9.84, -1.1999999)
+cast_shadow = 0
+amount = 96
+lifetime = 4.6
+preprocess = 4.6
+visibility_aabb = AABB(-11, -1, -11, 22, 9, 22)
+process_material = SubResource("ShaderMaterial_3a500")
+draw_pass_1 = SubResource("QuadMesh_fsp50")
 
 [node name="UpperBgHouse" type="Node3D" parent="DioramaWorld" unique_id=1427570663]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -6.1, 2.66, -9.4)
@@ -765,15 +766,6 @@ lifetime = 5.5
 preprocess = 3.5
 process_material = SubResource("ParticleProcessMaterial_fmixr")
 draw_pass_1 = SubResource("QuadMesh_db0xw")
-
-[node name="ChimneySmoke" type="GPUParticles3D" parent="." unique_id=1965726327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 10.1, -3.9)
-cast_shadow = 0
-amount = 18
-lifetime = 4.6
-preprocess = 3.0
-process_material = SubResource("ParticleProcessMaterial_jjnno")
-draw_pass_1 = SubResource("QuadMesh_dgoqw")
 
 [node name="WeatherController" type="Node3D" parent="." unique_id=1095673050]
 script = ExtResource("19_h1cj1")

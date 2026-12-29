@@ -187,38 +187,27 @@ func _make_dust_motes(pos: Vector3, extents: Vector3, count: int, tint: Color) -
 	return gp
 
 
-func _make_chimney_smoke(pos: Vector3) -> GPUParticles3D:
-	var gp := GPUParticles3D.new()
-	gp.name = "ChimneySmoke"
-	gp.position = pos
-	gp.amount = 18
-	gp.lifetime = 4.6
-	gp.preprocess = 3.0
-	gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func _make_chimney_smoke(tavern: Node3D) -> GPUParticles3D:
+	# Local centre of the two flue rims in SM_BC_OctopathTavern (Blender +Y -> -Z).
+	var mesh := tavern.get_node("MeshGLB") as Node3D
+	var smoke := GPUParticles3D.new()
+	smoke.name = "ChimneySmoke"
+	smoke.transform = mesh.transform * Transform3D(Basis.IDENTITY, Vector3(2.65, 10.25, -1.25))
+	smoke.amount = 96
+	smoke.lifetime = 4.6
+	smoke.preprocess = smoke.lifetime
+	smoke.visibility_aabb = AABB(Vector3(-11, -1, -11), Vector3(22, 9, 22))
+	smoke.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
-	var pm := ParticleProcessMaterial.new()
-	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	pm.emission_sphere_radius = 0.22
-	pm.direction = Vector3(0.42, 1.0, -0.18)
-	pm.spread = 16.0
-	pm.initial_velocity_min = 0.45
-	pm.initial_velocity_max = 0.82
-	pm.gravity = Vector3(0.08, 0.10, 0.0)
-	pm.scale_min = 0.75
-	pm.scale_max = 2.40
-	pm.color = Color(0.96, 0.88, 0.78, 0.32)
-	gp.process_material = pm
-
-	var qm := QuadMesh.new()
-	qm.size = Vector2(0.65, 0.65)
-	var smat := ShaderMaterial.new()
-	smat.shader = load("res://assets/shaders/soft_particle.gdshader")
-	smat.set_shader_parameter("base_color", Color(0.95, 0.86, 0.76, 0.34))
-	smat.set_shader_parameter("core_brightness", 0.92)
-	smat.set_shader_parameter("softness", 1.8)
-	qm.material = smat
-	gp.draw_pass_1 = qm
-	return gp
+	var motion := ShaderMaterial.new()
+	motion.shader = load("res://assets/shaders/chimney_motion.gdshader")
+	smoke.process_material = motion
+	var quad := QuadMesh.new()
+	var vapour := ShaderMaterial.new()
+	vapour.shader = load("res://assets/shaders/chimney_smoke.gdshader")
+	quad.material = vapour
+	smoke.draw_pass_1 = quad
+	return smoke
 
 
 func _build_beauty_corner() -> void:
@@ -304,7 +293,7 @@ func _build_beauty_corner() -> void:
 
 	# Hero Octopath Jettying Tavern placed cleanly on the raised sidewalk (slight 7 deg turn for dynamic 3/4 depth!)
 	# Note: Blender +Y = Godot -Z, so Blender Y=+2.55 sidewalk center -> Godot Z=-2.55!
-	_add_glb(geo, "OctopathHeroTavern", "res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb",
+	var tavern := _add_glb(geo, "OctopathHeroTavern", "res://assets/models/beauty_corner/SM_BC_OctopathTavern.glb",
 		Vector3(-2.6, 0.14, -2.85), 7.0, 0.96)
 
 	# Background stepped rooftops, windmill & distant atmospheric silhouette framing the upper skyline!
@@ -498,7 +487,7 @@ func _build_beauty_corner() -> void:
 
 	# Atmospheric floating warm dust motes + cozy tavern chimney smoke + Global Wind/Rain Weather Controller!
 	root.add_child(_make_dust_motes(Vector3(-0.8, 2.2, 0.8), Vector3(6.8, 2.2, 5.2), 38, Color(1.0, 0.86, 0.56, 0.62)))
-	root.add_child(_make_chimney_smoke(Vector3(0.05, 10.1, -3.9)))
+	tavern.add_child(_make_chimney_smoke(tavern))
 
 	var weather := Node3D.new()
 	weather.name = "WeatherController"
