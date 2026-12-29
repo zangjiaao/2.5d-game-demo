@@ -1,12 +1,14 @@
 # 环渊之城 V2 地形验收
 
+[深渊地形调查与设计备忘](design/abyss_geography.md)
+
 在 Godot 4.8 打开 `scenes/overworld/AbyssEdgeTownV2.tscn`，按 F6 运行。按 P 显示或隐藏规划图层。WASD 或方向键移动，Tab 在跟随镜头与总览之间切换。F5 仍然启动原游戏。
 
-![七条临时坡道连接八处台地](screenshots/town_plan.png)
+![石阶、拱桥与下潜栈道](screenshots/town_plan.png)
 
 ![下层出生点](screenshots/town_terrain_spawn.png)
 
-从下层出生点向左走西坡到 4.6 米台地，向右走中央坡到 5.2 米台地。站在中央台地向北，左坡通往 10.2 米上层，右坡通往 6.6 米东北台地。坡宽 2.4 米，仅供试走。关闭根节点的 Temporary Crossings 后重新运行会移除坡道并封闭坡顶缺口。悬崖边界为不可见碰撞，远景岩壁没有通行面。
+从下层出生点向左走西坡到 4.6 米台地，向右走中央坡到 5.2 米台地。站在中央台地向北，左坡通往 10.2 米上层，右坡通往 6.6 米东北台地。通路宽 2.4 米。关闭根节点的 Crossings Enabled 后重新运行会移除连接设施并封闭缺口。悬崖边界为不可见碰撞，远景岩壁没有通行面。
 
 ## 源文件与重建
 
@@ -17,7 +19,7 @@ blender -b --factory-startup --python-exit-code 1 -P tools/build_town_terrain.py
 blender -b -P tools/qa_blender_assets.py -- --blend assets/blender/TownTerrain.blend --out /tmp/terrain.png
 ```
 
-脚本从 01_abyss_edge_town_textured.blend 读取五块台地和 41 个岩体，沿用米制比例，并在东侧原始崖缘续建三块较低的岩台。台地保留原轮廓并修齐接坡边，岩体下部延入深渊雾层。草地和岩壁仅作地形识别。导出时保持 Plateau_ 前缀、世界坐标及水平台面，Godot 从顶面三角形边界生成防跌落碰撞。修改高度和接坡边后需同步调整 TownTerrain.gd 中的 CROSSINGS 和步行验收路线。
+脚本从 01_abyss_edge_town_textured.blend 读取五块台地和 41 个岩体，沿用米制比例，并在东侧原始崖缘续建三块较低的岩台。台地保留原轮廓并修齐接坡边，岩体下部延入深渊雾层。草地和岩壁仅作地形识别。导出时保持 Plateau_ 前缀、世界坐标及水平台面，Godot 从顶面三角形边界生成防跌落碰撞。修改高度和接坡边后需同步调整 terrace_plan.json 中的 crossings 和步行验收路线。
 
 四视图检查通过后运行以下命令。通行检查以 0.4 米间距分别采样八块台地，再用同一角色从出生点连续往返验证坡道，并测试西坡侧挡和南侧崖边。
 
@@ -28,12 +30,12 @@ godot --headless --path . --fixed-fps 60 --script res://tools/qa_walkability_flo
 
 ## M1.3 街区规划
 
-金色是道路用地，青色是 1.6 米宽的门前通道。下层集市主路宽 2.8 米，台地支路宽 1.6 至 2 米。中央通往上层的临时坡道水平长度调整到 6.2 米，给坡脚转弯留出平地。规划层不参与碰撞，按 P 可随时切回地形验收视图。
+金色是道路用地，青色是 1.6 米宽的门前通道。下层集市主路宽 2.8 米，台地支路宽 1.6 至 2 米。中央通往上层的石阶水平长度调整到 6.2 米，给坡脚转弯留出平地。规划层不参与碰撞，按 P 可随时切回地形验收视图。
 
 在 `data/town/terrace_plan.json` 调整布局，重新运行场景查看。单位为米。
 
-- `districts` 定义五个功能区的高程和图例色。`junctions` 每项按区域、X、Z 排列。
-- `streets` 按节点顺序串联同一平面的直角路段。`crossings` 与 TownTerrain.CROSSINGS 顺序一致，每对节点分别连接坡脚和坡顶。
+- `districts` 定义八处台地的高程和图例色。`junctions` 每项按区域、X、Z 排列。
+- `streets` 按节点顺序串联同一平面的直角路段。`crossings` 的 low 和 high 是两端的 Godot XYZ 米制坐标，access 顺序与之对应。
 - `plots` 用 access 指向道路节点。门中心与节点同 X，front 是门所在的世界 Z 坐标，建筑沿远离道路的方向延伸。width 和 depth 是占地宽深。公会和观测站尺寸为暂定值，屋檐和外置附属物待资产接入后复核。
 
 通行 QA 同时检查地块、道路、门前通道与坡道的冲突，并在地块外多采样 0.3 米的地形。测试时临时封住所有地块，沿路网逐一走到每个门前再原路返回。修改布局后请重新运行上面的通行检查。
@@ -44,8 +46,25 @@ godot --headless --path . --fixed-fps 60 --script res://tools/qa_walkability_flo
 
 ![从绞盘台看折返路线](screenshots/town_descent.png)
 
-接近东侧崖口时镜头自动切换为俯瞰视角。F 切换林缘树木和树干碰撞，P 切换规划层。树木使用独立的 ForestPreview 节点，未写入地形 GLB。检查站、绞盘为预留地，三段临时土坡为后续栈道留出通路。
+接近东侧崖口时镜头自动切换为俯瞰视角。F 切换林缘树木和树干碰撞，P 切换规划层。树木使用独立的 ForestPreview 节点，未写入地形 GLB。检查站、绞盘为预留地，三段木栈道连接各台地。
 
 森林定位为深界一层上部，森林神庙解谜后才可乘吊台前往一层下部的晨曦绿谷。区域 ID、神庙条件、存档格式未改。F6 仅验证主城到森林的移动，不挂载 RPG 任务与战斗。F5 仍进入原主城。
 
 PlayerController 的最低有效地面默认 −4.8 米，V2 单独设为 −12.5 米。自动测试使用移动输入走完下坡、切图、回城及上坡，并检查两端出生点不重叠传送区。
+
+## M1.4 基础设施模块
+
+![酒馆至公会的中层拱桥](screenshots/town_bridge.png)
+
+从西侧石阶上到酒馆地块后向东过桥，或从下层集市沿两段石阶之间的谷地穿过桥洞。桥面保留石板路，桥身接入方案 D 遮挡。石阶和木栈道使用平滑通行碰撞，桥面单独使用薄碰撞体。
+
+- `tools/build_town_infrastructure.py` 根据 `crossings` 的 kind 生成 stone 石阶与侧挡土墙、wood 支柱木栈道、arch 石拱桥。三类模块共用栏杆，`cliff_rails` 另外定义临崖栏杆的两个端点。跨谷桥两端必须在各自台地边界，楼梯上端在崖边、下端落在低台地上。
+- `TownRoads.gd` 逐层合并主路、支路与门前通道，按世界坐标铺石板。平路和门前通道改动可直接在 Godot 查看。调整连接设施的端点、宽度、类型或临崖栏杆后，须同步重建 Blender 资产和 Godot 碰撞。
+- 在仓库根目录执行以下命令。保存前自行备份对派生文件的手工修改。按上文流程检查导出的 GLB 和源文件，再运行 Godot 导入与通行测试。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/build_town_infrastructure.py
+blender -b -P tools/qa_blender_assets.py -- --blend assets/blender/TownInfrastructure.blend --out /tmp/infrastructure.png
+```
+
+本版源文件检查有七处提示。三段栈道的六根斜梁低端均埋入地形 0.34 米，单独检查设施时缺少地形支承。北石阶一处栏柱与石沿的接触被 BVH 标记，两者按同一坡度在坡面上方 0.10 米处共面。GLB 回读检查未报告异常。修改结构后应按新坐标重新核对。

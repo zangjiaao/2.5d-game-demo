@@ -26,10 +26,10 @@ func _ready() -> void:
 		for i in range(1, street.path.size()):
 			_road(street.path[i-1], street.path[i], street.width)
 	var terrain := get_parent()
-	if terrain.temporary_crossings:
-		for i in terrain.CROSSINGS.size():
-			var c: Array = terrain.CROSSINGS[i]
-			var pair: Array = data.crossings[i]
+	if terrain.crossings_enabled:
+		for i in terrain.crossings.size():
+			var c: Array = terrain.crossings[i]
+			var pair: Array = data.crossings[i].access
 			var low := "base_%d" % i
 			var high := "lip_%d" % i
 			_point(low, c[1])
@@ -37,10 +37,11 @@ func _ready() -> void:
 			_road(pair[0], low, 2.0)
 			_road(high, pair[1], 2.0)
 			_link(low, high)
-			_strip(points[low], points[high], 2.4, Color("ecb855a0"), 0.045)
+			_strip(points[low], points[high], data.crossing_width, Color("ecb855a0"), 0.13)
 	for plot in data.plots:
 		_plot(plot, data.districts[data.junctions[plot.access][0]])
 	visibility_changed.connect(func(): $Legend.visible = visible)
+	visible = false
 
 
 func _point(id: String, pos: Vector3) -> void:
