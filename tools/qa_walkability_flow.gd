@@ -23,6 +23,7 @@ func _run() -> void:
 	ok_all = (await _audit_beauty_corner_outdoor()) and ok_all
 	ok_all = (await _audit_town_terrain()) and ok_all
 	ok_all = (await _audit_town_plan()) and ok_all
+	ok_all = (await _audit_forest_gate()) and ok_all
 	print("=== Flow QA Final Status: %s ===" % ("PASS" if ok_all else "FAIL"))
 	quit(0 if ok_all else 1)
 
@@ -440,3 +441,36 @@ func _plan_route(links: Dictionary, id: String, visited: Dictionary, path: Array
 		if not visited.has(next):
 			_plan_route(links, next, visited, path)
 			path.append(id)
+
+
+func _audit_forest_gate() -> bool:
+	var town := "res://scenes/overworld/AbyssEdgeTownV2.tscn"
+	var forest := "res://scenes/overworld/RuinsCampOverworld.tscn"
+	if change_scene_to_file(town) != OK:
+		return false
+	await scene_changed
+	if not await _walk_through_gate("move_right", forest, "south_exit", "SouthTownPortal"):
+		print("East gate to forest failed")
+		return false
+	var ok := await _walk_through_gate("move_down", town, "from_forest", "EastGatePortal")
+	print("Town to forest and back via live portals: ", ok)
+	unload_current_scene()
+	await process_frame
+	return ok
+
+
+func _walk_through_gate(action: String, destination: String, spawn: String, gate: String) -> bool:
+	Input.action_press(action)
+	for i in 360:
+		await physics_frame
+		if current_scene == null or current_scene.scene_file_path == destination:
+			break
+	Input.action_release(action)
+	for i in 12:
+		await physics_frame
+	if current_scene == null or current_scene.scene_file_path != destination:
+		return false
+	var player := current_scene.get_node("Player") as CharacterBody3D
+	var marker := current_scene.get_node("Spawns/" + spawn) as Marker3D
+	var portal := current_scene.get_node("Portals/" + gate) as Area3D
+	return player.is_on_floor() and not portal.overlaps_body(player) and player.position.distance_to(marker.position) < 0.25
