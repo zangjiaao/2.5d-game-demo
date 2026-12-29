@@ -10,6 +10,7 @@ signal interact_pressed(interactable: Node)
 var control_enabled: bool = true
 var facing_row: int = 0 # 0=S, 1=E, 2=N, 3=W
 var _anim_time: float = 0.0
+var step_sound := "step"
 var _step_timer: float = 0.0
 var _nearby_interactables: Array[Node] = []
 var _current_target: Node = null
@@ -55,16 +56,17 @@ func _physics_process(delta: float) -> void:
 			facing_row = 1 if dir.x > 0.0 else 3
 		else:
 			facing_row = 0 if dir.y > 0.0 else 2
-		_step_timer -= delta
-		if _step_timer <= 0.0:
-			_step_timer = 0.34
-			AudioManager.play_sfx("step", -14.0, randf_range(0.92, 1.08))
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 10.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 10.0 * delta)
 		_step_timer = 0.08
 
 	move_and_slide()
+	if moving and is_on_floor() and get_position_delta().length_squared() > 0.000001:
+		_step_timer -= delta
+		if _step_timer <= 0.0:
+			_step_timer = 0.34
+			AudioManager.play_sfx(step_sound, -14.0, randf_range(0.92, 1.08))
 	if is_on_floor() and global_position.y >= -4.8:
 		_last_safe_pos = global_position
 		_has_safe_pos = true

@@ -94,6 +94,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _trigger_transition() -> void:
 	_transitioning = true
+	AudioManager.play_sfx("door", -8.0)
+	var weather := get_node_or_null("../WeatherController") as Hd2dWeatherController
+	if weather:
+		weather.ambience.leaving = true
 	if _player_inside != null:
 		_player_inside.control_enabled = false
 	if _prompt_lbl != null:

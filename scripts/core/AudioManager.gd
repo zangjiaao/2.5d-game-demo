@@ -1,6 +1,9 @@
 extends Node
 
 const SFX_PATHS := {
+	"wood": "res://assets/audio/corner/wood.wav",
+	"stone": "res://assets/audio/corner/stone.wav",
+	"door": "res://assets/audio/corner/door.wav",
 	"step": "res://assets/audio/step.wav",
 	"ui_move": "res://assets/audio/ui_move.wav",
 	"ui_confirm": "res://assets/audio/ui_confirm.wav",

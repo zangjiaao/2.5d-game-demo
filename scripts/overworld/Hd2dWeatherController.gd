@@ -15,13 +15,16 @@ static var has_persisted_preset: bool = false
 
 enum Preset {
 	SUNNY_BREEZE = 0,  # [1] 晴朗微风
-	WINDY_GUST   = 1,  # [2] 暮色阵风
-	RAINY_DUSK   = 2,  # [3] 细雨暮光
+	WINDY_GUST   = 1,  # [2] 强劲阵风
+	RAINY_DUSK   = 2,  # [3] 绵绵细雨
 }
 
 @export var current_preset: Preset = Preset.SUNNY_BREEZE
 @export var transition_speed: float = 2.6
 @export var show_hud_hint: bool = true
+@export_range(10, 3600) var cycle_seconds := 240.0
+var ambience := preload("res://scripts/overworld/CornerAmbience.gd").new()
+var _last_phase := -1
 @export var is_indoor: bool = false
 
 var _wind_dir := Vector2(0.92, 0.38)
@@ -52,15 +55,11 @@ var _last_zone_name: String = ""
 
 # Cached dry baseline lighting so weather interpolates smoothly back and forth
 var _base_sun_energy := 1.62
-var _base_sun_col := Color(1.0, 0.86, 0.64)
 var _base_lane_energy := 16.0
-var _base_lane_col := Color(1.0, 0.94, 0.8)
 var _base_amb_col := Color(0.22, 0.34, 0.62)
 var _base_amb_energy := 0.56
 var _base_fog_col := Color(0.82, 0.66, 0.58)
 var _base_fog_density := 0.0062
-var _base_sky_top := Color(0.09, 0.15, 0.32)
-var _base_sky_hor := Color(0.88, 0.58, 0.38)
 
 
 func _ready() -> void:
@@ -85,19 +84,16 @@ func _ready() -> void:
 
 	if _sun != null:
 		_base_sun_energy = _sun.light_energy
-		_base_sun_col = _sun.light_color
 	if _lane_light != null:
 		_base_lane_energy = _lane_light.light_energy
-		_base_lane_col = _lane_light.light_color
 	if _env != null:
 		_base_amb_col = _env.ambient_light_color
 		_base_amb_energy = _env.ambient_light_energy
 		_base_fog_col = _env.fog_light_color
 		_base_fog_density = _env.fog_density
-	if _sky_mat != null:
-		_base_sky_top = _sky_mat.sky_top_color
-		_base_sky_hor = _sky_mat.sky_horizon_color
 
+	add_child(ambience)
+	ambience.setup(root, is_indoor)
 	if not is_indoor:
 		_build_weather_particles()
 	if show_hud_hint:
@@ -109,7 +105,9 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var kc := (event as InputEventKey).keycode
-		if kc == KEY_1:
+		if kc == KEY_T:
+			CornerClock.target = roundf(CornerClock.phase) + 1.0
+		elif kc == KEY_1:
 			set_weather_preset(Preset.SUNNY_BREEZE)
 		elif kc == KEY_2:
 			set_weather_preset(Preset.WINDY_GUST)
@@ -152,6 +150,11 @@ func set_weather_preset(preset: Preset, immediate: bool = false) -> void:
 
 
 func _process(delta: float) -> void:
+	CornerClock.advance(delta, cycle_seconds)
+	var nearest := roundi(CornerClock.phase) % 4
+	if nearest != _last_phase:
+		_last_phase = nearest
+		_update_hint_text()
 	var t := 1.0 - exp(-transition_speed * delta)
 	_cur_wind_str = lerpf(_cur_wind_str, _target_wind_str, t)
 	_cur_wind_spd = lerpf(_cur_wind_spd, _target_wind_spd, t)
@@ -181,34 +184,33 @@ func _apply_globals_and_mood() -> void:
 	)
 
 	var w := _cur_wetness
+	var day := CornerClock.daylight
+	var tint := CornerClock.tint.lerp(Color(0.55, 0.7, 1.0), w)
+	if _sun:
+		_sun.rotation_degrees = CornerClock.angles
+		_sun.light_color = tint
+		_sun.light_energy = _base_sun_energy * day * lerpf(1.0, 0.36, w)
+	if _sky_mat:
+		_sky_mat.sky_top_color = CornerClock.top.lerp(Color(0.06, 0.10, 0.20), w * 0.75)
+		_sky_mat.sky_horizon_color = CornerClock.horizon.lerp(Color(0.24, 0.31, 0.46), w * 0.75)
+		_sky_mat.ground_horizon_color = _sky_mat.sky_horizon_color.darkened(0.25)
 	if is_indoor:
-		# Indoor sync: window light shafts shift dramatically from warm golden sunset to cool rainy cobalt-blue,
-		# while indoor fireplace & chandelier keep the room glowing warm!
-		if _sun != null:
-			_sun.light_energy = lerpf(_base_sun_energy, _base_sun_energy * 0.42, w)
-			_sun.light_color = _base_sun_col.lerp(Color(0.42, 0.64, 1.0), w)
 		for sp in _window_shafts:
-			sp.light_color = Color(1.0, 0.80, 0.42).lerp(Color(0.28, 0.62, 1.0), w)
-			sp.light_energy = lerpf(13.0, 8.8, w)
-		if _env != null:
+			sp.light_color = tint
+			sp.light_energy = day * lerpf(13.0, 6.0, w)
+		if _env:
 			_env.ambient_light_color = _base_amb_col.lerp(Color(0.18, 0.28, 0.52), w)
+			_env.ambient_light_energy = _base_amb_energy * lerpf(0.62, 1.0, day)
 		return
 
-	if _sun != null:
-		# Rainy dusk dims & cools direct sunlight so warm glowing windows & streetlamp POP dramatically!
-		_sun.light_energy = lerpf(_base_sun_energy, 0.42, w)
-		_sun.light_color = _base_sun_col.lerp(Color(0.62, 0.72, 0.92), w)
-	if _lane_light != null:
-		_lane_light.light_energy = lerpf(_base_lane_energy, _base_lane_energy * 0.24, w)
-		_lane_light.light_color = _base_lane_col.lerp(Color(0.66, 0.76, 0.96), w)
-	if _env != null:
+	if _lane_light:
+		_lane_light.light_energy = _base_lane_energy * day * lerpf(1.0, 0.24, w)
+		_lane_light.light_color = tint
+	if _env:
 		_env.ambient_light_color = _base_amb_col.lerp(Color(0.16, 0.25, 0.44), w)
-		_env.ambient_light_energy = lerpf(_base_amb_energy, 0.62, w)
-		_env.fog_light_color = _base_fog_col.lerp(Color(0.32, 0.40, 0.56), w)
+		_env.ambient_light_energy = lerpf(_base_amb_energy, 0.62, w) * lerpf(0.4, 1.0, day)
+		_env.fog_light_color = _base_fog_col.lerp(Color(0.32, 0.40, 0.56), w).darkened(0.68 * (1.0 - minf(day, 1.0)))
 		_env.fog_density = lerpf(_base_fog_density, 0.0135, w)
-	if _sky_mat != null:
-		_sky_mat.sky_top_color = _base_sky_top.lerp(Color(0.06, 0.10, 0.20), w)
-		_sky_mat.sky_horizon_color = _base_sky_hor.lerp(Color(0.28, 0.36, 0.50), w)
 
 	if _rain_particles != null:
 		_rain_particles.emitting = _cur_rain > 0.08
@@ -367,10 +369,11 @@ func _build_hud_hint() -> void:
 func _update_hint_text() -> void:
 	if _hint_label == null:
 		return
-	var names: Array[String] = ["晴朗微风", "暮色阵风", "细雨暮光"]
+	var names: Array[String] = ["晴朗微风", "强劲阵风", "绵绵细雨"]
 	var cur: String = names[int(current_preset)]
 	if is_indoor:
 		var zone: String = _floor_vis.current_zone_name if _floor_vis != null else "1F 酒馆大厅"
 		_hint_label.text = "探窟酒馆 · %s · 窗外天气：%s  ｜  [1] 晴  [2] 风  [3] 雨  ｜  东楼梯直上二楼 / 南门按 E 出门" % [zone, cur]
 	else:
-		_hint_label.text = "当前天气：%s  ｜  [1] 晴朗微风  [2] 暮色阵风  [3] 细雨暮光  ｜  酒馆门口按 E 进门" % cur
+		_hint_label.text = "当前天气：%s  ｜  [1] 晴朗微风  [2] 强劲阵风  [3] 绵绵细雨  ｜  酒馆门口按 E 进门" % cur
+	_hint_label.text += "  ｜  %s [T] 切换时段" % CornerClock.NAMES[roundi(CornerClock.phase) % 4]

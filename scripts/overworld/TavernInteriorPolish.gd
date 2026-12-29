@@ -57,8 +57,8 @@ func _process(delta: float) -> void:
 
 func _sync_window_weather() -> void:
 	var w: float = clampf(Hd2dWeatherController.live_wetness, 0.0, 1.0)
-	var col := Color(1.0, 0.84, 0.52).lerp(Color(0.36, 0.64, 1.0), w)
-	var emi_e := lerpf(1.85, 1.45, w)
+	var col := CornerClock.tint.lerp(Color(0.36, 0.64, 1.0), w)
+	var emi_e := lerpf(1.85, 1.45, w) * CornerClock.daylight
 	for wm in _std_window_mats:
 		wm.albedo_color = col
 		wm.emission = col
