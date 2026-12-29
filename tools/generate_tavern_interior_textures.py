@@ -552,10 +552,64 @@ def make_treasure_chest():
     save_pixel_art(height_to_normal(hmap, 2.5), "ti_chest_normal.png", scale=4, is_non_color=True)
 
 
+def make_corridor_runner():
+    """256x64 (exact 4:1 aspect ratio) woven crimson & gold hallway runner rug with 3 square pixel medallions!"""
+    W, H = 256, 64
+    alb = np.zeros((H, W, 4), dtype=np.float32)
+    alb[:, :, 3] = 255.0
+
+    crimson = np.array([142, 34, 34], dtype=np.float32)
+    crimson_dk = np.array([98, 22, 26], dtype=np.float32)
+    gold = np.array([214, 174, 84], dtype=np.float32)
+    cream = np.array([224, 210, 178], dtype=np.float32)
+    navy = np.array([38, 44, 72], dtype=np.float32)
+
+    centers_x = (52, 128, 204)
+    cy = H * 0.5
+    for y in range(H):
+        for x in range(W):
+            if x < 6 or x >= W - 6:
+                c = cream if (y % 2 == 0) else np.array([54, 38, 28], dtype=np.float32)
+            else:
+                dx = min(x - 6, W - 7 - x)
+                dy = min(y, H - 1 - y)
+                d = min(dx, dy)
+                if d < 3:
+                    c = navy
+                elif d < 6:
+                    c = gold if ((x + y) % 3 != 0) else crimson_dk
+                elif d < 9:
+                    c = crimson_dk
+                else:
+                    c = crimson.copy()
+                    # Check nearest of the 3 evenly spaced square-pixel diamond medallions
+                    best_md = 999.0
+                    for mx in centers_x:
+                        md = abs(x - mx) + abs(y - cy) * 1.15
+                        if md < best_md:
+                            best_md = md
+                    if best_md < 10.5:
+                        c = gold
+                    elif best_md < 14.5:
+                        c = navy
+                    elif best_md < 18.0:
+                        c = cream
+                    elif best_md < 20.5:
+                        c = crimson_dk
+                    # Subtle woven diamond lattice between medallions
+                    elif ((x + y) % 12 == 0 or (x - y) % 12 == 0) and 11 <= y <= H - 12:
+                        c = crimson * 0.86 + gold * 0.14
+                    c += (((x * 5 + y * 9) % 5) - 2) * 2.5
+            alb[y, x, :3] = np.clip(c, 0, 255)
+
+    save_pixel_art(alb, "ti_corridor_runner_albedo.png", scale=4)
+
+
 if __name__ == "__main__":
     make_oak_floor()
     make_wainscot_wall()
     make_hearth_rug()
+    make_corridor_runner()
     make_bottle_shelf()
     make_abyss_map_board()
     make_hearth_embers()

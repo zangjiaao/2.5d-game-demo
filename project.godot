@@ -274,7 +274,7 @@ hd2d_occlusion_params={
 }
 hd2d_wind_params={
 "type": "vec4",
-"value": Vector4(0.92, 0.38, 0.30, 1.6)
+"value": Vector4(0.92, 0.38, 0.3, 1.6)
 }
 hd2d_rain_params={
 "type": "vec4",

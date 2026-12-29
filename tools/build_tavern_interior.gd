@@ -397,7 +397,7 @@ func _build_interior() -> void:
 		["WestSuiteLamp",       Vector3(-4.25, F2_Y + 1.65, -3.25), Color(1.0, 0.74, 0.38), 2.55, 7.6, true,  0.14],
 		["EastRoomLamp",        Vector3( 1.25, F2_Y + 1.65, -3.25), Color(1.0, 0.72, 0.36), 2.50, 7.6, true,  0.14],
 		["StairLandingLamp",    Vector3( 5.85, F2_Y + 2.05, -2.55), Color(1.0, 0.76, 0.42), 1.85, 6.2, false, 0.0],
-		["BalconyLanternLight", Vector3( 8.35, F2_Y + 2.05,  2.85), Color(1.0, 0.68, 0.28), 3.15, 7.8, true,  0.22],
+		["BalconyLanternLight", Vector3( 8.45, F2_Y + 2.25,  3.25), Color(1.0, 0.70, 0.30), 3.45, 8.2, true,  0.20],
 	]:
 		var l2 := OmniLight3D.new()
 		l2.name = ldef2[0]
@@ -415,10 +415,10 @@ func _build_interior() -> void:
 	shafts.name = "WindowShaftLights"
 	root.add_child(shafts)
 	for sdef in [
-		["ShaftF1_WestN", Vector3(-7.0, 2.05, -1.65), Vector3(-2.4, 0.0, -0.35), 38.0],
-		["ShaftF1_WestS", Vector3(-7.0, 2.05,  1.75), Vector3(-2.1, 0.0,  2.55), 38.0],
+		["ShaftF1_WestN", Vector3(-7.0, 2.05, -2.35), Vector3(-2.4, 0.0, -0.85), 38.0],
+		["ShaftF1_WestS", Vector3(-7.0, 2.05,  2.35), Vector3(-2.1, 0.0,  2.75), 38.0],
 		["ShaftF2_WestR", Vector3(-7.0, F2_Y + 2.15, -3.15), Vector3(-2.6, F2_Y, -2.15), 38.0],
-		["ShaftF2_WestC", Vector3(-7.0, F2_Y + 2.15,  1.85), Vector3(-2.2, F2_Y,  2.45), 38.0],
+		["ShaftF2_WestC", Vector3(-7.0, F2_Y + 2.15,  1.95), Vector3(-2.2, F2_Y,  2.45), 38.0],
 	]:
 		var sp := SpotLight3D.new()
 		sp.name = sdef[0]
@@ -501,9 +501,10 @@ func _build_interior() -> void:
 	_add_box_col(cols, "F2_ColWestBed",  Vector3(1.75, 1.4, 2.30), Vector3(-5.95, F2_Y + 0.70, -3.72))
 	_add_box_col(cols, "F2_ColWestDesk", Vector3(1.55, 1.4, 1.25), Vector3(-2.68, F2_Y + 0.70, -4.25))
 	_add_box_col(cols, "F2_ColChest",    Vector3(0.85, 1.2, 1.15), Vector3(-6.55, F2_Y + 0.60, -2.02))
-	_add_box_col(cols, "F2_ColEastBed",  Vector3(1.75, 1.4, 2.30), Vector3(-0.35, F2_Y + 0.70, -3.72))
+	_add_box_col(cols, "F2_ColEastBed",  Vector3(1.75, 1.4, 2.30), Vector3(-0.56, F2_Y + 0.70, -3.72))
 	_add_box_col(cols, "F2_ColChimney",  Vector3(2.25, 3.4, 1.18), Vector3( 2.85, F2_Y + 1.70, -4.52))
-	_add_box_col(cols, "F2_ColShelf",    Vector3(0.65, 2.1, 1.75), Vector3( 3.58, F2_Y + 1.05, -2.65))
+	_add_box_col(cols, "F2_ColShelf",    Vector3(1.36, 2.1, 0.56), Vector3( 1.04, F2_Y + 1.05, -4.82))
+	_add_box_col(cols, "F2_ColEastStand",Vector3(0.68, 1.2, 0.72), Vector3( 3.52, F2_Y + 0.60, -2.55))
 	_add_box_col(cols, "F2_ColBench",    Vector3(1.95, 1.2, 0.72), Vector3(-1.35, F2_Y + 0.60, -0.68))
 	_add_box_col(cols, "F2_ColLuggage",  Vector3(1.05, 1.0, 0.68), Vector3( 3.15, F2_Y + 0.50, -0.68))
 	_add_box_col(cols, "F2_ColSideTbl",  Vector3(0.82, 1.2, 0.82), Vector3( 4.55, F2_Y + 0.60,  2.55))
