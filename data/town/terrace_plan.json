@@ -4,12 +4,16 @@
     "West":    {"label":"西岸酒街", "height":4.6, "color":"b54552"},
     "Central": {"label":"公会广场", "height":5.2, "color":"426997"},
     "Upper":   {"label":"晨星院区", "height":10.2, "color":"427762"},
+    "Winch":   {"label":"绞盘台", "height":-4, "color":"885533"},
+    "Bend":    {"label":"折返台", "height":-8, "color":"646577"},
+    "Grove":   {"label":"浅渊林口", "height":-12, "color":"316854"},
     "Spur":    {"label":"探窟前哨", "height":6.6, "color":"765997"}
   },
   "junctions": {
     "spawn":["Lower",-10,12.5], "west":["Lower",-19,12.5], "south":["Lower",-15,12.5],
     "bazaar":["Lower",-11.3,12.5], "central":["Lower",-4,12.5], "works":["Lower",2.5,12.5],
-    "from_forest":["Lower",6.6,12.5], "east_gate":["Lower",8.9,12.5],
+    "checkpoint":["Lower",9.5,12.5], "winch":["Winch",21,12.5],
+    "bend_shelf":["Bend",21,1.5], "from_forest":["Grove",31.6,1.5], "east_gate":["Grove",34,1.5],
     "inn":["West",-19,0],
     "square":["Central",-4,-2], "north":["Central",-7.85,-3.95], "turn":["Central",-6.7,-3.95], "lane":["Central",-6.7,-2],
     "hall":["Central",-2,-2], "bend":["Central",0,-2], "east":["Central",0,-3.2],
@@ -18,13 +22,17 @@
   },
   "streets": [
     {"width":2.8, "path":["west","south","bazaar","spawn","central","works"]},
-    {"width":2.4, "path":["works","from_forest","east_gate"]},
+    {"width":2.4, "path":["works","checkpoint"]},
+    {"width":2.4, "path":["from_forest","east_gate"]},
     {"width":1.6, "path":["north","turn","lane","square"]},
     {"width":2.0, "path":["square","hall","bend","east","spur"]},
     {"width":1.8, "path":["school","court","ridge"]}
   ],
-  "crossings":[["west","inn"],["central","square"],["north","court"],["spur","post"]],
+  "crossings":[["west","inn"],["central","square"],["north","court"],["spur","post"],
+    ["winch","checkpoint"],["bend_shelf","winch"],["from_forest","bend_shelf"]],
   "plots": [
+    {"id":"inspection","label":"检查站","access":"checkpoint","front":10.6,"width":2.4,"depth":1.8},
+    {"id":"hoist","label":"绞盘","access":"winch","front":13.8,"width":1.5,"depth":0.7},
     {"id":"market","label":"杂货铺","access":"bazaar","front":9,"width":7.8,"depth":5},
     {"id":"forge","label":"铁匠铺","access":"works","front":10.6,"width":8,"depth":6},
     {"id":"home","label":"民居","access":"south","front":14,"width":7,"depth":5},

@@ -47,11 +47,15 @@ def plateau(obj, name):
         ring[1:3] = [(-24.3, -3.4), (-13.6, -3.4)]
         ring = ring[:3] + [(-13.6, 9.8)] + ring[8:]
     elif name == "Lower":
-        ring = ring[:14] + [(2.5, -0.8), (-5.8, -0.8), (-8, -0.1), (-8, 3),
+        ring = ring[:8] + [(12, -14.5), (12, -10.5)] + ring[10:14] + [(2.5, -0.8), (-5.8, -0.8), (-8, -0.1), (-8, 3),
                             (-9.5, 3), (-9.5, 7), (-13.6, 7), (-13.6, -3.4),
                             (-24.3, -3.4), (-25, -4)]
-    n = len(ring)
     bottom = {"Upper": -4, "Central": -8, "Spur": -8, "West": -9, "Lower": -12}[name]
+    prism(obj, name, ring, bottom, height)
+
+
+def prism(obj, name, ring, bottom, height):
+    n = len(ring)
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata([(x, y, z) for z in (bottom, height) for x, y in ring], [],
                      [list(reversed(range(n))), list(range(n, 2*n))] +
@@ -128,7 +132,25 @@ for obj in dst.objects:
                 if obj.name.startswith("West_"):
                     p.x += min(6, -p.z)
                 p.z *= 2.8
+        # Recess the old buttresses behind the new descent.
+        if obj.name.startswith(("Cliff_", "Town_", "WharfRim_")):
+            shift = min(0, 11.8 - max(p.x for p in points))
+            for p in points:
+                p.x += shift
     finish(obj, plate)
+# East / north / east switchback. Coordinates here are Blender XY, north = +Y.
+for name, height, ring in [
+    ("Winch", -4, [(12, -14.5), (16, -15.4), (21.5, -15.4), (23, -14),
+                   (23, -10.5), (12, -10.5)]),
+    ("Bend", -8, [(19, -10.5), (23, -10.5), (23, 0.5), (20.5, 1.4),
+                  (17.5, 0), (17.5, -4), (19, -5)]),
+    ("Grove", -12, [(23, -4), (28, -4.5), (33, -5), (36, -3), (36, 1),
+                    (32, 2.5), (27, 1), (23, 0.5)]),
+]:
+    shelf = bpy.data.objects.new(name, bpy.data.meshes.new(name))
+    bpy.context.scene.collection.objects.link(shelf)
+    prism(shelf, name, ring, -32, height)
+    finish(shelf, True)
 bpy.data.orphans_purge(do_recursive=True)
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(BLEND / "TownTerrain.blend"), compress=True)

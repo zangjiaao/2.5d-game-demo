@@ -301,16 +301,24 @@ func _audit_town_terrain() -> bool:
 	var ok := true
 	var space := p.get_world_3d().direct_space_state
 	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_F
+	toggle.pressed = true
+	town._unhandled_key_input(toggle)
+	var preview := town.get_node("ForestPreview") as StaticBody3D
+	ok = not preview.visible and preview.collision_layer == 0
+	town._unhandled_key_input(toggle)
+	ok = ok and preview.visible and preview.collision_layer == 1
 	toggle.keycode = KEY_TAB
 	toggle.pressed = true
 	town._unhandled_key_input(toggle)
-	ok = town.get_node("Overview").current
+	ok = ok and town.get_node("Overview").current
 	town._unhandled_key_input(toggle)
 	ok = ok and town.get_node("Camera").current
 	var landings := {
 		"Lower": Vector3(-10, 0, 12), "West": Vector3(-19, 4.6, 1),
 		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(3.08, 6.6, -12),
-		"Upper": Vector3(-7.85, 10.2, -14)
+		"Upper": Vector3(-7.85, 10.2, -14), "Winch": Vector3(21,-4,12.5),
+		"Bend": Vector3(21,-8,1.5), "Grove": Vector3(31.6,-12,1.5)
 	}
 	for id in landings:
 		var plate := town.find_child("Plateau_" + id, true, false) as MeshInstance3D
@@ -377,12 +385,15 @@ func _audit_town_plan() -> bool:
 	for id in plan.lots:
 		var plot: Dictionary = plan.lots[id]
 		for c in town.CROSSINGS:
-			var ramp := Rect2(c.x-town.HALF_WIDTH, c.z, 2*town.HALF_WIDTH, c.w)
+			var a := Vector2(c[0].x, c[0].z)
+			var b := Vector2(c[1].x, c[1].z)
+			var side: Vector2 = (b-a).normalized().orthogonal() * town.HALF_WIDTH
+			var ramp := Rect2(a-side, b-a+side*2).abs()
 			if plot.rect.grow(0.3).intersects(ramp):
 				print("Ramp conflict: ", id)
 				ok = false
 		for other in occupied:
-			if plot.rect.intersects(other.rect):
+			if plot.rect.grow(-0.001).intersects(other.rect):
 				print("Plan conflict: ", id, " / ", other.id)
 				ok = false
 		occupied.append({"id":id, "rect":plot.rect.grow(0.3), "height":plot.height})
@@ -449,10 +460,14 @@ func _audit_forest_gate() -> bool:
 	if change_scene_to_file(town) != OK:
 		return false
 	await scene_changed
+	if not await _reach_axis("move_right", 0, 21) or not await _reach_axis("move_up", 2, 1.5):
+		return false
 	if not await _walk_through_gate("move_right", forest, "south_exit", "SouthTownPortal"):
 		print("East gate to forest failed")
 		return false
 	var ok := await _walk_through_gate("move_down", town, "from_forest", "EastGatePortal")
+	if ok:
+		ok = await _reach_axis("move_left", 0, 21) and await _reach_axis("move_down", 2, 12.5) and await _reach_axis("move_left", 0, 8)
 	print("Town to forest and back via live portals: ", ok)
 	unload_current_scene()
 	await process_frame
@@ -474,3 +489,21 @@ func _walk_through_gate(action: String, destination: String, spawn: String, gate
 	var marker := current_scene.get_node("Spawns/" + spawn) as Marker3D
 	var portal := current_scene.get_node("Portals/" + gate) as Area3D
 	return player.is_on_floor() and not portal.overlaps_body(player) and player.position.distance_to(marker.position) < 0.25
+
+func _reach_axis(action: String, axis: int, target: float) -> bool:
+	var p := current_scene.get_node("Player") as CharacterBody3D
+	Input.action_press(action)
+	var previous := p.position
+	var ok := false
+	for i in 600:
+		await physics_frame
+		if p.position.distance_to(previous) > 0.3:
+			break
+		previous = p.position
+		if absf(p.position[axis]-target) < 0.08:
+			ok = true
+			break
+	Input.action_release(action)
+	if not ok:
+		print("Descent failed ", action, " at ", p.position)
+	return ok

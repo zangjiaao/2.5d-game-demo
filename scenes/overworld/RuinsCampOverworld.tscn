@@ -2587,7 +2587,7 @@ size = Vector2(2, 2)
 
 [node name="RuinsCampOverworld" type="Node3D" unique_id=1051012407]
 script = ExtResource("1_opuob")
-display_name = "镇外广阔森林 · 深渊大崖口"
+display_name = "深界一层上部 · 浅渊森林"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1447623862]
 environment = SubResource("Environment_oaa7v")
@@ -5137,7 +5137,7 @@ billboard = 1
 no_depth_test = true
 render_priority = 10
 modulate = Color(0.42, 0.98, 0.92, 1)
-text = "↓ 大深渊升降吊台（下潜第一层）"
+text = "↓ 大深渊升降吊台（下潜至晨曦绿谷）"
 font_size = 28
 outline_size = 8
 

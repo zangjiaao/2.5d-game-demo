@@ -4,6 +4,7 @@ extends CharacterBody3D
 signal interact_pressed(interactable: Node)
 
 @export var move_speed: float = 4.6
+@export var lowest_floor := -4.8
 @export var gravity: float = 18.0
 @export var walk_fps: float = 9.0
 
@@ -67,10 +68,10 @@ func _physics_process(delta: float) -> void:
 		if _step_timer <= 0.0:
 			_step_timer = 0.34
 			AudioManager.play_sfx(step_sound, -14.0, randf_range(0.92, 1.08))
-	if is_on_floor() and global_position.y >= -4.8:
+	if is_on_floor() and global_position.y >= lowest_floor:
 		_last_safe_pos = global_position
 		_has_safe_pos = true
-	elif global_position.y < -8.5 and _has_safe_pos:
+	elif global_position.y < lowest_floor - 3.7 and _has_safe_pos:
 		global_position = _last_safe_pos + Vector3(0.0, 0.25, 0.0)
 		velocity = Vector3.ZERO
 	_update_sprite_frame(moving, delta)

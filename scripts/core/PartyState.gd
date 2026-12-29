@@ -13,7 +13,7 @@ const EQUIPMENT_CATALOG := [
 ]
 
 const BOUNTY_CATALOG := [
-	{"id": "bounty_slime", "title": "微光古林清剿", "desc": "在镇外森林击败 2 只夜光史莱姆", "monster_id": "slime", "goal": 2, "gold": 60, "item_id": "herb_potion", "item_count": 2},
+	{"id": "bounty_slime", "title": "微光古林清剿", "desc": "在浅渊森林击败 2 只夜光史莱姆", "monster_id": "slime", "goal": 2, "gold": 60, "item_id": "herb_potion", "item_count": 2},
 	{"id": "bounty_skeleton", "title": "神庙骷髅讨伐", "desc": "击败森林神庙的遗迹骷髅兵", "monster_id": "skeleton", "goal": 1, "gold": 80, "item_id": "azure_dew", "item_count": 2},
 	{"id": "bounty_layer1", "title": "阿比斯浅层生态调查", "desc": "在深界一层击败 2 只丝牙蛇或锤喙鸟", "monster_id": "layer1_fauna", "goal": 2, "gold": 110, "item_id": "mega_potion", "item_count": 1},
 	{"id": "bounty_layer2", "title": "诱惑之森泣尸鸟讨伐", "desc": "在深界二层击败 2 只泣尸鸟或暗影茵必幼", "monster_id": "layer2_fauna", "goal": 2, "gold": 160, "item_id": "mega_potion", "item_count": 2},
@@ -467,7 +467,7 @@ func get_quest_objective_text() -> String:
 				return "【晨星孤儿院】在室内找班长艾德文报到（也可出门逛环渊之城、去探窟酒馆找黑笛巴克大叔）"
 			return "【环渊之城】走出孤儿院，东门旁的好友托比气喘吁吁地跑回来了，快去问问！"
 		1:
-			return "【紧急营救】从东门进入镇外广阔森林，与托比一起赶往东侧「森林神庙高台」营救米拉！"
+			return "【紧急营救】从东门进入浅渊森林，与托比一起赶往东侧「森林神庙高台」营救米拉！"
 		2:
 			var has_core := get_flag("has_luminous_core")
 			var has_sol := get_flag("has_conductive_solution")
@@ -484,7 +484,7 @@ func get_quest_objective_text() -> String:
 			return "【午夜启程】携诺亚前往森林东侧「星辉神庙」，按石碑线索（左→右→中）点亮三座火盆启动吊台"
 		5:
 			if current_zone_id != "abyss_1":
-				return "【下潜深渊】前往森林最北端「大深渊绝壁崖口」，乘坐探窟升降吊台下潜深界一层！"
+				return "【下潜深渊】前往森林最北端「大深渊绝壁崖口」，乘坐探窟升降吊台前往一层下部的晨曦绿谷！"
 			if not get_flag("abyss1_gate_open"):
 				return "【深界一层·晨曦绿谷】跨越瀑布吊桥，激活西崖推石压力板与东崖共鸣晶柱！"
 			return "【深界一层·晨曦绿谷】前往北侧露天祈祷祭坛，击败一层守层头目「浅渊守望者」！"
