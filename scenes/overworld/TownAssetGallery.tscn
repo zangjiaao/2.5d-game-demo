@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/overworld/TownAssetGallery.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/cobble_town.png" id="2"]
+
+[sub_resource type="Environment" id="Studio"]
+background_mode = 1
+background_color = Color(0.098, 0.166, 0.189, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.9, 0.95, 1, 1)
+ambient_light_energy = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Base"]
+albedo_texture = ExtResource("2")
+uv1_triplanar = true
+uv1_scale = Vector3(0.3125, 0.3125, 0.3125)
+texture_filter = 4
+
+[node name="TownAssetGallery" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Studio" type="WorldEnvironment" parent="."]
+environment = SubResource("Studio")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, 38, 0)
+light_color = Color(1, 0.872, 0.704, 1)
+light_energy = 1.7
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Camera" type="Camera3D" parent="."]
+projection = 1
+
+[node name="Base" type="MeshInstance3D" parent="."]
+material_override = SubResource("Base")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 44.0
+offset_top = 35.0
+theme_override_colors/font_color = Color(1, 0.825, 0.56, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="Info" type="Label" parent="."]
+offset_left = 44.0
+offset_top = 87.0
+theme_override_font_sizes/font_size = 17
+
+[node name="Controls" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = -62.0
+text = "← →  切换组件      1–4  分类      拖动旋转      滚轮缩放      R  复位"

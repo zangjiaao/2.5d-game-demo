@@ -1,0 +1,419 @@
+{
+  "inn": {
+    "label": "探窟酒馆",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        2.29
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        2.25
+      ],
+      "Crate": [
+        -3.21,
+        0,
+        2.54
+      ]
+    },
+    "scene": "res://assets/models/town_kit/inn.gltf",
+    "plot": "inn",
+    "bounds": [
+      -4.09,
+      -2.62773,
+      4.09,
+      2.68,
+      8.66
+    ]
+  },
+  "haven": {
+    "label": "晨星孤儿院",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        2.89
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        2.85
+      ],
+      "Crate": [
+        -3.7600000000000002,
+        0,
+        3.14
+      ]
+    },
+    "scene": "res://assets/models/town_kit/haven.gltf",
+    "plot": "haven",
+    "bounds": [
+      -4.64,
+      -3.22737,
+      4.64,
+      3.28,
+      8.247
+    ]
+  },
+  "guild": {
+    "label": "探窟公会",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        1.3900000000000001
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        1.35
+      ],
+      "Crate": [
+        -1.96,
+        0,
+        1.6400000000000001
+      ]
+    },
+    "scene": "res://assets/models/town_kit/guild.gltf",
+    "plot": "guild",
+    "bounds": [
+      -2.84,
+      -1.72922,
+      2.84,
+      1.72922,
+      10.8
+    ]
+  },
+  "forge": {
+    "label": "铁匠铺",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        2.39
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        2.35
+      ],
+      "Crate": [
+        -2.96,
+        0,
+        2.64
+      ]
+    },
+    "scene": "res://assets/models/town_kit/forge.gltf",
+    "plot": "forge",
+    "bounds": [
+      -3.84,
+      -2.72403,
+      3.84,
+      2.72403,
+      5.43
+    ]
+  },
+  "market": {
+    "label": "杂货铺",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        1.8900000000000001
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        1.85
+      ],
+      "Crate": [
+        -2.86,
+        0,
+        2.14
+      ]
+    },
+    "scene": "res://assets/models/town_kit/market.gltf",
+    "plot": "market",
+    "bounds": [
+      -3.74,
+      -2.22545,
+      3.74,
+      2.46333,
+      4.397
+    ]
+  },
+  "home": {
+    "label": "民居",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        1.8900000000000001
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        1.85
+      ],
+      "Crate": [
+        -2.46,
+        0,
+        2.14
+      ]
+    },
+    "scene": "res://assets/models/town_kit/home.gltf",
+    "plot": "home",
+    "bounds": [
+      -3.34,
+      -2.22833,
+      3.34,
+      2.28,
+      5.11
+    ]
+  },
+  "ridge_home": {
+    "label": "高台民居",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        1.8900000000000001
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        1.85
+      ],
+      "Crate": [
+        -2.46,
+        0,
+        2.14
+      ]
+    },
+    "scene": "res://assets/models/town_kit/ridge_home.gltf",
+    "plot": "ridge_home",
+    "bounds": [
+      -3.34,
+      -2.22649,
+      3.34,
+      2.22649,
+      8.1
+    ]
+  },
+  "cottage": {
+    "label": "矮檐民居",
+    "group": "建筑",
+    "sockets": {
+      "Door": [
+        0,
+        0,
+        1.8900000000000001
+      ],
+      "Lamp": [
+        0.93,
+        1.96,
+        1.85
+      ],
+      "Crate": [
+        -2.46,
+        0,
+        2.14
+      ]
+    },
+    "scene": "res://assets/models/town_kit/cottage.gltf",
+    "plot": "home",
+    "bounds": [
+      -3.34,
+      -2.22494,
+      3.34,
+      2.22494,
+      4.347
+    ]
+  },
+  "inspection": {
+    "label": "检查站",
+    "group": "探窟设施",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        0.9
+      ]
+    },
+    "scene": "res://assets/models/town_kit/inspection.gltf",
+    "plot": "inspection",
+    "bounds": [
+      -1.1,
+      -0.77217,
+      1.1,
+      0.77217,
+      3.627
+    ]
+  },
+  "watch": {
+    "label": "观测站",
+    "group": "探窟设施",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        1.25
+      ]
+    },
+    "scene": "res://assets/models/town_kit/watch.gltf",
+    "plot": "watch",
+    "bounds": [
+      -1.39,
+      -1.09787,
+      1.39,
+      1.09787,
+      3.627
+    ]
+  },
+  "hoist": {
+    "label": "绞盘",
+    "group": "探窟设施",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        0.35
+      ]
+    },
+    "scene": "res://assets/models/town_kit/hoist.gltf",
+    "plot": "hoist",
+    "bounds": [
+      -0.59,
+      -0.3,
+      0.745,
+      0.3,
+      1.09231
+    ]
+  },
+  "scope": {
+    "label": "测距镜",
+    "group": "探窟设施",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/scope.gltf",
+    "bounds": [
+      -0.61622,
+      -0.32,
+      0.5619,
+      0.32,
+      1.60664
+    ]
+  },
+  "barrel": {
+    "label": "橡木桶",
+    "group": "街具",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/barrel.gltf",
+    "bounds": [
+      -0.33287,
+      -0.35,
+      0.33287,
+      0.35,
+      0.94
+    ]
+  },
+  "crate": {
+    "label": "货箱",
+    "group": "街具",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/crate.gltf",
+    "bounds": [
+      -0.365,
+      -0.345,
+      0.365,
+      0.345,
+      0.68
+    ]
+  },
+  "lamp": {
+    "label": "街灯",
+    "group": "街具",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/lamp.gltf",
+    "bounds": [
+      -0.24727,
+      -0.26,
+      0.24727,
+      0.71,
+      2.68
+    ]
+  },
+  "bench": {
+    "label": "长凳",
+    "group": "街具",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/bench.gltf",
+    "bounds": [
+      -0.925,
+      -0.27,
+      0.925,
+      0.27,
+      0.55
+    ]
+  },
+  "fir": {
+    "label": "冷杉",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/fir.gltf",
+    "bounds": [
+      -1.24086,
+      -1.26,
+      1.24086,
+      1.18401,
+      5.085
+    ]
+  },
+  "sapling": {
+    "label": "幼杉",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/sapling.gltf",
+    "bounds": [
+      -0.68247,
+      -0.693,
+      0.68247,
+      0.65121,
+      2.79675
+    ]
+  },
+  "bush": {
+    "label": "矮灌丛",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/bush.gltf",
+    "bounds": [
+      -0.87,
+      -0.66,
+      0.84,
+      0.65,
+      0.7168
+    ]
+  },
+  "rock": {
+    "label": "碎岩",
+    "group": "自然",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/rock.gltf",
+    "bounds": [
+      -0.85797,
+      -0.66,
+      0.82596,
+      0.61732,
+      0.56
+    ]
+  }
+}
