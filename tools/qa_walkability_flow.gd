@@ -22,11 +22,13 @@ func _run() -> void:
 	ok_all = (await _audit_tavern_interior()) and ok_all
 	ok_all = (await _audit_beauty_corner_outdoor()) and ok_all
 	ok_all = (await _audit_town_terrain()) and ok_all
+	ok_all = (await _audit_town_plan()) and ok_all
+	ok_all = (await _audit_forest_gate()) and ok_all
 	print("=== Flow QA Final Status: %s ===" % ("PASS" if ok_all else "FAIL"))
 	quit(0 if ok_all else 1)
 
 
-func _walk_to(p: CharacterBody3D, target: Vector3, max_steps: int = 360) -> Dictionary:
+func _walk_to(p: CharacterBody3D, target: Vector3, max_steps: int = 360, arrival: float = 0.32) -> Dictionary:
 	var min_y := p.global_position.y
 	var max_fall_v := 0.0
 	var last_collider := ""
@@ -34,7 +36,7 @@ func _walk_to(p: CharacterBody3D, target: Vector3, max_steps: int = 360) -> Dict
 		var dx := target.x - p.global_position.x
 		var dz := target.z - p.global_position.z
 		var dist_xz := Vector2(dx, dz).length()
-		if dist_xz < 0.32:
+		if dist_xz < arrival:
 			return {"ok": true, "pos": p.global_position, "steps": step, "min_y": min_y, "blocker": ""}
 		var dir := Vector2(dx, dz).normalized()
 		p.velocity.x = dir.x * 5.2
@@ -352,3 +354,123 @@ func _audit_town_terrain() -> bool:
 	town.queue_free()
 	await process_frame
 	return ok
+
+
+func _audit_town_plan() -> bool:
+	var town := (load("res://scenes/overworld/AbyssEdgeTownV2.tscn") as PackedScene).instantiate()
+	root.add_child(town)
+	var p := town.get_node("Player") as CharacterBody3D
+	p.set_physics_process(false)
+	await physics_frame
+	await physics_frame
+	var plan := town.get_node("Plan")
+	var space := p.get_world_3d().direct_space_state
+	var ok := true
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_P
+	toggle.pressed = true
+	plan._unhandled_key_input(toggle)
+	ok = not plan.visible and not plan.get_node("Legend").visible
+	plan._unhandled_key_input(toggle)
+	ok = ok and plan.visible and plan.get_node("Legend").visible
+	var occupied: Array[Dictionary] = plan.reservations.duplicate()
+	for id in plan.lots:
+		var plot: Dictionary = plan.lots[id]
+		for c in town.CROSSINGS:
+			var ramp := Rect2(c.x-town.HALF_WIDTH, c.z, 2*town.HALF_WIDTH, c.w)
+			if plot.rect.grow(0.3).intersects(ramp):
+				print("Ramp conflict: ", id)
+				ok = false
+		for other in occupied:
+			if plot.rect.intersects(other.rect):
+				print("Plan conflict: ", id, " / ", other.id)
+				ok = false
+		occupied.append({"id":id, "rect":plot.rect.grow(0.3), "height":plot.height})
+	# Check full strips and parcels against actual ground, including concave cliff lips.
+	for item in occupied:
+		var area: Rect2 = item.rect.grow(-0.01)
+		var steps := (area.size / 0.35).ceil()
+		var supported := true
+		for i in int(steps.x)+1:
+			for j in int(steps.y)+1:
+				var at := area.position + area.size * Vector2(i,j) / steps
+				var pos := Vector3(at.x, item.height, at.y)
+				var ray := PhysicsRayQueryParameters3D.create(pos+Vector3.UP*0.3, pos-Vector3.UP*0.1)
+				ray.exclude = [p.get_rid()]
+				var hit := space.intersect_ray(ray)
+				if hit.is_empty() or absf(hit.position.y-pos.y) > 0.04:
+					print("Unsupported plan area ", item.id, " at ", pos, " ", hit)
+					ok = false
+					supported = false
+					break
+			if not supported:
+				break
+	# Test future occupancy without adding invisible obstacles to the playable map.
+	for plot in plan.lots.values():
+		var rect: Rect2 = plot.rect
+		var block := StaticBody3D.new()
+		block.position = Vector3(rect.get_center().x, plot.height+1, rect.get_center().y)
+		var col := CollisionShape3D.new()
+		col.shape = BoxShape3D.new()
+		col.shape.size = Vector3(rect.size.x, 2, rect.size.y)
+		block.add_child(col)
+		town.add_child(block)
+	await physics_frame
+	await physics_frame
+	var visited := {}
+	var path: Array[String] = []
+	_plan_route(plan.links, "spawn", visited, path)
+	ok = ok and visited.size() == plan.points.size() and not plan.lots.is_empty()
+	for id in path:
+		var goal: Vector3 = plan.points[id]
+		var step := await _walk_to(p, goal, 360, 0.12)
+		if not step.ok or absf(p.position.y-goal.y) > 0.32:
+			print("Plan walk failed: ", id, " ", step)
+			ok = false
+			break
+	print("Town plan: ", plan.lots.size(), " lots, ", visited.size(), " connected points, round trip ", ok)
+	town.queue_free()
+	await process_frame
+	return ok
+
+
+func _plan_route(links: Dictionary, id: String, visited: Dictionary, path: Array[String]) -> void:
+	visited[id] = true
+	path.append(id)
+	for next in links[id]:
+		if not visited.has(next):
+			_plan_route(links, next, visited, path)
+			path.append(id)
+
+
+func _audit_forest_gate() -> bool:
+	var town := "res://scenes/overworld/AbyssEdgeTownV2.tscn"
+	var forest := "res://scenes/overworld/RuinsCampOverworld.tscn"
+	if change_scene_to_file(town) != OK:
+		return false
+	await scene_changed
+	if not await _walk_through_gate("move_right", forest, "south_exit", "SouthTownPortal"):
+		print("East gate to forest failed")
+		return false
+	var ok := await _walk_through_gate("move_down", town, "from_forest", "EastGatePortal")
+	print("Town to forest and back via live portals: ", ok)
+	unload_current_scene()
+	await process_frame
+	return ok
+
+
+func _walk_through_gate(action: String, destination: String, spawn: String, gate: String) -> bool:
+	Input.action_press(action)
+	for i in 360:
+		await physics_frame
+		if current_scene == null or current_scene.scene_file_path == destination:
+			break
+	Input.action_release(action)
+	for i in 12:
+		await physics_frame
+	if current_scene == null or current_scene.scene_file_path != destination:
+		return false
+	var player := current_scene.get_node("Player") as CharacterBody3D
+	var marker := current_scene.get_node("Spawns/" + spawn) as Marker3D
+	var portal := current_scene.get_node("Portals/" + gate) as Area3D
+	return player.is_on_floor() and not portal.overlaps_body(player) and player.position.distance_to(marker.position) < 0.25

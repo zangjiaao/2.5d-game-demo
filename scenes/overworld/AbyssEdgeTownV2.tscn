@@ -5,6 +5,11 @@
 [ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/characters/hero_walk.png" id="4"]
 [ext_resource type="Script" path="res://scripts/overworld/FollowCamera.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/overworld/TownPlan.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/overworld/TownForestGate.gd" id="7"]
+
+[sub_resource type="BoxShape3D" id="Gate"]
+size = Vector3(1.2, 1.6, 2.4)
 
 [sub_resource type="CapsuleShape3D" id="Hero"]
 radius = 0.32
@@ -76,3 +81,44 @@ max_bounds = Vector2(15, 24)
 [node name="Overview" type="Camera3D" parent="."]
 position = Vector3(-21, 49, 52)
 fov = 46.0
+
+[node name="Plan" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="Legend" type="CanvasLayer" parent="Plan"]
+
+[node name="Hint" type="Label" parent="Plan/Legend"]
+offset_left = 14.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(1, 0.94, 0.75, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+text = "主城规划    Tab 全景    P 隐藏规划\n金色 道路    青色 门前通道"
+
+[node name="Key" type="VBoxContainer" parent="Plan/Legend"]
+offset_left = 14.0
+offset_top = 74.0
+theme_override_constants/separation = 3
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="from_forest" type="Marker3D" parent="Spawns"]
+
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="EastGatePortal" type="Area3D" parent="Portals"]
+script = ExtResource("7")
+target_zone_id = "forest"
+target_spawn_id = "south_exit"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portals/EastGatePortal"]
+shape = SubResource("Gate")
+
+[node name="Sign" type="Label3D" parent="Portals/EastGatePortal"]
+position = Vector3(0, 0.85, 0)
+text = "镇外森林 →"
+billboard = 1
+modulate = Color(1, 0.9, 0.56, 1)
+outline_size = 10
+font_size = 36
+pixel_size = 0.016

@@ -6,7 +6,7 @@ extends Node3D
 const CROSSINGS := [
 	Vector4(-19, 4.6, 3.4, 7.5),
 	Vector4(-4, 5.2, 0.8, 8),
-	Vector4(-7.85, 10.2, -11, 7.6),
+	Vector4(-7.85, 10.2, -11, 6.2),
 	Vector4(3.08, 6.6, -10.1, 3.2),
 ]
 const CENTRAL_HEIGHT := 5.2

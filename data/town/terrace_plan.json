@@ -1,0 +1,37 @@
+{
+  "districts": {
+    "Lower":   {"label":"下层集市", "height":0, "color":"bd6844"},
+    "West":    {"label":"西岸酒街", "height":4.6, "color":"b54552"},
+    "Central": {"label":"公会广场", "height":5.2, "color":"426997"},
+    "Upper":   {"label":"晨星院区", "height":10.2, "color":"427762"},
+    "Spur":    {"label":"探窟前哨", "height":6.6, "color":"765997"}
+  },
+  "junctions": {
+    "spawn":["Lower",-10,12.5], "west":["Lower",-19,12.5], "south":["Lower",-15,12.5],
+    "bazaar":["Lower",-11.3,12.5], "central":["Lower",-4,12.5], "works":["Lower",2.5,12.5],
+    "from_forest":["Lower",6.6,12.5], "east_gate":["Lower",8.9,12.5],
+    "inn":["West",-19,0],
+    "square":["Central",-4,-2], "north":["Central",-7.85,-3.95], "turn":["Central",-6.7,-3.95], "lane":["Central",-6.7,-2],
+    "hall":["Central",-2,-2], "bend":["Central",0,-2], "east":["Central",0,-3.2],
+    "spur":["Central",3.08,-3.2], "post":["Spur",3.08,-11.6],
+    "court":["Upper",-7.85,-12.5], "school":["Upper",-16,-12.5], "ridge":["Upper",-6.8,-12.5]
+  },
+  "streets": [
+    {"width":2.8, "path":["west","south","bazaar","spawn","central","works"]},
+    {"width":2.4, "path":["works","from_forest","east_gate"]},
+    {"width":1.6, "path":["north","turn","lane","square"]},
+    {"width":2.0, "path":["square","hall","bend","east","spur"]},
+    {"width":1.8, "path":["school","court","ridge"]}
+  ],
+  "crossings":[["west","inn"],["central","square"],["north","court"],["spur","post"]],
+  "plots": [
+    {"id":"market","label":"杂货铺","access":"bazaar","front":9,"width":7.8,"depth":5},
+    {"id":"forge","label":"铁匠铺","access":"works","front":10.6,"width":8,"depth":6},
+    {"id":"home","label":"民居","access":"south","front":14,"width":7,"depth":5},
+    {"id":"inn","label":"探窟酒馆","access":"inn","front":-2.8,"width":8.5,"depth":5.8},
+    {"id":"guild","label":"探窟公会","access":"hall","front":-5,"width":6,"depth":4},
+    {"id":"watch","label":"观测站","access":"post","front":-13,"width":3.2,"depth":2.5},
+    {"id":"haven","label":"晨星孤儿院","access":"school","front":-14,"width":9.6,"depth":7},
+    {"id":"ridge_home","label":"民居","access":"ridge","front":-14.2,"width":7,"depth":5}
+  ]
+}
