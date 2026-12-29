@@ -226,7 +226,7 @@ func _add_npc(parent: Node3D, node_name: String, tex: String, hf: int, vf: int, 
 	npc.name = node_name
 	npc.position = pos
 	if is_f2:
-		npc.add_to_group("floor2_npc")
+		npc.add_to_group("floor2_npc", true)
 	parent.add_child(npc)
 	var sp := _make_sprite3d(tex, hf, vf, true)
 	sp.frame = frame

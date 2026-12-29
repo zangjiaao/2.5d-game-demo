@@ -69,8 +69,15 @@ func refresh_bindings() -> void:
 	if _f2_root != null:
 		_collect_f2_mats(_f2_root)
 		for child in _f2_root.get_children():
-			if child is Node3D and child.is_in_group("floor2_npc"):
-				_f2_npcs.append(child as Node3D)
+			if child is Node3D:
+				var is_sprite_holder := child.is_in_group("floor2_npc")
+				if not is_sprite_holder:
+					for gc in child.get_children():
+						if gc is Sprite3D:
+							is_sprite_holder = true
+							break
+				if is_sprite_holder:
+					_f2_npcs.append(child as Node3D)
 
 	if _f1_lights != null:
 		for child in _f1_lights.get_children():
@@ -146,12 +153,16 @@ func _apply_floor_state(f2_vis: float, _immediate: bool) -> void:
 	for sm in _f2_shader_mats:
 		sm.set_shader_parameter("floor_opacity", f2_vis)
 
-	# Fade 2F NPC sprites cleanly via transparency property (0 = opaque, 1 = invisible)
+	# Keep 2F NPCs hidden until Floor 2 floorboards underneath them are already mostly solid (f2_vis >= 0.72),
+	# then fade them in smoothly via GeometryInstance3D.transparency (hardware dither, works with ALPHA_CUT_DISCARD!)
+	# so upstairs NPCs NEVER appear floating in mid-air above a faint/invisible floor!
+	var npc_vis := clampf((f2_vis - 0.72) / 0.24, 0.0, 1.0)
+	var show_f2_npc := npc_vis > 0.01
 	for npc in _f2_npcs:
-		npc.visible = f2_vis > 0.25
+		npc.visible = show_f2_npc
 		for ch in npc.get_children():
-			if ch is Sprite3D:
-				(ch as Sprite3D).modulate.a = clampf((f2_vis - 0.20) / 0.55, 0.0, 1.0)
+			if ch is GeometryInstance3D:
+				(ch as GeometryInstance3D).transparency = 1.0 - npc_vis
 
 	# GPU-safe dynamic lighting handoff:
 	# - Only ONE floor casts Omni shadows at any time!

@@ -133,8 +133,10 @@ func _test_beauty_corner_tavern_interior() -> void:
 			break
 	Input.action_release("move_up")
 	floor_vis.force_sync_now()
+	var f2_npc := room.get_node_or_null("Architecture/Floor2/InnGuestApothecary") as Node3D
 	_assert(climb_ok and player.position.y >= 3.12 and player.position.z < -2.9, "Player climbs continuously from 1F to 2F top landing (pos=%s)" % player.position)
 	_assert(floor_vis.current_floor2_opacity >= 0.98 and f2_root.visible, "Floor 2 smoothly becomes fully visible upstairs (op=%.2f)" % floor_vis.current_floor2_opacity)
+	_assert(f2_npc != null and f2_npc.visible, "2F NPC is visible once Floor 2 is solid")
 
 	# 3. Mid-staircase turnaround: walk halfway down stairs and continue down to 1F -> Floor 2 hides cleanly!
 	player.position = Vector3(6.38, 1.65, -0.15)
@@ -143,6 +145,7 @@ func _test_beauty_corner_tavern_interior() -> void:
 	floor_vis.force_sync_now()
 	var mid_op := floor_vis.current_floor2_opacity
 	_assert(mid_op > 0.10 and mid_op < 0.90, "Mid-staircase produces partial Bayer transition opacity (op=%.2f)" % mid_op)
+	_assert(f2_npc != null and not f2_npc.visible, "2F NPC stays hidden mid-staircase so it never floats above faint floor (op=%.2f)" % mid_op)
 	Input.action_press("move_down")
 	var desc_ok := true
 	for _t in range(95):
