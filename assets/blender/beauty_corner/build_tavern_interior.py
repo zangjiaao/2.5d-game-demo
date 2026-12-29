@@ -27,9 +27,8 @@ import json
 import bpy
 import bmesh
 
-ROOT = "/Volumes/T3/Games/demo/2.5d-game-demo"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from audit_fix_kit_geometry import audit_and_fix_mesh_object
 
 HD2D_DIR = os.path.join(ROOT, "assets/textures/hd2d_pbr")
 BC_TEX = os.path.join(ROOT, "assets/textures/beauty_corner")
@@ -456,6 +455,7 @@ def add_guest_bed(col, M, name, pos, quilt_mat):
 
 
 def finalize_and_export(col, name: str, floor_base_z=0.0, room_half_w=7.4, room_half_d=5.1):
+    from audit_fix_kit_geometry import audit_and_fix_mesh_object
     objs = [o for o in col.objects if o.type == 'MESH' and len(o.data.polygons) > 0]
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:

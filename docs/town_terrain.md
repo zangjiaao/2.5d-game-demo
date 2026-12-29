@@ -2,6 +2,8 @@
 
 [深渊地形调查与设计备忘](design/abyss_geography.md)
 
+[M2 模块库和展厅](town_assets.md)
+
 在 Godot 4.8 打开 `scenes/overworld/AbyssEdgeTownV2.tscn`，按 F6 运行。按 P 显示或隐藏规划图层。WASD 或方向键移动，Tab 在跟随镜头与总览之间切换。F5 仍然启动原游戏。
 
 ![石阶、拱桥与下潜栈道](screenshots/town_plan.png)
