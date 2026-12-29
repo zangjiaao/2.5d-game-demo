@@ -36,6 +36,25 @@ func _test_beauty_corner() -> void:
 	add_child(demo)
 	var player := demo.get_node("Player") as PlayerController
 	await get_tree().physics_frame
+	var weather := demo.get_node("WeatherController") as Hd2dWeatherController
+	_assert(player.step_sound == "stone", "Street uses stone footsteps")
+	_assert(weather.ambience.wind.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "Wind loops")
+	CornerClock.phase = 1.0
+	weather._process(0)
+	demo._process(0)
+	var sun := demo.get_node("OctopathGoldenSun") as DirectionalLight3D
+	var afternoon := sun.light_energy
+	var window := demo.get_node("PracticalLights/TavernWindowSpill") as OmniLight3D
+	_assert(window.light_energy == 0 and not demo._glass.is_empty(), "Daylight switches off window lighting")
+	CornerClock.phase = 3.0
+	weather._process(0)
+	demo._process(0)
+	_assert(sun.light_energy < afternoon * 0.2 and window.light_energy > 0, "Night dims sun and lights windows")
+	CornerClock.target = 4.0
+	weather._process(1.6)
+	_assert(is_zero_approx(CornerClock.phase), "Manual time advance wraps to dawn")
+	CornerClock.advance(weather.cycle_seconds / 8.0, weather.cycle_seconds)
+	_assert(is_equal_approx(CornerClock.phase, 0.5) and CornerClock.daylight > 0.77 and CornerClock.daylight < 1.15, "Automatic cycle interpolates between dawn and afternoon")
 	for light_name in ["StreetlampPool", "TavernPorchGlow"]:
 		var lamp := demo.get_node("PracticalLights/" + light_name) as FlickerLight
 		var expected := 2.4 if light_name == "StreetlampPool" else 2.1
@@ -92,6 +111,21 @@ func _test_beauty_corner_tavern_interior() -> void:
 	var f2_root := room.get_node_or_null("Architecture/Floor2") as Node3D
 	await get_tree().physics_frame
 	await get_tree().process_frame
+
+	var weather := room.get_node("WeatherController") as Hd2dWeatherController
+	var sound := weather.ambience
+	weather.set_weather_preset(Hd2dWeatherController.Preset.RAINY_DUSK, true)
+	sound._process(0.5)
+	_assert(player.step_sound == "wood" and sound.fire.volume_linear > 0, "Tavern uses wood steps and fire")
+	_assert(sound.sheltered.volume_linear > 0 and sound.rain.volume_linear < 0.001, "Indoor rain is filtered")
+	var shaft := room.get_node("WindowShaftLights/ShaftF1_WestN") as SpotLight3D
+	var morning := shaft.light_energy
+	CornerClock.phase = 3.0
+	weather._process(0)
+	_assert(shaft.light_energy < morning * 0.2, "Tavern shafts dim at night even in rain")
+	CornerClock.phase = 0.0
+	weather._process(0)
+	weather.set_weather_preset(Hd2dWeatherController.Preset.SUNNY_BREEZE, true)
 
 	var exit_door := room.get_node_or_null("TavernExitDoorPortal") as BeautyCornerDoorLink
 	_assert(exit_door != null and exit_door.target_scene_path.ends_with("BeautyCornerDemo.tscn"), "Tavern interior links cleanly back to BeautyCornerDemo")

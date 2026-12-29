@@ -459,7 +459,7 @@ transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.939
 [node name="MeshGLB" type="Node3D" parent="DioramaWorld/UpperBgLamp" unique_id=683775207 instance=ExtResource("10_8t2kt")]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
 
-[node name="@OmniLight3D@2" type="OmniLight3D" parent="DioramaWorld" unique_id=392625460]
+[node name="UpperLampGlow" type="OmniLight3D" parent="DioramaWorld" unique_id=392625460]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 5.4, -5.12)
 light_color = Color(1, 0.66, 0.28, 1)
 light_energy = 2.0

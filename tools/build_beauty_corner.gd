@@ -306,6 +306,7 @@ func _build_beauty_corner() -> void:
 	_add_glb(geo, "UpperBgLamp", "res://assets/models/kits/shared/SM_Shared_LampPost.glb",
 		Vector3(1.8, 2.66, -5.12), -20.0, 0.95)
 	var upper_lamp_l := OmniLight3D.new()
+	upper_lamp_l.name = "UpperLampGlow"
 	upper_lamp_l.position = Vector3(1.8, 5.4, -5.12)
 	upper_lamp_l.light_color = Color(1.0, 0.66, 0.28)
 	upper_lamp_l.light_energy = 2.0
