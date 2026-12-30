@@ -29,12 +29,13 @@ def surface(name, filename):
 WEST = [(-26,-1),(-23.6,-2.8),(-21,-3.4),(-17,-3.4),(-15,-2.85),(-13.6,-1.2)]
 GUILD = [(-8,.1),(-6.65,-.51),(-5.8,-.8),(-2.2,-.8),(-.55,-1.87),
          (1.2,-1.94),(3,-1.32),(4.8,.45),(5.35,2.45)]
-# Continuous southern apron. The long straight section receives the short stair.
+# Continuous southern apron. The long straight section receives the city stair.
 SOUTH = [(-28,-22.6),(-23,-23.5),(-17,-22.7),(-12,-22),(-3,-22),
-         (.35,-19.65),(2.55,-20.6),(4.65,-20.8)]
+         (.35,-19.65),(2.55,-20.6),(4.65,-20.8),(6.88,-20.29),
+         (8.63,-19.17),(10.1,-17.6),(11.6,-17.7),(15.6,-17.7)]
 TERRACES = {
-    "Woodland": (-1.2, [(-34,-28),(-33,-38),(-20,-41),(-5,-40),(3,-37),
-                        (5,-30),(4.2,-26),(5.6,-23)] + list(reversed(SOUTH))),
+    "Woodland": (-4, [(-34,-28),(-33,-41),(-20,-45),(-5,-44),(9,-42),
+                        (18,-39),(20,-33),(18,-26),(17,-21)] + list(reversed(SOUTH))),
     "Upper": (10.2, [(-24,15),(-22,12.4),(-20,11.8),(-17,11.64),(-14.6,11.45),
                     (-12.7,11.55),(-10,11),(-5.9,11),(-4.1,10.68),(-2.5,11.25),
                     (-1.2,12.7),(-.55,15.5),(-1,18.6),(-4,20.95),(-8.8,21.6),
@@ -48,16 +49,11 @@ TERRACES = {
     "Spur": (6.6, [(.54,12.2),(1.3,10.1),(4.46,10.1),(5.75,9.24),(7.7,9.65),
                    (8.66,11.4),(7.65,13.9),(6.95,16.35),(4.85,17.72),(2.3,17.9),(.33,16.62)]),
     "Lower": (0, [(-29,-9),(-28.8,-14),(-30.2,-18.5)] + SOUTH + [
-                  (6.88,-20.29),(8.63,-19.17),
-                  (9.58,-17.25),(9.83,-15.83),(12,-14.5),(12,-10.5),(11.15,-8.62),
+                  (16.48,-16.72),(16.95,-15.36),(16.88,-13.62),(16.15,-12.25),
+                  (14.8,-11.27),(12.9,-10.92),(11.15,-8.62),
                   (11.46,-6.24),(9.1,-4.15),(6.55,-3.89),(5.49,-2.16)]
                  + list(reversed(GUILD)) + [(-8,3),(-9.5,3),(-9.5,7),(-13.6,7)]
                  + list(reversed(WEST)) + [(-28,-3.3),(-28.2,-6.8)]),
-    "Winch": (-4, [(12,-14.5),(16,-15.4),(21.5,-15.4),(23,-14),(23,-10.5),
-                   (19,-10.5),(16.5,-10.12),(12,-10.5)]),
-    "Bend": (-8, [(19,-10.5),(23,-10.5),(23,.5),
-                  (20.5,1.4),(17.5,0),(17.5,-4),(19,-5)]),
-    "Grove": (-12, [(23,-4),(28,-4.5),(33,-5),(36,-3),(36,1),(32,2.5),(27,1),(23,.5)]),
 }
 
 
@@ -95,6 +91,8 @@ def terrace(name, height, ring):
             # Avoid folding the short inside corners at bridge abutments.
             if name in ("Lower","Central","West") and -15 < x < 6 and y > -4:
                 shift = min(.18,shift)
+            if name == "Lower" and (x,y) in SOUTH and depth <= 4.6:
+                shift = min(shift,.11)
             q = p + inward*shift
             row.append((q.x,q.y,height-depth+relief*cos(x*2+y)))
         sections.append(row)
@@ -149,6 +147,8 @@ def finish(obj, plate, height=0):
         depth = height - f.center.z
         if plate and depth < .91:
             f.material_index = 1 if depth < .001 else (2 if .24 < depth < .78 else 3)
+        elif obj.name == "Plateau_Lower" and f.center.y < -16.9 and depth < 4.3:
+            f.material_index = 2
         elif not plate and f.normal.z > .9:
             f.material_index = 1
         # Tangent-plane projection, 128 art pixels per 3.2 m.
@@ -192,7 +192,7 @@ massif("West_Foothill", [(-35,-9),(-30,-8),(-28,-4),(-26,0),(-27,5),(-31,8),(-36
 massif("North_Saddle", [(-18,8),(-14,6),(-10,7),(-8,8),(-8,15),(-15,17)],
        4.35, (0,1.5))
 # Scenic continuation beyond the path boundary, below the playable meadow.
-terrace("Backdrop", -1.26, [(-56,-23),(-55,-85),(3,-85),(7,-46),(6,-32),
+terrace("Backdrop", -4.06, [(-56,-23),(-55,-85),(13,-85),(18,-46),(15,-32),
                               (4,-28),(-10,-27),(-25,-25)])
 bpy.data.objects["Plateau_Backdrop"].name = "Southern_Horizon"
 bpy.data.orphans_purge(do_recursive=True)

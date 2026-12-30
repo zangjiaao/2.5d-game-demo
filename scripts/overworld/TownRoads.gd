@@ -42,7 +42,18 @@ func _pave(surface: SurfaceTool, y: float, strips: Array) -> void:
 				outline = merged[0]
 				regions.remove_at(i)
 		regions.append(outline)
-	for polygon in regions:
+	# A ring around a house cannot merge into a single simple polygon.
+	# Remove shared junctions once so the two paved surfaces never flicker.
+	var paved: Array[PackedVector2Array] = []
+	for region in regions:
+		var pieces := [region]
+		for previous in paved:
+			var remaining := []
+			for piece in pieces:
+				remaining.append_array(Geometry2D.clip_polygons(piece, previous))
+			pieces = remaining
+		paved.append_array(pieces)
+	for polygon in paved:
 		var indices := Geometry2D.triangulate_polygon(polygon)
 		assert(not indices.is_empty(), "Invalid paving at elevation %s" % y)
 		for idx in indices:

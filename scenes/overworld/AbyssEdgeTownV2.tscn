@@ -7,15 +7,8 @@
 [ext_resource type="Script" path="res://scripts/overworld/FollowCamera.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/overworld/TownPlan.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/overworld/TownForestGate.gd" id="7"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_PineTree.glb" id="8"]
-[ext_resource type="PackedScene" path="res://assets/models/kits/shared/SM_Shared_BroadleafTree.glb" id="9"]
-
 [ext_resource type="PackedScene" path="res://assets/models/TownInfrastructure.glb" id="10"]
 [ext_resource type="Script" path="res://scripts/overworld/TownRoads.gd" id="11"]
-
-[sub_resource type="CylinderShape3D" id="Trunk"]
-radius = 0.18
-height = 1.6
 
 [sub_resource type="BoxShape3D" id="Gate"]
 size = Vector3(1.2, 1.6, 2.4)
@@ -130,32 +123,10 @@ theme_override_constants/separation = 3
 
 [node name="from_forest" type="Marker3D" parent="Spawns"]
 
-[node name="from_south" type="Marker3D" parent="Spawns"]
-
 [node name="Portals" type="Node3D" parent="."]
-
-[node name="EastGatePortal" type="Area3D" parent="Portals"]
-script = ExtResource("7")
-target_zone_id = "forest"
-target_spawn_id = "south_exit"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Portals/EastGatePortal"]
-shape = SubResource("Gate")
-
-[node name="Sign" type="Label3D" parent="Portals/EastGatePortal"]
-position = Vector3(0, 0.85, 0)
-text = "浅渊森林 →"
-render_priority = 5
-no_depth_test = true
-billboard = 1
-modulate = Color(1, 0.9, 0.56, 1)
-outline_size = 10
-font_size = 36
-pixel_size = 0.016
 
 [node name="SouthGatePortal" type="Area3D" parent="Portals"]
 script = ExtResource("7")
-south = true
 target_zone_id = "forest"
 target_spawn_id = "south_exit"
 
@@ -175,51 +146,3 @@ font_size = 36
 pixel_size = 0.016
 
 [node name="ForestPreview" type="StaticBody3D" parent="."]
-
-[node name="Tree0" parent="ForestPreview" instance=ExtResource("8")]
-position = Vector3(28.9, -12, -0.65)
-scale = Vector3(0.54, 0.54, 0.54)
-
-[node name="Trunk0" type="CollisionShape3D" parent="ForestPreview"]
-position = Vector3(28.9, -11.2, -0.65)
-shape = SubResource("Trunk")
-
-[node name="Tree1" parent="ForestPreview" instance=ExtResource("9")]
-position = Vector3(30.65, -12, -1.5)
-scale = Vector3(0.76, 0.76, 0.76)
-
-[node name="Trunk1" type="CollisionShape3D" parent="ForestPreview"]
-position = Vector3(30.65, -11.2, -1.5)
-shape = SubResource("Trunk")
-
-[node name="Tree2" parent="ForestPreview" instance=ExtResource("8")]
-position = Vector3(32.5, -12, -1.25)
-scale = Vector3(0.88, 0.88, 0.88)
-
-[node name="Trunk2" type="CollisionShape3D" parent="ForestPreview"]
-position = Vector3(32.5, -11.2, -1.25)
-shape = SubResource("Trunk")
-
-[node name="Tree3" parent="ForestPreview" instance=ExtResource("9")]
-position = Vector3(34.65, -12, -0.76)
-scale = Vector3(0.58, 0.58, 0.58)
-
-[node name="Trunk3" type="CollisionShape3D" parent="ForestPreview"]
-position = Vector3(34.65, -11.2, -0.76)
-shape = SubResource("Trunk")
-
-[node name="Tree4" parent="ForestPreview" instance=ExtResource("9")]
-position = Vector3(30.5, -12, 4)
-scale = Vector3(0.53, 0.53, 0.53)
-
-[node name="Trunk4" type="CollisionShape3D" parent="ForestPreview"]
-position = Vector3(30.5, -11.2, 4)
-shape = SubResource("Trunk")
-
-[node name="Tree5" parent="ForestPreview" instance=ExtResource("8")]
-position = Vector3(32.7, -12, 4.1)
-scale = Vector3(0.61, 0.61, 0.61)
-
-[node name="Trunk5" type="CollisionShape3D" parent="ForestPreview"]
-position = Vector3(32.7, -11.2, 4.1)
-shape = SubResource("Trunk")

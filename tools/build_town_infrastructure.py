@@ -153,6 +153,15 @@ for spec in PLAN["crossings"]:
         span.stairs(spec["kind"] == "wood")
     prefix = "ArchBridge" if spec["kind"] == "arch" else spec["kind"]
     span.save(prefix+"_"+spec["access"][0])
+# Flush timber surfacing on the continuous market terrace.
+deck = Crossing(PLAN["planks"])
+for i in range(18):
+    deck.beam(i*.2, (i+1)*.2-.007, 0, 2.08, .016, .042, 2)
+for side in (-1.06,1.06):
+    deck.beam(0,deck.run,side,.08,0,.1,2)
+for x in (0,deck.run-.1):
+    deck.beam(x,x+.1,0,2.04,0,.016,2)
+deck.save("MarketBoardwalk")
 for spec in PLAN["cliff_rails"]:
     rail = Crossing(spec)
     rail.beam(0,rail.run,0,.2,0,.1,0)
