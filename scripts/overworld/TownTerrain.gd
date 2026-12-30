@@ -1,7 +1,9 @@
 extends Node3D
 ## Blender and collision proxies share one set of endpoints in Godot metres.
+@export var buildings_enabled := true
 @export var crossings_enabled := true
 const PLAN := preload("res://data/town/terrace_plan.json")
+var frontage_labels: Array[Label3D] = []
 var crossings: Array[Array] = []
 var half_width: float = PLAN.data.crossing_width / 2.0
 
@@ -21,6 +23,10 @@ func _ready() -> void:
 	if crossings_enabled:
 		Hd2dOcclusionSetup.apply_to_scene($Infrastructure)
 	$Roads.build($Plan.reservations)
+	if buildings_enabled:
+		_place_buildings()
+		$Plan.visibility_changed.connect(_sync_plan)
+		_sync_plan()
 	if crossings_enabled:
 		for i in crossings.size():
 			_ramp(crossings[i][0], crossings[i][1], PLAN.data.crossings[i].kind == "arch")
@@ -109,6 +115,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	var camera := $Camera as FollowCamera
+	for label in frontage_labels:
+		var distance: float = $Player.global_position.distance_to(label.get_parent().global_position)
+		label.visible = camera.current and distance < 2.4
+		label.modulate.a = 1.0 - smoothstep(1.5, 2.4, distance)
 	var descending: bool = $Player.position.x > 8.5 and crossings_enabled
 	if descending and not camera.is_in_vista():
 		camera.enter_vista(Vector3(3, 18, 14), Vector3(1.5, -1.4, -1), 38)
@@ -132,3 +142,60 @@ func surface_sound(pos: Vector3) -> String:
 		if absf(area.height-pos.y) < 0.15 and area.rect.has_point(Vector2(pos.x, pos.z)):
 			return "stone"
 	return "step"
+
+
+func _sync_plan() -> void:
+	# The planning overlay replaces visuals only. Keep the live street collisions.
+	$Buildings.visible = not $Plan.visible
+
+
+func _place_buildings() -> void:
+	var kit := preload("res://scripts/overworld/TownAssetKit.gd").new()
+	for plot in PLAN.data.plots:
+		var id: String = plot.id
+		var lot: Dictionary = $Plan.lots[id]
+		var normal: Vector3 = lot.normal
+		var rect: Rect2 = lot.rect
+		var body := StaticBody3D.new()
+		body.name = id
+		body.position = Vector3(rect.get_center().x, lot.height, rect.get_center().y)
+		body.rotation.y = atan2(normal.x, normal.z)
+		$Buildings.add_child(body)
+		var visual := kit.create(id)
+		visual.name = "Exterior"
+		body.add_child(visual)
+		for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+			Hd2dOcclusionSetup.equip_building(mesh)
+		var spec: Dictionary = kit.entries[id]
+		var footprint := kit.footprint(id)
+		var size := footprint.size
+		var center := footprint.get_center()
+		if spec.sockets.has("Door"):
+			# Exclude roof overhangs. Match the stone plinth and the door plane.
+			size = Vector2(rect.size.x - .94, spec.sockets.Door[2]*2)
+			center = Vector2.ZERO
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(size.x, minf(spec.bounds[4], 2.5), size.y)
+		var collision := CollisionShape3D.new()
+		collision.shape = shape
+		collision.position = Vector3(center.x, shape.size.y/2, center.y)
+		body.add_child(collision)
+		var approach := Marker3D.new()
+		approach.name = "Approach"
+		body.add_child(approach)
+		approach.global_position = $Plan.points["door_"+id]
+
+		var socket := visual.get_node("Door" if spec.sockets.has("Door") else "Operate") as Marker3D
+		var label := Label3D.new()
+		label.text = spec.label + "\n▾"
+		label.position.y = 2.85
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test = true
+		label.fixed_size = true
+		label.pixel_size = .00085
+		label.font_size = 30
+		label.outline_size = 8
+		label.modulate = Color("ffe5a2")
+		label.visible = false
+		socket.add_child(label)
+		frontage_labels.append(label)
