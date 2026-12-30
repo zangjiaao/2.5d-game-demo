@@ -1,4 +1,6 @@
 """Check cross-object contact in the unjoined survey maquette in Blender."""
+from math import cos, sin, radians
+from mathutils import Vector
 import bpy
 from mathutils.bvhtree import BVHTree
 
@@ -84,3 +86,64 @@ assert z-radius-ground > 2
 front = min(geometry[o][0][1][0] for o in parts('Valley mill')+parts('Mill cap'))
 assert max(geometry[o][0][1][1] for o in sails) < front
 print(f'Fork connected, cage clearance {gap:.2f} m, rotor ground clearance {z-radius-ground:.2f} m')
+
+
+# Cast against terrain alone. The landmark layer, roads and platforms must
+# never supply their own ground support.
+
+scene = bpy.context.scene
+terrain = list(bpy.data.collections['01 • Contours'].objects)
+terrain.extend(scene.objects[n] for n in ('Cottage garden','Switchback buttress','West stair landing'))
+for obj in terrain:
+    faces = [set(f.vertices) for f in obj.data.polygons]
+    tree = BVHTree.FromPolygons([v.co for v in obj.data.vertices],
+                                [f.vertices[:] for f in obj.data.polygons])
+    assert all(faces[i] & faces[j] for i,j in tree.overlap(tree)), obj.name
+
+
+def check_ground(name, x, y, z):
+    origin = Vector((x,y,60))
+    highest = max((hit[0].z for obj in terrain
+                   if (hit := geometry[obj][1].ray_cast(origin, Vector((0,0,-1))))[0] is not None),
+                  default=-1)
+    assert abs(highest-z) < .12, (name, x, y, z, highest)
+
+
+roads = {'Round plaza','Market road','Plaza west fork','Entry court','Cloister walk',
+         'Entrance','West lane','Guild road','East road','Gate threshold','Valley track',
+         'Cottage garden path','Inn landing','Guild landing','Tower landing','Bridge approach'}
+samples = 0
+for obj in objects:
+    if obj.name.split('.')[0] not in roads:
+        continue
+    z = geometry[obj][0][2][0]
+    for face in obj.data.polygons:
+        if face.normal.z < .999:
+            continue
+        # Work inside each triangle, including at concave stair junctions.
+        for index in face.vertices:
+            for t in (.02,.25,.6,1):
+                x,y,_ = obj.data.vertices[index].co.lerp(face.center,t)
+                check_ground(obj.name,x,y,z)
+                samples += 1
+
+# Provisional envelopes from the architecture sheet, not building assets.
+# Centre in survey pixels, width and depth in metres, clockwise yaw, elevation.
+sites = [
+    ('Manor',245,151,20,9,-29,40),
+    ('Clock tower',462,267,15,15,0,35),
+    ('West mill',95,295,14,14,0,29),
+    ('East mill',584,269,14,14,0,30),
+    ('Forge',121,548,12,10,0,25),
+    ('Shop',235,683,10,9,79,25),
+    ('Cottage',309,832,8,7,-37,21),
+    ('East house',372,596,8,7,74,25),
+]
+for name,u,v,w,d,angle,z in sites:
+    a = radians(angle)
+    for i in range(-w,w+1):
+        for j in range(-d,d+1):
+            x = (u-350)/8 + (i*cos(a)-j*sin(a))/2
+            y = (500-v)/8 - (i*sin(a)+j*cos(a))/2
+            check_ground(name,x,y,z)
+print(f'Terrain check passed for {samples} street samples and {len(sites)} building envelopes')

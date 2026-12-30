@@ -181,10 +181,39 @@ def stair(name,line,low,high,width,wood=False):
 
 layer('01 • Contours')
 def land(name,ring,h,base=0,cap='Meadow'):
+    # Keep the surveyed crest planar. Subdivide long cliff faces into
+    # alternating buttresses and recessed seams, with two shallow ledges.
+    rim = []
+    for p,q in pairs(ring+[ring[0]]):
+        n = ceil((V(p)-V(q)).length/25)
+        rim.extend(V(p).lerp(V(q),i/n) for i in range(n))
     rows = []
-    for z,rough in [(base,0),(base+(h-base)*.34,3),(base+(h-base)*.67,2),(h-.55,0),(h,0)]:
-        rows.append([(x+rough*sin(i*4+z),y+rough*cos(i*7-z),z) for i,(x,y) in enumerate(ring)])
-    loft(name,rows,'Limestone',cap)
+    for level,amplitude in [(0,0),(.21,3),(.49,4),(.54,2),(.78,3),(.93,1.4),(1,0)]:
+        row = []
+        for i,p in enumerate(rim):
+            left,right = rim[i-1],rim[(i+1)%len(rim)]
+            tangent = (right-left).normalized()
+            normal = V((-tangent.y,tangent.x))
+            scale = min(1,(p-left).length/19,(right-p).length/19)
+            relief = sin(i*2.31)+.45*cos(i*5.4+level*8)
+            pt = p+normal*(amplitude*scale*relief)
+            height = base+(h-base)*(level+.028*sin(i*2.17)*min(amplitude,1))
+            row.append((*pt,height))
+        rows.append(row)
+    obj = loft(name,rows,'Limestone',cap)
+    # Cut-stone shoulders distinguish the town walls from the long rock faces.
+    if cap == 'Meadow' and name not in {'Fault bed','Upper meadow','South windmill shelf'}:
+        for key in ('StoneShade','Stone'):
+            obj.data.materials.append(palette[key])
+        for face in obj.data.polygons:
+            if abs(face.normal.z) > .995:
+                continue
+            depth = h-face.center.z
+            if depth < (h-base)*.08:
+                face.material_index = 3
+            elif depth < (h-base)*.20:
+                face.material_index = 2
+
 
 
 def landing(route,width):
@@ -194,88 +223,105 @@ def landing(route,width):
     return [tuple(b-off),tuple(b+off)]
 
 
+west_steps = [(35,552),(60,583)]
+north_steps = [(355,340),(317,257)]
+gate_steps = [(433,884),(442,856),(446,820),(458,792),(482,763)]
+inn_steps = [(196,535),(172,492)]
+guild_steps = [(313,552),(312,497)]
 mill_steps = [(276,920),(248,897),(233,865),(217,807)]
 cottage_steps = [(278,804),(302,765)]
 mill_lip = landing(mill_steps,26)
 cottage_lip = landing(cottage_steps,23)
 # Landings are part of the contours, including the solid neck at the gate.
 south = [(33,750),(76,771),(133,784),(180,814),*mill_lip,(246,790),(268,772),
-         *cottage_lip,(322,776),(357,793),(391,798),(426,793),(456,774),(482,763),
-         (506,769),(528,758),(536,739),(527,717)]
+         *cottage_lip,(314,777),(325,780),(357,793),(391,798),(426,793),*landing(gate_steps,25),
+         (505,774),(525,770),(540,752),(542,731),(533,715)]
 land('South windmill shelf',[(33,714),(112,753),(169,769),(272,744),(445,743),(537,719),
       (552,821),(570,894),(530,948),(34,948)],3)
 land('Market and gate',south+[(497,704),(474,661),(453,609),(467,552),(463,490),
-      (315,449),(285,379),(227,371),(187,426),(33,434),(33,533),(78,590),(44,628)],25)
-land('Western mills',[(33,194),(123,216),(161,288),(202,349),(206,384),(206,424),
-     (218,442),(197,478),(163,500),(140,507),(102,495),(73,476),(33,440)],29)
-land('Guild headland',[(268,309),(382,305),(422,327),(495,292),(555,242),(596,246),
-     (612,283),(598,311),(551,344),(529,374),(518,409),(513,449),(477,448),
-     (466,484),(442,506),(408,519),(363,520),(326,504),(292,496),(291,426),
-     (279,388)],30)
-land('East tower terrace',[(328,207),(456,177),(493,208),(507,244),(493,292),
-     (478,319),(444,339),(401,341),(366,332),(340,297)],35)
-court = [(143,163),(333,49),(407,183),(404,205),(382,228),(336,251),(293,273),
+      (315,449),(285,379),(227,371),(187,426),(33,434),(33,536),(59,546),*landing(west_steps,20),(30,611),(27,652)],25)
+land('Western mills',[(28,202),(127,209),(150,226),(163,267),(172,314),(202,349),(206,384),(206,424),
+     (218,442),(197,478),*reversed(landing(inn_steps,32)),(140,504),(102,492),(73,476),(33,440)],29)
+land('Guild headland',[(268,309),(299,255),(335,246),(382,305),(422,327),(490,291),(518,253),(521,211),(548,202),(594,200),
+     (641,209),(646,227),(648,282),(645,325),(614,331),(576,332),(552,342),(529,374),(518,409),(513,449),(482,461),
+     (466,484),(442,506),(408,519),(363,520),*reversed(landing(guild_steps,32)),(290,481),(289,430),
+     (289,395),(274,371)],30)
+land('East tower terrace',[(352,208),(434,177),(486,183),(521,191),(525,227),(525,306),
+     (523,334),(462,342),(401,341),(366,332),(362,292)],35)
+court = [(143,163),(333,49),(407,183),(398,203),(382,228),*reversed(landing(north_steps,35)),
          (237,305),(218,307),(197,291),(170,245)]
 land('North cloister',court,40)
-land('Upper meadow',[(109,34),(482,34),(509,76),(522,128),(544,163),(547,215),
-     (505,251),(465,190),(404,214),(345,101),(138,211)],36)
+land('Upper meadow',[(109,34),(482,34),(509,76),(522,128),(544,163),(533,192),
+     (512,197),(465,195),(402,197),(318,176),(138,211)],36)
 land('West crags',[(33,34),(184,34),(197,86),(187,138),(146,172),(157,221),
-     (136,261),(99,255),(68,228),(33,230)],38,0,'StoneShade')
-land('Fault bed',[(38,226),(259,128),(497,238),(508,444),(412,507),
+     (130,230),(105,228),(76,220),(33,230)],38,0,'StoneShade')
+land('Fault bed',[(38,226),(259,128),(486,115),(531,198),(536,254),(508,444),(412,507),
      (207,551),(50,454)],19)
-land('North saddle',[(110,213),(257,227),(309,264),(285,376),(198,393),(144,335)],25.3)
-land('East buttress',[(431,493),(471,423),(510,404),(564,412),(578,481),(547,571),
-     (538,618),(564,671),(540,738),(495,700),(449,584)],14)
-land('South crags',[(33,749),(93,780),(165,807),(149,840),(116,866),(79,854),(33,833)],12,3,'StoneShade')
-land('Southern outcrop',[(132,948),(166,878),(196,850),(232,875),(260,948)],9,3,'StoneShade')
+land('North saddle',[(110,213),(257,227),(335,238),(361,320),(285,376),(198,393),(144,335)],25.3)
+land('East buttress',[(409,479),(471,423),(510,404),(564,412),(578,481),(547,571),
+     (538,618),(564,671),(540,738),(462,697),(422,584)],14)
+land('South crags',[(33,734),(93,760),(165,797),(149,840),(116,866),(79,854),(33,833)],12,3,'StoneShade')
+land('Southern outcrop',[(132,948),(163,886),(192,858),(213,868),(231,904),(235,948)],9,3,'StoneShade')
 
 layer('02 • Streets and terraces')
 for line,width in [
-    ([(38,628),(113,607),(179,588),(230,565),(249,543),(257,510),(261,443),(260,389)],29),
+    ([(42,623),(113,607),(179,588),(230,565),(249,543),(257,510),(261,443),(260,389)],29),
     ([(257,535),(266,570),(297,605),(323,644),(359,692)],31),
-
-    ([(310,550),(299,574),(276,579)],23),
-
+    ([(313,550),(299,574),(276,579)],23),
     ([(430,715),(465,728),(512,744)],28),
-    ([(79,505),(102,538),(166,556),(220,525)],22)]:
+    ([(66,589),(83,597),(130,601),(178,578),(196,535)],22)]:
     path('Market road',line,25,width)
 # One continuous west apron, with both stair heads cut from the actual rims.
 slab('Plaza west fork',[*mill_lip,(246,790),(268,772),*cottage_lip,
       (338,746),(354,718),(292,732),(251,751),(216,770),(203,788)],25,.075,'Paving')
 slab('Round plaza',polar(390,710,65,48),25.01,.09,'Paving')
 slab('Entry court',polar(506,742,26),25.02,.1,'Paving')
+# Timber pavement sits directly on the gate neck.
+for i in range(10):
+    box('Gate boards',*local(468,731,.32,(i-4.5)*3,0),25,2.91,27,.15,'TimberDeck',.32)
+for n,r,band in [(32,44,2.2),(44,61,1.5)]:
+    for i in range(n):
+        a,b = 2*pi*i/n,2*pi*(i+.98)/n
+        poly = [(390+q*cos(t),710+q*sin(t)) for t,q in
+                [(a,r),(b,r),(b,r+band),(a,r+band)]]
+        slab('Plaza kerb',poly,25.1,.025,'StoneShade')
 rail([(33,638),(121,611),(192,589),(230,568)],25,True)
 rail([(206,754),(199,725),(189,660),(186,617),(229,612),(263,612)],25,True)
 rail([(429,609),(451,642),(465,683),(466,707)],25,True)
 rail([(320,770),(358,788),(394,794),(430,788),(451,776)],25,True)
 rail([(509,764),(527,753),(532,735),(524,721),(493,718)],25,True)
-path('Cloister walk',[(157,183),(205,267),(223,281),(285,252),(377,199),(332,78),(185,162)],40,14)
-path('Entrance',[(320,262),(297,226),(263,203)],40,19)
+path('Cloister walk',[(173,212),(205,267),(223,281),(285,252),(377,199),(343,130)],40,14)
+path('Entrance',[(317,257),(303,226),(273,200)],40,19)
 rail(court[:6],40,True)
 rail(court[6:]+[court[0]],40,True)
 for x,y in [(235,249),(269,231),(324,211),(358,191)]:
     box('Parterre',x,y,40,29,10,.38,'Garden',-.49)
-path('West lane',[(55,337),(112,330),(163,365),(192,401),(190,444),(165,480)],29,17)
-path('Guild road',[(284,408),(313,403),(396,375),(417,394),(430,434),
+slab('Inn landing',[*landing(inn_steps,32),(175,470),(153,477)],29,.07,'Paving')
+path('Bridge approach',[(189,410),(205,410)],29,18)
+path('Guild landing',[(312,497),(311.85,485)],30,21)
+path('Tower landing',[(374,331),(389,306),(399,289)],35,16)
+path('West lane',[(55,364),(112,363),(163,370),(192,401),(190,444),(165,480)],29,17)
+path('Guild road',[(289,408),(302,408),(310,368),(351,347),(385,378),(417,394),(430,434),
       (420,467),(392,487),(343,490),(307,484)],30,18)
-path('East road',[(422,450),(462,462),(498,438),(510,399),(519,357),(541,326),(583,290)],30,16)
+path('East road',[(422,450),(460,451),(494,430),(510,399),(519,357),(544,338),(573,324)],30,16)
 rail([(327,498),(358,512),(401,513),(438,501),(462,480)],30,True)
-rail([(370,327),(405,336),(443,331),(475,313),(488,289)],35,True)
-path('Valley track',[(258,942),(276,920),(315,906),(339,896),(403,881),(433,884)],3,22)
+rail([(392,334),(430,337),(462,338),(516,330)],35,True)
+slab('Gate threshold',[*landing(gate_steps,25),(516,747),(498,733)],25,.07,'Paving')
+path('Valley track',[(257,937),(276,920),(315,906),(339,896),(403,881),(433,884)],3,22)
 layer('03 • Stairs')
-stair('Grand flight',[(355,340),(317,257)],30,40,35)
-stair('Guild steps',[(313,552),(312,497)],25,30,32)
-stair('Inn steps',[(196,535),(172,492)],25,29,32)
+stair('Grand flight',north_steps,30,40,35)
+stair('Guild steps',guild_steps,25,30,32)
+stair('Inn steps',inn_steps,25,29,32)
 stair('East court',[(385,378),(374,331)],30,35,18)
-stair('Outer west',[(46,599),(67,577)],21,25,20)
+stair('Outer west',west_steps,21,25,20)
 stair('Mill descent',mill_steps,3,25,26)
-stair('Gate descent',[(433,884),(442,856),(446,820),(458,792),(482,763)],3,25,25)
+stair('Gate descent',gate_steps,3,25,25)
 stair('Cottage approach',cottage_steps,21,25,23)
-land('Cottage garden',[(251,815),(268,795),(309,783),(365,838),(306,890),(291,887),(254,833)],21,3)
+land('Cottage garden',[(251,815),(268,795),(313,779),(367,835),(306,890),(291,887),(254,833)],21,3)
 path('Cottage garden path',[(278,804),(266,829),(294,869),(301,879),(325,861),(344,847),(355,836)],21,12)
 stair('Garden switchback',[(412,881),(403,858),(382,836),(355,836)],3,21,13,True)
 land('Switchback buttress',[(357,839),(376,823),(398,830),(403,849),(385,853)],8,3)
-land('West stair landing',[(33,524),(56,545),(82,591),(68,620),(33,644)],21)
+land('West stair landing',[(18,524),(56,545),(82,591),(68,620),(18,644)],21)
 layer('04 • Bridge and gantries')
 # Extruded stone arch with a graded deck and a true opening.
 arch = []
@@ -314,11 +360,11 @@ for s in (-1,1):
     beam('Support',(*p,29.3),(*p,40),4)
     for end in (a,b):
         beam('Stay',(*p,39.5),(*end,30.5),1.15,'Iron')
-    beam('Tie',(*p,39), (558,278,39),1,'Iron')
+
 beam('Yoke',(548,520,39.8),(566,474,39.8),4.5)
 for k in range(3):
     z = 25-k*5
-    y = 333+78*k
+    y = (361,427,495)[k]
     deck('Lift landing',(527,y-12),(610,y+5),z,24)
     # Ladders face out over the gorge. Their rungs run north-south.
     x = 604
@@ -327,7 +373,7 @@ for k in range(3):
     for i in range(1,2*z+1):
         beam('Rung',(x,y-6,i/2),(x,y+6,i/2),1.2)
     if k:
-        stair('Wall stair',[(592,y-9),(592,y-68)],z,z+5,14,True)
+        stair('Wall stair',[(592,y-9),(592,(361,427,495)[k-1]+10)],z,z+5,14,True)
     for dy in (-7,7):
         beam('Strut',(603,y+dy,z-.7),(532,y+dy,z-7),3.2)
         beam('Anchor',(532,y+dy,z-7),(532,y+dy,z-.7),3.2)
@@ -379,17 +425,23 @@ for v in (-15,15):
         beam('Cage gate',lift(20+v,-15,z),lift(20+v,15,z),1.6)
     beam('Cage cross',lift(5,v,21),lift(35,v,24.5),1.25,'Iron')
 layer('04c • Cliff stairs')
-stair('Upper access',[(556,327),(559,298)],25,30,15,True)
-stair('Lower access',[(548,571),(574,488)],14,15,14,True)
+stair('Upper access',[(571,356),(577,332)],25,30,15,True)
+stair('Lower access',[(548,571),(574,493)],14,15,14,True)
 stair('Gate approach',[(548,571),(554,612),(568,640),(552,706),(525,731)],14,25,13,True)
 for line,z in [([(158,246),(180,291),(211,327),(243,332),(277,315)],34),
-               ([(419,347),(444,365),(479,344),(503,309),(528,290)],32)]:
+               ([(409,348),(445,359),(484,354),(515,346),(532,319)],32)]:
     path('Cliff gallery',line,z,13,'TimberDeck')
     rail(line,z)
     for x,y in line:
         beam('Gallery column',(x,y,z-5),(x,y,z),2.4)
 
 layer('05 • Landmark volumes')
+# Only the tower view has the high cable anchors.
+for side in (-1,1):
+    anchor = V((466,466))+V((-.328,.945))*side*24+V((196,68))*.46
+    beam('Tie',(*anchor,39),(558,278,39),1,'Iron')
+
+
 def house(name,x,y,z,w,d,angle,h=5):
     a = radians(angle)
     def at(u,v):
@@ -551,6 +603,15 @@ for screen in bpy.data.screens:
             space.shading.show_cavity = True
             space.region_3d.view_perspective = 'CAMERA'
             space.region_3d.view_camera_zoom = 10
+# Use the same geometry for both views. Exclude optional silhouettes only
+# in the default view layer so the modelling file opens on the landforms.
+terrain = bpy.context.view_layer
+terrain.name = "Terrain"
+assembly = scene.view_layers.new("With landmarks")
+assembly.use = False
+for child in terrain.layer_collection.children:
+    if child.name.startswith(("05 ", "06 ")):
+        child.exclude = True
 scene.render.resolution_percentage = 100
 scene.render.resolution_x,scene.render.resolution_y = 880,1240
 scene.render.image_settings.file_format = 'PNG'
