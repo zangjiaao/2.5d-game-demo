@@ -95,6 +95,10 @@ offset = Vector3(0, 15, 21)
 min_bounds = Vector2(-30, -24)
 max_bounds = Vector2(38, 24)
 
+[node name="Sketch" type="Camera3D" parent="."]
+position = Vector3(22, 44, 42)
+fov = 45.0
+
 [node name="Overview" type="Camera3D" parent="."]
 position = Vector3(-9, 57, 61)
 fov = 46.0
@@ -110,7 +114,7 @@ offset_top = 12.0
 theme_override_colors/font_color = Color(1, 0.94, 0.75, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
-text = "主城规划    Tab 全景    P 隐藏规划    F 林缘预览\n金色 道路    青色 门前通道"
+text = "主城规划    Tab 全景    B 草图视角    P 隐藏规划    F 林缘预览\n金色 道路    青色 门前通道"
 
 [node name="Key" type="VBoxContainer" parent="Plan/Legend"]
 offset_left = 14.0

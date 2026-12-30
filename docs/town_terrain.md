@@ -6,7 +6,21 @@
 
 在 Godot 4.8 打开 `scenes/overworld/AbyssEdgeTownV2.tscn`，按 F6 运行。按 P 显示或隐藏规划图层。WASD 或方向键移动，Tab 在跟随镜头与总览之间切换。F5 仍然启动原游戏。
 
-## M3.1 主城建筑落位
+## M3.1b 草图布局验收
+
+F6 运行后按 B 切换斜俯视，按 P 对照道路和旋转地块。Tab 仍提供包含森林出口的远景。
+
+| 原始俯视蓝图 | V2 实机 B 镜头 |
+|---|---|
+| ![蓝图](design/map_panoramas/01B_abyss_edge_town_topdown_blueprint.png) | ![实机](screenshots/sketch_town.png) |
+
+![分区及道路](screenshots/sketch_plan.png)
+
+每阶段先用上面的蓝图核对相对位置，再对照[全景](design/map_panoramas/01_abyss_edge_town_panorama.png)和[反向视图](design/map_panoramas/01C_abyss_edge_town_reverse_view.png)检查地标轮廓、建筑体量、悬挑关系。材质、像素密度和遮挡按 Beauty Corner 验收。东侧下行、林缘和回城方向按[地形备忘](design/abyss_geography.md)验收。
+
+西侧酒馆邻接石拱桥，公会前台向集市突出，孤儿院居上。下层铁匠铺在西，杂货铺斜向东南广场。保留原有楼梯与下降栈道的接坡边，喷泉只预留圆形铺地。建筑仍使用 M2 外观，钟塔、风车、悬挑索道与庭院尚待后续制作。B 镜头用于构图比对，实际通行以跟随镜头为准。
+
+## M3.1 主城建筑落位（调整前记录）
 
 ![主城总览](screenshots/town_built_overview.png)
 ![集市出生点](screenshots/town_built_spawn.png)
@@ -49,10 +63,10 @@ godot --headless --path . --fixed-fps 60 --script res://tools/qa_walkability_flo
 在 `data/town/terrace_plan.json` 调整布局，重新运行场景查看。单位为米。
 
 - `districts` 定义八处台地的高程和图例色。`junctions` 每项按区域、X、Z 排列。
-- `streets` 按节点顺序串联同一平面的直角路段。`crossings` 的 low 和 high 是两端的 Godot XYZ 米制坐标，access 顺序与之对应。
-- `plots` 用 access 指向道路节点。门中心与节点同 X，front 是地块临街边界的世界 Z 坐标，建筑沿远离道路的方向延伸。width 和 depth 是占地宽深。实景检查包含屋檐和外置附属物的外包框。
+- `streets` 按节点顺序串联同一平面的路段，bends 用起点/终点指定二次贝塞尔控制点，plazas 指定节点处铺地半径。`crossings` 的 low 和 high 是两端的 Godot XYZ 米制坐标，access 顺序与之对应。
+- `plots` 用 access 指向道路节点。center 为世界 XZ 中心，yaw 是绕 Godot Y 轴的角度，零度正面朝 +Z。width 和 depth 是占地宽深。实景检查包含屋檐和外置附属物的外包框。
 
-通行 QA 同时检查地块、道路、门前通道与坡道的冲突，并在地块外多采样 0.3 米的地形。测试时临时封住所有地块，沿路网逐一走到每个门前再原路返回。修改布局后请重新运行上面的通行检查。
+通行 QA 同时检查地块、道路、门前通道与坡道的冲突，并在地块外多采样 0.3 米的地形。实景测试使用建筑碰撞，沿 62 个路线节点逐一走到每个门前再原路返回。修改布局后请重新运行上面的通行检查。
 
 ## M1.3.1 沿崖下潜
 
