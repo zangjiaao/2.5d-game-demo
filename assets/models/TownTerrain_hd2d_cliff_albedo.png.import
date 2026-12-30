@@ -2,19 +2,19 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uaqkbxc2j1yw"
-path="res://.godot/imported/TownTerrain_canyon_cliff.png-fb6dc4423ca028c35e3ca15f32210446.ctex"
+uid="uid://c81v3w685ew2v"
+path="res://.godot/imported/TownTerrain_hd2d_cliff_albedo.png-c0f2579468a918505f4ca20cc42814f0.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "59ec1eb1627a8a98fe1ebb435e9049e3"
+"md5": "5b38d25706db213343cca6596b847b79"
 }
 
 [deps]
 
-source_file="res://assets/models/TownTerrain_canyon_cliff.png"
-dest_files=["res://.godot/imported/TownTerrain_canyon_cliff.png-fb6dc4423ca028c35e3ca15f32210446.ctex"]
+source_file="res://assets/models/TownTerrain_hd2d_cliff_albedo.png"
+dest_files=["res://.godot/imported/TownTerrain_hd2d_cliff_albedo.png-c0f2579468a918505f4ca20cc42814f0.ctex"]
 
 [params]
 

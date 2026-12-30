@@ -15,6 +15,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	$Blueprint.look_at(Vector3(-3, 8, 0))
 	$Sketch.look_at(Vector3(-6, 4, 0))
 	$Overview.look_at(Vector3(3, 0, 1))
 	for plate: MeshInstance3D in $Terrain.find_children("Plateau_*", "MeshInstance3D", true, false):
@@ -102,11 +103,12 @@ func _ramp(high: Vector3, low: Vector3, bridge: bool) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_B and event.pressed and not event.echo:
-		if $Sketch.current:
+	if event is InputEventKey and event.keycode in [KEY_B, KEY_C] and event.pressed and not event.echo:
+		var view: Camera3D = $Sketch if event.keycode == KEY_B else $Blueprint
+		if view.current:
 			$Camera.make_current()
 		else:
-			$Sketch.make_current()
+			view.make_current()
 		get_viewport().set_input_as_handled()
 	if event is InputEventKey and event.keycode == KEY_F and event.pressed and not event.echo:
 		$ForestPreview.visible = not $ForestPreview.visible

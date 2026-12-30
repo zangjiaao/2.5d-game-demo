@@ -6,7 +6,27 @@
 
 在 Godot 4.8 打开 `scenes/overworld/AbyssEdgeTownV2.tscn`，按 F6 运行。按 P 显示或隐藏规划图层。WASD 或方向键移动，Tab 在跟随镜头与总览之间切换。F5 仍然启动原游戏。
 
-## M3.1b 草图布局验收
+## M3.1c 山城地形比对
+
+同一场景按 C 查看正交构图，再按 C 回到玩家视角。B 保留上一版相机的位置、朝向和视场角。P 可叠加道路和地块。要检查纯地形，关闭根节点 Buildings Enabled 后按 F6，再按 C。
+
+| 俯视蓝图 | 当前正交镜头 C |
+|---|---|
+| ![原稿](design/map_panoramas/01B_abyss_edge_town_topdown_blueprint.png) | ![当前](screenshots/cliffs_draft.png) |
+
+| 原 B 镜头 | 同机位重建后 |
+|---|---|
+| ![调整前](screenshots/sketch_town.png) | ![调整后](screenshots/cliffs_sketch.png) |
+
+| 隐藏建筑 | 东侧下降与林缘 |
+|---|---|
+| ![轮廓](screenshots/cliffs_empty.png) | ![下行](screenshots/cliffs_gate.png) |
+
+从左上往右下核对孤儿院后院、西侧酒馆和草坡、拱桥下通道、公会临渊平台、圆形广场外沿。西侧山脊与北侧高地是景观背景。可行走的西侧草坡在酒馆旁，东侧的公会岩台预留悬挑设施接入位置。为打通酒馆侧巷，酒馆向西移动 0.70 米，向南移动 0.48 米。
+
+保留原八个标高和连接点。市集为水平可行走面，下降栈道继续接入森林。原画的钟塔、风车、索道、喷泉、庭院植被及云海不包含在本次地形中。正交图用于测读相对位置，手绘透视和实际游戏画面会有差异。
+
+## M3.1b 草图布局验收（调整前）
 
 F6 运行后按 B 切换斜俯视，按 P 对照道路和旋转地块。Tab 仍提供包含森林出口的远景。
 
@@ -47,7 +67,9 @@ blender -b --factory-startup --python-exit-code 1 -P tools/build_town_terrain.py
 blender -b -P tools/qa_blender_assets.py -- --blend assets/blender/TownTerrain.blend --out /tmp/terrain.png
 ```
 
-脚本从 01_abyss_edge_town_textured.blend 读取五块台地和 41 个岩体，沿用米制比例，并在东侧原始崖缘续建三块较低的岩台。台地保留原轮廓并修齐接坡边，岩体下部延入深渊雾层。草地和岩壁仅作地形识别。导出时保持 Plateau_ 前缀、世界坐标及水平台面，Godot 从顶面三角形边界生成防跌落碰撞。修改高度和接坡边后需同步调整 terrace_plan.json 中的 crossings 和步行验收路线。
+生成器直接定义八块可行走台地和八个背景山体及支岩。TERRACES 使用 Blender XY 坐标，北为 +Y。WEST 与 GUILD 共用临街边线，修改时同步检查邻接的下层轮廓。loft 分层生成压顶、砌墙、凹陷岩层和深渊基座，构建时检查封闭性及非相邻面的自相交。各山体之间在地下及接坡处有意嵌合。导出后在 Blender 回读 GLB，另存临时 blend 再做一次四视图检查。
+
+Godot 只从 Plateau_ 前缀的网格生成行走碰撞和顶面防跌落边界。改变接坡边或高度时需同步修改 terrace_plan.json 与基础设施。当前检查覆盖新增的四处临崖和庭院点位，连续步行还会进入公会东侧平台再返回。
 
 四视图检查通过后运行以下命令。通行检查以 0.4 米间距分别采样八块台地，再用同一角色从出生点连续往返验证坡道，并测试西坡侧挡和南侧崖边。
 
