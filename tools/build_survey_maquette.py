@@ -187,9 +187,20 @@ def land(name,ring,h,base=0,cap='Meadow'):
     loft(name,rows,'Limestone',cap)
 
 
+def landing(route,width):
+    a,b = map(V,route[-2:])
+    d = (b-a).normalized()
+    off = V((-d.y,d.x))*width/2
+    return [tuple(b-off),tuple(b+off)]
+
+
+mill_steps = [(276,920),(248,897),(233,865),(217,807)]
+cottage_steps = [(278,804),(302,765)]
+mill_lip = landing(mill_steps,26)
+cottage_lip = landing(cottage_steps,23)
 # Landings are part of the contours, including the solid neck at the gate.
-south = [(33,750),(76,771),(133,784),(180,814),(202,812),(232,802),(246,790),(268,772),
-         (294,763),(322,776),(357,793),(391,798),(426,793),(456,774),(482,763),
+south = [(33,750),(76,771),(133,784),(180,814),*mill_lip,(246,790),(268,772),
+         *cottage_lip,(322,776),(357,793),(391,798),(426,793),(456,774),(482,763),
          (506,769),(528,758),(536,739),(527,717)]
 land('South windmill shelf',[(33,714),(112,753),(169,769),(272,744),(445,743),(537,719),
       (552,821),(570,894),(530,948),(34,948)],3)
@@ -222,12 +233,15 @@ layer('02 • Streets and terraces')
 for line,width in [
     ([(38,628),(113,607),(179,588),(230,565),(249,543),(257,510),(261,443),(260,389)],29),
     ([(257,535),(266,570),(297,605),(323,644),(359,692)],31),
-    ([(212,805),(223,783),(262,766),(318,746),(357,727)],31),
+
     ([(310,550),(299,574),(276,579)],23),
-    ([(299,771),(347,736)],22),
+
     ([(430,715),(465,728),(512,744)],28),
     ([(79,505),(102,538),(166,556),(220,525)],22)]:
     path('Market road',line,25,width)
+# One continuous west apron, with both stair heads cut from the actual rims.
+slab('Plaza west fork',[*mill_lip,(246,790),(268,772),*cottage_lip,
+      (338,746),(354,718),(292,732),(251,751),(216,770),(203,788)],25,.075,'Paving')
 slab('Round plaza',polar(390,710,65,48),25.01,.09,'Paving')
 slab('Entry court',polar(506,742,26),25.02,.1,'Paving')
 rail([(33,638),(121,611),(192,589),(230,568)],25,True)
@@ -247,17 +261,18 @@ path('Guild road',[(284,408),(313,403),(396,375),(417,394),(430,434),
 path('East road',[(422,450),(462,462),(498,438),(510,399),(519,357),(541,326),(583,290)],30,16)
 rail([(327,498),(358,512),(401,513),(438,501),(462,480)],30,True)
 rail([(370,327),(405,336),(443,331),(475,313),(488,289)],35,True)
-path('Valley track',[(272,945),(300,902),(337,876),(408,886),(441,859)],3,22)
+path('Valley track',[(258,942),(276,920),(315,906),(339,896),(403,881),(433,884)],3,22)
 layer('03 • Stairs')
 stair('Grand flight',[(355,340),(317,257)],30,40,35)
 stair('Guild steps',[(313,552),(312,497)],25,30,32)
 stair('Inn steps',[(196,535),(172,492)],25,29,32)
 stair('East court',[(385,378),(374,331)],30,35,18)
 stair('Outer west',[(46,599),(67,577)],21,25,20)
-stair('Mill descent',[(276,920),(248,897),(233,865),(217,807)],3,25,26)
+stair('Mill descent',mill_steps,3,25,26)
 stair('Gate descent',[(433,884),(442,856),(446,820),(458,792),(482,763)],3,25,25)
-stair('Cottage approach',[(278,804),(302,765)],21,25,23)
-land('Cottage garden',[(256,815),(278,798),(309,783),(357,838),(321,877),(291,873)],21,3)
+stair('Cottage approach',cottage_steps,21,25,23)
+land('Cottage garden',[(251,815),(268,795),(309,783),(365,838),(306,890),(291,887),(254,833)],21,3)
+path('Cottage garden path',[(278,804),(266,829),(294,869),(301,879),(325,861),(344,847),(355,836)],21,12)
 stair('Garden switchback',[(412,881),(403,858),(382,836),(355,836)],3,21,13,True)
 land('Switchback buttress',[(357,839),(376,823),(398,830),(403,849),(385,853)],8,3)
 land('West stair landing',[(33,524),(56,545),(82,591),(68,620),(33,644)],21)
@@ -316,19 +331,54 @@ for k in range(3):
     for dy in (-7,7):
         beam('Strut',(603,y+dy,z-.7),(532,y+dy,z-7),3.2)
         beam('Anchor',(532,y+dy,z-7),(532,y+dy,z-.7),3.2)
-# The loading platform projects beyond the cliff. A running block and
-# counterweight hang from the end of its two beams.
-for side in (-1,1):
-    tip = V((662,534))+V((-.328,.945))*side*21
-    heel = tip-V((32,11))
-    beam('Boom',(*heel,31),(*tip,35),2.8)
-    beam('Hoist',(*tip,30),(*tip,35),2.2)
-    beam('Fall',(*tip,35),(*tip,23),.85,'Iron')
-    slab('Pulley',polar(*tip,3.2,10),34.5,.65,'Copper')
-    loft('Skip',[[(x,y,z) for x,y in polar(*tip,r,10)]
-                 for z,r in [(21.5,5),(22.8,9),(23,9)]],'TimberDeck','Copper')
-    for dx in (-7,7):
-        beam('Sling',(tip.x+dx,tip.y,23),(*tip,24.2),.6,'Iron')
+# A two-sheave cage hoist over the open end of the pier. Distances along
+# its longitudinal axis are measured from the last plank.
+layer('04b • Descent hoist')
+yaw = math.atan2(68,196)
+
+
+def lift(u,v,h):
+    return (*local(662,534,yaw,u,v),h)
+
+
+def drum(name,u,v,h,r,w,mat):
+    loft(name,[[lift(u+r*cos(i*pi/12),side,h+r*sin(i*pi/12)/S)
+                for i in range(24)] for side in (v-w/2,v+w/2)],mat)
+
+
+for v in (-19,19):
+    for u in (-40,-4):
+        beam('Gantry post',lift(u,v,30),lift(u,v,37),3.6)
+    beam('Jib',lift(-45,v,37),lift(24,v,37),4)
+    beam('Knee brace',lift(-4,v,33),lift(18,v,36.9),3)
+    beam('Back brace',lift(-40,v,33),lift(-24,v,36.9),3)
+    beam('Drum bearing',lift(-40,v,37),lift(-40,v,38.2),3)
+beam('Portal',lift(-4,-21,37),lift(-4,21,37),4)
+beam('Head axle',lift(18,-21,37.45),lift(18,21,37.45),2,'Iron')
+drum('Winch axle',-40,0,38.2,1.6,44,'Iron')
+drum('Winding barrel',-40,0,38.2,6,28,'Timber')
+for v in (-15,15):
+    drum('Drum flange',-40,v,38.2,8,1.6,'Copper')
+for v in range(-13,14,2):
+    drum('Cable coil',-40,v,38.2,6.4,1.2,'Iron')
+for v in (-11,11):
+    drum('Head pulley',18,v,37.45,6,3,'Copper')
+    drum('Pulley boss',18,v,37.45,2,4,'Iron')
+    beam('Running cable',lift(-40,v,39),lift(18,v,38.2),1.05,'Iron')
+    beam('Cage fall',lift(24,v,37.45),lift(24,v,26),1.05,'Iron')
+    for u in (5,35):
+        beam('Bridle',lift(24,v,26),lift(u,v,24.6),1,'Iron')
+beam('Spreader',lift(24,-12,26),lift(24,12,26),1.7,'Iron')
+for z in (20.8,24.5):
+    box('Cage frame',*lift(20,0,z),32,32,.22,'TimberDeck',yaw)
+for v in (-15,15):
+    for u in (5,35):
+        beam('Cage upright',lift(u,v,21),lift(u,v,24.5),2.2,'Iron')
+    for z in (21.5,22.2):
+        beam('Cage rail',lift(5,v,z),lift(35,v,z),1.6)
+        beam('Cage gate',lift(20+v,-15,z),lift(20+v,15,z),1.6)
+    beam('Cage cross',lift(5,v,21),lift(35,v,24.5),1.25,'Iron')
+layer('04c • Cliff stairs')
 stair('Upper access',[(556,327),(559,298)],25,30,15,True)
 stair('Lower access',[(548,571),(574,488)],14,15,14,True)
 stair('Gate approach',[(548,571),(554,612),(568,640),(552,706),(525,731)],14,25,13,True)
@@ -409,9 +459,36 @@ def mill(x,y,z,r,n):
 
 mill(63,311,29,28,7)
 mill(119,287,29,19,10)
-mill(376,906,3,38,9)
+# South mill faces the viewer across the valley. Keep the entire rotor
+# forward of the roof, with more than two metres below the lowest sail.
+def valley_mill(x,y,z):
+    def ring(r,h):
+        return [(a,b,z+h) for a,b in polar(x,y,r,12)]
+    loft('Valley mill',[ring(18,0),ring(12,7)],'Stone')
+    loft('Mill cap',[ring(16,7),ring(2,9.2)],'Roof')
+    slab('Footing',polar(x,y,19,12),z,.43,'StoneShade')
+    box('Mill entrance',x,y+17,z,7,2,2.15,'Timber')
+    for sign in (-1,1):
+        box('Mill light',x+sign*7,y+12,z+3.8,3,2,.85,'Window')
+    h = z+6.75
+    beam('Windshaft',(x,y,h),(x,y+25,h),3.6,'Iron')
+    loft('Rotor hub',[[(u,b,h+(v-y)/S) for u,v in polar(x,y,4.6)]
+                      for b in (y+18,y+25)],'Copper')
+    for i in range(4):
+        angle = pi*.21+i*pi/2
+        def sail(r,t,b):
+            return (x+r*cos(angle)-t*sin(angle),y+b,h+(r*sin(angle)+t*cos(angle))/S)
+        beam('Sail stock',sail(0,0,22),sail(35,0,22),1.65)
+        corners = [(8,0),(34,0),(34,8),(8,4)]
+        loft('Sailcloth',[[sail(r,t,b) for r,t in corners] for b in (20.9,21.45)],'Ivory')
+        beam('Trailing edge',sail(8,4,22),sail(34,8,22),1.1)
+        for r in range(8,35,5):
+            beam('Batten',sail(r,0,22),sail(r,4+(r-8)*4/26,22),1)
+
+
+valley_mill(376,906,3)
 mill(586,272,30,30,6)
-for x,y,z,h in [(419,243,35,11),(558,278,30,9),(626,524,30,5)]:
+for x,y,z,h in [(419,243,35,11),(558,278,30,9)]:
     box('Tower',x,y,z,24,24,h,'Stone')
     for i in range(2):
         box('Louver',x,y+12,z+h-2-i*2,6,1,1.3,'Window')
@@ -451,7 +528,7 @@ light = bpy.data.objects.new('Morning',sun)
 collection.objects.link(light)
 light.rotation_euler = (radians(29),radians(-27),radians(18))
 for name,vector,size in [('Plan',(0,0,1),124),('Front',(0,-1,0),135),
-                         ('East',(1,0,0),163),('Axon',(0.55,-.78,1.1),133)]:
+                         ('East',(1,0,0),163),('Axon',(.32,-1,1.16),146)]:
     data = bpy.data.cameras.new(name)
     data.type = 'ORTHO'
     data.ortho_scale = size
