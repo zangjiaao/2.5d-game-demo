@@ -8,7 +8,7 @@ func _ready() -> void:
 	super._ready()
 	var town := get_node("../..")
 	var plan := town.get_node("Plan")
-	position = plan.points.east_gate + Vector3.UP * 0.8
+	position = plan.points.south_gate + Vector3.UP * 0.8
 	town.get_node("Spawns/from_forest").position = plan.points.from_forest + Vector3.UP * 0.04
 	portal_triggered.connect(_depart)
 
@@ -41,7 +41,7 @@ static func _arrive(tree: SceneTree, spawn: String) -> void:
 		scene.portal_entered.connect(_return_to_town.bind(tree))
 		scene.overworld_camera._process(1.0)
 	else:
-		player.facing_row = 3
+		player.facing_row = 2
 		scene.get_node("Camera")._process(1.0)
 
 
