@@ -33,25 +33,35 @@ func show_asset(id: String) -> void:
 	_frame()
 
 func compare_trees() -> void:
+	_lineup("林冠", ["hero_pine", "fir", "sapling", "windswept", "hero_oak"])
+
+func compare_props(group: String) -> void:
+	var members := ids.filter(func(id): return kit.entries[id].group == group)
+	index = ids.find(members.front()) - 1
+	_lineup(group, members)
+
+func _lineup(group: String, members: Array) -> void:
 	model.free()
 	model = Node3D.new()
 	add_child(model)
 	height = 0.0
 	var x := 0.0
 	var depth := 0.0
-	for id in ["hero_pine", "fir", "sapling", "windswept", "hero_oak"]:
+	var labels := PackedStringArray()
+	for id in members:
+		labels.append(kit.entries[id].label)
 		var rect: Rect2 = kit.footprint(id)
-		var tree: Node3D = kit.create(id)
-		model.add_child(tree)
-		tree.position.x = x - rect.position.x
+		var prop: Node3D = kit.create(id)
+		model.add_child(prop)
+		prop.position.x = x - rect.position.x
 		x += rect.size.x + .35
 		height = maxf(height, kit.entries[id].bounds[4])
 		depth = maxf(depth, maxf(absf(rect.position.y), rect.end.y)*2)
 	model.position.x = -(x-.35)/2
 	$Base.mesh.size = Vector3(x, .15, depth+.38)
 	$Base.position = Vector3(0, -.075, 0)
-	$Title.text = "同尺度对照    ·    林冠"
-	$Info.text = "原版松树     冷杉     幼杉     迎风斜树     原版橡树"
+	$Title.text = "同尺度对照    ·    " + group
+	$Info.text = "     ".join(labels)
 	yaw = 0
 	elevation = .16
 	zoom = 1
@@ -78,6 +88,8 @@ func _unhandled_input(event: InputEvent) -> void:
 						break
 			KEY_5:
 				compare_trees()
+			KEY_6, KEY_7:
+				compare_props("生活装饰" if event.keycode == KEY_6 else "探窟装备")
 			KEY_R:
 				yaw = .4
 				elevation = .32

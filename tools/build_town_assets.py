@@ -15,6 +15,7 @@ import build_tavern_interior as interior
 import qa_blender_assets as qa
 sys.path.insert(0, str(ROOT / "assets/blender/kits"))
 import town_foliage
+import town_props
 
 
 class Module:
@@ -235,6 +236,15 @@ for species, label in (("Oak","原版橡树"), ("Pine","原版松树")):
     item.measure(obj)
     index = len(modules)
     obj.location = (index%4*11, index//4*9, 0)
+    modules[key] = item
+
+for key, label in {**town_props.LIFE, **town_props.GEAR}.items():
+    equipment = key in town_props.GEAR
+    item = Module(key, label, "探窟装备" if equipment else "生活装饰")
+    town_props.build(item)
+    item.export(len(modules))
+    if equipment or key == "stall":
+        item.info["sockets"]["Operate"] = [0, 0, round(item.info["bounds"][3]+.6, 5)]
     modules[key] = item
 
 (DATA/"catalog.json").write_text(json.dumps({k:v.info for k,v in modules.items()}, indent=2, ensure_ascii=False)+"\n")
