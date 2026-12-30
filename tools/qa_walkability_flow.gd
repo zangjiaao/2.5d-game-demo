@@ -320,6 +320,14 @@ func _audit_town_terrain() -> bool:
 	ok = ok and town.get_node("Sketch").current
 	town._unhandled_key_input(toggle)
 	ok = ok and town.get_node("Camera").current
+	toggle.keycode = KEY_C
+	town._unhandled_key_input(toggle)
+	var blueprint := town.get_node("Blueprint") as Camera3D
+	ok = ok and blueprint.current
+	for lot in town.get_node("Plan").lots.values():
+		ok = ok and blueprint.is_position_in_frustum(lot.door)
+	town._unhandled_key_input(toggle)
+	ok = ok and town.get_node("Camera").current
 	var landings := {
 		"Lower": Vector3(-10, 0, 12), "West": Vector3(-19, 4.6, 1),
 		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(3.08, 6.6, -12),
@@ -334,8 +342,14 @@ func _audit_town_terrain() -> bool:
 		var bounds := plate.get_aabb()
 		var center: Vector3 = landings[id]
 		var start := Vector2(center.x, center.z)
+		var targets := {"landing": start}
+		match id:
+			"Central": targets["guild_balcony"] = Vector2(7.3, -4.4)
+			"West": targets["western_lawn"] = Vector2(-28, -4)
+			"Upper": targets["north_garden"] = Vector2(-17, -23)
+			"Lower": targets["fountain_lip"] = Vector2(4.5, 19.6)
 		var audit := _sample_floor_map(space, center.y, bounds.position.x, bounds.end.x,
-			bounds.position.z, bounds.end.z, start, {"landing": start}, p.get_rid())
+			bounds.position.z, bounds.end.z, start, targets, p.get_rid())
 		print("Terrain ", center.y, " m: ", audit.reachable_cells, " reachable, ", audit.unreachable_cells, " isolated")
 		ok = ok and audit.ok
 	# Reject stale Blender exports after the layout or crossing dimensions change.
@@ -349,7 +363,8 @@ func _audit_town_terrain() -> bool:
 		Vector3(-19, 0, 12), Vector3(-19, 2.3, 7.15), Vector3(-19, 4.6, 1), Vector3(-22, 4.6, -7),
 		Vector3(-16, 4.6, -1.45), Vector3(-6.7, 5.2, -1.45), Vector3(-16, 4.6, -1.45),
 		Vector3(-19, 4.6, 1), Vector3(-19, 0, 12), Vector3(-4, 0, 10),
-		Vector3(-4, 5.2, -2), Vector3(3.08, 5.2, -5.5), Vector3(3.08, 6.6, -13),
+		Vector3(-4, 5.2, -2), Vector3(3.08, 5.2, -4.4), Vector3(7.3, 5.2, -4.4),
+		Vector3(3.08, 5.2, -4.4), Vector3(3.08, 5.2, -5.5), Vector3(3.08, 6.6, -13),
 		Vector3(3.08, 5.2, -5.5), Vector3(-4, 5.2, -2), Vector3(-7.85, 5.2, -2),
 		Vector3(-7.85, 10.2, -14), Vector3(-18, 10.2, -17),
 		Vector3(-7.85, 10.2, -14), Vector3(-7.85, 5.2, -2), Vector3(-4, 5.2, -2),

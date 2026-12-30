@@ -65,7 +65,7 @@
     {"id":"market","label":"杂货铺","access":"bazaar","center":[2.55,7.38],"yaw":22,"width":7.8,"depth":5},
     {"id":"forge","label":"铁匠铺","access":"works","center":[-11.55,7.48],"yaw":-9,"width":8,"depth":6},
     {"id":"home","label":"民居","access":"south","center":[-13.25,17],"yaw":164,"width":7,"depth":5},
-    {"id":"inn","label":"探窟酒馆","access":"inn","center":[-19.65,-5.95],"yaw":14,"width":8.5,"depth":5.8},
+    {"id":"inn","label":"探窟酒馆","access":"inn","center":[-20.35,-5.47],"yaw":14,"width":8.5,"depth":5.8},
     {"id":"guild","label":"探窟公会","access":"hall","center":[-2,-6.95],"yaw":-16,"width":6,"depth":4},
     {"id":"watch","label":"观测站","access":"post","center":[3.6,-14.26],"yaw":-14,"width":3.2,"depth":2.5},
     {"id":"haven","label":"晨星孤儿院","access":"school","center":[-16.3,-17.85],"yaw":6,"width":9.6,"depth":7},

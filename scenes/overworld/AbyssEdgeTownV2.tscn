@@ -32,9 +32,9 @@ ambient_light_color = Color(0.78, 0.86, 1, 1)
 ambient_light_energy = 0.54
 fog_enabled = true
 fog_density = 0.002
-fog_height = -13.0
+fog_height = -11.5
 fog_height_density = 0.18
-fog_light_color = Color(0.45, 0.55, 0.68, 1)
+fog_light_color = Color(0.67, 0.72, 0.83, 1)
 ssao_enabled = true
 
 [node name="AbyssEdgeTownV2" type="Node3D"]
@@ -95,6 +95,11 @@ offset = Vector3(0, 15, 21)
 min_bounds = Vector2(-30, -24)
 max_bounds = Vector2(38, 24)
 
+[node name="Blueprint" type="Camera3D" parent="."]
+position = Vector3(14, 60, 51)
+projection = 1
+size = 49.0
+
 [node name="Sketch" type="Camera3D" parent="."]
 position = Vector3(22, 44, 42)
 fov = 45.0
@@ -114,7 +119,7 @@ offset_top = 12.0
 theme_override_colors/font_color = Color(1, 0.94, 0.75, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 15
-text = "主城规划    Tab 全景    B 草图视角    P 隐藏规划    F 林缘预览\n金色 道路    青色 门前通道"
+text = "主城规划    Tab 全景    B 草图视角    C 正交比对    P 隐藏规划    F 林缘预览\n金色 道路    青色 门前通道"
 
 [node name="Key" type="VBoxContainer" parent="Plan/Legend"]
 offset_left = 14.0
