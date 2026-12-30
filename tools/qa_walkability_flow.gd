@@ -329,10 +329,10 @@ func _audit_town_terrain() -> bool:
 	town._unhandled_key_input(toggle)
 	ok = ok and town.get_node("Camera").current
 	var landings := {
-		"Lower": Vector3(-10, 0, 12), "West": Vector3(-19, 4.6, 1),
-		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(3.08, 6.6, -12),
-		"Upper": Vector3(-7.85, 10.2, -14),
-		"Woodland": Vector3(-6,-4,30)
+		"Lower": Vector3(-10, 0, 6), "West": Vector3(-18, 4.6, -2),
+		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(9, 6.6, -16),
+		"Upper": Vector3(-3, 10.2, -25),
+		"Woodland": Vector3(-13,-4,39)
 	}
 	for id in landings:
 		var plate := town.find_child("Plateau_" + id, true, false) as MeshInstance3D
@@ -344,10 +344,10 @@ func _audit_town_terrain() -> bool:
 		var start := Vector2(center.x, center.z)
 		var targets := {"landing": start}
 		match id:
-			"Central": targets["guild_balcony"] = Vector2(7.3, -4.4)
-			"West": targets["western_lawn"] = Vector2(-28, -4)
-			"Upper": targets["north_garden"] = Vector2(-17, -23)
-			"Lower": targets["fountain_lip"] = Vector2(4.5, 19.6)
+			"Central": targets["guild_balcony"] = Vector2(10, -5.75)
+			"West": targets["western_lawn"] = Vector2(-24, -17)
+			"Upper": targets["north_garden"] = Vector2(-3, -33)
+			"Lower": targets["fountain_lip"] = Vector2(4, 28)
 		var audit := _sample_floor_map(space, center.y, bounds.position.x, bounds.end.x,
 			bounds.position.z, bounds.end.z, start, targets, p.get_rid())
 		print("Terrain ", center.y, " m: ", audit.reachable_cells, " reachable, ", audit.unreachable_cells, " isolated")
@@ -356,14 +356,15 @@ func _audit_town_terrain() -> bool:
 	ok = _check_infrastructure(town) and ok
 	var bridge := town.find_child("ArchBridge_pier_w", true, false) as MeshInstance3D
 	ok = ok and bridge != null and bridge.is_in_group("hd2d_occluder")
-	ok = ok and town.surface_sound(Vector3(9.8, 0, 14.8)) == "wood"
-	ok = ok and town.surface_sound(Vector3(-10.8, 4.9, -1.45)) == "stone"
-	ok = ok and town.surface_sound(Vector3(-10.8, 0, -1.45)) == "step"
+	ok = ok and town.surface_sound(Vector3(11, 0, 23)) == "wood"
+	ok = ok and town.surface_sound(Vector3(20, 5.2, -2)) == "wood"
+	ok = ok and town.surface_sound(Vector3(-10.5, 4.9, -9)) == "stone"
+	ok = ok and town.surface_sound(Vector3(-12, 0, -9)) == "step"
 	# Planks are a surface finish. The entire approach must hit the market itself.
 	var lower := town.find_child("Plateau_Lower", true, false)
 	for i in 41:
 		for side in [-.9, 0, .9]:
-			var pos := Vector3(6+i*.2,0,14.8+side)
+			var pos := Vector3(6+i*.2,0,23+side)
 			var ray := PhysicsRayQueryParameters3D.create(pos+Vector3.UP, pos-Vector3.UP)
 			ray.exclude = [p.get_rid()]
 			var hit := space.intersect_ray(ray)
@@ -371,21 +372,21 @@ func _audit_town_terrain() -> bool:
 				print("Missing solid plaza at ", pos)
 				ok = false
 	var route := [
-		Vector3(-19, 0, 12), Vector3(-19, 2.3, 7.15), Vector3(-19, 4.6, 1), Vector3(-22, 4.6, -7),
-		Vector3(-16, 4.6, -1.45), Vector3(-6.7, 5.2, -1.45), Vector3(-16, 4.6, -1.45),
-		Vector3(-19, 4.6, 1), Vector3(-19, 0, 12), Vector3(-4, 0, 10),
-		Vector3(-4, 5.2, -2), Vector3(3.08, 5.2, -4.4), Vector3(7.3, 5.2, -4.4),
-		Vector3(3.08, 5.2, -4.4), Vector3(3.08, 5.2, -5.5), Vector3(3.08, 6.6, -13),
-		Vector3(3.08, 5.2, -5.5), Vector3(-4, 5.2, -2), Vector3(-7.85, 5.2, -2),
-		Vector3(-7.85, 10.2, -14), Vector3(-18, 10.2, -17),
-		Vector3(-7.85, 10.2, -14), Vector3(-7.85, 5.2, -2), Vector3(-4, 5.2, -2),
-		Vector3(-4, 0, 10), Vector3(-11, 0, 6), Vector3(-11, 0, -5),
-		Vector3(-11, 0, 6), Vector3(-4, 0, 10), Vector3(8, 0, 10), Vector3(-10, 0, 12)]
+		Vector3(-18,0,10), Vector3(-18,2.3,3.75), Vector3(-18,4.6,-2), Vector3(-24,4.6,-10),
+		Vector3(-17,4.6,-9), Vector3(-4,5.2,-9), Vector3(-17,4.6,-9),
+		Vector3(-18,4.6,-2), Vector3(-18,0,10), Vector3(-4,0,10),
+		Vector3(-4,5.2,-2), Vector3(9,5.2,-5), Vector3(12,5.2,-5),
+		Vector3(27,5.2,.625), Vector3(12,5.2,-5), Vector3(9,5.2,-5),
+		Vector3(9,6.6,-16), Vector3(9,5.2,-5), Vector3(-3,5.2,-13),
+		Vector3(-3,10.2,-25), Vector3(-10,10.2,-34),
+		Vector3(-3,10.2,-25), Vector3(-3,5.2,-13), Vector3(-4,5.2,-2),
+		Vector3(-4,0,10), Vector3(-10,0,6), Vector3(-10,0,-12),
+		Vector3(-10,0,6), Vector3(-4,0,10), Vector3(8,0,10), Vector3(-4,0,10), Vector3(-10,0,6)]
 	for point: Vector3 in route:
 		var step := await _walk_to(p, point)
 		if is_equal_approx(point.y, 2.3) and step.ok:
-			var sideways := await _walk_to(p, Vector3(-16, 2.3, 7.15), 45)
-			if sideways.ok or p.position.x > -18 or p.position.y < 1.9:
+			var sideways := await _walk_to(p, Vector3(-15, 2.3, 3.75), 45)
+			if sideways.ok or p.position.x > -17 or p.position.y < 1.9:
 				print("West ramp guard failed: ", sideways)
 				ok = false
 			continue
@@ -395,8 +396,8 @@ func _audit_town_terrain() -> bool:
 			break
 	# Walk into the south retaining wall from the spawn side without teleporting.
 	if ok:
-		var edge := await _walk_to(p, Vector3(-10, 0, 25), 240)
-		ok = not edge.ok and p.position.z > 19 and edge.min_y >= -0.05 and p.is_on_floor()
+		var edge := await _walk_to(p, Vector3(-10, 0, 33), 380)
+		ok = not edge.ok and p.position.z > 26 and edge.min_y >= -0.05 and p.is_on_floor()
 		if not ok:
 			print("South guard failed: ", edge)
 	print("Terrain continuous loop and edge guard: ", ok)
@@ -567,19 +568,27 @@ func _audit_forest_gate() -> bool:
 	await scene_changed
 	# Walk down the eastern lookout stairs, turn west on the forest floor, then
 	# return from the common forest gate via the south wall stairs.
-	var ok := await _reach_axis("move_down", 2, 14.8)
+	var ok := await _reach_axis("move_down", 2, 11)
 	if ok:
-		ok = await _reach_axis("move_right", 0, 13.6)
+		ok = await _reach_axis("move_right", 0, -6.5)
 	if ok:
-		ok = await _reach_axis("move_down", 2, 30)
+		ok = await _reach_axis("move_down", 2, 23)
 	if ok:
-		ok = await _reach_axis("move_left", 0, -6)
+		ok = await _reach_axis("move_right", 0, 14)
+	if ok:
+		ok = await _reach_axis("move_down", 2, 35)
+	if ok:
+		ok = await _reach_axis("move_left", 0, 7)
+	if ok:
+		ok = await _reach_axis("move_down", 2, 39)
+	if ok:
+		ok = await _reach_axis("move_left", 0, -13)
 	if ok:
 		ok = await _walk_through_gate("move_down", forest, "south_exit", "SouthTownPortal")
 	if ok:
 		ok = await _walk_through_gate("move_down", town, "from_forest", "SouthGatePortal")
 	if ok:
-		ok = await _reach_axis("move_up", 2, 14)
+		ok = await _reach_axis("move_up", 2, 26)
 	print("Eastern descent to southern forest and back up the wall: ", ok)
 	unload_current_scene()
 	await process_frame

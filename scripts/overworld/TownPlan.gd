@@ -32,9 +32,14 @@ func _ready() -> void:
 			var pair: Array = data.crossings[i].access
 			var low := "base_%d" % i
 			var high := "lip_%d" % i
-			_point(low, c[1])
+			var pier: bool = data.crossings[i].kind == "pier"
+			if pier:
+				# The outer end has a rail. Stop one metre short of the edge.
+				low = pair[0]
+			_point(low, c[1].move_toward(c[0], 1.0) if pier else c[1])
 			_point(high, c[0])
-			_road(pair[0], low, 2.0)
+			if not pier:
+				_road(pair[0], low, 2.0)
 			_road(high, pair[1], 2.0)
 			_link(low, high)
 			_strip(points[low], points[high], data.crossing_width, Color("ecb855a0"), 0.13)
