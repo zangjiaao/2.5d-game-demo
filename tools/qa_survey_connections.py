@@ -94,7 +94,7 @@ print(f'Fork connected, cage clearance {gap:.2f} m, rotor ground clearance {z-ra
 scene = bpy.context.scene
 terrain = list(bpy.data.collections['01 • Contours'].objects)
 terrain.extend(scene.objects[n] for n in ('Cottage garden','Switchback buttress','West stair landing'))
-for obj in terrain:
+for obj in objects:
     faces = [set(f.vertices) for f in obj.data.polygons]
     tree = BVHTree.FromPolygons([v.co for v in obj.data.vertices],
                                 [f.vertices[:] for f in obj.data.polygons])
@@ -110,8 +110,8 @@ def check_ground(name, x, y, z):
 
 
 roads = {'Round plaza','Market road','Plaza west fork','Entry court','Cloister walk',
-         'Entrance','West lane','Guild road','East road','Gate threshold','Valley track',
-         'Cottage garden path','Inn landing','Guild landing','Tower landing','Bridge approach'}
+         'Entrance','West lane','Mill path','Guild road','East road','Gate threshold','Valley track',
+         'Quay threshold','Upper threshold','Garden threshold','Cottage garden path','Inn landing','Guild landing','Tower landing','Bridge approach'}
 samples = 0
 for obj in objects:
     if obj.name.split('.')[0] not in roads:
@@ -132,11 +132,11 @@ for obj in objects:
 sites = [
     ('Manor',245,151,20,9,-29,40),
     ('Clock tower',462,267,15,15,0,35),
-    ('West mill',95,295,14,14,0,29),
+    ('West mill',95,295,14,14,0,30.2),
     ('East mill',584,269,14,14,0,30),
     ('Forge',121,548,12,10,0,25),
     ('Shop',235,683,10,9,79,25),
-    ('Cottage',309,832,8,7,-37,21),
+    ('Cottage',309,832,8,7,-37,18),
     ('East house',372,596,8,7,74,25),
 ]
 for name,u,v,w,d,angle,z in sites:
@@ -147,3 +147,38 @@ for name,u,v,w,d,angle,z in sites:
             y = (500-v)/8 - (i*sin(a)+j*cos(a))/2
             check_ground(name,x,y,z)
 print(f'Terrain check passed for {samples} street samples and {len(sites)} building envelopes')
+
+
+# Ground support alone misses treads buried under a taller terrace. Test
+# all upper triangles, from their centres to just inside each corner.
+walk_surfaces = {
+    'Mill rise', 'Grand flight', 'Guild steps', 'Inn steps', 'East court',
+    'Outer west', 'Mill descent', 'Gate descent', 'Cottage approach',
+    'Garden switchback', 'Wall stair', 'Upper access', 'Lower access',
+    'Gate approach', 'Main pier', 'Lift landing', 'Cliff gallery',
+}
+seen = set()
+buried = {}
+count = 0
+samples = 0
+for obj in objects:
+    label = obj.name.split('.')[0]
+    if label not in walk_surfaces:
+        continue
+    count += 1
+    for face in obj.data.polygons:
+        if face.normal.z < .99:
+            continue
+        seen.add(label)
+        for index in face.vertices:
+            for t in (.02,.25,.6,1):
+                p = obj.data.vertices[index].co.lerp(face.center,t)
+                origin = Vector((p.x,p.y,60))
+                samples += 1
+                for rock in terrain:
+                    hit = geometry[rock][1].ray_cast(origin, Vector((0,0,-1)))[0]
+                    if hit is not None and hit.z > p.z+.04:
+                        buried.setdefault(obj.name,(rock.name,tuple(p),hit.z))
+assert seen == walk_surfaces, walk_surfaces-seen
+assert not buried, buried
+print(f'Clear of terrain: {count} stair and deck pieces, {samples} samples')
