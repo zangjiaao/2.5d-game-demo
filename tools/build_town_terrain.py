@@ -25,35 +25,36 @@ def surface(name, filename):
 
 
 
-# In Blender XY north is +Y. Straight shared edges are bridge or stair sockets.
-WEST = [(-26,-1),(-23.6,-2.8),(-21,-3.4),(-17,-3.4),(-15,-2.85),(-13.6,-1.2)]
-GUILD = [(-8,.1),(-6.65,-.51),(-5.8,-.8),(-2.2,-.8),(-.55,-1.87),
-         (1.2,-1.94),(3,-1.32),(4.8,.45),(5.35,2.45)]
-# Continuous southern apron. The long straight section receives the city stair.
-SOUTH = [(-28,-22.6),(-23,-23.5),(-17,-22.7),(-12,-22),(-3,-22),
-         (.35,-19.65),(2.55,-20.6),(4.65,-20.8),(6.88,-20.29),
-         (8.63,-19.17),(10.1,-17.6),(11.6,-17.7),(15.6,-17.7)]
+# Trace in the 1024 px survey, clockwise in image coordinates. The plaza
+# junction (350,500) is our datum. Retain straight sockets across shared rims.
+def trace(points):
+    return [((u-350)/10, (500-v)/10) for u,v in reversed(points)]
+
+
+west = [(38,443),(77,481),(117,498),(150,500),(200,500),(221,470),(213,439),(200,430)]
+guild = [(290,478),(290,500),(335,500),(356,516),(392,517),(427,506),
+         (452,482),(464,466)]
+south = [(26,748),(85,790),(162,803),(198,800),(241,800),(275,784),
+         (306,771),(343,786),(378,798),(418,795),(451,780),(473,770),(506,770)]
+SOUTH = trace(south)
 TERRACES = {
-    "Woodland": (-4, [(-34,-28),(-33,-41),(-20,-45),(-5,-44),(9,-42),
-                        (18,-39),(20,-33),(18,-26),(17,-21)] + list(reversed(SOUTH))),
-    "Upper": (10.2, [(-24,15),(-22,12.4),(-20,11.8),(-17,11.64),(-14.6,11.45),
-                    (-12.7,11.55),(-10,11),(-5.9,11),(-4.1,10.68),(-2.5,11.25),
-                    (-1.2,12.7),(-.55,15.5),(-1,18.6),(-4,20.95),(-8.8,21.6),
-                    (-13,24),(-18,24.5),(-23.5,22.7)]),
-    "West": (4.6, WEST + [(-13.6,3.2),(-13.8,5.1),(-13.35,8.4),(-16.4,10.55),
-                          (-19,11.28),(-23,10.4),(-25.6,8.2),(-28,7.35),(-30,4.2),
-                          (-29.4,1.3)]),
-    "Central": (5.2, GUILD + [(7.7,2.95),(8.55,4.25),(8.38,5.6),(7.1,6.42),
-                              (4.65,6.85),(4.46,10.1),(1.3,10.1),(-2.5,11),
-                              (-9.5,11),(-9.5,3),(-8,3)]),
-    "Spur": (6.6, [(.54,12.2),(1.3,10.1),(4.46,10.1),(5.75,9.24),(7.7,9.65),
-                   (8.66,11.4),(7.65,13.9),(6.95,16.35),(4.85,17.72),(2.3,17.9),(.33,16.62)]),
-    "Lower": (0, [(-29,-9),(-28.8,-14),(-30.2,-18.5)] + SOUTH + [
-                  (16.48,-16.72),(16.95,-15.36),(16.88,-13.62),(16.15,-12.25),
-                  (14.8,-11.27),(12.9,-10.92),(11.15,-8.62),
-                  (11.46,-6.24),(9.1,-4.15),(6.55,-3.89),(5.49,-2.16)]
-                 + list(reversed(GUILD)) + [(-8,3),(-9.5,3),(-9.5,7),(-13.6,7)]
-                 + list(reversed(WEST)) + [(-28,-3.3),(-28.2,-6.8)]),
+    "Upper": (10.2, trace([(139,161),(331,44),(346,49),(409,176),(405,201),
+                          (378,231),(351,270),(288,270),(242,301),(216,304),(189,281)])),
+    "West": (4.6, trace([(23,239),(73,218),(121,244),(153,309),(181,358),
+                        (200,379)] + list(reversed(west)))),
+    "Central": (5.2, trace([(260,289),(288,270),(351,270),(378,314),
+                           (395,360),(463,360),(483,324),(506,285),(530,264),
+                           (552,235),(592,238),(618,259),(620,287),(599,314),
+                           (557,340),(534,375),(525,406),(504,426),(476,434)]
+                          + list(reversed(guild)) + [(290,430),(290,371),(262,350)])),
+    "Spur": (6.6, trace([(351,270),(378,231),(405,201),(459,174),(505,234),
+                        (506,285),(483,324),(463,360),(395,360),(378,314)])),
+    "Lower": (0, trace(west + [(200,362),(230,352),(260,355),(290,371),(290,430)]
+                       + guild + [(482,518),(478,582),(498,632),(508,681),(532,717),
+                                  (535,744),(524,763)] + list(reversed(south))
+                       + [(16,653),(24,549)])),
+    "Woodland": (-4, trace(south + [(524,826),(510,873),(468,916),(430,955),(361,988),
+                                    (242,984),(152,945),(101,875),(13,832)])),
 }
 
 
@@ -89,7 +90,7 @@ def terrace(name, height, ring):
             inward = Vector((-tangent.y,tangent.x)).normalized()
             shift = inset+relief*sin(i*3.85+depth)
             # Avoid folding the short inside corners at bridge abutments.
-            if name in ("Lower","Central","West") and -15 < x < 6 and y > -4:
+            if name != "Backdrop":
                 shift = min(.18,shift)
             if name == "Lower" and (x,y) in SOUTH and depth <= 4.6:
                 shift = min(shift,.11)
@@ -147,7 +148,7 @@ def finish(obj, plate, height=0):
         depth = height - f.center.z
         if plate and depth < .91:
             f.material_index = 1 if depth < .001 else (2 if .24 < depth < .78 else 3)
-        elif obj.name == "Plateau_Lower" and f.center.y < -16.9 and depth < 4.3:
+        elif obj.name == "Plateau_Lower" and f.center.y < -24 and depth < 4.3:
             f.material_index = 2
         elif not plate and f.normal.z > .9:
             f.material_index = 1
@@ -173,27 +174,27 @@ coping = surface("Coping", "beauty_corner/bc_stone_calm_albedo.png")
 for name, (height, ring) in TERRACES.items():
     terrace(name, height, ring)
 
-# A stepped L-shaped upland ties the western slopes into the northern ridge.
-massif("West_Ridge", [(-46,-25),(-34,-22),(-27.95,-15),(-29.2,-10),(-28.7,-5),(-27.9,0),
-                      (-29,5),(-24,10),(-19,14),(-21,23),(-28,29),(-46,33)], 9, (-6,1))
-massif("North_Ridge", [(-46,15),(-27,13),(-23,19),(-17,22),(-12,21),(-6,20),
-                       (-2,19),(3,22),(8,25),(5,33),(-8,42),(-28,38),(-46,43)], 16, (-3,6))
-massif("Highland", [(-57,-18),(-40,-10),(-35,3),(-39,9),(-33,17),(-31,27),
-                    (-14,33),(-3,38),(-12,54),(-56,53)], 27, (-3,4))
-massif("Far_Rim", [(36,55),(23,47),(27,41),(39,33),(47,31),(57,18),
-                   (58,6),(64,-10),(78,-8),(82,49),(61,63)], 15, (7,6))
-# Lower shelves hug the exposed faces, below the playable lips.
-massif("Lookout_Foot", [(4,3),(6.8,1.85),(8.6,2.28),(9.3,4),(8.6,5.35),(6,5.9),(4,5)],
-       2.4, (-.4,.3))
-massif("Watch_Foot", [(5,10),(7.8,8.3),(9.2,9.4),(10,11.8),(8.5,13.1),(6,14)],
-       3.8, (-.3,.4))
-massif("West_Foothill", [(-35,-9),(-30,-8),(-28,-4),(-26,0),(-27,5),(-31,8),(-36,7)],
-       3.5, (-1,1))
-massif("North_Saddle", [(-18,8),(-14,6),(-10,7),(-8,8),(-8,15),(-15,17)],
-       4.35, (0,1.5))
+# The ridges sit behind the traced terraces. The east face is open to the abyss.
+massif("West_Ridge", [(-56,-35),(-36,-29),(-34,-9),(-35,15),(-28,31),
+                      (-22,35),(-23,49),(-44,54),(-56,52)], 12, (-4,1))
+massif("North_Ridge", [(-42,40),(-29,29),(-21,29),(-16,38),(-2,46),
+                       (6,33),(15,32),(20,43),(12,60),(-36,65)], 13, (-2,5))
+massif("Highland", [(-60,-10),(-45,15),(-41,39),(-32,54),(-4,59),
+                    (14,67),(-16,85),(-58,79)], 25, (-3,4))
+massif("Far_Rim", [(46,55),(36,47),(38,41),(49,33),(51,21),(47,5),
+                   (48,-16),(56,-42),(78,-46),(82,49),(61,63)], 15, (7,6))
+massif("North_Saddle", [(-21,18),(-16,12),(-10,15),(-7,22),(-11,26),(-19,28)], 4, (0,1))
+massif("Watch_Foot", [(10,12),(14,9),(18,12),(20,21),(17,27),(11,25)], 3.5, (0,1))
+massif("Gate_Foot", [(8,-33),(12,-34),(19,-28),(21,-21),(18,-14),(10,-13)], 2, (0,1))
+bpy.data.objects["Gate_Foot"].location.z = -7
+# Continuous bedrock under the north saddle and west ridge, tapering off
+# before the exposed east cliff. This is scenery below the guarded rims.
+terrace("Bedrock", -.45, [(-45,-32),(-31,-31),(-25,-23),(-14,-17),(-4,2),
+                          (8,8),(15,19),(18,28),(16,41),(2,49),(-22,51),(-45,38)])
+bpy.data.objects["Plateau_Bedrock"].name = "Inland_Bedrock"
 # Scenic continuation beyond the path boundary, below the playable meadow.
-terrace("Backdrop", -4.06, [(-56,-23),(-55,-85),(13,-85),(18,-46),(15,-32),
-                              (4,-28),(-10,-27),(-25,-25)])
+terrace("Backdrop", -4.06, [(-56,-25),(-55,-85),(8,-85),(11,-43),(3,-39),
+                              (-8,-36),(-17,-35),(-26,-29)])
 bpy.data.objects["Plateau_Backdrop"].name = "Southern_Horizon"
 bpy.data.orphans_purge(do_recursive=True)
 bpy.context.preferences.filepaths.save_version = 0

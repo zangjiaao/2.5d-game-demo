@@ -97,6 +97,21 @@ class Crossing:
             self.beam(0,self.run,edge,.18,-.14 if timber else 0,.24 if timber else .1,2 if timber else 1)
             self.railing(edge)
 
+    def pier(self):
+        # The loading deck cantilevers from the guild cliff over the abyss.
+        count = math.ceil(self.run/.24)
+        for i in range(count):
+            self.beam(i*self.run/count, (i+1)*self.run/count-.008, 0, 2*self.half, -.14, .155, 2)
+        for sign in (-1,1):
+            edge = sign*(self.half-.10)
+            self.beam(0,self.run,edge,.2,-.48,.34,2)
+            self.beam(0,self.run,edge,.2,.015,.085,2)
+            self.railing(edge)
+            self.profile([(self.run-6,-.48),(self.run,-4.4),(self.run,-4),
+                          (self.run-5.4,-.48)],edge,.2,2)
+        for h in (.37,.78):
+            self.beam(0,.14,0,2*self.half-.36,h,.12,2)
+
     def arch(self):
         # High spring line keeps the valley below open to the player.
         arc = []
@@ -149,6 +164,8 @@ for spec in PLAN["crossings"]:
     span = Crossing(spec)
     if spec["kind"] == "arch":
         span.arch()
+    elif spec["kind"] == "pier":
+        span.pier()
     else:
         span.stairs(spec["kind"] == "wood")
     prefix = "ArchBridge" if spec["kind"] == "arch" else spec["kind"]

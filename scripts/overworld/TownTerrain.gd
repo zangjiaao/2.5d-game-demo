@@ -15,7 +15,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	$Blueprint.look_at(Vector3(-3, 8, 0))
+	$Blueprint.look_at(Vector3(-2, 0, 0), Vector3.FORWARD)
 	$Sketch.look_at(Vector3(-6, 4, 0))
 	$Overview.look_at(Vector3(3, 0, 1))
 	for plate: MeshInstance3D in $Terrain.find_children("Plateau_*", "MeshInstance3D", true, false):
@@ -32,7 +32,11 @@ func _ready() -> void:
 		_sync_plan()
 	if crossings_enabled:
 		for i in crossings.size():
-			_ramp(crossings[i][0], crossings[i][1], PLAN.data.crossings[i].kind == "arch")
+			_ramp(crossings[i][0], crossings[i][1], PLAN.data.crossings[i].kind in ["arch", "pier"])
+			if PLAN.data.crossings[i].kind == "pier":
+				var end: Vector3 = crossings[i][1]
+				var offset := (end - Vector3(crossings[i][0])).cross(Vector3.UP).normalized()*half_width
+				_guard(end-offset, end+offset)
 
 
 func _guard_plate(plate: MeshInstance3D) -> void:
@@ -129,7 +133,7 @@ func _process(_delta: float) -> void:
 		var distance: float = $Player.global_position.distance_to(label.get_parent().global_position)
 		label.visible = camera.current and distance < 2.4
 		label.modulate.a = 1.0 - smoothstep(1.5, 2.4, distance)
-	var descending: bool = $Player.position.x > 10 and $Player.position.z > 15.5 and crossings_enabled
+	var descending: bool = $Player.position.x > 10 and $Player.position.z > 25.5 and crossings_enabled
 	if descending and not camera.is_in_vista():
 		camera.enter_vista(Vector3(3, 18, 14), Vector3(1.5, -1.4, -1), 38)
 	elif not descending and camera.is_in_vista():
@@ -150,7 +154,7 @@ func surface_sound(pos: Vector3) -> String:
 			var low: Vector3 = crossings[i][1]
 			var t := (pos-low).dot(high-low) / high.distance_squared_to(low)
 			if t >= 0 and t <= 1 and pos.distance_to(low.lerp(high, t)) < half_width:
-				return "wood" if PLAN.data.crossings[i].kind == "wood" else "stone"
+				return "wood" if PLAN.data.crossings[i].kind in ["wood", "pier"] else "stone"
 	for area in $Plan.reservations:
 		if absf(area.height-pos.y) < 0.15 and Geometry2D.is_point_in_polygon(Vector2(pos.x, pos.z), area.polygon):
 			return "stone"
@@ -225,10 +229,12 @@ func _southern_woods() -> void:
 	for row in 6:
 		for column in 15:
 			var x := -29.0 + column*3.45 + rng.randf_range(-.68,.68)
-			var z := 25.0 + row*2.24 + rng.randf_range(-.62,.62)
-			if x > 16 or (x > 5 and z < 25) or absf(x-13.6) < 2.45:
+			var z := 31.5 + row*2.24 + rng.randf_range(-.62,.62)
+			if x > 11 or (x > 4 and z > 41) or (x < -19 and z > 34) or (x < -16 and z > 40):
 				continue
-			if absf(x+6) < 2.65 or (x > -6 and absf(z-30) < 2.1):
+			if absf(x+13) < 2.65 or (x > -13 and z > 34 and z < 41.5):
+				continue
+			if absf(x+4) < 6 and z < 39:
 				continue
 			if row < 2 and rng.randf() < .36:
 				continue

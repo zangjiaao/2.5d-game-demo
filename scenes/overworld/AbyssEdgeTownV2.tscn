@@ -56,7 +56,7 @@ light_energy = 1.2
 shadow_enabled = true
 
 [node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(-10, 0.04, 12)
+position = Vector3(-10, 0.04, 6)
 script = ExtResource("3")
 lowest_floor = -12.5
 
@@ -89,16 +89,16 @@ min_bounds = Vector2(-30, -24)
 max_bounds = Vector2(38, 42)
 
 [node name="Blueprint" type="Camera3D" parent="."]
-position = Vector3(14, 60, 51)
+position = Vector3(-2, 90, 0)
 projection = 1
-size = 49.0
+size = 100.0
 
 [node name="Sketch" type="Camera3D" parent="."]
-position = Vector3(22, 44, 42)
+position = Vector3(28, 61, 65)
 fov = 45.0
 
 [node name="Overview" type="Camera3D" parent="."]
-position = Vector3(-9, 57, 61)
+position = Vector3(-9, 82, 85)
 fov = 46.0
 
 [node name="Plan" type="Node3D" parent="."]
