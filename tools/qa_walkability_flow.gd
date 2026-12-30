@@ -332,7 +332,7 @@ func _audit_town_terrain() -> bool:
 		"Lower": Vector3(-10, 0, 12), "West": Vector3(-19, 4.6, 1),
 		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(3.08, 6.6, -12),
 		"Upper": Vector3(-7.85, 10.2, -14), "Winch": Vector3(21,-4,12.5),
-		"Bend": Vector3(21,-8,1.5), "Grove": Vector3(31.6,-12,1.5)
+		"Woodland": Vector3(-6,-1.2,27), "Bend": Vector3(21,-8,1.5), "Grove": Vector3(31.6,-12,1.5)
 	}
 	for id in landings:
 		var plate := town.find_child("Plateau_" + id, true, false) as MeshInstance3D
@@ -382,9 +382,9 @@ func _audit_town_terrain() -> bool:
 			print("Terrain failed at ", point, " ", step)
 			ok = false
 			break
-	# Walk into the south cliff guard from the spawn side without teleporting.
+	# Walk into the south retaining wall from the spawn side without teleporting.
 	if ok:
-		var edge := await _walk_to(p, Vector3(-10, 0, 23), 150)
+		var edge := await _walk_to(p, Vector3(-10, 0, 25), 240)
 		ok = not edge.ok and p.position.z > 19 and edge.min_y >= -0.05 and p.is_on_floor()
 		if not ok:
 			print("South guard failed: ", edge)
@@ -546,6 +546,15 @@ func _audit_forest_gate() -> bool:
 	if ok:
 		ok = await _reach_axis("move_left", 0, 21) and await _reach_axis("move_down", 2, 12.5) and await _reach_axis("move_left", 0, 8)
 	print("Town to forest and back via live portals: ", ok)
+	if ok:
+		ok = await _reach_axis("move_left", 0, -6)
+	if ok:
+		ok = await _walk_through_gate("move_down", forest, "south_exit", "SouthTownPortal")
+	if ok:
+		ok = await _walk_through_gate("move_down", town, "from_south", "SouthGatePortal")
+	if ok:
+		ok = await _reach_axis("move_up", 2, 14)
+	print("South woodland round trip: ", ok)
 	unload_current_scene()
 	await process_frame
 	return ok

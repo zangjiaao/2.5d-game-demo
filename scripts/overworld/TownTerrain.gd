@@ -24,6 +24,7 @@ func _ready() -> void:
 	$Infrastructure.visible = crossings_enabled
 	if crossings_enabled:
 		Hd2dOcclusionSetup.apply_to_scene($Infrastructure)
+	_southern_woods()
 	$Roads.build($Plan.reservations)
 	if buildings_enabled:
 		_place_buildings()
@@ -208,3 +209,34 @@ func _place_buildings() -> void:
 		label.visible = false
 		socket.add_child(label)
 		frontage_labels.append(label)
+
+func _southern_woods() -> void:
+	var kit := preload("res://scripts/overworld/TownAssetKit.gd").new()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 314
+	var trunk := CylinderShape3D.new()
+	trunk.radius = .22
+	trunk.height = 1.6
+	# Stagger the rows, leaving a clear corridor either side of the south road.
+	var templates := {}
+	for row in 6:
+		for column in 10:
+			var x := -29.0 + column*3.45 + rng.randf_range(-.68,.68)
+			var z := 25.0 + row*2.24 + rng.randf_range(-.62,.62)
+			if absf(x+6) < 2.65 or (row < 2 and rng.randf() < .36):
+				continue
+			var id := "hero_oak" if rng.randf() < .53 else "hero_pine"
+			var tree: Node3D
+			if templates.has(id):
+				tree = templates[id].duplicate()
+			else:
+				tree = kit.create(id)
+				templates[id] = tree
+			tree.position = Vector3(x,-1.2,z)
+			tree.rotation.y = rng.randf_range(-PI, PI)
+			tree.scale = Vector3.ONE * rng.randf_range(.62,1.0)
+			$ForestPreview.add_child(tree)
+			var col := CollisionShape3D.new()
+			col.shape = trunk
+			col.position = tree.position + Vector3.UP*.8
+			$ForestPreview.add_child(col)

@@ -6,7 +6,19 @@
 
 在 Godot 4.8 打开 `scenes/overworld/AbyssEdgeTownV2.tscn`，按 F6 运行。按 P 显示或隐藏规划图层。WASD 或方向键移动，Tab 在跟随镜头与总览之间切换。F5 仍然启动原游戏。
 
-## M3.1c 山城地形比对
+## 南侧林地修订
+
+| 调整前 | 同一 C 镜头下的南侧林缘 |
+|---|---|
+| ![原断崖](screenshots/cliffs_draft.png) | ![林缘](screenshots/woodland_draft.png) |
+
+![从石阶进入林道](screenshots/woodland_foot.png)
+
+从出生点向东走至中央台阶前的岔路，向南经过民居东侧，沿短石阶下降 1.2 米到林地，再顺着路走进森林。南侧地平线由背景地形延续，林地可行走范围以防跌落边界为准。F 同时切换两处林缘树木与树干碰撞。
+
+V2 单独运行时，南路和东侧下降栈道都接到现有森林场景的 south_exit。返回时根据出发路径分别落在 from_south 或 from_forest。主线 GameRoot 的场景跳转未改。通行测试覆盖两条路线。新石阶和地形回读无告警，旧栈道梁端及北阶栏柱在源件中的接合提示已复核。
+
+## M3.1c 山城地形比对（南侧修订前）
 
 同一场景按 C 查看正交构图，再按 C 回到玩家视角。B 保留上一版相机的位置、朝向和视场角。P 可叠加道路和地块。要检查纯地形，关闭根节点 Buildings Enabled 后按 F6，再按 C。
 
@@ -67,11 +79,11 @@ blender -b --factory-startup --python-exit-code 1 -P tools/build_town_terrain.py
 blender -b -P tools/qa_blender_assets.py -- --blend assets/blender/TownTerrain.blend --out /tmp/terrain.png
 ```
 
-生成器直接定义八块可行走台地和八个背景山体及支岩。TERRACES 使用 Blender XY 坐标，北为 +Y。WEST 与 GUILD 共用临街边线，修改时同步检查邻接的下层轮廓。loft 分层生成压顶、砌墙、凹陷岩层和深渊基座，构建时检查封闭性及非相邻面的自相交。各山体之间在地下及接坡处有意嵌合。导出后在 Blender 回读 GLB，另存临时 blend 再做一次四视图检查。
+生成器直接定义九块可行走台地、南侧远景及八个背景山体和支岩。TERRACES 使用 Blender XY 坐标，北为 +Y。WEST 与 GUILD 共用临街边线，修改时同步检查邻接的下层轮廓。loft 分层生成压顶、砌墙、凹陷岩层和深渊基座，构建时检查封闭性及非相邻面的自相交。各山体之间在地下及接坡处有意嵌合。导出后在 Blender 回读 GLB，另存临时 blend 再做一次四视图检查。
 
 Godot 只从 Plateau_ 前缀的网格生成行走碰撞和顶面防跌落边界。改变接坡边或高度时需同步修改 terrace_plan.json 与基础设施。当前检查覆盖新增的四处临崖和庭院点位，连续步行还会进入公会东侧平台再返回。
 
-四视图检查通过后运行以下命令。通行检查以 0.4 米间距分别采样八块台地，再用同一角色从出生点连续往返验证坡道，并测试西坡侧挡和南侧崖边。
+四视图检查通过后运行以下命令。通行检查以 0.4 米间距分别采样九块台地，再用同一角色从出生点连续往返验证坡道，并测试西坡侧挡和南侧崖边。
 
 ```sh
 godot --headless --path . --import
@@ -84,11 +96,11 @@ godot --headless --path . --fixed-fps 60 --script res://tools/qa_walkability_flo
 
 在 `data/town/terrace_plan.json` 调整布局，重新运行场景查看。单位为米。
 
-- `districts` 定义八处台地的高程和图例色。`junctions` 每项按区域、X、Z 排列。
+- `districts` 定义九处台地的高程和图例色。`junctions` 每项按区域、X、Z 排列。
 - `streets` 按节点顺序串联同一平面的路段，bends 用起点/终点指定二次贝塞尔控制点，plazas 指定节点处铺地半径。`crossings` 的 low 和 high 是两端的 Godot XYZ 米制坐标，access 顺序与之对应。
 - `plots` 用 access 指向道路节点。center 为世界 XZ 中心，yaw 是绕 Godot Y 轴的角度，零度正面朝 +Z。width 和 depth 是占地宽深。实景检查包含屋檐和外置附属物的外包框。
 
-通行 QA 同时检查地块、道路、门前通道与坡道的冲突，并在地块外多采样 0.3 米的地形。实景测试使用建筑碰撞，沿 62 个路线节点逐一走到每个门前再原路返回。修改布局后请重新运行上面的通行检查。
+通行 QA 同时检查地块、道路、门前通道与坡道的冲突，并在地块外多采样 0.3 米的地形。实景测试使用建筑碰撞，沿 69 个路线节点逐一走到每个门前再原路返回。修改布局后请重新运行上面的通行检查。
 
 ## M1.3.1 沿崖下潜
 

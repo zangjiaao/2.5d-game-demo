@@ -93,7 +93,7 @@ script = ExtResource("5")
 target_path = NodePath("../Player")
 offset = Vector3(0, 15, 21)
 min_bounds = Vector2(-30, -24)
-max_bounds = Vector2(38, 24)
+max_bounds = Vector2(38, 42)
 
 [node name="Blueprint" type="Camera3D" parent="."]
 position = Vector3(14, 60, 51)
@@ -130,6 +130,8 @@ theme_override_constants/separation = 3
 
 [node name="from_forest" type="Marker3D" parent="Spawns"]
 
+[node name="from_south" type="Marker3D" parent="Spawns"]
+
 [node name="Portals" type="Node3D" parent="."]
 
 [node name="EastGatePortal" type="Area3D" parent="Portals"]
@@ -143,6 +145,27 @@ shape = SubResource("Gate")
 [node name="Sign" type="Label3D" parent="Portals/EastGatePortal"]
 position = Vector3(0, 0.85, 0)
 text = "浅渊森林 →"
+render_priority = 5
+no_depth_test = true
+billboard = 1
+modulate = Color(1, 0.9, 0.56, 1)
+outline_size = 10
+font_size = 36
+pixel_size = 0.016
+
+[node name="SouthGatePortal" type="Area3D" parent="Portals"]
+script = ExtResource("7")
+south = true
+target_zone_id = "forest"
+target_spawn_id = "south_exit"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portals/SouthGatePortal"]
+rotation_degrees = Vector3(0, 90, 0)
+shape = SubResource("Gate")
+
+[node name="Sign" type="Label3D" parent="Portals/SouthGatePortal"]
+position = Vector3(0, 0.85, 0)
+text = "南侧林道 ↓"
 render_priority = 5
 no_depth_test = true
 billboard = 1

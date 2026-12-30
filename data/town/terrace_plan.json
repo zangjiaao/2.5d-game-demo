@@ -1,5 +1,6 @@
 {
   "districts": {
+    "Woodland":{"label":"南侧林缘","height":-1.2,"color":"57844e"},
     "Lower":   {"label":"下层集市", "height":0, "color":"bd6844"},
     "West":    {"label":"西岸酒街", "height":4.6, "color":"b54552"},
     "Central": {"label":"公会广场", "height":5.2, "color":"426997"},
@@ -10,6 +11,8 @@
     "Spur":    {"label":"探窟前哨", "height":6.6, "color":"765997"}
   },
   "junctions": {
+    "fork":["Lower",-6,18.5], "foot":["Woodland",-6,26],
+    "from_south":["Woodland",-6,30], "south_gate":["Woodland",-6,33],
     "spawn":["Lower",-10,12.5], "west":["Lower",-19,12.5], "south":["Lower",-14.8,11.9],
     "bazaar":["Lower",3,13.6], "central":["Lower",-4,13.35], "works":["Lower",-12.2,12.65],
     "fountain":["Lower",4.3,14.8], "checkpoint":["Lower",9.5,12.5], "winch":["Winch",21,12.5],
@@ -22,6 +25,7 @@
     "court":["Upper",-7.85,-12.5], "school":["Upper",-16,-12.1], "ridge":["Upper",-5.9,-12.8]
   },
   "bends": {
+    "central/fork":[-4.2,16.8],
     "west/south":[-17,12.32], "spawn/central":[-6.4,12.25],
     "central/bazaar":[-0.8,15.15], "bazaar/checkpoint":[6.6,12.12],
     "school/court":[-11.8,-13.65], "inn/alley":[-17.4,0.65],
@@ -29,6 +33,8 @@
   },
   "plazas":{"fountain":3.7,"central":2.25,"inn":1.8,"hall":1.68},
   "streets": [
+    {"width":2.6,"path":["central","fork"]},
+    {"width":2.4,"path":["foot","from_south","south_gate"]},
     {"width":1.8, "path":["inn","alley","pier_w"]},
     {"width":1.6, "path":["pier_e","lane"]},
     {"width":2.8, "path":["west","south","works","spawn","central","bazaar"]},
@@ -48,6 +54,7 @@
     {"kind":"wood","low":[19,-4,12.5],"high":[12,0,12.5],"access":["winch","checkpoint"]},
     {"kind":"wood","low":[21,-8,3.5],"high":[21,-4,10.5],"access":["bend_shelf","winch"]},
     {"kind":"wood","low":[30,-12,1.5],"high":[23,-8,1.5],"access":["from_forest","bend_shelf"]},
+    {"kind":"stone","low":[-6,-1.2,24.6],"high":[-6,0,22],"access":["foot","fork"]},
     {"kind":"arch","low":[-13.6,4.6,-1.45],"high":[-8,5.2,-1.45],"access":["pier_w","pier_e"]}
   ],
   "cliff_rails": [
