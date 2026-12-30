@@ -293,6 +293,7 @@ func _audit_beauty_corner_outdoor() -> bool:
 
 func _audit_town_terrain() -> bool:
 	var town := (load("res://scenes/overworld/AbyssEdgeTownV2.tscn") as PackedScene).instantiate()
+	town.buildings_enabled = false  # Bare terrain loop deliberately traverses the parcels.
 	root.add_child(town)
 	var p := town.get_node("Player") as CharacterBody3D
 	p.set_physics_process(false)
@@ -425,18 +426,47 @@ func _audit_town_plan() -> bool:
 					break
 			if not supported:
 				break
-	# Test future occupancy without adding invisible obstacles to the playable map.
-	for plot in plan.lots.values():
-		var rect: Rect2 = plot.rect
-		var block := StaticBody3D.new()
-		block.position = Vector3(rect.get_center().x, plot.height+1, rect.get_center().y)
-		var col := CollisionShape3D.new()
-		col.shape = BoxShape3D.new()
-		col.shape.size = Vector3(rect.size.x, 2, rect.size.y)
-		block.add_child(col)
-		town.add_child(block)
-	await physics_frame
-	await physics_frame
+	for district in town.PLAN.data.districts:
+		var targets := {}
+		var start := Vector2.ZERO
+		for plot in town.PLAN.data.plots:
+			if town.PLAN.data.junctions[plot.access][0] == district:
+				var point: Vector3 = plan.points["door_"+plot.id]
+				targets[plot.id] = Vector2(point.x, point.z)
+				var road: Vector3 = plan.points[plot.access]
+				start = Vector2(road.x, road.z)
+		if targets.is_empty():
+			continue
+		var plate := town.find_child("Plateau_"+district, true, false) as MeshInstance3D
+		var bounds := plate.get_aabb()
+		var audit := _sample_floor_map(space, town.PLAN.data.districts[district].height,
+			bounds.position.x, bounds.end.x, bounds.position.z, bounds.end.z, start, targets, p.get_rid())
+		print("Built ", district, " isolated ", audit.unreachable_cells, " ok ", audit.ok)
+		ok = ok and audit.ok
+	var buildings := town.get_node("Buildings")
+	ok = ok and buildings.visible and buildings.get_child_count() == plan.lots.size()
+	for id in plan.lots:
+		var body := buildings.get_node(id) as StaticBody3D
+		var lot: Dictionary = plan.lots[id]
+		var exterior := body.get_node("Exterior")
+		var socket := exterior.get_node("Door" if exterior.has_node("Door") else "Operate") as Marker3D
+		var target: Vector3 = plan.points["door_"+id]
+		var delta: Vector3 = target-socket.global_position
+		var normal: Vector3 = lot.normal
+		if not body.basis.z.is_equal_approx(normal) or not delta.normalized().is_equal_approx(normal):
+			print("Entrance misaligned ", id)
+			ok = false
+		for mesh in exterior.find_children("*", "MeshInstance3D", true, false):
+			var bounds: AABB = mesh.global_transform * mesh.get_aabb()
+			var area := Rect2(bounds.position.x, bounds.position.z, bounds.size.x, bounds.size.z)
+			if not lot.rect.encloses(area) or not mesh.is_in_group("hd2d_occluder"):
+				print("Exterior outside lot or missing occlusion ", id)
+				ok = false
+		var ray := PhysicsRayQueryParameters3D.create(target+Vector3.UP*.5, body.position+Vector3.UP*.5)
+		ray.exclude = [p.get_rid()]
+		if space.intersect_ray(ray).get("collider") != body:
+			print("Missing frontage collision ", id)
+			ok = false
 	var visited := {}
 	var path: Array[String] = []
 	_plan_route(plan.links, "spawn", visited, path)
@@ -448,6 +478,17 @@ func _audit_town_plan() -> bool:
 			print("Plan walk failed: ", id, " ", step)
 			ok = false
 			break
+		if id.begins_with("door_"):
+			town._process(1.0)
+			var camera := town.get_node("Camera") as Camera3D
+			camera._process(1.0)
+			var readable := false
+			for label in town.frontage_labels:
+				if label.visible and buildings.get_node(id.trim_prefix("door_")).is_ancestor_of(label):
+					readable = camera.is_position_in_frustum(label.global_position) and label.no_depth_test
+			if not readable:
+				print("Hidden entrance ", id)
+				ok = false
 	print("Town plan: ", plan.lots.size(), " lots, ", visited.size(), " connected points, round trip ", ok)
 	town.queue_free()
 	await process_frame

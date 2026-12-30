@@ -121,6 +121,10 @@ static func _classify_mesh(mi: MeshInstance3D, root: Node) -> String:
 
 
 # Catalog models have stable semantic tags independent of node names.
+static func equip_building(mesh: MeshInstance3D) -> void:
+	_equip_occluder(mesh, "solid", 0.50, 0.58)
+
+
 static func equip_plant(mesh: MeshInstance3D, can_occlude: bool) -> void:
 	_equip_occluder(mesh, "foliage" if can_occlude else "foliage_no_occ", 0.50, 0.58)
 
