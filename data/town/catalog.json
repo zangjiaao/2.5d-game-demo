@@ -562,5 +562,144 @@
       1.55745,
       5.52264
     ]
+  },
+  "laundry": {
+    "label": "晾衣架",
+    "group": "生活装饰",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/laundry.gltf",
+    "bounds": [
+      -1.58,
+      -0.4,
+      1.58,
+      0.4,
+      2.04
+    ]
+  },
+  "firewood": {
+    "label": "柴薪架",
+    "group": "生活装饰",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/firewood.gltf",
+    "bounds": [
+      -0.953,
+      -0.59,
+      0.953,
+      0.59,
+      0.914
+    ]
+  },
+  "handcart": {
+    "label": "木板手推车",
+    "group": "生活装饰",
+    "sockets": {},
+    "scene": "res://assets/models/town_kit/handcart.gltf",
+    "bounds": [
+      -0.83,
+      -0.645,
+      1.75,
+      0.645,
+      1.195
+    ]
+  },
+  "stall": {
+    "label": "条纹棚摊",
+    "group": "生活装饰",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        1.4
+      ]
+    },
+    "scene": "res://assets/models/town_kit/stall.gltf",
+    "bounds": [
+      -1.395,
+      -0.79275,
+      1.395,
+      0.8,
+      2.51828
+    ]
+  },
+  "reel": {
+    "label": "放绳架",
+    "group": "探窟装备",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        1.14
+      ]
+    },
+    "scene": "res://assets/models/town_kit/reel.gltf",
+    "bounds": [
+      -0.86,
+      -0.54,
+      1.09,
+      0.54,
+      1.29
+    ]
+  },
+  "picks": {
+    "label": "探镐架",
+    "group": "探窟装备",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        0.945
+      ]
+    },
+    "scene": "res://assets/models/town_kit/picks.gltf",
+    "bounds": [
+      -1.04,
+      -0.345,
+      1.04,
+      0.345,
+      1.47
+    ]
+  },
+  "beacon": {
+    "label": "引路线灯",
+    "group": "探窟装备",
+    "sockets": {
+      "Operate": [
+        0,
+        0,
+        0.97
+      ]
+    },
+    "scene": "res://assets/models/town_kit/beacon.gltf",
+    "bounds": [
+      -0.37,
+      -0.37,
+      0.37,
+      0.37,
+      2.49
+    ]
+  },
+  "cage": {
+    "label": "吊运货笼",
+    "group": "探窟装备",
+    "sockets": {
+      "Lift": [
+        0,
+        1.84,
+        0
+      ],
+      "Operate": [
+        0,
+        0,
+        1.165
+      ]
+    },
+    "scene": "res://assets/models/town_kit/cage.gltf",
+    "bounds": [
+      -0.735,
+      -0.565,
+      0.735,
+      0.565,
+      1.926
+    ]
   }
 }

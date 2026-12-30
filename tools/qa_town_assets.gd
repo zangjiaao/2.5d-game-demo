@@ -48,6 +48,12 @@ func _run() -> void:
 				check(anchor is Marker3D and anchor.position.y >= 0 and anchor.position.y <= actual.end.y+.002, id+" cliff anchor")
 				if id != "cliff_bush":
 					check(actual.size.y > 1 and anchor.position.y > 1, id+" hanging depth")
+		if spec.group == "探窟装备" or id == "stall":
+			var operate = gallery.model.get_node_or_null("Operate")
+			check(operate is Marker3D and operate.position.z >= actual.end.z+.59, id+" approach")
+		if id == "cage":
+			var lift = gallery.model.get_node_or_null("Lift")
+			check(lift is Marker3D and actual.has_point(lift.position) and lift.position.y > actual.end.y-.1, "cage lift")
 		if spec.has("plot"):
 			var plot: Dictionary = plots[spec.plot]
 			covered[spec.plot] = true
@@ -59,6 +65,9 @@ func _run() -> void:
 			for key in spec.sockets:
 				var p: Vector3 = gallery.model.get_node(key).position
 				check(absf(p.x) <= extent.x/2 and absf(p.z) <= extent.y/2, id+" socket "+key)
+	for group in ["生活装饰", "探窟装备"]:
+		gallery.compare_props(group)
+		check(gallery.model.get_child_count() == 4, group)
 	gallery.compare_trees()
 	check(gallery.model.get_child_count() == 5, "Tree comparison")
 	gallery.show_asset("fir")
