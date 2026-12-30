@@ -10,22 +10,30 @@
     "Spur":    {"label":"探窟前哨", "height":6.6, "color":"765997"}
   },
   "junctions": {
-    "spawn":["Lower",-10,12.5], "west":["Lower",-19,12.5], "south":["Lower",-15,12.5],
-    "bazaar":["Lower",-11.3,12.5], "central":["Lower",-4,12.5], "works":["Lower",2.5,12.5],
-    "checkpoint":["Lower",9.5,12.5], "winch":["Winch",21,12.5],
+    "spawn":["Lower",-10,12.5], "west":["Lower",-19,12.5], "south":["Lower",-14.8,11.9],
+    "bazaar":["Lower",3,13.6], "central":["Lower",-4,13.35], "works":["Lower",-12.2,12.65],
+    "fountain":["Lower",4.3,14.8], "checkpoint":["Lower",9.5,12.5], "winch":["Winch",21,12.5],
     "bend_shelf":["Bend",21,1.5], "from_forest":["Grove",31.6,1.5], "east_gate":["Grove",34,1.5],
-    "inn":["West",-19,0], "alley":["West",-16,0],
+    "inn":["West",-19,0.45], "alley":["West",-16,-0.35],
     "pier_w":["West",-16,-1.45], "pier_e":["Central",-6.7,-1.45],
     "square":["Central",-4,-2], "north":["Central",-7.85,-3.95], "turn":["Central",-6.7,-3.95], "lane":["Central",-6.7,-2],
-    "hall":["Central",-2,-2], "bend":["Central",0,-2], "east":["Central",0,-3.2],
+    "hall":["Central",-2,-1.45], "bend":["Central",0,-2], "east":["Central",0,-3.2],
     "spur":["Central",3.08,-3.2], "post":["Spur",3.08,-11.6],
-    "court":["Upper",-7.85,-12.5], "school":["Upper",-16,-12.5], "ridge":["Upper",-6.8,-12.5]
+    "court":["Upper",-7.85,-12.5], "school":["Upper",-16,-12.1], "ridge":["Upper",-5.9,-12.8]
   },
+  "bends": {
+    "west/south":[-17,12.32], "spawn/central":[-6.4,12.25],
+    "central/bazaar":[-0.8,15.15], "bazaar/checkpoint":[6.6,12.12],
+    "school/court":[-11.8,-13.65], "inn/alley":[-17.4,0.65],
+    "square/hall":[-3.2,-1.34], "east/spur":[1.55,-2.54]
+  },
+  "plazas":{"fountain":3.7,"central":2.25,"inn":1.8,"hall":1.68},
   "streets": [
     {"width":1.8, "path":["inn","alley","pier_w"]},
     {"width":1.6, "path":["pier_e","lane"]},
-    {"width":2.8, "path":["west","south","bazaar","spawn","central","works"]},
-    {"width":2.4, "path":["works","checkpoint"]},
+    {"width":2.8, "path":["west","south","works","spawn","central","bazaar"]},
+    {"width":2.4, "path":["bazaar","checkpoint"]},
+    {"width":2,"path":["bazaar","fountain"]},
     {"width":2.4, "path":["from_forest","east_gate"]},
     {"width":1.6, "path":["north","turn","lane","square"]},
     {"width":2.0, "path":["square","hall","bend","east","spur"]},
@@ -52,15 +60,15 @@
     {"id":"grove_front","low":[23.12,-12,3.91],"high":[28,-12,4.4]}
   ],
   "plots": [
-    {"id":"inspection","label":"检查站","access":"checkpoint","front":10.6,"width":2.4,"depth":1.8},
-    {"id":"hoist","label":"绞盘","access":"winch","front":13.8,"width":1.5,"depth":0.7},
-    {"id":"market","label":"杂货铺","access":"bazaar","front":9,"width":7.8,"depth":5},
-    {"id":"forge","label":"铁匠铺","access":"works","front":10.6,"width":8,"depth":6},
-    {"id":"home","label":"民居","access":"south","front":14,"width":7,"depth":5},
-    {"id":"inn","label":"探窟酒馆","access":"inn","front":-2.8,"width":8.5,"depth":5.8},
-    {"id":"guild","label":"探窟公会","access":"hall","front":-5,"width":6,"depth":4},
-    {"id":"watch","label":"观测站","access":"post","front":-13,"width":3.2,"depth":2.5},
-    {"id":"haven","label":"晨星孤儿院","access":"school","front":-14,"width":9.6,"depth":7},
-    {"id":"ridge_home","label":"民居","access":"ridge","front":-14.2,"width":7,"depth":5}
+    {"id":"inspection","label":"检查站","access":"checkpoint","center":[9.25,9.25],"yaw":-19,"width":2.4,"depth":1.8},
+    {"id":"hoist","label":"绞盘","access":"winch","center":[21,14.15],"yaw":180,"width":1.5,"depth":0.7},
+    {"id":"market","label":"杂货铺","access":"bazaar","center":[2.55,7.38],"yaw":22,"width":7.8,"depth":5},
+    {"id":"forge","label":"铁匠铺","access":"works","center":[-11.55,7.48],"yaw":-9,"width":8,"depth":6},
+    {"id":"home","label":"民居","access":"south","center":[-13.25,17],"yaw":164,"width":7,"depth":5},
+    {"id":"inn","label":"探窟酒馆","access":"inn","center":[-19.65,-5.95],"yaw":14,"width":8.5,"depth":5.8},
+    {"id":"guild","label":"探窟公会","access":"hall","center":[-2,-6.95],"yaw":-16,"width":6,"depth":4},
+    {"id":"watch","label":"观测站","access":"post","center":[3.6,-14.26],"yaw":-14,"width":3.2,"depth":2.5},
+    {"id":"haven","label":"晨星孤儿院","access":"school","center":[-16.3,-17.85],"yaw":6,"width":9.6,"depth":7},
+    {"id":"ridge_home","label":"民居","access":"ridge","center":[-6.1,-16.86],"yaw":-5,"width":7,"depth":5}
   ]
 }

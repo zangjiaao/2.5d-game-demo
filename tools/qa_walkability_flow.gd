@@ -315,6 +315,11 @@ func _audit_town_terrain() -> bool:
 	ok = ok and town.get_node("Overview").current
 	town._unhandled_key_input(toggle)
 	ok = ok and town.get_node("Camera").current
+	toggle.keycode = KEY_B
+	town._unhandled_key_input(toggle)
+	ok = ok and town.get_node("Sketch").current
+	town._unhandled_key_input(toggle)
+	ok = ok and town.get_node("Camera").current
 	var landings := {
 		"Lower": Vector3(-10, 0, 12), "West": Vector3(-19, 4.6, 1),
 		"Central": Vector3(-4, 5.2, -2), "Spur": Vector3(3.08, 6.6, -12),
@@ -394,19 +399,23 @@ func _audit_town_plan() -> bool:
 	var occupied: Array[Dictionary] = plan.reservations.duplicate()
 	for id in plan.lots:
 		var plot: Dictionary = plan.lots[id]
+		var clearance := Geometry2D.offset_polygon(plot.polygon, .3, Geometry2D.JOIN_MITER)[0]
+		var inner := Geometry2D.offset_polygon(plot.polygon, -.002)[0]
 		for c in town.crossings:
 			var a := Vector2(c[0].x, c[0].z)
 			var b := Vector2(c[1].x, c[1].z)
 			var side: Vector2 = (b-a).normalized().orthogonal() * town.half_width
-			var ramp := Rect2(a-side, b-a+side*2).abs()
-			if plot.rect.grow(0.3).intersects(ramp):
+			if not Geometry2D.intersect_polygons(clearance, PackedVector2Array([a-side,b-side,b+side,a+side])).is_empty():
 				print("Ramp conflict: ", id)
 				ok = false
 		for other in occupied:
-			if plot.rect.grow(-0.001).intersects(other.rect):
+			if not Geometry2D.intersect_polygons(inner, other.polygon).is_empty():
 				print("Plan conflict: ", id, " / ", other.id)
 				ok = false
-		occupied.append({"id":id, "rect":plot.rect.grow(0.3), "height":plot.height})
+		var envelope := Rect2(clearance[0], Vector2.ZERO)
+		for corner in clearance:
+			envelope = envelope.expand(corner)
+		occupied.append({"id":id, "rect":envelope, "height":plot.height, "polygon":clearance})
 	# Check full strips and parcels against actual ground, including concave cliff lips.
 	for item in occupied:
 		var area: Rect2 = item.rect.grow(-0.01)
@@ -415,6 +424,8 @@ func _audit_town_plan() -> bool:
 		for i in int(steps.x)+1:
 			for j in int(steps.y)+1:
 				var at := area.position + area.size * Vector2(i,j) / steps
+				if not Geometry2D.is_point_in_polygon(at, item.polygon):
+					continue
 				var pos := Vector3(at.x, item.height, at.y)
 				var ray := PhysicsRayQueryParameters3D.create(pos+Vector3.UP*0.3, pos-Vector3.UP*0.1)
 				ray.exclude = [p.get_rid()]
@@ -457,8 +468,9 @@ func _audit_town_plan() -> bool:
 			print("Entrance misaligned ", id)
 			ok = false
 		for mesh in exterior.find_children("*", "MeshInstance3D", true, false):
-			var bounds: AABB = mesh.global_transform * mesh.get_aabb()
+			var bounds: AABB = body.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
 			var area := Rect2(bounds.position.x, bounds.position.z, bounds.size.x, bounds.size.z)
+			area.position += lot.rect.get_center()
 			if not lot.rect.encloses(area) or not mesh.is_in_group("hd2d_occluder"):
 				print("Exterior outside lot or missing occlusion ", id)
 				ok = false

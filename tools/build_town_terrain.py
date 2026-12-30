@@ -38,16 +38,22 @@ def plateau(obj, name):
     height = round(max(v.co.z for v in obj.data.vertices), 2)
     ring = [(round(v.co.x, 3), round(v.co.y, 3)) for v in obj.data.vertices if v.co.z > height - 0.01]
     if name == "Upper":
-        ring = [(-21.9, 10.5), (-10, 11), (-5.9, 11)] + ring[5:]
+        ring = [(-21.9, 11.8), (-19.5, 10.45), (-15, 10.32), (-12.8, 11.45), (-10, 11), (-5.9, 11)] + ring[5:]
     elif name == "Central":
-        ring = ring[:7] + [(4.9, 10.1), (1.3, 10.1), (-2.5, 11), (-9.5, 11)]
+        # The guild forecourt projects over the market. Keep the stair lip straight.
+        ring = ring[:3] + [(-5.8,-.8),(-2.2,-.8),(-.45,-1.45),(1.6,-1.24),
+                            (4.8,2.3)] + [(4.9, 10.1), (1.3, 10.1), (-2.5, 11), (-9.5, 11)]
     elif name == "Spur":
         ring[1:3] = [(1.3, 10.1), (4.3, 10.1)]
     elif name == "West":
         ring[1:3] = [(-24.3, -3.4), (-13.6, -3.4)]
-        ring = ring[:3] + [(-13.6, 9.8)] + ring[8:]
+        ring = ring[:3] + [(-13.6, 3.1),(-14.25,5.4),(-13.95,8.2),(-16.7,10.8),(-22,10.9)] + ring[9:]
     elif name == "Lower":
-        ring = ring[:8] + [(12, -14.5), (12, -10.5)] + ring[10:14] + [(2.5, -0.8), (-5.8, -0.8), (-8, -0.1), (-8, 3),
+        # A rounded east balcony for the fountain and an inset below the homes.
+        ring = ring[:3] + [(-12,-21.1),(-8,-20.7),(-5,-18.6),(-2,-17.8),
+                            (1,-19.3),(4,-19.8),(7,-18.7),(9,-16.4),
+                            (12,-14.5),(12,-10.5),(10, -4.7),(6,-2.9),(4.8,-2.3),
+                            (1.6,-1.24),(-.45,-1.45),(-2.2,-.8), (-5.8, -0.8), (-8, -0.1), (-8, 3),
                             (-9.5, 3), (-9.5, 7), (-13.6, 7), (-13.6, -3.4),
                             (-24.3, -3.4), (-25, -4)]
     bottom = {"Upper": -4, "Central": -8, "Spur": -8, "West": -9, "Lower": -12}[name]
